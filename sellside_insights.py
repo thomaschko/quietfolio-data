@@ -123,8 +123,9 @@ def parse_db_rss(xml):
         title, link = clean(re.sub(r"<!\[CDATA\[|\]\]>", "", g("title"))), clean(g("link"))
         if not title or not link:
             continue
+        desc = clean(re.sub(r"<!\[CDATA\[|\]\]>", "", g("description")))
         out.append({"source": "db", "title": title, "url": link, "date": parse_date(clean(g("pubDate"))),
-                    "summary": clean(re.sub(r"<!\[CDATA\[|\]\]>", "", g("description")), CFG["summary_max"])})
+                    "summary": desc[:CFG["summary_max"]], "_text": desc})
     return out
 
 
@@ -144,9 +145,11 @@ def parse_ms(page, base="https://www.morganstanley.com/insights"):
         seen.add(url)
         desc = re.search(r'class="[^"]*card-block__(?:description|body|text)[^"]*"[^>]*>(.*?)</', body, re.S)
         eyebrow = re.search(r'class="[^"]*card-block__(?:eyebrow|subtitle)[^"]*"[^>]*>(.*?)</', body, re.S)
-        out.append({"source": "ms", "title": clean(title.group(1)), "url": url, "date": parse_date(clean(eyebrow.group(1))) if eyebrow else None,
-                    "summary": clean(desc.group(1), CFG["summary_max"]) if desc else "",
-                    "category": clean(eyebrow.group(1)) if eyebrow and not parse_date(clean(eyebrow.group(1))) else None})
+        eb = clean(eyebrow.group(1)) if eyebrow else ""
+        cat = eb if eb and not parse_date(eb) else None
+        out.append({"source": "ms", "title": clean(title.group(1)), "url": url, "date": parse_date(eb) if eb else None,
+                    "summary": clean(desc.group(1), CFG["summary_max"]) if desc else "", "category": cat,
+                    "_text": " ".join(x for x in (clean(desc.group(1)) if desc else "", cat or "") if x)})
     return out
 
 
@@ -190,9 +193,16 @@ def parse_hsbc(page, base="https://www.business.hsbc.com"):
         if url in seen:
             continue
         seen.add(url)
-        summ = _val(o.get("description") or o.get("summary") or o.get("teaser") or "")
+        summ = ""
+        for k in ("standfirst", "lead", "description", "summary", "teaser"):
+            v = _val(o.get(k))
+            if isinstance(v, str) and v.strip():
+                summ = v
+                break
+        theme = _val(o.get("themeName"))
         out.append({"source": "hsbc", "title": clean(t), "url": url, "date": d[:10],
-                    "summary": clean(summ if isinstance(summ, str) else "", CFG["summary_max"])})
+                    "summary": clean(summ, CFG["summary_max"]), "category": clean(theme) if isinstance(theme, str) else None,
+                    "_text": clean(summ)})
     return out
 
 
@@ -218,7 +228,7 @@ def match_themes(items, rules, ai_hint, allowed, llm=None, max_calls=CFG["gemini
     for it in items:
         if it.get("themes") is not None and it.get("match"):
             continue
-        text = "%s %s" % (it["title"], it.get("summary") or "")
+        text = "%s %s" % (it["title"], it.get("_text") or it.get("summary") or "")
         th = match_dict(text, rules)
         if th:
             it["themes"], it["match"] = th, "dict"
@@ -328,6 +338,7 @@ def run(fetcher=None, now=None, llm=None, base=".", urls=None):
     calls = match_themes([it for it in fresh if not it.get("match")], rules, ai_hint, allowed, llm)
     merged = dict(old)
     for it in fresh:
+        it.pop("_text", None)
         merged[it["id"]] = it
     cut = (today - dt.timedelta(days=CFG["keep_days"])).isoformat()
     items = sorted([it for it in merged.values() if (it.get("date") or it.get("first_seen") or "") >= cut],

@@ -74,6 +74,35 @@ KW_TO_THEME = {
 }
 
 
+SELLSIDE_WEIGHT = 0.5      # src7 權重 = 其他來源(各算 1)的一半
+SELLSIDE_MAX_AGE_DAYS = 3
+
+
+def sellside_bonus_map(s, now):
+    """sellside_insights.json → {題材: 熱度列};只收 surge,且檔案在 3 天內產生"""
+    try:
+        gen = dt.datetime.fromisoformat(str(s.get("generated_at")))
+    except (TypeError, ValueError):
+        return {}
+    if gen.tzinfo is not None:      # 換成與 now 相同的本機時間(runner 為 UTC)再比較
+        gen = gen.astimezone().replace(tzinfo=None)
+    if (now - gen).days > SELLSIDE_MAX_AGE_DAYS:
+        return {}
+    return {h["theme"]: h for h in s.get("theme_heat") or [] if h.get("surge")}
+
+
+def sellside_summary(s, s7):
+    if not s:
+        return None
+    return {"label": s.get("label") or "投行公開觀點(非完整研究報告)", "version": s.get("version"),
+            "generated_at": s.get("generated_at"), "sources": s.get("sources") or {},
+            "surge": [{"theme": t, "banks": h.get("banks", []), "mentions_14d": h.get("mentions_14d"),
+                       "examples": (h.get("examples") or [])[:3]} for t, h in s7.items()],
+            "heat": [{k: h.get(k) for k in ("theme", "mentions_14d", "banks_14d", "banks", "surge")}
+                     for h in (s.get("theme_heat") or [])[:8]],
+            "note": "確認訊號:只替 A 區已被 src1–6 觸發的題材加分(權重 0.5),不能單獨觸發"}
+
+
 def load_json(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -95,6 +124,7 @@ def build_digest(today=None):
     tracker = load_json("theme_tracker.json") or {}  # 題材追蹤(AI語意+jieba整合,含首見/追蹤中)
     wl_sugg = load_json("watchlist_suggestions.json") or {}  # 2026-10-15:watchlist_suggester.py,缺檔不報錯
     term_heat = load_json("gnews_term_heat.json") or {}  # 2026-10-16:gnews_term_heat.py(D2 區),缺檔不報錯
+    sellside = load_json("sellside_insights.json") or {}  # 2026-11-28 src7:投行公開觀點(sellside_insights.py),缺檔不報錯
 
     # 以個股為中心聚合:code -> {sources:set, detail:{}}
     stock_signals = defaultdict(lambda: {"sources": set(), "detail": {}})
@@ -161,9 +191,16 @@ def build_digest(today=None):
                 "via_source_diversity": via_source_diversity,
                 "via_theme_cluster": via_theme_cluster,
             })
-    # 排序:兩種型態都達標的最優先,其次看來源數,再看關鍵字命中數
+    # 2026-11-28 src7 投行公開觀點:只能替「已經進 A 區」的股票加分(權重 = 其他來源的一半),
+    #   不新增股票、不改 A 區門檻、不影響觀察名單天數。資料超過 3 天沒更新就不加分。
+    s7 = sellside_bonus_map(sellside, now)
+    for r in resonance:
+        hit = sorted(set(r["themes"]) & set(s7))
+        r["sellside"] = hit
+        r["sellside_bonus"] = SELLSIDE_WEIGHT if hit else 0
+    # 排序:兩種型態都達標的最優先,其次看來源數(src7 加 0.5),再看關鍵字命中數
     resonance.sort(key=lambda x: (-(x["via_source_diversity"] and x["via_theme_cluster"]),
-                                   -x["source_count"], -x["hit_count"]))
+                                   -(x["source_count"] + x["sellside_bonus"]), -x["hit_count"]))
 
     # B. 未發酵題材(src3)
     preferment_themes = []
@@ -305,6 +342,8 @@ def build_digest(today=None):
         },
         "intl_news_heat": intl_news_heat,
         "A_multi_source_resonance": resonance,
+        # 2026-11-28 src7:投行公開觀點(非完整研究報告),確認訊號,只替 A 區既有題材加分
+        "H_sellside": sellside_summary(sellside, s7),
         "B_preferment_themes": preferment_themes,
         "C_broker_coverage": coverage_list,
         "D_surge_themes": surge_themes,
@@ -433,6 +472,9 @@ def print_digest(d):
             print(f"    {x['theme']}  國際: {' '.join(x['intl_companies'])} ({' '.join(x['intl_keywords'][:3])})")
 
     print("\n▍A. 多源共振個股(被多個獨立訊號同時命中)")
+    h7 = d.get("H_sellside") or {}
+    for x in h7.get("surge") or []:
+        print("  投行公開觀點:%s(%s,14 天內 %s 篇)" % (x["theme"], "、".join(x["banks"]), x["mentions_14d"]))
     if d["A_multi_source_resonance"]:
         for r in d["A_multi_source_resonance"]:
             ferm = " 🌱未發酵" if r.get("fermentation") == "pre-ferment" else ""

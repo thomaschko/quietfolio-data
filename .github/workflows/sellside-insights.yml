@@ -12,6 +12,7 @@ on:
       - sellside_insights.py
       - sellside_theme_keywords.json
       - test_sellside_insights.py
+      - fixtures/src7/**
       - daily_digest.py
       - .github/workflows/sellside-insights.yml
   workflow_dispatch:
@@ -32,7 +33,7 @@ jobs:
           python-version: '3.12'
       - run: pip install requests pytest
       - name: Unit tests
-        run: python -m pytest -q test_sellside_insights.py
+        run: python -m pytest -q test_sellside_insights.py test_watchlist_suggester.py test_theme_auto.py
       - name: Fetch
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

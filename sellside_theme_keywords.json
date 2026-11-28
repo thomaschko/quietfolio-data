@@ -12,9 +12,9 @@
     {"pattern": "CoWoS|advanced packaging|chip packaging", "theme": "先進封裝"},
     {"pattern": "liquid cooling|immersion cooling|data[- ]center cooling", "theme": "液冷"},
     {"pattern": "\\bHVDC\\b|800V|data[- ]center power|power grid|grid capacity|electricity demand", "theme": "HVDC"},
-    {"pattern": "humanoid|robotic|robots?\\b|physical AI", "theme": "人形機器人"},
+    {"pattern": "humanoid|robotic|robots?\\b|physical AI|AI .{0,30}physical world|robot almanac", "theme": "人形機器人"},
     {"pattern": "low[- ]earth orbit|\\bLEO\\b|satellite", "theme": "低軌衛星"},
-    {"pattern": "AI capex|capital expenditure|hyperscaler|data cent(er|re)s?\\b|AI infrastructure", "theme": "AI資本支出"},
+    {"pattern": "AI capex|capital expenditure|hyperscaler|data ?cent(er|re)s?\\b|AI infrastructure", "theme": "AI資本支出"},
     {"pattern": "semiconductor|\\bchips?\\b|foundry|chipmaker", "theme": "半導體"}
   ],
   "ai_hint": "\\bAI\\b|artificial intelligence|tech(nology)?\\b|digital|compute|cloud|GPU|software|automation|innovation"
