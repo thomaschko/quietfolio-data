@@ -68,39 +68,6 @@ jobs:
           o = S.run(urls=u, base=".")
           print({k: (v["status"], v["items"]) for k, v in o["sources"].items()})
           PY
-      - name: Capture fixtures (PR,印出實際 HTML 片段供測試)
-        if: github.event_name == 'pull_request'
-        run: |
-          python - <<'PY'
-          import re, json, requests, time
-          S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0 (compatible; quietfolio-research/1.0)"
-          t = S.get("https://www.dbresearch.com/PROD/IE-PROD/RSS_PODCAST.calias", timeout=20).text
-          items = re.findall(r"<item>.*?</item>", t, re.S)[:3]
-          print("=====FIXTURE db_rss.xml=====")
-          print(t[:t.find("<item>")] + "".join(items) + "</channel></rss>")
-          time.sleep(3)
-          t = S.get("https://www.morganstanley.com/insights", timeout=20).text
-          cards = re.findall(r'<a\s+class="card-block__card".*?</a>', t, re.S)
-          cards = [c for c in cards if "/insights/" in c][:3]
-          print("=====FIXTURE ms_insights.html=====")
-          print("<html><body>" + "\n".join(re.sub(r'data-analytics-link="[^"]*"', "", c) for c in cards) + "</body></html>")
-          time.sleep(3)
-          t = S.get("https://www.business.hsbc.com/en-gb/insights", timeout=20).text
-          m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', t, re.S)
-          j = json.loads(m.group(1)); arts = []
-          def walk(o):
-              if isinstance(o, dict):
-                  if isinstance(o.get("articles"), list) and o["articles"] and not arts: arts.extend(o["articles"][:3])
-                  for v in o.values(): walk(v)
-              elif isinstance(o, list):
-                  for v in o: walk(v)
-          walk(j)
-          for a in arts: a.pop("image", None)
-          print("=====FIXTURE hsbc_insights.html=====")
-          print('<html><body><script id="__NEXT_DATA__" type="application/json">' + json.dumps({"props": {"pageProps": {"componentProps": {"x": {"articles": arts}}}}}, ensure_ascii=False) + "</script></body></html>")
-          print("=====END=====")
-          PY
-
       - name: Commit
         if: github.event_name != 'pull_request'
         run: |
