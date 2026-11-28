@@ -1,0 +1,21 @@
+{
+  "_note": "src7 投行公開觀點:英文關鍵字(正規表示式,不分大小寫,詞邊界)→ 既有中文題材名。題材名對齊 themes_watchlist.txt / 發酵雷達(KW_TO_THEME);AI資本支出、半導體 兩個是規格指定的大題材,只做顯示,watchlist 沒有同名題材,不會替 A 區加分。",
+  "version": "v2026-11-28-src7",
+  "rules": [
+    {"pattern": "silicon photonics|photonic", "theme": "矽光子"},
+    {"pattern": "co-packaged optics|\\bCPO\\b", "theme": "CPO"},
+    {"pattern": "optical interconnect|optical networking|transceiver|\\b(800G|1\\.6T)\\b", "theme": "光通訊"},
+    {"pattern": "\\bHBM\\d?\\b|high[- ]bandwidth memory", "theme": "HBM"},
+    {"pattern": "\\bDRAM\\b|memory chip|memory prices|memory cycle", "theme": "記憶體"},
+    {"pattern": "\\bNAND\\b", "theme": "NAND"},
+    {"pattern": "\\bASIC\\b|custom silicon|custom chip|\\bXPU\\b|AI accelerator", "theme": "客製化晶片"},
+    {"pattern": "CoWoS|advanced packaging|chip packaging", "theme": "先進封裝"},
+    {"pattern": "liquid cooling|immersion cooling|data[- ]center cooling", "theme": "液冷"},
+    {"pattern": "\\bHVDC\\b|800V|data[- ]center power|power grid|grid capacity|electricity demand", "theme": "HVDC"},
+    {"pattern": "humanoid|robotic|robots?\\b|physical AI", "theme": "人形機器人"},
+    {"pattern": "low[- ]earth orbit|\\bLEO\\b|satellite", "theme": "低軌衛星"},
+    {"pattern": "AI capex|capital expenditure|hyperscaler|data cent(er|re)s?\\b|AI infrastructure", "theme": "AI資本支出"},
+    {"pattern": "semiconductor|\\bchips?\\b|foundry|chipmaker", "theme": "半導體"}
+  ],
+  "ai_hint": "\\bAI\\b|artificial intelligence|tech(nology)?\\b|digital|compute|cloud|GPU|software|automation|innovation"
+}
