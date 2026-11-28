@@ -1,0 +1,80 @@
+name: Sellside insights (發酵雷達 src7 投行公開觀點)
+
+# 2026-11-28 src7:每日抓 DB Research RSS / Morgan Stanley Insights / HSBC Insights 的公開標題與短摘要,
+# 比對題材字典(必要時 Gemini 補漏,每天 ≤ 20 次)→ sellside_insights.json(+ history)。
+# daily_digest.py(event-theme.yml,台北 16:30)讀這份檔案替 A 區既有題材加分(權重為其他來源一半,不能單獨觸發)。
+# 每個來源各自失敗不影響其他來源;程式一律 exit 0。PR 上只檢查、不 commit。
+on:
+  schedule:
+    - cron: '30 5 * * *'     # 台北 13:30(在 updateQuietfolio 14:00 之前)
+  pull_request:
+    paths:
+      - sellside_insights.py
+      - sellside_theme_keywords.json
+      - test_sellside_insights.py
+      - fixtures/src7/**
+      - daily_digest.py
+      - .github/workflows/sellside-insights.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sellside-insights
+
+jobs:
+  src7:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pytest
+      - name: Unit tests
+        run: python -m pytest -q test_sellside_insights.py test_watchlist_suggester.py test_theme_auto.py
+      - name: Fetch
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python sellside_insights.py
+      - name: Show result (PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          import json
+          o = json.load(open("sellside_insights.json", encoding="utf-8"))
+          print("version", o["version"], "sources", json.dumps(o["sources"], ensure_ascii=False))
+          for it in o["items"][:40]:
+              print(" ", it["source"], it.get("date"), it.get("date_estimated", ""), it.get("match"), it.get("themes"), "|", it["title"][:90])
+          print("theme_heat", json.dumps(o["theme_heat"], ensure_ascii=False)[:3000])
+          PY
+      - name: Rerun (重跑不應產生重複)
+        if: github.event_name == 'pull_request'
+        run: |
+          python sellside_insights.py
+          python - <<'PY'
+          import json, collections
+          h = json.load(open("sellside_insights_history.json", encoding="utf-8"))
+          c = collections.Counter(x["id"] for x in h["items"])
+          print("history items", len(h["items"]), "duplicates", [k for k, v in c.items() if v > 1])
+          PY
+      - name: Broken MS URL (MS 壞掉時 DB / HSBC 照常)
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          import sellside_insights as S, copy
+          u = copy.deepcopy(S.SOURCES); u["ms"] = ["https://www.morganstanley.com/insights-this-page-does-not-exist-src7"]
+          o = S.run(urls=u, base=".")
+          print({k: (v["status"], v["items"]) for k, v in o["sources"].items()})
+          PY
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sellside_insights.json sellside_insights_history.json
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -q -m "Sellside insights (src7) update"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((2**i)); done
+          exit 1
