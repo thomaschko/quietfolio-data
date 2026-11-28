@@ -84,6 +84,50 @@ def main():
         time.sleep(3)
 
 
+def round2():
+    """第二輪:DB RSS 全文、DB 網站上的 RSS 連結;MS 文章卡片結構;HSBC insights 列表頁 __NEXT_DATA__ 結構"""
+    import json
+    print("\n=== DB RSS 全文 ===")
+    r = S.get(URLS[0][1], timeout=20)
+    print(r.text[:1400])
+    time.sleep(3)
+    for u in ("https://www.dbresearch.com/", "https://www.dbresearch.com/PROD/RI-PROD/RSS_GROUP_HOME_EN.calias"):
+        try:
+            r = S.get(u, timeout=20)
+        except requests.RequestException as e:
+            print("  ✗", u, e); continue
+        print("  GET %s → %s %s %d" % (u, r.status_code, r.headers.get("content-type"), len(r.content)))
+        rss = sorted(set(re.findall(r'href="([^"]*(?:rss|RSS)[^"]*)"', r.text)))
+        print("   RSS 連結:", [urljoin(r.url, x) for x in rss][:15])
+        if "<item>" in r.text:
+            print("   items:", r.text.count("<item>"))
+        time.sleep(3)
+    print("\n=== MS 卡片結構 ===")
+    r = S.get(URLS[1][1], timeout=20)
+    t = r.text
+    i = t.find("/insights/articles/")
+    print(re.sub(r"\s+", " ", t[max(0, i - 1500):i + 900]))
+    for m in list(re.finditer(r"November 2[34], 2026", t))[:2]:
+        print("  日期附近:", re.sub(r"\s+", " ", t[max(0, m.start() - 700):m.start() + 120]))
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
+        print("  ld+json:", re.sub(r"\s+", " ", m.group(1))[:600])
+    time.sleep(3)
+    print("\n=== HSBC insights 列表 ===")
+    r = S.get("https://www.business.hsbc.com/en-gb/insights", timeout=20)
+    print("  HTTP", r.status_code, len(r.content))
+    open(os.path.join(OUT, "hsbc_insights.html"), "wb").write(r.content)
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', r.text, re.S)
+    if m:
+        j = json.loads(m.group(1))
+        s = json.dumps(j, ensure_ascii=False)
+        print("  __NEXT_DATA__ 大小", len(s), "keys", list(j.get("props", {}).get("pageProps", {}).keys())[:20])
+        hits = [(x.start()) for x in re.finditer(r'"(?:publishDate|publishedDate|date|articleDate)"', s)][:5]
+        for h in hits:
+            print("   ...", s[max(0, h - 400):h + 200])
+    else:
+        print("  無 __NEXT_DATA__;前 600 字:", r.text[:600])
+
+
 if __name__ == "__main__":
-    main()
+    round2()
     sys.exit(0)
