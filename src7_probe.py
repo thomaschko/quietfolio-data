@@ -128,6 +128,28 @@ def round2():
         print("  無 __NEXT_DATA__;前 600 字:", r.text[:600])
 
 
+def round3():
+    """第三輪:DB RSS 目錄頁列出的各 feed,逐一看 item 數與最新日期"""
+    r = S.get("https://www.dbresearch.com/PROD/IE-PROD/RSS_FEEDS_EN.calias", timeout=20)
+    print("  RSS 目錄 HTTP", r.status_code, len(r.content))
+    feeds = []
+    for m in re.finditer(r'href="([^"]+\.calias[^"]*)"[^>]*>(.*?)</a>', r.text, re.S):
+        u = urljoin(r.url, m.group(1).replace("&amp;", "&")); t = re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
+        if "RSS" in u.upper() and u not in [f[0] for f in feeds]:
+            feeds.append((u, t))
+    print("  feed 數:", len(feeds))
+    for u, t in feeds[:25]:
+        time.sleep(3)
+        try:
+            x = S.get(u, timeout=20)
+        except requests.RequestException as e:
+            print("   ✗", u, e); continue
+        items = re.findall(r"<item>(.*?)</item>", x.text, re.S)
+        last = (re.search(r"<pubDate>(.*?)</pubDate>", items[0], re.S) or [None, None])[1] if items else None
+        t0 = (re.search(r"<title>(.*?)</title>", items[0], re.S) or [None, None])[1] if items else None
+        print("   %-50s items %2d 最新 %s | %s | %s" % (t[:50], len(items), last, (t0 or "")[:70], u[-60:]))
+
+
 if __name__ == "__main__":
-    round2()
+    round3()
     sys.exit(0)
