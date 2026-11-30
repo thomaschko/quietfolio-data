@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+"""槓桿擁擠度回測 v2026-11-30-crowding:分位、狀態分類、缺資料不插補。"""
+import math
+
+import numpy as np
+
+import crowding_backtest as CB
+
+
+def test_own_pct_and_min_history():
+    a = np.arange(200, dtype=float)
+    assert CB.own_pct(a, 199, 252, 120) == 100.0
+    assert CB.own_pct(a, 50, 252, 120) is None            # 歷史 < 120 → 改用橫斷面
+    b = np.array([np.nan] * 10 + list(range(150)), dtype=float)
+    assert CB.own_pct(b, 159, 252, 120) == 100.0          # NaN 不計入
+
+
+def _rec(**kw):
+    r = {"cs20": 0.0, "lv": 1000.0, "cs20f": None, "p_cs": 50.0, "p_lv": 50.0, "p_fcs": None, "gP20": 0.0, "gL20": 0.0}
+    r.update(kw)
+    return r
+
+
+def test_states_follow_prereg_order():
+    hot = _rec(p_cs=100, p_lv=100, gP20=0.05)                          # crowd 100、價漲 → 🔥
+    against = _rec(gP20=math.log(0.9), gL20=math.log(1.2))
+    healthy = _rec(p_cs=10, p_lv=10, gP20=math.log(1.15), cs20=-0.05)
+    delever = _rec(gP20=-0.02, gL20=math.log(0.8))
+    rs = CB.score_day([hot, against, healthy, delever, _rec()])
+    assert [r["state"] for r in rs] == ["hot", "against", "healthy", "delever", "neutral"]
+    assert rs[0]["components"] == ["margin"]                            # 沒有股期 → 只用融資(權重重新正規化)
+    assert abs(rs[0]["crowd"] - 100) < 1e-9
