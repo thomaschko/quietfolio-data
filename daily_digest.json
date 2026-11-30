@@ -1,44 +1,112 @@
 {
-  "generated_at": "2026-11-30 10:18:02",
+  "generated_at": "2026-11-30 21:55:29",
   "date": "20261130",
   "summary_counts": {
-    "resonance": 1,
+    "resonance": 3,
     "preferment_themes": 0,
     "broker_coverage": 6,
-    "surge_themes": 15,
+    "surge_themes": 23,
     "new_candidates": 15,
-    "earnings_rising": 246,
-    "investor_events": 1,
-    "cross_confirmed": 3,
-    "watchlist_suggestions": 22
+    "earnings_rising": 258,
+    "investor_events": 3,
+    "cross_confirmed": 6,
+    "watchlist_suggestions": 19
   },
   "intl_news_heat": [
+    {
+      "keyword": "data center",
+      "category": "客戶capex/需求",
+      "count": 2
+    },
+    {
+      "keyword": "800V",
+      "category": "AI電源/散熱",
+      "count": 1
+    },
+    {
+      "keyword": "yield",
+      "category": "平台/網通/供應鏈",
+      "count": 1
+    },
     {
       "keyword": "Taiwan",
       "category": "台廠點名",
       "count": 1
     },
     {
-      "keyword": "data center",
-      "category": "客戶capex/需求",
+      "keyword": "yield",
+      "category": "測試設備",
       "count": 1
     },
     {
-      "keyword": "orbital compute",
+      "keyword": "800V",
+      "category": "資料中心電源",
+      "count": 1
+    },
+    {
+      "keyword": "orbital data center",
       "category": "太空算力",
       "count": 1
     }
   ],
   "A_multi_source_resonance": [
     {
+      "code": "7812",
+      "source_count": 2,
+      "sources": [
+        "MOPS重訊",
+        "關鍵字暴增"
+      ],
+      "hit_count": 2,
+      "themes": [
+        "低軌衛星",
+        "重訊:增資"
+      ],
+      "fermentation": null,
+      "broker_count": null,
+      "via_source_diversity": true,
+      "via_theme_cluster": false,
+      "sellside": [],
+      "sellside_bonus": 0,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.134,
+      "chg20": -30.9,
+      "chg5": 5.5
+    },
+    {
+      "code": "3443",
+      "source_count": 2,
+      "sources": [
+        "broker",
+        "關鍵字暴增"
+      ],
+      "hit_count": 1,
+      "themes": [
+        "CoWoS"
+      ],
+      "fermentation": null,
+      "broker_count": 3,
+      "via_source_diversity": true,
+      "via_theme_cluster": false,
+      "sellside": [],
+      "sellside_bonus": 0,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.148,
+      "chg20": -23.2,
+      "chg5": 9.3
+    },
+    {
       "code": "2345",
       "source_count": 1,
       "sources": [
         "關鍵字暴增"
       ],
-      "hit_count": 3,
+      "hit_count": 4,
       "themes": [
         "1.6T",
+        "3.2T",
         "800G",
         "液冷"
       ],
@@ -53,30 +121,30 @@
       "range_pos": 0.433,
       "chg20": 0.3,
       "chg5": 20.0,
-      "event_tag": "📅SC26後10日"
+      "event_tag": "📅SC26後11日"
     }
   ],
   "H_sellside": {
     "label": "投行公開觀點(非完整研究報告)",
     "version": "v2026-11-28-src7",
-    "generated_at": "2026-11-29T22:27:59+08:00",
+    "generated_at": "2026-12-01T01:16:11+08:00",
     "sources": {
       "db": {
         "status": "ok",
         "items": 210,
-        "last_ok": "2026-11-29T22:27:59+08:00",
+        "last_ok": "2026-12-01T01:16:11+08:00",
         "errors": null
       },
       "ms": {
         "status": "ok",
         "items": 9,
-        "last_ok": "2026-11-29T22:27:59+08:00",
+        "last_ok": "2026-12-01T01:16:11+08:00",
         "errors": null
       },
       "hsbc": {
         "status": "ok",
         "items": 7,
-        "last_ok": "2026-11-29T22:27:59+08:00",
+        "last_ok": "2026-12-01T01:16:11+08:00",
         "errors": null
       }
     },
@@ -171,7 +239,7 @@
   "D_surge_themes": [
     {
       "theme": "人形機器人",
-      "ratio": 6.48,
+      "ratio": 7.29,
       "codes": [],
       "names": {}
     },
@@ -280,8 +348,14 @@
       "names": {}
     },
     {
+      "theme": "PQC",
+      "ratio": 4.25,
+      "codes": [],
+      "names": {}
+    },
+    {
       "theme": "GB300",
-      "ratio": 2.6,
+      "ratio": 2.83,
       "codes": [
         "2376"
       ],
@@ -290,8 +364,24 @@
       }
     },
     {
+      "theme": "NVL72",
+      "ratio": 2.83,
+      "codes": [],
+      "names": {}
+    },
+    {
       "theme": "1.6T",
-      "ratio": 2.48,
+      "ratio": 2.83,
+      "codes": [
+        "2345"
+      ],
+      "names": {
+        "2345": "智邦"
+      }
+    },
+    {
+      "theme": "3.2T",
+      "ratio": 2.83,
       "codes": [
         "2345"
       ],
@@ -301,7 +391,7 @@
     },
     {
       "theme": "800G",
-      "ratio": 2.39,
+      "ratio": 2.68,
       "codes": [
         "2345"
       ],
@@ -310,16 +400,34 @@
       }
     },
     {
-      "theme": "NVL72",
-      "ratio": 2.2,
-      "codes": [],
-      "names": {}
-    },
-    {
       "theme": "GB200",
       "ratio": 2.18,
       "codes": [],
       "names": {}
+    },
+    {
+      "theme": "光模組",
+      "ratio": 2.12,
+      "codes": [],
+      "names": {}
+    },
+    {
+      "theme": "Blackwell",
+      "ratio": 2.09,
+      "codes": [],
+      "names": {}
+    },
+    {
+      "theme": "液冷",
+      "ratio": 2.04,
+      "codes": [
+        "2345",
+        "6933"
+      ],
+      "names": {
+        "2345": "智邦",
+        "6933": "AMAX-KY"
+      }
     },
     {
       "theme": "NAND",
@@ -332,20 +440,32 @@
       }
     },
     {
-      "theme": "液冷",
-      "ratio": 1.93,
+      "theme": "Feynman",
+      "ratio": 1.89,
+      "codes": [],
+      "names": {}
+    },
+    {
+      "theme": "DRAM",
+      "ratio": 1.79,
       "codes": [
-        "2345",
-        "6933"
+        "4923",
+        "3006"
       ],
       "names": {
-        "2345": "智邦",
-        "6933": "AMAX-KY"
+        "4923": "力士",
+        "3006": "晶豪科"
       }
     },
     {
       "theme": "SerDes",
       "ratio": 1.74,
+      "codes": [],
+      "names": {}
+    },
+    {
+      "theme": "無人機",
+      "ratio": 1.72,
       "codes": [],
       "names": {}
     },
@@ -360,100 +480,238 @@
       }
     },
     {
-      "theme": "Blackwell",
-      "ratio": 1.69,
-      "codes": [],
-      "names": {}
-    },
-    {
-      "theme": "DRAM",
-      "ratio": 1.64,
+      "theme": "南亞科",
+      "ratio": 1.65,
       "codes": [
-        "3006",
-        "4923"
+        "2408",
+        "1303",
+        "2344"
       ],
       "names": {
-        "3006": "晶豪科",
-        "4923": "力士"
+        "2408": "南亞科",
+        "1303": "南亞",
+        "2344": "華邦電"
       }
     },
     {
-      "theme": "無人機",
-      "ratio": 1.63,
+      "theme": "調漲",
+      "ratio": 1.62,
       "codes": [],
       "names": {}
+    },
+    {
+      "theme": "CoWoS",
+      "ratio": 1.55,
+      "codes": [
+        "1717",
+        "1721",
+        "2464",
+        "3037",
+        "3131",
+        "3167",
+        "3289",
+        "3443",
+        "3455",
+        "3485",
+        "3535",
+        "3577",
+        "3580",
+        "3583",
+        "3595",
+        "3661",
+        "3680",
+        "3711",
+        "4510",
+        "4573",
+        "4755",
+        "5234",
+        "5443",
+        "5493",
+        "6139",
+        "6187",
+        "6207",
+        "6239",
+        "6425",
+        "6515",
+        "6531",
+        "6570",
+        "6664",
+        "6691",
+        "6706",
+        "6742",
+        "6903",
+        "8070",
+        "8227"
+      ],
+      "names": {
+        "3167": "大量",
+        "3580": "友威科",
+        "4510": "高鋒",
+        "6664": "群翊",
+        "6706": "惠特",
+        "3535": "晶彩科",
+        "6742": "澤米",
+        "1717": "長興",
+        "1721": "三晃",
+        "3577": "泓格",
+        "3455": "由田",
+        "4573": "高明鐵",
+        "5493": "三聯",
+        "8070": "長華",
+        "6139": "亞翔",
+        "6691": "洋基工程",
+        "6903": "巨漢",
+        "3131": "弘塑",
+        "4755": "三福化",
+        "6570": "維田",
+        "3037": "欣興",
+        "3595": "山太士",
+        "6207": "雷科",
+        "5443": "均豪",
+        "6425": "易發",
+        "3289": "宜特",
+        "3443": "創意",
+        "3583": "辛耘",
+        "3661": "世芯-KY",
+        "3680": "家登",
+        "3711": "日月光投控",
+        "6239": "力成",
+        "6515": "穎崴",
+        "6531": "愛普",
+        "8227": "巨有科技",
+        "5234": "達興材料",
+        "2464": "盟立",
+        "3485": "敘豐",
+        "6187": "萬潤"
+      }
+    },
+    {
+      "theme": "HBM",
+      "ratio": 1.52,
+      "codes": [
+        "2356",
+        "2376",
+        "2382",
+        "2444",
+        "3231",
+        "3289",
+        "3532",
+        "3581",
+        "3706",
+        "5386",
+        "6239",
+        "6669",
+        "6770",
+        "6933",
+        "7711",
+        "8096"
+      ],
+      "names": {
+        "7711": "永擎",
+        "6239": "力成",
+        "8096": "擎亞",
+        "2444": "兆勁",
+        "3532": "台勝科",
+        "6770": "力積電",
+        "2356": "英業達",
+        "2376": "技嘉",
+        "2382": "廣達",
+        "3231": "緯創",
+        "3706": "神達",
+        "5386": "青雲",
+        "6669": "緯穎",
+        "6933": "AMAX-KY",
+        "3289": "宜特",
+        "3581": "博磊"
+      }
     }
   ],
   "E_new_candidates": [
     {
-      "term": "HBM記憶體",
-      "recent_hits": 27,
+      "term": "矽光子/CPO",
+      "recent_hits": 10,
       "is_brand_new": false,
       "streak_days": 2,
       "method": "ai",
-      "reason": "HBM供需吃緊、HBM4/5世代與長約爭奪戰",
+      "reason": "光通訊與共同封裝光元件放量",
       "stocks": [
-        "2454",
-        "1459",
-        "2330",
-        "4923"
+        "3163",
+        "3234"
       ],
       "names": {
-        "2454": "聯發科",
-        "1459": "聯發",
-        "2330": "台積電",
-        "4923": "力士"
+        "3163": "波若威",
+        "3234": "光環"
       }
     },
     {
-      "term": "CoWoS先進封裝",
-      "recent_hits": 18,
+      "term": "太空資料中心",
+      "recent_hits": 7,
       "is_brand_new": false,
       "streak_days": 2,
       "method": "ai",
-      "reason": "CoWoS與面板級封裝擴產及訂單強勁",
-      "stocks": [
-        "2330",
-        "1806"
-      ],
-      "names": {
-        "2330": "台積電",
-        "1806": "冠軍"
-      }
+      "reason": "低軌衛星與太空運算商機",
+      "stocks": [],
+      "names": {}
     },
     {
-      "term": "800G/1.6T光模組",
-      "recent_hits": 11,
+      "term": "企業級SSD",
+      "recent_hits": 6,
       "is_brand_new": false,
       "streak_days": 2,
       "method": "ai",
-      "reason": "高速光模組與光通訊上游零組件需求暢旺",
-      "stocks": [
-        "2345"
-      ],
-      "names": {
-        "2345": "智邦"
-      }
+      "reason": "AI資料中心儲存擴容需求",
+      "stocks": [],
+      "names": {}
     },
     {
       "term": "供應鏈",
-      "recent_hits": 40,
+      "recent_hits": 48,
       "is_brand_new": false,
       "streak_days": 7,
       "method": "jieba",
       "reason": "",
       "stocks": [
         "2330",
-        "2317",
+        "3162",
         "4526",
         "4958",
-        "3162"
+        "2317"
       ],
       "names": {}
     },
     {
+      "term": "iPhone",
+      "recent_hits": 11,
+      "is_brand_new": false,
+      "streak_days": 13,
+      "method": "jieba",
+      "reason": "",
+      "stocks": [],
+      "names": {}
+    },
+    {
+      "term": "data center",
+      "recent_hits": 9,
+      "is_brand_new": false,
+      "streak_days": 15,
+      "method": "jieba",
+      "reason": "",
+      "stocks": [],
+      "names": {}
+    },
+    {
+      "term": "SSD",
+      "recent_hits": 9,
+      "is_brand_new": false,
+      "streak_days": 5,
+      "method": "jieba",
+      "reason": "",
+      "stocks": [],
+      "names": {}
+    },
+    {
       "term": "GTC",
-      "recent_hits": 12,
+      "recent_hits": 9,
       "is_brand_new": false,
       "streak_days": 3,
       "method": "jieba",
@@ -464,10 +722,10 @@
       "names": {}
     },
     {
-      "term": "data center",
-      "recent_hits": 10,
+      "term": "半導体",
+      "recent_hits": 8,
       "is_brand_new": false,
-      "streak_days": 15,
+      "streak_days": 14,
       "method": "jieba",
       "reason": "",
       "stocks": [],
@@ -475,7 +733,7 @@
     },
     {
       "term": "毛利率",
-      "recent_hits": 9,
+      "recent_hits": 8,
       "is_brand_new": false,
       "streak_days": 5,
       "method": "jieba",
@@ -486,60 +744,8 @@
       "names": {}
     },
     {
-      "term": "iPhone",
-      "recent_hits": 8,
-      "is_brand_new": false,
-      "streak_days": 13,
-      "method": "jieba",
-      "reason": "",
-      "stocks": [],
-      "names": {}
-    },
-    {
-      "term": "半導体",
-      "recent_hits": 7,
-      "is_brand_new": false,
-      "streak_days": 14,
-      "method": "jieba",
-      "reason": "",
-      "stocks": [],
-      "names": {}
-    },
-    {
-      "term": "SSD",
-      "recent_hits": 7,
-      "is_brand_new": false,
-      "streak_days": 5,
-      "method": "jieba",
-      "reason": "",
-      "stocks": [
-        "5289"
-      ],
-      "names": {}
-    },
-    {
-      "term": "laser",
-      "recent_hits": 7,
-      "is_brand_new": false,
-      "streak_days": 2,
-      "method": "jieba",
-      "reason": "",
-      "stocks": [],
-      "names": {}
-    },
-    {
-      "term": "wafer",
-      "recent_hits": 6,
-      "is_brand_new": false,
-      "streak_days": 15,
-      "method": "jieba",
-      "reason": "",
-      "stocks": [],
-      "names": {}
-    },
-    {
       "term": "TPU",
-      "recent_hits": 6,
+      "recent_hits": 8,
       "is_brand_new": false,
       "streak_days": 3,
       "method": "jieba",
@@ -551,8 +757,18 @@
       "names": {}
     },
     {
+      "term": "laser",
+      "recent_hits": 8,
+      "is_brand_new": false,
+      "streak_days": 2,
+      "method": "jieba",
+      "reason": "",
+      "stocks": [],
+      "names": {}
+    },
+    {
       "term": "海力士",
-      "recent_hits": 5,
+      "recent_hits": 7,
       "is_brand_new": false,
       "streak_days": 15,
       "method": "jieba",
@@ -563,21 +779,34 @@
       "names": {}
     },
     {
-      "term": "第三季",
-      "recent_hits": 5,
+      "term": "wafer",
+      "recent_hits": 7,
       "is_brand_new": false,
       "streak_days": 15,
       "method": "jieba",
       "reason": "",
       "stocks": [],
       "names": {}
+    },
+    {
+      "term": "東南亞",
+      "recent_hits": 6,
+      "is_brand_new": false,
+      "streak_days": 8,
+      "method": "jieba",
+      "reason": "",
+      "stocks": [
+        "1303",
+        "2049"
+      ],
+      "names": {}
     }
   ],
   "E2_near_miss": [
     {
-      "theme": "南亞科",
-      "ratio": 1.46,
-      "recent_count": 8
+      "theme": "HBM4",
+      "ratio": 1.42,
+      "recent_count": 4
     },
     {
       "theme": "CDU",
@@ -585,19 +814,14 @@
       "recent_count": 3
     },
     {
-      "theme": "HBM",
-      "ratio": 1.38,
-      "recent_count": 21
-    },
-    {
       "theme": "華邦電",
       "ratio": 1.37,
       "recent_count": 7
     },
     {
-      "theme": "調漲",
-      "ratio": 1.35,
-      "recent_count": 10
+      "theme": "擴產",
+      "ratio": 1.36,
+      "recent_count": 36
     },
     {
       "theme": "群聯",
@@ -605,9 +829,9 @@
       "recent_count": 7
     },
     {
-      "theme": "CoWoS",
-      "ratio": 1.29,
-      "recent_count": 5
+      "theme": "CPO",
+      "ratio": 1.3,
+      "recent_count": 17
     },
     {
       "theme": "先進封裝",
@@ -620,14 +844,9 @@
       "recent_count": 31
     },
     {
-      "theme": "擴產",
-      "ratio": 1.25,
-      "recent_count": 33
-    },
-    {
-      "theme": "CPO",
-      "ratio": 1.23,
-      "recent_count": 16
+      "theme": "ASIC",
+      "ratio": 1.24,
+      "recent_count": 36
     },
     {
       "theme": "MGX",
@@ -635,14 +854,14 @@
       "recent_count": 3
     },
     {
-      "theme": "ASIC",
-      "ratio": 1.12,
-      "recent_count": 33
+      "theme": "併購",
+      "ratio": 1.18,
+      "recent_count": 16
     },
     {
-      "theme": "HBM4",
-      "ratio": 1.06,
-      "recent_count": 3
+      "theme": "MLCC",
+      "ratio": 1.1,
+      "recent_count": 6
     },
     {
       "theme": "NVLink Fusion",
@@ -650,9 +869,14 @@
       "recent_count": 3
     },
     {
-      "theme": "併購",
-      "ratio": 0.96,
-      "recent_count": 13
+      "theme": "光通訊",
+      "ratio": 0.86,
+      "recent_count": 7
+    },
+    {
+      "theme": "磷化銦",
+      "ratio": 0.85,
+      "recent_count": 3
     }
   ],
   "F_earnings_rising": [
@@ -1017,6 +1241,16 @@
       "prev_q": ""
     },
     {
+      "symbol": "APH",
+      "keyword": "datacom",
+      "category": "光通訊/CPO",
+      "this_count": 17,
+      "prev_count": 0,
+      "delta": 17,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
       "symbol": "LITE",
       "keyword": "laser",
       "category": "光通訊/CPO",
@@ -1210,6 +1444,16 @@
       "symbol": "AEHR",
       "keyword": "photonics",
       "category": "光通訊/CPO",
+      "this_count": 13,
+      "prev_count": 0,
+      "delta": 13,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "capacity",
+      "category": "平台/網通/供應鏈",
       "this_count": 13,
       "prev_count": 0,
       "delta": 13,
@@ -1697,6 +1941,16 @@
       "prev_q": ""
     },
     {
+      "symbol": "APH",
+      "keyword": "optical",
+      "category": "光通訊/CPO",
+      "this_count": 7,
+      "prev_count": 0,
+      "delta": 7,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
       "symbol": "NVDA",
       "keyword": "memory",
       "category": "記憶體",
@@ -2027,6 +2281,16 @@
       "prev_q": ""
     },
     {
+      "symbol": "SPCX",
+      "keyword": "inference",
+      "category": "客戶capex/需求",
+      "this_count": 5,
+      "prev_count": 0,
+      "delta": 5,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
       "symbol": "NVDA",
       "keyword": "AI infrastructure",
       "category": "客戶capex/需求",
@@ -2180,6 +2444,16 @@
       "symbol": "QCOM",
       "keyword": "supply chain",
       "category": "平台/網通/供應鏈",
+      "this_count": 4,
+      "prev_count": 0,
+      "delta": 4,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "training",
+      "category": "客戶capex/需求",
       "this_count": 4,
       "prev_count": 0,
       "delta": 4,
@@ -2480,6 +2754,46 @@
       "symbol": "VRT",
       "keyword": "supply chain",
       "category": "平台/網通/供應鏈",
+      "this_count": 3,
+      "prev_count": 0,
+      "delta": 3,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "Rubin",
+      "category": "平台/網通/供應鏈",
+      "this_count": 3,
+      "prev_count": 0,
+      "delta": 3,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "Starmind",
+      "category": "太空算力",
+      "this_count": 3,
+      "prev_count": 0,
+      "delta": 3,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "APH",
+      "keyword": "capacity",
+      "category": "平台/網通/供應鏈",
+      "this_count": 3,
+      "prev_count": 0,
+      "delta": 3,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "APH",
+      "keyword": "data center",
+      "category": "客戶capex/需求",
       "this_count": 3,
       "prev_count": 0,
       "delta": 3,
@@ -3115,16 +3429,62 @@
       "delta": 2,
       "this_q": "2026Q3",
       "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "Vera Rubin",
+      "category": "平台/網通/供應鏈",
+      "this_count": 2,
+      "prev_count": 0,
+      "delta": 2,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "supply chain",
+      "category": "平台/網通/供應鏈",
+      "this_count": 2,
+      "prev_count": 0,
+      "delta": 2,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SPCX",
+      "keyword": "cluster",
+      "category": "客戶capex/需求",
+      "this_count": 2,
+      "prev_count": 0,
+      "delta": 2,
+      "this_q": "2026Q3",
+      "prev_q": ""
     }
   ],
   "F2_investor_events": [
+    {
+      "type": "investor_day",
+      "symbol": "LITE",
+      "name": "Lumentum",
+      "event": "Investor Meeting",
+      "event_date": "2026-12-01",
+      "day_offset": 0,
+      "date_inferred": true,
+      "news_count": 1,
+      "recap_count": 0,
+      "recap_sources": [],
+      "titles": [
+        "Lumentum (LITE) Hosts December 3 Investor Meeting on Cloud and Commercial Operations - GuruFocus"
+      ],
+      "keywords": {}
+    },
     {
       "type": "investor_day",
       "symbol": "ASML",
       "name": "ASML",
       "event": "Investor Day",
       "event_date": "2026-11-26",
-      "day_offset": 4,
+      "day_offset": 5,
       "date_inferred": true,
       "news_count": 1,
       "recap_count": 0,
@@ -3138,10 +3498,68 @@
           "category": "平台/網通/供應鏈"
         }
       }
+    },
+    {
+      "type": "conference",
+      "symbol": "NVDA",
+      "name": "Nvidia GTC",
+      "event": "Nvidia GTC",
+      "event_date": null,
+      "day_offset": null,
+      "news_count": 9,
+      "recap_count": 0,
+      "recap_sources": [],
+      "titles": [
+        "Nvidia GTC clouded as Jensen Huang faces Congress - Axios",
+        "NVIDIA GTC Spotlight Sessions Livestream - Moomoo",
+        "NVIDIA GTC Washington, D.C.: Building the Future of American Technology - NVIDIA Blog",
+        "NVIDIA GTC Washington: What Huang Showed in 3 Days - shattered.io",
+        "Seoul Stocks Brace for 'Jensen Huang Week' as Nvidia GTC, Hearing and Export Data Converge - BigGo Finance",
+        "Sam Altman joins AWS CEO keynote as re:Invent and Nvidia GTC DC open - MLQ.ai"
+      ],
+      "keywords": {
+        "memory": {
+          "count": 2,
+          "category": "記憶體"
+        }
+      }
     }
   ],
   "F2_upcoming": [],
   "G_cross_confirmed": [
+    {
+      "theme": "HBM",
+      "intl_companies": [
+        "AEHR",
+        "AMAT",
+        "AMD",
+        "AVGO",
+        "AXTI",
+        "TER"
+      ],
+      "intl_keywords": [
+        "HBM"
+      ],
+      "tw_active": true,
+      "dual_confirmed": true
+    },
+    {
+      "theme": "CoWoS",
+      "intl_companies": [
+        "AEHR",
+        "AVGO",
+        "NVDA",
+        "SPCX",
+        "TSM"
+      ],
+      "intl_keywords": [
+        "CoWoS",
+        "Rubin",
+        "Vera Rubin"
+      ],
+      "tw_active": true,
+      "dual_confirmed": true
+    },
     {
       "theme": "NAND",
       "intl_companies": [
@@ -3178,6 +3596,17 @@
       "dual_confirmed": true
     },
     {
+      "theme": "HVDC",
+      "intl_companies": [
+        "國際新聞"
+      ],
+      "intl_keywords": [
+        "800V"
+      ],
+      "tw_active": true,
+      "dual_confirmed": true
+    },
+    {
       "theme": "記憶體",
       "intl_companies": [
         "AAOI",
@@ -3192,6 +3621,7 @@
         "KEYS",
         "MRVL",
         "NVDA",
+        "Nvidia GTC",
         "QCOM",
         "TER"
       ],
@@ -3209,6 +3639,7 @@
         "AAOI",
         "ADI",
         "AEHR",
+        "APH",
         "AVGO",
         "AXTI",
         "COHR",
@@ -3285,22 +3716,6 @@
       "dual_confirmed": false
     },
     {
-      "theme": "HBM",
-      "intl_companies": [
-        "AEHR",
-        "AMAT",
-        "AMD",
-        "AVGO",
-        "AXTI",
-        "TER"
-      ],
-      "intl_keywords": [
-        "HBM"
-      ],
-      "tw_active": false,
-      "dual_confirmed": false
-    },
-    {
       "theme": "先進封裝",
       "intl_companies": [
         "AMAT",
@@ -3310,22 +3725,6 @@
       ],
       "intl_keywords": [
         "advanced packaging"
-      ],
-      "tw_active": false,
-      "dual_confirmed": false
-    },
-    {
-      "theme": "CoWoS",
-      "intl_companies": [
-        "AEHR",
-        "AVGO",
-        "NVDA",
-        "TSM"
-      ],
-      "intl_keywords": [
-        "CoWoS",
-        "Rubin",
-        "Vera Rubin"
       ],
       "tw_active": false,
       "dual_confirmed": false
@@ -3371,7 +3770,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 13,
-      "hits": 8,
+      "hits": 11,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -3391,13 +3790,33 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 15,
-      "hits": 10,
+      "hits": 9,
       "reason": "",
       "stocks": [],
       "names": {},
-      "cnyes_recent": 1,
+      "cnyes_recent": 2,
       "cnyes_earlier_daily": 0.059,
-      "cnyes_ratio": 5.67,
+      "cnyes_ratio": 11.33,
+      "cnyes_viable": null,
+      "cnyes_truncated": true,
+      "notes": [
+        "G區無對應，加入後建議同步補 KW_TO_THEME",
+        "cnyes新聞量過大(抓滿頁數仍未到基線期),數字不可信;通常代表詞太泛"
+      ],
+      "confidence": ""
+    },
+    {
+      "term": "CEO",
+      "tier": "suggest",
+      "method": "jieba",
+      "streak_days": 15,
+      "hits": 5,
+      "reason": "",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": 80,
+      "cnyes_earlier_daily": 1.176,
+      "cnyes_ratio": 22.67,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
@@ -3413,7 +3832,12 @@
       "streak_days": 15,
       "hits": 5,
       "reason": "",
-      "stocks": [],
+      "stocks": [
+        "2337",
+        "6590",
+        "4566",
+        "2330"
+      ],
       "names": {},
       "cnyes_recent": 100,
       "cnyes_earlier_daily": 0.01,
@@ -3426,56 +3850,17 @@
       "confidence": ""
     },
     {
-      "term": "CEO",
-      "tier": "suggest",
-      "method": "jieba",
-      "streak_days": 15,
-      "hits": 4,
-      "reason": "",
-      "stocks": [],
-      "names": {},
-      "cnyes_recent": 69,
-      "cnyes_earlier_daily": 1.824,
-      "cnyes_ratio": 12.61,
-      "cnyes_viable": null,
-      "cnyes_truncated": true,
-      "notes": [
-        "G區無對應，加入後建議同步補 KW_TO_THEME",
-        "cnyes新聞量過大(抓滿頁數仍未到基線期),數字不可信;通常代表詞太泛"
-      ],
-      "confidence": ""
-    },
-    {
-      "term": "前三季",
-      "tier": "suggest",
-      "method": "jieba",
-      "streak_days": 15,
-      "hits": 2,
-      "reason": "",
-      "stocks": [],
-      "names": {},
-      "cnyes_recent": 36,
-      "cnyes_earlier_daily": 3.765,
-      "cnyes_ratio": 3.19,
-      "cnyes_viable": null,
-      "cnyes_truncated": true,
-      "notes": [
-        "cnyes新聞量過大(抓滿頁數仍未到基線期),數字不可信;通常代表詞太泛"
-      ],
-      "confidence": ""
-    },
-    {
       "term": "自動化",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 14,
-      "hits": 2,
+      "hits": 3,
       "reason": "",
       "stocks": [],
       "names": {},
-      "cnyes_recent": 79,
-      "cnyes_earlier_daily": 1.235,
-      "cnyes_ratio": 21.32,
+      "cnyes_recent": 83,
+      "cnyes_earlier_daily": 1.0,
+      "cnyes_ratio": 27.67,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
@@ -3492,9 +3877,9 @@
       "reason": "",
       "stocks": [],
       "names": {},
-      "cnyes_recent": 47,
-      "cnyes_earlier_daily": 3.118,
-      "cnyes_ratio": 5.03,
+      "cnyes_recent": 56,
+      "cnyes_earlier_daily": 2.588,
+      "cnyes_ratio": 7.21,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
@@ -3507,7 +3892,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 10,
-      "hits": 3,
+      "hits": 4,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -3546,7 +3931,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 8,
-      "hits": 4,
+      "hits": 6,
       "reason": "",
       "stocks": [
         "1303",
@@ -3568,14 +3953,14 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 7,
-      "hits": 40,
+      "hits": 48,
       "reason": "",
       "stocks": [
         "2330",
-        "2317",
+        "3162",
         "4526",
         "4958",
-        "3162"
+        "2317"
       ],
       "names": {},
       "cnyes_recent": null,
@@ -3632,7 +4017,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 7,
-      "hits": 3,
+      "hits": 2,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -3666,31 +4051,11 @@
       "confidence": ""
     },
     {
-      "term": "00981A",
-      "tier": "suggest",
-      "method": "jieba",
-      "streak_days": 6,
-      "hits": 2,
-      "reason": "",
-      "stocks": [],
-      "names": {},
-      "cnyes_recent": null,
-      "cnyes_earlier_daily": null,
-      "cnyes_ratio": null,
-      "cnyes_viable": null,
-      "cnyes_truncated": null,
-      "notes": [
-        "G區無對應，加入後建議同步補 KW_TO_THEME",
-        "未檢查cnyes(超過每日10個上限)"
-      ],
-      "confidence": ""
-    },
-    {
       "term": "毛利率",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 5,
-      "hits": 9,
+      "hits": 8,
       "reason": "",
       "stocks": [
         "2330"
@@ -3707,33 +4072,11 @@
       "confidence": ""
     },
     {
-      "term": "SSD",
-      "tier": "suggest",
-      "method": "jieba",
-      "streak_days": 5,
-      "hits": 7,
-      "reason": "",
-      "stocks": [
-        "5289"
-      ],
-      "names": {},
-      "cnyes_recent": null,
-      "cnyes_earlier_daily": null,
-      "cnyes_ratio": null,
-      "cnyes_viable": null,
-      "cnyes_truncated": null,
-      "notes": [
-        "G區無對應，加入後建議同步補 KW_TO_THEME",
-        "未檢查cnyes(超過每日10個上限)"
-      ],
-      "confidence": ""
-    },
-    {
       "term": "實驗室",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 5,
-      "hits": 3,
+      "hits": 2,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -3752,7 +4095,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 15,
-      "hits": 3,
+      "hits": 5,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -3790,7 +4133,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 14,
-      "hits": 7,
+      "hits": 8,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -3805,47 +4148,84 @@
       "confidence": ""
     },
     {
-      "term": "AI伺服器/晶片代工",
+      "term": "太空資料中心",
+      "tier": "watch",
+      "method": "ai",
+      "streak_days": 2,
+      "hits": 7,
+      "reason": "低軌衛星與太空運算商機",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": null,
+      "cnyes_earlier_daily": null,
+      "cnyes_ratio": null,
+      "cnyes_viable": null,
+      "cnyes_truncated": null,
+      "notes": [
+        "連續2天但無對應個股,先觀察"
+      ],
+      "confidence": "high"
+    },
+    {
+      "term": "企業級SSD",
+      "tier": "watch",
+      "method": "ai",
+      "streak_days": 2,
+      "hits": 6,
+      "reason": "AI資料中心儲存擴容需求",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": null,
+      "cnyes_earlier_daily": null,
+      "cnyes_ratio": null,
+      "cnyes_viable": null,
+      "cnyes_truncated": null,
+      "notes": [
+        "連續2天但無對應個股,先觀察"
+      ],
+      "confidence": "high"
+    },
+    {
+      "term": "特化/材料",
       "tier": "watch",
       "method": "ai",
       "streak_days": 1,
-      "hits": 54,
-      "reason": "AI伺服器供應鏈、組裝廠接單與產能動態",
-      "stocks": [
-        "2382",
-        "2376",
-        "2357",
-        "2356",
-        "4938",
-        "2324",
-        "3231",
-        "2347"
-      ],
-      "names": {
-        "2382": "廣達",
-        "2376": "技嘉",
-        "2357": "華碩",
-        "2356": "英業達",
-        "4938": "和碩",
-        "2324": "仁寶",
-        "3231": "緯創",
-        "2347": "聯強"
-      },
+      "hits": 7,
+      "reason": "Low DK、PTFE等先進材料",
+      "stocks": [],
+      "names": {},
       "cnyes_recent": null,
       "cnyes_earlier_daily": null,
       "cnyes_ratio": null,
       "cnyes_viable": null,
       "cnyes_truncated": null,
       "notes": [],
-      "confidence": "high"
+      "confidence": "medium"
     },
     {
-      "term": "AI資料中心電力/散熱",
+      "term": "抗量子加密",
       "tier": "watch",
       "method": "ai",
       "streak_days": 1,
-      "hits": 18,
-      "reason": "AI資料中心液冷、HVDC與電力革命",
+      "hits": 7,
+      "reason": "次世代資安與密碼學突破",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": null,
+      "cnyes_earlier_daily": null,
+      "cnyes_ratio": null,
+      "cnyes_viable": null,
+      "cnyes_truncated": null,
+      "notes": [],
+      "confidence": "medium"
+    },
+    {
+      "term": "半導體設備",
+      "tier": "watch",
+      "method": "ai",
+      "streak_days": 1,
+      "hits": 5,
+      "reason": "設備廠訂單與擴產軍備競賽",
       "stocks": [],
       "names": {},
       "cnyes_recent": null,
@@ -3857,12 +4237,12 @@
       "confidence": "high"
     },
     {
-      "term": "次世代製程/設備",
+      "term": "探針卡/測試設備",
       "tier": "watch",
       "method": "ai",
       "streak_days": 1,
-      "hits": 7,
-      "reason": "1.4奈米、EUV光罩產能與半導體設備廠動態",
+      "hits": 4,
+      "reason": "半導體測試需求與設備廠動態",
       "stocks": [],
       "names": {},
       "cnyes_recent": null,
@@ -3875,320 +4255,53 @@
     }
   ],
   "I_paste_block": "",
-  "I_auto_added": [],
-  "I_consensus": [],
+  "I_auto_added": [
+    {
+      "term": "SSD",
+      "promoted_date": "20261130",
+      "source": "consensus",
+      "consensus_days": 2,
+      "ai_phrases": [
+        "企業級SSD"
+      ],
+      "cnyes_earlier_daily": 1.765,
+      "cnyes_ratio": 1.51,
+      "stocks": [],
+      "names": {}
+    }
+  ],
+  "I_consensus": [
+    {
+      "term": "SSD",
+      "ai_phrases": [
+        "企業級SSD"
+      ],
+      "hits": 9,
+      "stocks": [],
+      "names": {},
+      "consensus_days": 2,
+      "cnyes_recent": 8,
+      "cnyes_earlier_daily": 1.765,
+      "cnyes_ratio": 1.51,
+      "cnyes_viable": true,
+      "cnyes_truncated": false,
+      "status": "auto_added",
+      "notes": []
+    }
+  ],
   "I_stale_auto_added": [],
   "I_ai_failed": false,
   "price_stage": {
-    "2317": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "mid",
-      "range_pos": 0.43,
-      "range_days": 40,
-      "chg1": 3.9,
-      "chg5": 10.4,
-      "chg20": -9.4,
-      "vol_ratio": 1.4,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "5543": {
+    "3485": {
       "history_days": 37,
       "stage": "潛伏",
-      "price_pos": "mid",
-      "range_pos": 0.432,
-      "range_days": 37,
-      "chg1": 0.8,
-      "chg5": -1.0,
-      "chg20": 3.5,
-      "vol_ratio": 0.6,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "6933": {
-      "history_days": 60,
-      "stage": "潛伏",
       "price_pos": "low",
-      "range_pos": 0.189,
-      "range_days": 40,
-      "chg1": 9.3,
-      "chg5": 15.0,
-      "chg20": -25.3,
-      "vol_ratio": 0.6,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "6134": {
-      "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "high",
-      "range_pos": 0.671,
+      "range_pos": 0.271,
       "range_days": 37,
-      "chg1": 4.0,
-      "chg5": 20.1,
-      "chg20": 6.9,
-      "vol_ratio": 1.7,
-      "limit_up_10d": 3,
-      "overheat_notice": false
-    },
-    "1459": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.121,
-      "range_days": 40,
-      "chg1": -0.3,
-      "chg5": 3.4,
-      "chg20": -6.2,
+      "chg1": 8.7,
+      "chg5": 18.7,
+      "chg20": -20.8,
       "vol_ratio": 0.5,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "4958": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.249,
-      "range_days": 40,
-      "chg1": 10.0,
-      "chg5": 14.9,
-      "chg20": -21.8,
-      "vol_ratio": 0.7,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "3684": {
-      "history_days": 36,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.095,
-      "range_days": 36,
-      "chg1": 1.0,
-      "chg5": 4.5,
-      "chg20": -13.3,
-      "vol_ratio": 0.3,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "3597": {
-      "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.195,
-      "range_days": 37,
-      "chg1": 7.3,
-      "chg5": 15.2,
-      "chg20": -13.7,
-      "vol_ratio": 0.8,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "5289": {
-      "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.256,
-      "range_days": 37,
-      "chg1": 8.3,
-      "chg5": 9.4,
-      "chg20": -23.5,
-      "vol_ratio": 0.9,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "6672": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.281,
-      "range_days": 40,
-      "chg1": 9.0,
-      "chg5": 17.8,
-      "chg20": -19.8,
-      "vol_ratio": 0.8,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "2345": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.433,
-      "range_days": 40,
-      "chg1": 4.2,
-      "chg5": 20.0,
-      "chg20": 0.3,
-      "vol_ratio": 1.8,
-      "limit_up_10d": 3,
-      "overheat_notice": false
-    },
-    "6152": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.5,
-      "range_days": 40,
-      "chg1": 4.5,
-      "chg5": 24.3,
-      "chg20": -4.9,
-      "vol_ratio": 2.4,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "3663": {
-      "history_days": 37,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.223,
-      "range_days": 37,
-      "chg1": 8.3,
-      "chg5": 15.5,
-      "chg20": -21.3,
-      "vol_ratio": 0.6,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "6412": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.085,
-      "range_days": 40,
-      "chg1": -2.5,
-      "chg5": 4.8,
-      "chg20": -24.9,
-      "vol_ratio": 1.2,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "3006": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.272,
-      "range_days": 40,
-      "chg1": 9.8,
-      "chg5": 5.7,
-      "chg20": -22.4,
-      "vol_ratio": 1.0,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "5222": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.244,
-      "range_days": 40,
-      "chg1": 3.6,
-      "chg5": 9.1,
-      "chg20": -14.4,
-      "vol_ratio": 0.5,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "6133": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.158,
-      "range_days": 40,
-      "chg1": 5.5,
-      "chg5": 7.9,
-      "chg20": -23.9,
-      "vol_ratio": 0.3,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "5457": {
-      "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "high",
-      "range_pos": 1.0,
-      "range_days": 37,
-      "chg1": 5.1,
-      "chg5": 21.3,
-      "chg20": 40.4,
-      "vol_ratio": 4.3,
-      "limit_up_10d": 5,
-      "overheat_notice": false
-    },
-    "6269": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.283,
-      "range_days": 40,
-      "chg1": 2.5,
-      "chg5": 6.2,
-      "chg20": -9.8,
-      "vol_ratio": 0.5,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "6426": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.37,
-      "range_days": 40,
-      "chg1": 9.9,
-      "chg5": 28.7,
-      "chg20": -11.2,
-      "vol_ratio": 1.6,
-      "limit_up_10d": 3,
-      "overheat_notice": false
-    },
-    "6928": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "mid",
-      "range_pos": 0.517,
-      "range_days": 40,
-      "chg1": -1.2,
-      "chg5": 12.2,
-      "chg20": -1.9,
-      "vol_ratio": 1.5,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "3701": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "high",
-      "range_pos": 0.744,
-      "range_days": 40,
-      "chg1": 10.0,
-      "chg5": 33.1,
-      "chg20": 18.3,
-      "vol_ratio": 3.2,
-      "limit_up_10d": 5,
-      "overheat_notice": false
-    },
-    "1609": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.193,
-      "range_days": 40,
-      "chg1": 3.1,
-      "chg5": 7.9,
-      "chg20": -24.0,
-      "vol_ratio": 0.4,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "2376": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.16,
-      "range_days": 40,
-      "chg1": -1.1,
-      "chg5": 6.9,
-      "chg20": -20.3,
-      "vol_ratio": 1.9,
       "limit_up_10d": 1,
       "overheat_notice": false
     },
@@ -4205,18 +4318,239 @@
       "limit_up_10d": 3,
       "overheat_notice": false
     },
-    "6271": {
+    "2382": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.307,
+      "range_days": 40,
+      "chg1": -0.2,
+      "chg5": 8.0,
+      "chg20": -12.7,
+      "vol_ratio": 1.0,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6933": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.189,
+      "range_days": 40,
+      "chg1": 9.3,
+      "chg5": 15.0,
+      "chg20": -25.3,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3234": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.12,
+      "range_days": 37,
+      "chg1": 10.0,
+      "chg5": 12.0,
+      "chg20": -26.2,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "4510": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.285,
+      "range_days": 37,
+      "chg1": 9.9,
+      "chg5": 15.9,
+      "chg20": -23.3,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6425": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.343,
+      "range_days": 37,
+      "chg1": 10.0,
+      "chg5": 6.0,
+      "chg20": -18.2,
+      "vol_ratio": 0.3,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6570": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.203,
+      "range_days": 37,
+      "chg1": 0.5,
+      "chg5": 4.3,
+      "chg20": -12.6,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "2345": {
       "history_days": 60,
       "stage": "過熱",
       "price_pos": "mid",
-      "range_pos": 0.497,
+      "range_pos": 0.433,
       "range_days": 40,
-      "chg1": 10.0,
-      "chg5": 20.7,
-      "chg20": -5.8,
-      "vol_ratio": 1.3,
+      "chg1": 4.2,
+      "chg5": 20.0,
+      "chg20": 0.3,
+      "vol_ratio": 1.8,
       "limit_up_10d": 3,
       "overheat_notice": false
+    },
+    "3711": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.348,
+      "range_days": 40,
+      "chg1": 9.5,
+      "chg5": 16.8,
+      "chg20": -16.5,
+      "vol_ratio": 1.2,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "4526": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.113,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 4.7,
+      "chg20": -36.4,
+      "vol_ratio": 0.1,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "1721": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.064,
+      "range_days": 40,
+      "chg1": 5.6,
+      "chg5": 2.4,
+      "chg20": -31.2,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "3466": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.534,
+      "range_days": 37,
+      "chg1": 3.8,
+      "chg5": 11.3,
+      "chg20": -3.5,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3289": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.297,
+      "range_days": 37,
+      "chg1": 5.6,
+      "chg5": 13.8,
+      "chg20": -20.8,
+      "vol_ratio": 0.3,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "3221": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.418,
+      "range_days": 37,
+      "chg1": 10.0,
+      "chg5": 32.9,
+      "chg20": -10.2,
+      "vol_ratio": 11.5,
+      "limit_up_10d": 4,
+      "overheat_notice": false
+    },
+    "6426": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.37,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 28.7,
+      "chg20": -11.2,
+      "vol_ratio": 1.6,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "2383": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.346,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 28.3,
+      "chg20": -15.7,
+      "vol_ratio": 1.0,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "3419": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.253,
+      "range_days": 40,
+      "chg1": 2.5,
+      "chg5": 2.8,
+      "chg20": -18.1,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "5457": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 1.0,
+      "range_days": 37,
+      "chg1": 5.1,
+      "chg5": 21.3,
+      "chg20": 40.4,
+      "vol_ratio": 4.3,
+      "limit_up_10d": 5,
+      "overheat_notice": false
+    },
+    "2314": {
+      "history_days": 59,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.0,
+      "range_days": 40,
+      "chg1": -6.8,
+      "chg5": -38.4,
+      "chg20": -80.2,
+      "vol_ratio": 16.5,
+      "limit_up_10d": 0,
+      "overheat_notice": true
     },
     "6274": {
       "history_days": 37,
@@ -4231,17 +4565,407 @@
       "limit_up_10d": 2,
       "overheat_notice": false
     },
-    "3105": {
+    "3162": {
       "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.505,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.148,
       "range_days": 37,
       "chg1": 9.9,
-      "chg5": 19.6,
-      "chg20": -16.9,
-      "vol_ratio": 0.9,
+      "chg5": 9.5,
+      "chg20": -29.6,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "2344": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.27,
+      "range_days": 40,
+      "chg1": 9.6,
+      "chg5": 19.4,
+      "chg20": -29.6,
+      "vol_ratio": 1.5,
       "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "3580": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.2,
+      "range_days": 37,
+      "chg1": 8.6,
+      "chg5": 12.5,
+      "chg20": -23.1,
+      "vol_ratio": 0.4,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "2317": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.43,
+      "range_days": 40,
+      "chg1": 3.9,
+      "chg5": 10.4,
+      "chg20": -9.4,
+      "vol_ratio": 1.4,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "2049": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.568,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 12.9,
+      "chg20": -6.4,
+      "vol_ratio": 1.1,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3178": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 0.835,
+      "range_days": 37,
+      "chg1": 9.9,
+      "chg5": 26.6,
+      "chg20": 8.6,
+      "vol_ratio": 1.1,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "2313": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.503,
+      "range_days": 40,
+      "chg1": 9.8,
+      "chg5": 31.1,
+      "chg20": -1.2,
+      "vol_ratio": 0.9,
+      "limit_up_10d": 4,
+      "overheat_notice": false
+    },
+    "1303": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.371,
+      "range_days": 40,
+      "chg1": 7.5,
+      "chg5": 14.3,
+      "chg20": -14.0,
+      "vol_ratio": 1.0,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "4958": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.249,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 14.9,
+      "chg20": -21.8,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "2444": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.16,
+      "range_days": 40,
+      "chg1": -1.3,
+      "chg5": 2.3,
+      "chg20": -29.2,
+      "vol_ratio": 0.3,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "2367": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.391,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 22.1,
+      "chg20": -9.6,
+      "vol_ratio": 1.8,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6928": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.517,
+      "range_days": 40,
+      "chg1": -1.2,
+      "chg5": 12.2,
+      "chg20": -1.9,
+      "vol_ratio": 1.5,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3706": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.218,
+      "range_days": 40,
+      "chg1": 1.4,
+      "chg5": 11.6,
+      "chg20": -22.3,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "8070": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.392,
+      "range_days": 40,
+      "chg1": 4.1,
+      "chg5": 8.3,
+      "chg20": -7.8,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "6792": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.027,
+      "range_days": 40,
+      "chg1": 1.0,
+      "chg5": -3.9,
+      "chg20": -20.7,
+      "vol_ratio": 2.0,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "4916": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 0.899,
+      "range_days": 40,
+      "chg1": 9.6,
+      "chg5": 32.2,
+      "chg20": 6.8,
+      "vol_ratio": 3.6,
+      "limit_up_10d": 5,
+      "overheat_notice": false
+    },
+    "6903": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.229,
+      "range_days": 37,
+      "chg1": 3.5,
+      "chg5": 8.8,
+      "chg20": -18.2,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3231": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.417,
+      "range_days": 40,
+      "chg1": 3.1,
+      "chg5": 12.5,
+      "chg20": -8.0,
+      "vol_ratio": 1.1,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3131": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.239,
+      "range_days": 37,
+      "chg1": 9.9,
+      "chg5": 20.2,
+      "chg20": -15.7,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 4,
+      "overheat_notice": false
+    },
+    "3535": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.141,
+      "range_days": 40,
+      "chg1": 8.4,
+      "chg5": 12.5,
+      "chg20": -27.3,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3006": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.272,
+      "range_days": 40,
+      "chg1": 9.8,
+      "chg5": 5.7,
+      "chg20": -22.4,
+      "vol_ratio": 1.0,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6271": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.497,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 20.7,
+      "chg20": -5.8,
+      "vol_ratio": 1.3,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "3532": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.094,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 19.3,
+      "chg20": -42.8,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3583": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.188,
+      "range_days": 40,
+      "chg1": 6.8,
+      "chg5": 16.4,
+      "chg20": -23.1,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "5243": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.383,
+      "range_days": 40,
+      "chg1": 6.6,
+      "chg5": 16.4,
+      "chg20": -10.2,
+      "vol_ratio": 1.3,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "2454": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.355,
+      "range_days": 40,
+      "chg1": 8.6,
+      "chg5": 8.4,
+      "chg20": 0.6,
+      "vol_ratio": 0.9,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "2485": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.377,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 31.5,
+      "chg20": -8.1,
+      "vol_ratio": 2.1,
+      "limit_up_10d": 4,
+      "overheat_notice": false
+    },
+    "5543": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.432,
+      "range_days": 37,
+      "chg1": 0.8,
+      "chg5": -1.0,
+      "chg20": 3.5,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "6486": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.348,
+      "range_days": 37,
+      "chg1": 0.5,
+      "chg5": 1.8,
+      "chg20": -3.4,
+      "vol_ratio": 0.1,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "3597": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.195,
+      "range_days": 37,
+      "chg1": 7.3,
+      "chg5": 15.2,
+      "chg20": -13.7,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3443": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.148,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 9.3,
+      "chg20": -23.2,
+      "vol_ratio": 0.4,
+      "limit_up_10d": 2,
       "overheat_notice": false
     },
     "5291": {
@@ -4270,17 +4994,238 @@
       "limit_up_10d": 1,
       "overheat_notice": false
     },
-    "2383": {
+    "6134": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 0.671,
+      "range_days": 37,
+      "chg1": 4.0,
+      "chg5": 20.1,
+      "chg20": 6.9,
+      "vol_ratio": 1.7,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "3680": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.274,
+      "range_days": 37,
+      "chg1": 7.3,
+      "chg5": 13.7,
+      "chg20": -23.5,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3663": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.223,
+      "range_days": 37,
+      "chg1": 8.3,
+      "chg5": 15.5,
+      "chg20": -21.3,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6531": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.12,
+      "range_days": 40,
+      "chg1": 6.2,
+      "chg5": 7.0,
+      "chg20": -28.9,
+      "vol_ratio": 1.1,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6742": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.26,
+      "range_days": 40,
+      "chg1": 8.7,
+      "chg5": 13.1,
+      "chg20": -17.7,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "5443": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.253,
+      "range_days": 37,
+      "chg1": 6.6,
+      "chg5": 15.8,
+      "chg20": -21.8,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3581": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.158,
+      "range_days": 37,
+      "chg1": 10.0,
+      "chg5": 15.5,
+      "chg20": -31.0,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3152": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.321,
+      "range_days": 37,
+      "chg1": 4.0,
+      "chg5": 13.0,
+      "chg20": -7.8,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3577": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.078,
+      "range_days": 37,
+      "chg1": 2.5,
+      "chg5": 3.8,
+      "chg20": -21.7,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "1717": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.246,
+      "range_days": 40,
+      "chg1": 3.2,
+      "chg5": 9.6,
+      "chg20": -17.8,
+      "vol_ratio": 0.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6664": {
+      "history_days": 37,
+      "stage": "啟動",
+      "price_pos": "mid",
+      "range_pos": 0.333,
+      "range_days": 37,
+      "chg1": 5.4,
+      "chg5": 20.1,
+      "chg20": -14.1,
+      "vol_ratio": 2.1,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "7812": {
+      "history_days": 45,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.134,
+      "range_days": 40,
+      "chg1": 0.5,
+      "chg5": 5.5,
+      "chg20": -30.9,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "3037": {
       "history_days": 60,
       "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.346,
+      "price_pos": "low",
+      "range_pos": 0.22,
       "range_days": 40,
-      "chg1": 10.0,
-      "chg5": 28.3,
-      "chg20": -15.7,
-      "vol_ratio": 1.0,
+      "chg1": 9.9,
+      "chg5": 27.2,
+      "chg20": -28.8,
+      "vol_ratio": 0.9,
       "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "5386": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.105,
+      "range_days": 37,
+      "chg1": 6.0,
+      "chg5": 8.5,
+      "chg20": -38.7,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6706": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.177,
+      "range_days": 40,
+      "chg1": 8.6,
+      "chg5": 14.7,
+      "chg20": -25.2,
+      "vol_ratio": 0.9,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "8227": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.13,
+      "range_days": 37,
+      "chg1": 9.9,
+      "chg5": 7.9,
+      "chg20": -12.1,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6269": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.283,
+      "range_days": 40,
+      "chg1": 2.5,
+      "chg5": 6.2,
+      "chg20": -9.8,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6770": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.296,
+      "range_days": 40,
+      "chg1": 6.3,
+      "chg5": 10.7,
+      "chg20": -17.8,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 2,
       "overheat_notice": false
     },
     "4909": {
@@ -4296,32 +5241,6 @@
       "limit_up_10d": 3,
       "overheat_notice": false
     },
-    "4916": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "high",
-      "range_pos": 0.899,
-      "range_days": 40,
-      "chg1": 9.6,
-      "chg5": 32.2,
-      "chg20": 6.8,
-      "vol_ratio": 3.6,
-      "limit_up_10d": 5,
-      "overheat_notice": false
-    },
-    "4526": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.113,
-      "range_days": 40,
-      "chg1": 10.0,
-      "chg5": 4.7,
-      "chg20": -36.4,
-      "vol_ratio": 0.1,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
     "2301": {
       "history_days": 60,
       "stage": "潛伏",
@@ -4335,16 +5254,172 @@
       "limit_up_10d": 1,
       "overheat_notice": false
     },
-    "2367": {
+    "3661": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 0.716,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 11.0,
+      "chg20": 16.3,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 4,
+      "overheat_notice": false
+    },
+    "6133": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.158,
+      "range_days": 40,
+      "chg1": 5.5,
+      "chg5": 7.9,
+      "chg20": -23.9,
+      "vol_ratio": 0.3,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "3701": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 0.744,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 33.1,
+      "chg20": 18.3,
+      "vol_ratio": 3.2,
+      "limit_up_10d": 5,
+      "overheat_notice": false
+    },
+    "3455": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.1,
+      "range_days": 37,
+      "chg1": 9.9,
+      "chg5": 12.6,
+      "chg20": -40.1,
+      "vol_ratio": 0.2,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "4590": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.147,
+      "range_days": 40,
+      "chg1": 1.9,
+      "chg5": 5.8,
+      "chg20": -16.3,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "6187": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.13,
+      "range_days": 37,
+      "chg1": 10.0,
+      "chg5": 13.2,
+      "chg20": -36.2,
+      "vol_ratio": 1.1,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6139": {
       "history_days": 60,
       "stage": "過熱",
       "price_pos": "mid",
-      "range_pos": 0.391,
+      "range_pos": 0.422,
+      "range_days": 40,
+      "chg1": 4.7,
+      "chg5": 13.4,
+      "chg20": -1.9,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3105": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.505,
+      "range_days": 37,
+      "chg1": 9.9,
+      "chg5": 19.6,
+      "chg20": -16.9,
+      "vol_ratio": 0.9,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "2376": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.16,
+      "range_days": 40,
+      "chg1": -1.1,
+      "chg5": 6.9,
+      "chg20": -20.3,
+      "vol_ratio": 1.9,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6412": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.085,
+      "range_days": 40,
+      "chg1": -2.5,
+      "chg5": 4.8,
+      "chg20": -24.9,
+      "vol_ratio": 1.2,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "6152": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.5,
+      "range_days": 40,
+      "chg1": 4.5,
+      "chg5": 24.3,
+      "chg20": -4.9,
+      "vol_ratio": 2.4,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6207": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.165,
+      "range_days": 37,
+      "chg1": 6.6,
+      "chg5": 12.1,
+      "chg20": -30.4,
+      "vol_ratio": 0.9,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "2464": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "mid",
+      "range_pos": 0.397,
       "range_days": 40,
       "chg1": 10.0,
-      "chg5": 22.1,
-      "chg20": -9.6,
-      "vol_ratio": 1.8,
+      "chg5": 16.9,
+      "chg20": -9.2,
+      "vol_ratio": 0.7,
       "limit_up_10d": 2,
       "overheat_notice": false
     },
@@ -4361,15 +5436,132 @@
       "limit_up_10d": 3,
       "overheat_notice": false
     },
-    "2454": {
+    "2462": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.25,
+      "range_days": 40,
+      "chg1": 0.3,
+      "chg5": 8.6,
+      "chg20": -14.6,
+      "vol_ratio": 0.4,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "6672": {
       "history_days": 60,
       "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.355,
+      "price_pos": "low",
+      "range_pos": 0.281,
+      "range_days": 40,
+      "chg1": 9.0,
+      "chg5": 17.8,
+      "chg20": -19.8,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "3684": {
+      "history_days": 36,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.095,
+      "range_days": 36,
+      "chg1": 1.0,
+      "chg5": 4.5,
+      "chg20": -13.3,
+      "vol_ratio": 0.3,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "6515": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.22,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 23.4,
+      "chg20": -19.4,
+      "vol_ratio": 0.7,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "1459": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.121,
+      "range_days": 40,
+      "chg1": -0.3,
+      "chg5": 3.4,
+      "chg20": -6.2,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "1609": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.193,
+      "range_days": 40,
+      "chg1": 3.1,
+      "chg5": 7.9,
+      "chg20": -24.0,
+      "vol_ratio": 0.4,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "6691": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.273,
+      "range_days": 40,
+      "chg1": 6.3,
+      "chg5": 14.1,
+      "chg20": -13.1,
+      "vol_ratio": 1.2,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "2356": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.146,
+      "range_days": 40,
+      "chg1": 1.2,
+      "chg5": 9.4,
+      "chg20": -28.9,
+      "vol_ratio": 1.2,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "7711": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.139,
       "range_days": 40,
       "chg1": 8.6,
-      "chg5": 8.4,
-      "chg20": 0.6,
+      "chg5": 9.6,
+      "chg20": -24.4,
+      "vol_ratio": 0.9,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3167": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.234,
+      "range_days": 40,
+      "chg1": 9.2,
+      "chg5": 15.2,
+      "chg20": -29.4,
       "vol_ratio": 0.9,
       "limit_up_10d": 2,
       "overheat_notice": false
@@ -4387,238 +5579,17 @@
       "limit_up_10d": 1,
       "overheat_notice": false
     },
-    "3466": {
-      "history_days": 37,
-      "stage": "潛伏",
-      "price_pos": "mid",
-      "range_pos": 0.534,
-      "range_days": 37,
-      "chg1": 3.8,
-      "chg5": 11.3,
-      "chg20": -3.5,
-      "vol_ratio": 0.7,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "3178": {
-      "history_days": 37,
+    "6669": {
+      "history_days": 60,
       "stage": "過熱",
-      "price_pos": "high",
-      "range_pos": 0.835,
-      "range_days": 37,
-      "chg1": 9.9,
-      "chg5": 26.6,
-      "chg20": 8.6,
-      "vol_ratio": 1.1,
+      "price_pos": "mid",
+      "range_pos": 0.425,
+      "range_days": 40,
+      "chg1": 3.9,
+      "chg5": 26.2,
+      "chg20": -4.7,
+      "vol_ratio": 1.5,
       "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "7812": {
-      "history_days": 45,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.134,
-      "range_days": 40,
-      "chg1": 0.5,
-      "chg5": 5.5,
-      "chg20": -30.9,
-      "vol_ratio": 0.7,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "6486": {
-      "history_days": 37,
-      "stage": "潛伏",
-      "price_pos": "mid",
-      "range_pos": 0.348,
-      "range_days": 37,
-      "chg1": 0.5,
-      "chg5": 1.8,
-      "chg20": -3.4,
-      "vol_ratio": 0.1,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "2314": {
-      "history_days": 59,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.0,
-      "range_days": 40,
-      "chg1": -6.8,
-      "chg5": -38.4,
-      "chg20": -80.2,
-      "vol_ratio": 16.5,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "3481": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.241,
-      "range_days": 40,
-      "chg1": 8.9,
-      "chg5": 17.2,
-      "chg20": -20.4,
-      "vol_ratio": 0.8,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "1806": {
-      "history_days": 59,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.152,
-      "range_days": 40,
-      "chg1": 0.9,
-      "chg5": 0.2,
-      "chg20": -16.7,
-      "vol_ratio": 0.7,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "3162": {
-      "history_days": 37,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.148,
-      "range_days": 37,
-      "chg1": 9.9,
-      "chg5": 9.5,
-      "chg20": -29.6,
-      "vol_ratio": 0.7,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "5243": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.383,
-      "range_days": 40,
-      "chg1": 6.6,
-      "chg5": 16.4,
-      "chg20": -10.2,
-      "vol_ratio": 1.3,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "6792": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.027,
-      "range_days": 40,
-      "chg1": 1.0,
-      "chg5": -3.9,
-      "chg20": -20.7,
-      "vol_ratio": 2.0,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "2313": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.503,
-      "range_days": 40,
-      "chg1": 9.8,
-      "chg5": 31.1,
-      "chg20": -1.2,
-      "vol_ratio": 0.9,
-      "limit_up_10d": 4,
-      "overheat_notice": false
-    },
-    "2355": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "high",
-      "range_pos": 0.967,
-      "range_days": 40,
-      "chg1": 10.0,
-      "chg5": 21.5,
-      "chg20": 27.1,
-      "vol_ratio": 1.6,
-      "limit_up_10d": 4,
-      "overheat_notice": false
-    },
-    "4923": {
-      "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "low",
-      "range_pos": 0.292,
-      "range_days": 37,
-      "chg1": 8.1,
-      "chg5": 7.8,
-      "chg20": 3.7,
-      "vol_ratio": 1.3,
-      "limit_up_10d": 2,
-      "overheat_notice": false
-    },
-    "2485": {
-      "history_days": 60,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.377,
-      "range_days": 40,
-      "chg1": 9.9,
-      "chg5": 31.5,
-      "chg20": -8.1,
-      "vol_ratio": 2.1,
-      "limit_up_10d": 4,
-      "overheat_notice": false
-    },
-    "3152": {
-      "history_days": 37,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.321,
-      "range_days": 37,
-      "chg1": 4.0,
-      "chg5": 13.0,
-      "chg20": -7.8,
-      "vol_ratio": 0.6,
-      "limit_up_10d": 1,
-      "overheat_notice": false
-    },
-    "3221": {
-      "history_days": 37,
-      "stage": "過熱",
-      "price_pos": "mid",
-      "range_pos": 0.418,
-      "range_days": 37,
-      "chg1": 10.0,
-      "chg5": 32.9,
-      "chg20": -10.2,
-      "vol_ratio": 11.5,
-      "limit_up_10d": 4,
-      "overheat_notice": false
-    },
-    "2462": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.25,
-      "range_days": 40,
-      "chg1": 0.3,
-      "chg5": 8.6,
-      "chg20": -14.6,
-      "vol_ratio": 0.4,
-      "limit_up_10d": 0,
-      "overheat_notice": false
-    },
-    "4590": {
-      "history_days": 60,
-      "stage": "潛伏",
-      "price_pos": "low",
-      "range_pos": 0.147,
-      "range_days": 40,
-      "chg1": 1.9,
-      "chg5": 5.8,
-      "chg20": -16.3,
-      "vol_ratio": 0.7,
-      "limit_up_10d": 0,
       "overheat_notice": false
     },
     "3138": {
@@ -4634,16 +5605,146 @@
       "limit_up_10d": 3,
       "overheat_notice": false
     },
-    "3419": {
+    "5234": {
       "history_days": 60,
       "stage": "潛伏",
       "price_pos": "low",
-      "range_pos": 0.253,
+      "range_pos": 0.212,
       "range_days": 40,
-      "chg1": 2.5,
-      "chg5": 2.8,
-      "chg20": -18.1,
-      "vol_ratio": 0.7,
+      "chg1": 7.1,
+      "chg5": 9.3,
+      "chg20": -13.5,
+      "vol_ratio": 1.6,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "4755": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "mid",
+      "range_pos": 0.393,
+      "range_days": 40,
+      "chg1": 2.7,
+      "chg5": 2.7,
+      "chg20": -3.8,
+      "vol_ratio": 0.2,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3163": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.182,
+      "range_days": 37,
+      "chg1": 10.0,
+      "chg5": 21.4,
+      "chg20": -23.3,
+      "vol_ratio": 1.4,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "8096": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.231,
+      "range_days": 37,
+      "chg1": 7.7,
+      "chg5": 12.8,
+      "chg20": -23.3,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "3481": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.241,
+      "range_days": 40,
+      "chg1": 8.9,
+      "chg5": 17.2,
+      "chg20": -20.4,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 1,
+      "overheat_notice": false
+    },
+    "5493": {
+      "history_days": 37,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.231,
+      "range_days": 37,
+      "chg1": 2.1,
+      "chg5": 5.4,
+      "chg20": -11.7,
+      "vol_ratio": 0.3,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "2408": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.277,
+      "range_days": 40,
+      "chg1": 9.9,
+      "chg5": 20.5,
+      "chg20": -25.8,
+      "vol_ratio": 0.8,
+      "limit_up_10d": 3,
+      "overheat_notice": false
+    },
+    "2355": {
+      "history_days": 60,
+      "stage": "過熱",
+      "price_pos": "high",
+      "range_pos": 0.967,
+      "range_days": 40,
+      "chg1": 10.0,
+      "chg5": 21.5,
+      "chg20": 27.1,
+      "vol_ratio": 1.6,
+      "limit_up_10d": 4,
+      "overheat_notice": false
+    },
+    "5222": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.244,
+      "range_days": 40,
+      "chg1": 3.6,
+      "chg5": 9.1,
+      "chg20": -14.4,
+      "vol_ratio": 0.5,
+      "limit_up_10d": 0,
+      "overheat_notice": false
+    },
+    "4923": {
+      "history_days": 37,
+      "stage": "過熱",
+      "price_pos": "low",
+      "range_pos": 0.292,
+      "range_days": 37,
+      "chg1": 8.1,
+      "chg5": 7.8,
+      "chg20": 3.7,
+      "vol_ratio": 1.3,
+      "limit_up_10d": 2,
+      "overheat_notice": false
+    },
+    "6239": {
+      "history_days": 60,
+      "stage": "潛伏",
+      "price_pos": "low",
+      "range_pos": 0.271,
+      "range_days": 40,
+      "chg1": 6.4,
+      "chg5": 13.4,
+      "chg20": -15.9,
+      "vol_ratio": 0.5,
       "limit_up_10d": 1,
       "overheat_notice": false
     }
@@ -4652,12 +5753,12 @@
     {
       "term": "均熱片",
       "us": false,
-      "returned": 36,
+      "returned": 34,
       "truncated": false,
-      "recent": 21,
-      "earlier": 3,
-      "earlier_daily": 0.176,
-      "ratio": 39.67,
+      "recent": 22,
+      "earlier": 2,
+      "earlier_daily": 0.118,
+      "ratio": 62.33,
       "status": "surge",
       "codes": [
         "3653"
@@ -4674,16 +5775,14 @@
     {
       "term": "DRAM合約價",
       "us": false,
-      "returned": 30,
+      "returned": 29,
       "truncated": false,
       "recent": 8,
-      "earlier": 3,
-      "earlier_daily": 0.176,
-      "ratio": 15.11,
+      "earlier": 2,
+      "earlier_daily": 0.118,
+      "ratio": 22.67,
       "status": "surge",
-      "codes": [
-        "4923"
-      ],
+      "codes": [],
       "titles": [
         "集邦：DRAM合約價漲勢將收斂(經濟日報，無內文)",
         "集邦新報告：需求不明 DRAM合約價漲勢 明年估將收斂",
@@ -4692,7 +5791,7 @@
       "ai_companies": [],
       "ai_dropped": [
         {
-          "name": "三星",
+          "name": "三星電子",
           "reason": "查無上市櫃股名"
         },
         {
@@ -4725,18 +5824,77 @@
     {
       "term": "UEC",
       "us": false,
-      "returned": 9,
+      "returned": 10,
       "truncated": false,
-      "recent": 5,
+      "recent": 7,
       "earlier": 3,
       "earlier_daily": 0.176,
-      "ratio": 9.44,
+      "ratio": 13.22,
       "status": "surge",
       "codes": [],
       "titles": [
-        "Uranium Energy Corp. (UEC.SW) 股份主要持股人",
-        "Uranium Energy Corp. (UEC.SW) 損益表",
-        "Unimit Engineering Public Co., Ltd.(Alien Mkt)的普通股股東可獲得的稀釋淨收入– SET:UEC.F"
+        "Uranium Energy Corp. (UEC.SW) 資產負債表",
+        "Uranium Energy Corp. (UEC.SW) 期權鏈",
+        "Uranium Energy Corp. (UEC.SW) 最近內幕交易"
+      ],
+      "ai_companies": [],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "A14",
+      "us": true,
+      "returned": 97,
+      "truncated": false,
+      "recent": 50,
+      "earlier": 27,
+      "earlier_daily": 1.588,
+      "ratio": 10.49,
+      "status": "surge",
+      "codes": [
+        "2330",
+        "2026",
+        "8923"
+      ],
+      "titles": [
+        "Apple Seen as First Customer for TSMC's A14 Process",
+        "台積A14 AI設計套件出鞘- 財經要聞- 工商時報",
+        "台積A14 AI設計套件出鞘- 日報"
+      ],
+      "ai_companies": [
+        {
+          "name": "台積電",
+          "code": "2330",
+          "role": "A14製程研發與量產",
+          "title_ids": [
+            5,
+            7,
+            11,
+            17,
+            19,
+            20
+          ],
+          "evidence": "台積電A14製程完成設計定案準備，2028年量產"
+        }
+      ],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "LPDDR6",
+      "us": true,
+      "returned": 61,
+      "truncated": false,
+      "recent": 32,
+      "earlier": 19,
+      "earlier_daily": 1.118,
+      "ratio": 9.54,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "Qualcomm SM8A75 Drops LPDDR6 Support, Faces 25% Bandwidth Cut",
+        "Qualcomm’s 2027 Snapdragon flagship may skip LPDDR6 as costs rise",
+        "Qualcomm 或將於下一代 Snapdragon 旗艦晶片中放棄對 LPDDR6 的支持"
       ],
       "ai_companies": [],
       "ai_dropped": [],
@@ -4745,12 +5903,12 @@
     {
       "term": "DSP",
       "us": false,
-      "returned": 16,
+      "returned": 27,
       "truncated": false,
-      "recent": 8,
+      "recent": 9,
       "earlier": 6,
       "earlier_daily": 0.353,
-      "ratio": 7.56,
+      "ratio": 8.5,
       "status": "surge",
       "codes": [],
       "titles": [
@@ -4763,9 +5921,59 @@
       "ai_provider": "gemini"
     },
     {
-      "term": "混合鍵合",
+      "term": "固態電池",
       "us": false,
-      "returned": 12,
+      "returned": 34,
+      "truncated": false,
+      "recent": 15,
+      "earlier": 11,
+      "earlier_daily": 0.647,
+      "ratio": 7.73,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "贏合科技(300457.SZ)：近日公司一批固態電池核心設備順利發貨",
+        "贏合科技：一批固態電池核心設備順利發貨",
+        "A股收評：深成指、創業板指均創階段新低！固態電池、蘋果概念股升幅居前"
+      ],
+      "ai_companies": [],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "N2",
+      "us": true,
+      "returned": 95,
+      "truncated": false,
+      "recent": 35,
+      "earlier": 26,
+      "earlier_daily": 1.529,
+      "ratio": 7.63,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "Eko Atlantic land price hits N2.75 million per square metre – Report",
+        "Coronation Insurance begins N2.88 per share payout in move to delist from NGX",
+        "Dangote Refinery Raises N2.8trn From Oversubscribed IPO"
+      ],
+      "ai_companies": [
+        {
+          "name": "世芯-KY",
+          "code": "3661",
+          "role": "N2接力成長",
+          "title_ids": [
+            22
+          ],
+          "evidence": "世芯-KY：N3放量雙客戶與N2接力成長| 雜誌"
+        }
+      ],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "鑽針",
+      "us": false,
+      "returned": 11,
       "truncated": false,
       "recent": 4,
       "earlier": 4,
@@ -4773,100 +5981,52 @@
       "ratio": 5.67,
       "status": "surge",
       "codes": [
-        "4923",
-        "2330"
+        "5498"
       ],
       "titles": [
-        "分析：華為或透過擴大HBM通道寬度繞開EUV瓶頸，但晶圓級混合鍵合面臨良率挑戰",
-        "SK海力士擬於2031年前後量產100層3D DRAM：評估導入長江存儲Xtacking混合鍵合",
-        "華為發表5層混合鍵合客製化HBM，向三星、SK海力士下戰帖"
+        "【12:50 即時新聞】凱崴(5498)股價亮燈漲停，TPCA與鑽針擴產成盤中焦點",
+        "研報掘金丨中郵證券：予中金嶺南“買入”評級，參股金洲精工受益PCB鑽針需求爆發",
+        "PCB供應緊張恐延續至2028年！AI伺服器需求引爆 玻璃布、銅箔、鑽針都吃緊"
       ],
       "ai_companies": [
         {
-          "name": "台積電",
-          "code": "2330",
-          "role": "3D IC關鍵與晶粒串接",
+          "name": "凱崴",
+          "code": "5498",
+          "role": "鑽針擴產與營收成長",
           "title_ids": [
+            1,
             5,
-            7
+            8
           ],
-          "evidence": "2330 台積電 - 混合鍵合為何是3D IC 關鍵？高成本下還有哪些無凸塊選項- 股市爆料同學會"
+          "evidence": "【12:50 即時新聞】凱崴(5498)股價亮燈漲停，TPCA與鑽針擴產成盤中焦點"
         }
       ],
       "ai_dropped": [],
       "ai_provider": "gemini"
     },
     {
-      "term": "第三代半導體",
+      "term": "氮化鎵",
       "us": false,
-      "returned": 12,
+      "returned": 38,
       "truncated": false,
-      "recent": 2,
-      "earlier": 2,
-      "earlier_daily": 0.118,
-      "ratio": 5.67,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "公司問答丨必創科技：公司針對第三代半導體及MicroLED領域推出的拉曼、熒光成像類晶圓檢測系統 現階段尚不能完全滿足半導體企業的批量採購的要求",
-        "公司問答丨必創科技：公司針對第三代半導體及MicroLED領域推出的拉曼、熒光成像類晶圓檢測系統現階段尚不能完全滿足半導體企業的批量採購的要求",
-        "英搏爾(300681.SZ)：在大載重無人機領域，公司採用第三代半導體技術，持續提升產品功率密度與續航能力"
-      ],
-      "ai_companies": [],
-      "ai_dropped": [
-        {
-          "name": "登豐",
-          "reason": "查無上市櫃股名"
-        }
-      ],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "PUF",
-      "us": false,
-      "returned": 9,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 2,
-      "earlier_daily": 0.118,
+      "recent": 3,
+      "earlier": 3,
+      "earlier_daily": 0.176,
       "ratio": 5.67,
       "status": "surge",
       "codes": [
-        "3529"
+        "3105"
       ],
       "titles": [
-        "【10:04 即時新聞】力旺(3529)亮燈漲停，AI硬體安全與PUF題材受關注",
-        "3051 力特- 硬體信任根與動態PUF 技術，為聯網設備注入資安DNA - 股市爆料同學會",
-        "目標價3330元！「矽智財大廠」Q3獲利6.39億元創新高 PUF安全IP年增213%"
-      ],
-      "ai_companies": [
-        {
-          "name": "力旺",
-          "code": "3529",
-          "role": "矽智財大廠",
-          "title_ids": [
-            1,
-            4
-          ],
-          "evidence": "【10:04 即時新聞】力旺(3529)亮燈漲停，AI硬體安全與PUF題材受關注"
-        },
-        {
-          "name": "力特",
-          "code": "3051",
-          "role": "聯網設備資安技術",
-          "title_ids": [
-            2
-          ],
-          "evidence": "3051 力特- 硬體信任根與動態PUF 技術，為聯網設備注入資安DNA - 股市爆料同學會"
-        }
-      ],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
+        "CUKTECH 6 Mini（AD653）評測：這款口袋大小的 90W 氮化鎵充電器效能與規格實測解析",
+        "穩懋光通訊新品明年拚出貨，明年導入6吋氮化鎵",
+        "穩懋攻低軌衛星/光通訊，6吋氮化鎵明年導入"
+      ]
     },
     {
       "term": "小晶片",
       "us": false,
-      "returned": 4,
+      "returned": 19,
       "truncated": false,
       "recent": 2,
       "earlier": 2,
@@ -4876,80 +6036,23 @@
       "codes": [],
       "titles": [
         "討論牆 | 智慧農業AI邊緣運算評測出爐 小晶片同功耗能效反超大核心",
-        "智慧農業AI邊緣運算評測出爐 小晶片同功耗能效反超大核心",
+        "智慧農業AI邊緣運算評測出爐小晶片同功耗能效反超大核心- 科技新聞",
         "建立車用小晶片生態系 imec/ASRA聯盟提出互通框架文件"
-      ],
-      "ai_companies": [],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
+      ]
     },
     {
-      "term": "固態電池",
+      "term": "反無人機",
       "us": false,
-      "returned": 34,
+      "returned": 73,
       "truncated": false,
       "recent": 13,
       "earlier": 14,
       "earlier_daily": 0.824,
       "ratio": 5.26,
       "status": "surge",
-      "codes": [],
-      "titles": [
-        "贏合科技(300457.SZ)：近日公司一批固態電池核心設備順利發貨",
-        "贏合科技：一批固態電池核心設備順利發貨",
-        "全球聚合物電解質市場展望至2035年：固態電池安全需求推動成長"
-      ],
-      "ai_companies": [],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "鑽針",
-      "us": false,
-      "returned": 12,
-      "truncated": false,
-      "recent": 4,
-      "earlier": 5,
-      "earlier_daily": 0.294,
-      "ratio": 4.53,
-      "status": "surge",
       "codes": [
-        "5498"
+        "1615"
       ],
-      "titles": [
-        "【12:50 即時新聞】凱崴(5498)股價亮燈漲停，TPCA與鑽針擴產成盤中焦點",
-        "研報掘金丨中郵證券：予中金嶺南“買入”評級，參股金洲精工受益PCB鑽針需求爆發",
-        "PCB供應緊張恐延續至2028年！AI伺服器需求引爆 玻璃布、銅箔、鑽針都吃緊"
-      ]
-    },
-    {
-      "term": "LPDDR6",
-      "us": true,
-      "returned": 50,
-      "truncated": false,
-      "recent": 18,
-      "earlier": 24,
-      "earlier_daily": 1.412,
-      "ratio": 4.25,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "Qualcomm's Next-Generation Flagship Chipset Tipped to Drop LPDDR6 Memory Support",
-        "Qualcomm’s Next Flagship Chip May Drop LPDDR6 Support, Leaving the Snapdragon 8 Elite Extreme Ahead in Memory Bandwidth",
-        "Qualcomm's next flagship chip may skip LPDDR6 memory"
-      ]
-    },
-    {
-      "term": "反無人機",
-      "us": false,
-      "returned": 47,
-      "truncated": false,
-      "recent": 10,
-      "earlier": 14,
-      "earlier_daily": 0.824,
-      "ratio": 4.05,
-      "status": "surge",
-      "codes": [],
       "titles": [
         "美以「黑沙」反無人機演練實測新銳武器系統- 軍事",
         "美以「黑沙」反無人機演練 實測新銳武器系統",
@@ -4957,23 +6060,23 @@
       ]
     },
     {
-      "term": "A14",
-      "us": true,
-      "returned": 123,
-      "truncated": true,
-      "recent": 41,
-      "earlier": 59,
-      "earlier_daily": 3.471,
-      "ratio": 3.94,
+      "term": "混合鍵合",
+      "us": false,
+      "returned": 25,
+      "truncated": false,
+      "recent": 4,
+      "earlier": 5,
+      "earlier_daily": 0.294,
+      "ratio": 4.53,
       "status": "surge",
       "codes": [
-        "2330",
-        "2026"
+        "4923",
+        "2330"
       ],
       "titles": [
-        "Drivers to face lengthy diversion as A14 closed TONIGHT",
-        "台積電 A14 製程開放設計導入 2028 下半年量產",
-        "TSMC's roadmap shows most chipmakers moving from 2nm straight to A14, skipping A16"
+        "分析：華為或透過擴大HBM通道寬度繞開EUV瓶頸，但晶圓級混合鍵合面臨良率挑戰",
+        "SK海力士擬於2031年前後量產100層3D DRAM：評估導入長江存儲Xtacking混合鍵合",
+        "華為發表5層混合鍵合客製化HBM，向三星、SK海力士下戰帖"
       ]
     },
     {
@@ -4990,9 +6093,9 @@
         "1409",
         "2330",
         "3680",
-        "3532",
         "1303",
-        "6782"
+        "3532",
+        "1519"
       ],
       "titles": [
         "印能法說｜OSAT急單催貨！產能滿載急擴產 訂單能見度直達2028年",
@@ -5001,9 +6104,9 @@
       ]
     },
     {
-      "term": "氮化鎵",
+      "term": "LPO",
       "us": false,
-      "returned": 40,
+      "returned": 7,
       "truncated": false,
       "recent": 2,
       "earlier": 3,
@@ -5011,23 +6114,40 @@
       "ratio": 3.78,
       "status": "surge",
       "codes": [
-        "3105"
+        "8111"
       ],
       "titles": [
-        "穩懋光通訊新品明年拚出貨，明年導入6吋氮化鎵",
-        "穩懋攻低軌衛星/光通訊，6吋氮化鎵明年導入",
-        "Ugreen推出60W氮化鎵充電器，支援AVS、搭載斜面智慧螢幕，鎖定iPhone 18 Pro"
+        "銘普光磁(002902.SZ)：800G LPO方案的ODM定製開發，實現小批量出貨",
+        "公司問答丨銘普光磁：公司800G LPO光模塊的ODM定製開發已實現小批量出貨客户驗證與批量導入工作有序開展",
+        "立碁端出1.6T LPO 四大關鍵技術 鋪路 CPO 與3.2T 次世代規格"
+      ]
+    },
+    {
+      "term": "OCS",
+      "us": false,
+      "returned": 8,
+      "truncated": false,
+      "recent": 2,
+      "earlier": 3,
+      "earlier_daily": 0.176,
+      "ratio": 3.78,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "6442 光聖 - Google 自研OCS 兩年內將轉向外採購- 股市爆料同學會",
+        "OFC 與 OCS 是什麼？為何被盯上？",
+        "德科立(688205.SH)：目前64×64的OCS樣品開發完畢，已處於送樣測試階段"
       ]
     },
     {
       "term": "ABF載板",
       "us": false,
-      "returned": 100,
-      "truncated": true,
+      "returned": 99,
+      "truncated": false,
       "recent": 19,
-      "earlier": 33,
-      "earlier_daily": 1.941,
-      "ratio": 3.26,
+      "earlier": 31,
+      "earlier_daily": 1.824,
+      "ratio": 3.47,
       "status": "surge",
       "codes": [
         "3189",
@@ -5037,38 +6157,35 @@
         "2330"
       ],
       "titles": [
+        "AI帶動ABF載板擴產潮 交期暴增近5倍、基板廠預付訂金搶貨",
         "目標價2000元！MSCI三進四出「這ABF載板廠」EPS預期最高調升18% 毛利營益雙升、BT漲價雜音褪",
-        "《熱門族群》ABF載板四雄全噴發 欣興漲停領軍飆高",
-        "【11/30 產業即時新聞】ABF載板即時強彈逾8.5%！AI伺服器需求點火，三雄同步大步走揚"
+        "《熱門族群》ABF載板四雄全噴發 欣興漲停領軍飆高"
       ]
     },
     {
-      "term": "PTFE",
-      "us": false,
-      "returned": 45,
+      "term": "800VDC",
+      "us": true,
+      "returned": 22,
       "truncated": false,
-      "recent": 13,
-      "earlier": 25,
-      "earlier_daily": 1.471,
-      "ratio": 2.95,
+      "recent": 5,
+      "earlier": 10,
+      "earlier_daily": 0.588,
+      "ratio": 2.83,
       "status": "surge",
       "codes": [
-        "8039",
-        "8069",
-        "4939",
-        "6269",
-        "2383"
+        "2301",
+        "2308"
       ],
       "titles": [
-        "從不沾鍋到AI伺服器！輝達相中PTFE鐵氟龍，哪些台廠搶得先機？",
-        "從手機軟板到AI伺服器！台郡靠「吃軟飯」卡位輝達PTFE供應鏈",
-        "6269 台郡- 【11/30 產業即時新聞】PTFE 族群強勢大漲9.88%，AI 高頻高速基板需求引爆法人買盤- 股市爆料同學會"
+        "800VDC明年量產、再添新CSP客戶！「電源大廠」明年EPS上修至14.05元投信連買6日再砸15.1億元",
+        "3211 順達 - 800VDC架構雖為產業發展趨勢，實際導入仍面臨技術瓶頸。據... - 股市爆料同學會",
+        "Deyang Rata Technology introduces 304kW hybrid liquid and air-cooled load bank for 800VDC testing"
       ]
     },
     {
       "term": "PCIe 6.0",
       "us": true,
-      "returned": 38,
+      "returned": 43,
       "truncated": false,
       "recent": 5,
       "earlier": 10,
@@ -5083,29 +6200,52 @@
       ]
     },
     {
-      "term": "800VDC",
-      "us": true,
-      "returned": 26,
+      "term": "CoPoS",
+      "us": false,
+      "returned": 9,
       "truncated": false,
-      "recent": 4,
-      "earlier": 10,
-      "earlier_daily": 0.588,
+      "recent": 3,
+      "earlier": 6,
+      "earlier_daily": 0.353,
+      "ratio": 2.83,
+      "status": "surge",
+      "codes": [
+        "2330",
+        "2409",
+        "1802"
+      ],
+      "titles": [
+        "從台積電資本支出解讀COPOS設備投資節奏- 股市爆料同學會",
+        "討論牆 | 台積電加速布局CoPoS面板級封裝 研調：下階段轉向玻璃基板",
+        "整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看"
+      ]
+    },
+    {
+      "term": "PTFE",
+      "us": false,
+      "returned": 31,
+      "truncated": false,
+      "recent": 8,
+      "earlier": 20,
+      "earlier_daily": 1.176,
       "ratio": 2.27,
       "status": "surge",
       "codes": [
-        "2308",
-        "2301"
+        "8069",
+        "8039",
+        "6269",
+        "4939"
       ],
       "titles": [
-        "3211 順達 - 800VDC架構雖為產業發展趨勢，實際導入仍面臨技術瓶頸。據... - 股市爆料同學會",
-        "Deyang Rata Technology introduces 304kW hybrid liquid and air-cooled load bank for 800VDC testing",
-        "Vertiv expands 800VDC power portfolio for AI data center market"
+        "從不沾鍋到AI伺服器！輝達相中PTFE鐵氟龍，哪些台廠搶得先機？",
+        "從手機軟板到AI伺服器！台郡靠「吃軟飯」卡位輝達PTFE供應鏈",
+        "6269 台郡- 【11/30 產業即時新聞】PTFE 族群強勢大漲9.88%，AI 高頻高速基板需求引爆法人買盤- 股市爆料同學會"
       ]
     },
     {
       "term": "固態變壓器",
       "us": false,
-      "returned": 33,
+      "returned": 16,
       "truncated": false,
       "recent": 2,
       "earlier": 5,
@@ -5120,55 +6260,67 @@
       ]
     },
     {
-      "term": "2奈米",
-      "us": false,
-      "returned": 64,
+      "term": "RISC-V",
+      "us": true,
+      "returned": 87,
       "truncated": false,
-      "recent": 13,
-      "earlier": 38,
-      "earlier_daily": 2.235,
-      "ratio": 1.94,
+      "recent": 17,
+      "earlier": 46,
+      "earlier_daily": 2.706,
+      "ratio": 2.09,
       "status": "surge",
       "codes": [
-        "2330",
-        "3529"
+        "6533"
       ],
       "titles": [
-        "三星2奈米策略佈局：搶攻亞馬遜與Google伺服器CPU訂單的翻身關鍵",
-        "力旺安全IP獲Arm採用，2奈米拚明年導入",
-        "分析｜台積電擬赴德州建2奈米廠直搗三星大本營 緊鄰SpaceX搶攻馬斯克商機"
+        "RISC-V Linux on the Adafruit Fruit Jam (RP2350)",
+        "RISC-V 走向主流 —— 智慧邊緣運算迎來新的可能",
+        "Tenstorrent Atlantis RISC-V Platform Queued for Linux 7.5"
       ]
     },
     {
-      "term": "CoPoS",
+      "term": "客製化晶片",
       "us": false,
-      "returned": 8,
+      "returned": 25,
       "truncated": false,
       "recent": 2,
       "earlier": 6,
       "earlier_daily": 0.353,
       "ratio": 1.89,
       "status": "surge",
-      "codes": [
-        "2330",
-        "2409",
-        "1802"
-      ],
+      "codes": [],
       "titles": [
-        "討論牆 | 台積電加速布局CoPoS面板級封裝 研調：下階段轉向玻璃基板",
-        "整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看",
-        "PBA推出多款先進封裝精密平台 助攻CoWoS、CoPoS與FOPLP設備技術發展"
+        "討論牆 | 客製化晶片商機爆發 博通獲AI巨頭大單力抗晶片族群回檔",
+        "客製化晶片商機爆發 博通獲AI巨頭大單力抗晶片族群回檔",
+        "輝達最大客戶自研AI晶片，客製化晶片市佔估2027年衝上20%"
+      ]
+    },
+    {
+      "term": "WoW",
+      "us": false,
+      "returned": 39,
+      "truncated": false,
+      "recent": 6,
+      "earlier": 19,
+      "earlier_daily": 1.118,
+      "ratio": 1.79,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "WoW Forever 家機、Steam Deck、Mac 與手把支援解析及遊玩設定攻略",
+        "WoW Forever 攻略：上市時間、測試資格申請、全新種族與副本機制全面解析完整新手指南",
+        "WoW Forever 區域等級攻略：1 至 60 級各地圖最佳練功與升級路線推薦指南"
       ]
     },
     {
       "term": "代理式AI",
       "us": false,
-      "returned": 43,
+      "returned": 46,
       "truncated": false,
       "recent": 5,
-      "earlier": 17,
-      "earlier_daily": 1.0,
-      "ratio": 1.67,
+      "earlier": 18,
+      "earlier_daily": 1.059,
+      "ratio": 1.57,
       "status": "surge",
       "codes": [
         "4938"
@@ -5199,31 +6351,14 @@
       ]
     },
     {
-      "term": "N2",
-      "us": true,
-      "returned": 107,
-      "truncated": true,
-      "recent": 20,
-      "earlier": 74,
-      "earlier_daily": 4.353,
-      "ratio": 1.53,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "Dangote Refinery completes allotment of 5.3 billion IPO shares worth N2.8 trillion",
-        "FAAC Shares N2.441trn To FG, States, Councils For October As VAT Revenue Declines",
-        "10 Nigerian Banks Earn N2.01tn From Fees, Commissions Despite Fintech Competition"
-      ]
-    },
-    {
       "term": "Starmind",
       "us": false,
-      "returned": 33,
+      "returned": 35,
       "truncated": false,
-      "recent": 20,
+      "recent": 21,
       "earlier": 0,
       "earlier_daily": 0.01,
-      "ratio": 666.67,
+      "ratio": 700.0,
       "status": "new",
       "codes": [
         "1324",
@@ -5238,60 +6373,43 @@
     {
       "term": "矽光子晶片",
       "us": false,
-      "returned": 17,
+      "returned": 40,
       "truncated": false,
-      "recent": 3,
+      "recent": 4,
       "earlier": 0,
       "earlier_daily": 0.01,
-      "ratio": 100.0,
+      "ratio": 133.33,
       "status": "new",
-      "codes": [],
-      "titles": [
-        "近50人駐台使節參訪團走訪汎銓 自研設備可定位矽光子晶片漏光",
-        "討論牆 | 印度研發 6G 矽光子晶片 傳輸速度突破 100 Gbps",
-        "印度研發 6G 矽光子晶片 傳輸速度突破 100 Gbps"
-      ]
-    },
-    {
-      "term": "RISC-V",
-      "us": true,
-      "returned": 59,
-      "truncated": false,
-      "recent": 10,
-      "earlier": 38,
-      "earlier_daily": 2.235,
-      "ratio": 1.49,
-      "status": "watch",
       "codes": [
-        "6533"
+        "6830"
       ],
       "titles": [
-        "NextSilicon Arbel RISC-V chip: SC26 test display",
-        "Balancing Customization And Standardization In RISC-V Designs",
-        "Chennai firm Aheesa readies VIHAAN RISC-V fiber broadband chip"
+        "近50人駐台使節參訪團走訪汎銓 自研設備可定位矽光子晶片漏光",
+        "6830 汎銓- 近50人駐台使節參訪團走訪汎銓自研設備可定位矽光子晶片漏光- 股市爆料同學會",
+        "討論牆 | 印度研發 6G 矽光子晶片 傳輸速度突破 100 Gbps"
       ]
     },
     {
-      "term": "WoW",
+      "term": "智慧眼鏡",
       "us": false,
-      "returned": 39,
+      "returned": 64,
       "truncated": false,
-      "recent": 5,
-      "earlier": 19,
-      "earlier_daily": 1.118,
-      "ratio": 1.49,
+      "recent": 10,
+      "earlier": 40,
+      "earlier_daily": 2.353,
+      "ratio": 1.42,
       "status": "watch",
       "codes": [],
       "titles": [
-        "WoW Forever 攻略：上市時間、測試資格申請、全新種族與副本機制全面解析完整新手指南",
-        "WoW Forever 區域等級攻略：1 至 60 級各地圖最佳練功與升級路線推薦指南",
-        "WoW Forever 獵人練功攻略：最佳升級寵物推薦與餵食食物種類完整指南"
+        "晚到未必會輸？傳蘋果智慧眼鏡勝負關鍵在「Siri全面AI代理化」",
+        "女網紅參觀王宮落單　92歲酋長「伸狼爪襲胸」！智慧眼鏡全拍下",
+        "智慧眼鏡偷拍疑慮升高！荷蘭民團控告Meta要求全面停售"
       ]
     },
     {
       "term": "功率元件",
       "us": false,
-      "returned": 38,
+      "returned": 36,
       "truncated": false,
       "recent": 2,
       "earlier": 8,
@@ -5308,23 +6426,24 @@
       ]
     },
     {
-      "term": "3奈米",
+      "term": "2奈米",
       "us": false,
-      "returned": 22,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 9,
-      "earlier_daily": 0.529,
-      "ratio": 1.26,
+      "returned": 100,
+      "truncated": true,
+      "recent": 15,
+      "earlier": 67,
+      "earlier_daily": 3.941,
+      "ratio": 1.27,
       "status": "watch",
       "codes": [
         "2330",
-        "3661"
+        "3529",
+        "8923"
       ],
       "titles": [
-        "特斯拉AI5晶片優先供應Optimus 傳台積電3奈米產能吃緊、車用導入延至2028年",
-        "SK海力士徵HBM、HBF人才 鎖定擁有「台積電3奈米經驗」",
-        "【即時新聞】黃仁勳復職消弭市場疑慮，輝達新品支撐台積電3奈米高產能！"
+        "三星2奈米策略佈局：搶攻亞馬遜與Google伺服器CPU訂單的翻身關鍵",
+        "台積電德州廠細節曝光！鎖定2奈米製程 12/10舉行公開聽證會",
+        "台積電德州廠細節曝光！鎖定2奈米製程12/10舉行公開聽證會- 尋夢新聞"
       ]
     },
     {
@@ -5348,34 +6467,34 @@
       ]
     },
     {
-      "term": "智慧眼鏡",
+      "term": "3奈米",
       "us": false,
-      "returned": 100,
-      "truncated": true,
-      "recent": 10,
-      "earlier": 69,
-      "earlier_daily": 4.059,
-      "ratio": 0.82,
+      "returned": 39,
+      "truncated": false,
+      "recent": 2,
+      "earlier": 11,
+      "earlier_daily": 0.647,
+      "ratio": 1.03,
       "status": "watch",
       "codes": [
-        "2498",
-        "6742"
+        "2330",
+        "3661"
       ],
       "titles": [
-        "晚到未必會輸？傳蘋果智慧眼鏡勝負關鍵在「Siri全面AI代理化」",
-        "【女網紅參觀王宮落單 92歲酋長「伸狼爪襲胸」！智慧眼鏡全拍下】 還好有被錄下來... （#起啵） #國際",
-        "智慧眼鏡偷拍疑慮升高！荷蘭民團控告Meta要求全面停售"
+        "特斯拉AI5晶片優先供應Optimus 傳台積電3奈米產能吃緊、車用導入延至2028年",
+        "SK海力士徵HBM、HBF人才 鎖定擁有「台積電3奈米經驗」",
+        "【即時新聞】黃仁勳復職消弭市場疑慮，輝達新品支撐台積電3奈米高產能！"
       ]
     }
   ],
   "D2_term_heat_meta": {
-    "generated_at": "2026-11-30 18:18:02",
+    "generated_at": "2026-12-01 05:55:29",
     "n_terms": 142,
     "counts": {
-      "surge": 26,
+      "surge": 28,
       "new": 2,
-      "watch": 6,
-      "quiet": 108
+      "watch": 5,
+      "quiet": 107
     }
   },
   "events": [
@@ -5398,8 +6517,8 @@
       "post_event_urls": [],
       "note": "",
       "phase": "before",
-      "days_to_start": 9,
-      "days_since_end": -11
+      "days_to_start": 8,
+      "days_since_end": -10
     },
     {
       "id": "iedm-2026",
@@ -5421,8 +6540,8 @@
       "post_event_urls": [],
       "note": "論文清單通常會前公布",
       "phase": "before",
-      "days_to_start": 12,
-      "days_since_end": -16
+      "days_to_start": 11,
+      "days_since_end": -15
     },
     {
       "id": "sc26",
@@ -5443,10 +6562,110 @@
       "post_event_urls": [],
       "note": "",
       "phase": "after",
-      "days_to_start": -15,
-      "days_since_end": 10
+      "days_to_start": -16,
+      "days_since_end": 11
     }
   ],
+  "K_buyback": {
+    "version": "v2026-11-30-bbsig",
+    "generated_at": "2026-11-30T23:06:25+08:00",
+    "tracking_since": "2026-11-29",
+    "market": {
+      "asof": "2026-11-27",
+      "close": 39308.08,
+      "high_1y": 49822.55,
+      "from_high_pct": -21.1
+    },
+    "sources": {
+      "twse": {
+        "ok": true,
+        "n_all": 5,
+        "n_buyback": 0
+      },
+      "tpex": {
+        "ok": true,
+        "n_all": 4,
+        "n_buyback": 1
+      }
+    },
+    "notes": [
+      "只描述公告內容與當下數字,不構成買賣建議",
+      "官方 OpenAPI 只提供當日公告;本系統從 tracking_since 起每天累積,「過往公告次數」只算累積期間",
+      "近期高點 = price_history 可得的近 2 個月收盤最高;PB 歷史自 af_data 可得最早日期起算,未滿 250 筆不給百分位",
+      "董監設質 > 30% 標「設質偏高」:買回可能兼有穩定股價、保護質押部位的動機"
+    ],
+    "days": 5,
+    "events": [
+      {
+        "date": "2026-11-29",
+        "time": "200012",
+        "code": "6841",
+        "name": "長佳智能",
+        "market": "tpex",
+        "title": "公告本公司買回庫藏股期間屆滿及執行情形",
+        "type": "completed",
+        "fact_date": "2026-11-27",
+        "parsed": {
+          "board_date": null,
+          "purpose": null,
+          "amount_cap": 705241833.0,
+          "period": [
+            "2026-09-30",
+            "2026-11-27"
+          ],
+          "planned_shares": 1714000.0,
+          "price_low": 50.0,
+          "price_high": 70.0,
+          "method": null,
+          "bought_shares": 1162000.0,
+          "bought_amount": 58460200.0,
+          "held_pct_issued": 1.22,
+          "avg_price": 50.31,
+          "unfinished_reason": "為兼顧市場機制及維護全體股東權益，視股價變化及成交量狀況分批買回，故未能執行完畢。",
+          "n_items": 12
+        },
+        "metrics": {
+          "planned_pct_issued": 1.8,
+          "close": 47.15,
+          "close_date": "20261130",
+          "recent_high": 56.7,
+          "recent_days": 37,
+          "from_recent_high_pct": -16.8,
+          "close_vs_price_high_pct": -32.6,
+          "pos_in_range": -0.14,
+          "pb": 2.83,
+          "pb_date": "2026-11-27",
+          "pb_since": "2023-03-03",
+          "pb_pctile": null,
+          "bs_quarter": "2026-09-30",
+          "net_cash": 238537000.0,
+          "net_cash_vs_cap": 0.34,
+          "pledge_pct": 0.0,
+          "pledge_ym": "2026-10",
+          "pledge_high": false
+        },
+        "prior_resolutions": 0,
+        "execution_rate": 0.678,
+        "cross": []
+      }
+    ],
+    "eval": {
+      "version": "v2026-11-30-bbeval",
+      "prereg": "docs/prereg_buyback_signals.md",
+      "n_events": 0,
+      "pending": 0,
+      "tracking_since": null,
+      "main": {
+        "h": 20,
+        "n": 0,
+        "min_n": 30,
+        "entry_dates": 0,
+        "ci": null,
+        "verdict": "樣本不足",
+        "market_basis": 0
+      }
+    }
+  },
   "J_consensus_bt": {
     "version": "v2026-11-30-csbt-r1",
     "generated_at": "2026-11-30T14:02:13+08:00",
@@ -6222,7 +7441,7 @@
       }
     ]
   },
-  "daily_report": "各位投資朋友好，我是台股題材研究員。今日（2026年11月30日）的市場雷達顯示，國際大廠法說與技術大會（如剛落幕的 ASML Investor Day 2026）持續釋出強烈的高階製造與擴產訊號，而台股在部分次產業也開始出現熱度共振，以下為您解讀三大類雷達的核心脈絡。\n\n從發酵雷達與題材雷達的交叉比對來看，G區雙邊確認題材鎖定了 NAND、SerDes 與液冷，國際法說（如 VRT、AVGO、MRVL 等）與台股訊號同步發動。值得特別注意的是，在 D區熱度暴增的榜單中，低軌衛星（暴增5.67倍）、GaN（4.25倍）、GB300（2.6倍）以及高速傳輸的 1.6T 與 800G（分別暴增2.48倍與2.39倍）熱度竄升極快。其中，A區多源共振個股 2345 剛好同時落在 1.6T、800G 與液冷題材中，且其價格位置落在🟡中段、階段顯示過熱。這類已在短線上急漲、位處中段且帶有過熱訊號的標的，雖然基本面與題材熱度無庸置疑，但法人與投資人在此時應留意短線乖離過大的風險，不建議盲目追價。\n\n此外，「國際先行、台股未燃」的清單中，包括光通訊、矽光子、CPO、磷化銦、HBM 及先進封裝等，海外巨頭（如 AMAT、TSM、NVDA、COHR 等）與 F區法說關鍵詞（如 COHR 的 CPO、AXTI 的磷化銦）均已高度聚焦，但台股新聞與資金尚未全面點火，這往往是最前緣的觀察區。配合 F2區 ASML Investor Day 釋出的產能擴增訊息，以及即將在 12 月上旬陸續登場的 SEMICON Japan 與 IEEE IEDM 大會前夕效應，光通訊與先進封裝供應鏈的海外動能值得持續追蹤，但必須強調，大會舉辦僅代表產業技術趨勢，絕非直接進場的買進理由。\n\n在候選題材方面，E區今日首見新題材涵蓋了 AI 伺服器代工、DRAM/NAND 供應、CPO/矽光子、高階玻纖布以及資料中心液冷與電力革命；而連續追蹤中長達 15 天的項目則包括 data center、silicon photonics 與 advanced packaging，顯示結構性話題的續航力極佳。至於 E2區的近期關注項目，如南亞科、華邦電、群聯等記憶體族群，以及 CDU、HBM、先進封裝與「漲價／擴產」等關鍵字，暴增比雖在 1.25 至 1.46 之間、尚未正式跨過 1.5 倍的觸發門檻，但已呈現穩定成長的動能。這部分屬於「初步觀察、非確定訊號」，市場資金仍在醞釀中，建議投資人審慎視之，切莫過度解讀。\n\n今日最值得留意的訊號，是國際大廠在光通訊、CPO 與先進封裝領域的擴產與技術關鍵詞高度集中，搭配台股高速傳輸（1.6T/800G）與液冷題材的熱度暴增，預告著年底至明年初的科技主軸將緊扣次世代高速互連與散熱革新。",
+  "daily_report": "各位戰友大家好，我是台股題材研究員。今日（2026年11月30日）市場焦點依然環繞在高效能運算（HPC）、次世代通訊與先進製程的交會點上。我們直接切入核心，從發酵雷達、題材雷達到底部候選訊號，一次把脈今天的盤面結構。\n\n首先在**發酵雷達**方面，我們看到經典的雙邊確認題材（G區）如 HBM、CoWoS、SerDes、液冷與 HVDC 持續獲得台股訊號與國際法說（如 AEHR、AMAT、AVGO、MRVL、VRT 等）的強勢互證，這顯示整個AI硬體軍備競賽的底層需求毫無鬆動。值得特別留意的是「國際先行、台股未燃」的板塊——包含記憶體、光通訊、矽光子、CPO、磷化銦與先進封裝等，國際大廠（如 COHR、LITE、LWLG、TSEM 等）在法說與技術對話中頻繁點名，台股新聞雖然尚未完全跟上，但已是蓄勢待發的前緣訊號。\n\n在個股的多源共振（A區）上，我們看到了結構上的分化：7812 位於🟢底部且處於潛伏階段，結合了MOPS重訊與關鍵字暴增，搭配低軌衛星題材，是少數具備位階安全與題材共振的標的；相對地，3443（CoWoS相關，🟢底部但過熱）與 2345（1.6T/3.2T/800G相關，🟡中段但過熱）雖然訊號強烈，但短線熱度已推升至過熱階段，投資人必須留意追高風險，不宜盲目躁進。\n\n接著看**題材雷達**，D區顯示新聞熱度出現顯著暴增的板塊，包括人形機器人暴增7.29倍、低軌衛星暴增5.67倍（如 1582、1609、2301、2313、2314）、GaN 與 PQC 暴增4.25倍，以及 GB300、1.6T 等。這與 F 區國際大廠的關鍵詞不謀而合，例如 COHR 的 CPO、AXTI 的磷化銦、以及 AEHR 的 burn-in 測試設備，皆呼應了光互連與高功率元件的升級需求。此外，F2 區近期有 ASML Investor Day（持續釋出 capacity 擴產訊號）以及 Nvidia GTC 的 memory 記憶體關鍵詞延續，搭配即將到來的 SEMICON Japan（12月上旬）與 IEEE IEDM 等重量級技術大會前夕，市場正提前對先進封裝與矽光子進行卡位。\n\n最後在**候選題材**方面，E區今日首見新題材浮現了 MLCC 被動元件（AI伺服器推升漲價供需）、能源/HVDC（資料中心電力革命）以及先進材料（Low DK、PTFE）等初步訊號；而連續追蹤達15天的 `data center`、`silicon photonics`、`advanced packaging` 則顯示長線趨勢穩固。至於 E2 區的近期關注項目，如 HBM4（暴增比1.42）、CDU（暴增比1.42）、CPO（暴增比1.3，近17次追蹤）與先進封裝（暴增比1.28），目前皆在門檻之下、呈現穩定累積的成長動能。**須特別強調，這些 E2 與 E 區訊號目前仍屬「初步觀察、非確定訊號」，尚未正式觸發，切莫過度解讀。**\n\n總結今日最值得留意的訊號：**國際大廠在光通訊、CPO與矽光子（COHR/LITE/TSEM）的法說熱度正高度延燒，搭配台股底部潛伏的低軌衛星與重訊共振標的（如 7812），在多源共振與國際先行訊號的交織下，正醞釀下一波次世代技術的接棒契機。**",
   "daily_report_date": "2026年11月30日",
   "H_verification_summary": {
     "by_detection_type": {
@@ -6271,7 +7490,7 @@
         "excess_date_mean_pct": -9.25
       }
     },
-    "pending_count": 667,
-    "total_claims": 1612
+    "pending_count": 684,
+    "total_claims": 1629
   }
 }
