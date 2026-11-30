@@ -1,0 +1,83 @@
+{
+ "version": "v2026-11-30-bbsig",
+ "generated_at": "2026-11-30T23:06:25+08:00",
+ "tracking_since": "2026-11-29",
+ "sources": {
+  "twse": {
+   "ok": true,
+   "n_all": 5,
+   "n_buyback": 0
+  },
+  "tpex": {
+   "ok": true,
+   "n_all": 4,
+   "n_buyback": 1
+  }
+ },
+ "new_today": 1,
+ "market": {
+  "asof": "2026-11-27",
+  "close": 39308.08,
+  "high_1y": 49822.55,
+  "from_high_pct": -21.1
+ },
+ "notes": [
+  "只描述公告內容與當下數字,不構成買賣建議",
+  "官方 OpenAPI 只提供當日公告;本系統從 tracking_since 起每天累積,「過往公告次數」只算累積期間",
+  "近期高點 = price_history 可得的近 2 個月收盤最高;PB 歷史自 af_data 可得最早日期起算,未滿 250 筆不給百分位",
+  "董監設質 > 30% 標「設質偏高」:買回可能兼有穩定股價、保護質押部位的動機"
+ ],
+ "events": [
+  {
+   "date": "2026-11-29",
+   "time": "200012",
+   "code": "6841",
+   "name": "長佳智能",
+   "market": "tpex",
+   "title": "公告本公司買回庫藏股期間屆滿及執行情形",
+   "type": "completed",
+   "fact_date": "2026-11-27",
+   "parsed": {
+    "board_date": null,
+    "purpose": null,
+    "amount_cap": 705241833.0,
+    "period": [
+     "2026-09-30",
+     "2026-11-27"
+    ],
+    "planned_shares": 1714000.0,
+    "price_low": 50.0,
+    "price_high": 70.0,
+    "method": null,
+    "bought_shares": 1162000.0,
+    "bought_amount": 58460200.0,
+    "held_pct_issued": 1.22,
+    "avg_price": 50.31,
+    "unfinished_reason": "為兼顧市場機制及維護全體股東權益，視股價變化及成交量狀況分批買回，故未能執行完畢。",
+    "n_items": 12
+   },
+   "metrics": {
+    "planned_pct_issued": 1.8,
+    "close": 47.15,
+    "close_date": "20261130",
+    "recent_high": 56.7,
+    "recent_days": 37,
+    "from_recent_high_pct": -16.8,
+    "close_vs_price_high_pct": -32.6,
+    "pos_in_range": -0.14,
+    "pb": 2.83,
+    "pb_date": "2026-11-27",
+    "pb_since": "2023-03-03",
+    "pb_pctile": null,
+    "bs_quarter": "2026-09-30",
+    "net_cash": 238537000.0,
+    "net_cash_vs_cap": 0.34,
+    "pledge_pct": 0.0,
+    "pledge_ym": "2026-10",
+    "pledge_high": false
+   },
+   "prior_resolutions": 0,
+   "execution_rate": 0.678
+  }
+ ]
+}
