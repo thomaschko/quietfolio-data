@@ -208,6 +208,18 @@ def load_context(base="."):
     return ctx
 
 
+def cross_sets(base="."):
+    """公告當下的交叉名單:發酵雷達 A 區多源共振(daily_digest.json)、錯殺回檔(daily.json disloc)"""
+    def ld(f):
+        try:
+            return json.load(open(os.path.join(base, f), encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+    a = {str(r.get("code")) for r in ld("daily_digest.json").get("A_multi_source_resonance") or []}
+    d = {str(x.get("stock_id")) for x in ((ld("daily.json").get("disloc") or {}).get("items") or [])}
+    return [("多源共振", a), ("錯殺回檔", d)]
+
+
 def market_state(ctx):
     tx = ctx["taiex"][-250:]
     if not tx:
@@ -280,6 +292,8 @@ def run(base=".", now=None, get=None, sleep=time.sleep):
     events = json.load(open(evp, encoding="utf-8")) if os.path.exists(evp) else []
     seen = {(e["date"], e["code"], e["title"]) for e in events}
     rows, status = fetch(get, sleep)
+    ctx = load_context(base)
+    xs = cross_sets(base)
     new = 0
     for r in rows:
         k = (r["date"], r["code"], r["title"])
@@ -291,11 +305,17 @@ def run(base=".", now=None, get=None, sleep=time.sleep):
         r["first_seen"] = now.isoformat(timespec="seconds")
         events.append(r)
         new += 1
+    # 2026-11-30 bbeval:公告當下的數字第一次看到就凍結(事後表現追蹤的分組用,之後不改寫;見 docs/prereg_buyback_signals.md)
+    for e in events:
+        if "metrics_at_seen" not in e:
+            e["metrics_at_seen"] = enrich(e, ctx)
+            e["cross_at_seen"] = [t for t, st in xs if e["code"] in st]
+            if e.get("first_seen", "")[:10] != now.date().isoformat():
+                e["frozen_late"] = now.date().isoformat()
     events.sort(key=lambda e: (e["date"] or "", e.get("time") or "", e["code"]))
     os.makedirs(os.path.dirname(evp), exist_ok=True)
     json.dump(events, open(evp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    ctx = load_context(base)
     cut = (now.date() - dt.timedelta(days=KEEP_DAYS)).isoformat()
     since = events[0]["date"] if events else None
     recent = []
