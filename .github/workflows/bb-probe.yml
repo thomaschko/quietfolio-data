@@ -1,0 +1,24 @@
+name: Buyback discipline probe (庫藏股紀律 探測)
+
+# 2026-11-30:只在 PR 上探測資料來源欄位與可回溯年份,不存任何檔案、不 commit
+on:
+  pull_request:
+    paths:
+      - bb_probe.py
+      - .github/workflows/bb-probe.yml
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests yfinance
+      - name: Probe
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: python bb_probe.py
