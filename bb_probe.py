@@ -191,9 +191,37 @@ def section_round2():
                 record(name + " 樣本 " + path, base + path, status=getattr(rr, "status_code", None), err=str(e)[:100])
 
 
+def section_round3():
+    """第三輪:政府資料開放平台(data.gov.tw)找庫藏股 / 設質資料集;MOPS 開放資料 t187ap04(重大訊息)是否含說明全文"""
+    for q in ("庫藏股", "買回本公司股份", "設質"):
+        url = "https://data.gov.tw/api/v2/rest/dataset"
+        if not robots_ok(url):
+            record("data.gov.tw " + q, url, status="robots_disallow")
+            continue
+        r = get(url, params={"q": q, "limit": 20})
+        try:
+            j = r.json()
+            items = (j.get("result") or {}).get("data") if isinstance(j.get("result"), dict) else j.get("result")
+            record("data.gov.tw " + q, url, status=r.status_code,
+                   hits=[[x.get("identifier") or x.get("datasetId"), x.get("title"), x.get("publisher") or x.get("organization")]
+                         for x in (items or [])][:20], raw_keys=list(j.keys()))
+        except Exception as e:      # noqa: BLE001
+            record("data.gov.tw " + q, url, status=getattr(r, "status_code", None), err=str(e)[:150],
+                   head=(r.text[:300] if hasattr(r, "text") else None))
+    url = "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"
+    r = get(url)
+    try:
+        rows = r.json()
+        bb = [x for x in rows if "買回" in json.dumps(x, ensure_ascii=False)]
+        record("TWSE 重大訊息 t187ap04_L 欄位", url, n=len(rows), keys=list(rows[0].keys()) if rows else None,
+               buyback_sample=bb[:2])
+    except Exception as e:      # noqa: BLE001
+        record("TWSE 重大訊息 t187ap04_L", url, err=str(e)[:150])
+
+
 if __name__ == "__main__":
-    print("[bbprobe] v2026-11-30-bbprobe r2")
-    for f in (section_round2,):
+    print("[bbprobe] v2026-11-30-bbprobe r3")
+    for f in (section_round3,):
         try:
             f()
         except Exception as e:      # noqa: BLE001
