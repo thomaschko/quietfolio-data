@@ -32,20 +32,6 @@ jobs:
       - run: pip install requests pytest
       - name: Unit tests
         run: python -m pytest -q test_consensus_backtest.py
-      - name: Probe TPEx endpoints (PR)
-        if: github.event_name == 'pull_request'
-        run: |
-          python - <<'PY'
-          import requests
-          H = {"User-Agent": "Mozilla/5.0 (compatible; quietfolio-research/1.0)"}
-          for u in ["https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8299&date=2026/11/01&response=json",
-                    "https://www.tpex.org.tw/web/stock/aftertrading/daily_trading_info/st43_result.php?l=zh-tw&d=115/11&stkno=8299"]:
-              try:
-                  r = requests.get(u, headers=H, timeout=20, verify=False)
-                  print(u, r.status_code, r.headers.get("content-type"), repr(r.text[:600]))
-              except Exception as e:
-                  print(u, "ERR", e)
-          PY
       - name: Fetch daily OHLC
         run: python ohlc_fetch.py
       - name: Backtest
