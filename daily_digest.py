@@ -25,6 +25,7 @@ daily_digest.py — 每日摘要整合器
 """
 
 import json
+import os
 import datetime as dt
 from collections import defaultdict
 
@@ -421,7 +422,41 @@ def build_digest(today=None):
                     r["event_tag"] = t
     except Exception as e:
         print(f"  ⚠ 大會日曆略過: {e}")
+    # 2026-11-30 v2026-11-30-csbt:共識策略回測的歷史統計(只描述;樣本不足時頁面不顯示數字)
+    bt = load_json("backtest_out/consensus_bt.json")
+    if bt:
+        digest["J_consensus_bt"] = consensus_bt_summary(bt)
     return digest
+
+
+def consensus_bt_summary(bt):
+    """頁面用的精簡版:每個策略 × 參數一列(含失敗與樣本不足),只取主結果(實際成本、後段樣本)。"""
+    rows = []
+    for r in bt.get("results", []):
+        m = (r.get("cost") or {}).get("oos") or {}
+        rows.append({"strategy": r.get("strategy"), "label": r.get("label"), "params": r.get("params"),
+                     "group": r.get("group"), "status": r.get("status"), "n": m.get("n"), "dates": m.get("dates"),
+                     "win": m.get("win"), "E_pct": m.get("E_pct"), "E_R": m.get("E_R"), "ci_pct": m.get("ci_pct"),
+                     "vs_b0_pct": m.get("vs_b0_pct"), "n_all": ((r.get("cost") or {}).get("all") or {}).get("n")})
+    return {"version": bt.get("version"), "generated_at": bt.get("generated_at"), "period": bt.get("period"),
+            "grid_size": bt.get("grid_size"), "notes": bt.get("notes", []), "rows": rows}
+
+
+def save_consensus_history(d, base="."):
+    """每日存 A 區(含來源)與 G 區,讓之後的回測有國際端與來源組成的歷史(v2026-11-30-csbt)。"""
+    day = d.get("date")
+    if not day:
+        return None
+    out = {"date": day,
+           "A": [{"code": r.get("code"), "sources": r.get("sources") or [], "themes": r.get("themes") or [],
+                  "price_pos": r.get("price_pos")} for r in d.get("A_multi_source_resonance") or []],
+           "G": [{"theme": g.get("theme"), "dual_confirmed": bool(g.get("dual_confirmed")), "tw_active": bool(g.get("tw_active")),
+                  "intl_companies": g.get("intl_companies") or []} for g in d.get("G_cross_confirmed") or []]}
+    os.makedirs(os.path.join(base, "consensus_history"), exist_ok=True)
+    p = os.path.join(base, "consensus_history", day + ".json")
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    return p
 
 
 def _stage_tag(d, code):
@@ -610,6 +645,10 @@ def main():
     with open("daily_digest.json", "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
     print(f"\n→ daily_digest.json 已寫出")
+    try:
+        print(f"→ {save_consensus_history(d)}")
+    except Exception as e:      # noqa: BLE001
+        print(f"  ⚠ 共識歷史略過: {e}")
 
 
 if __name__ == "__main__":

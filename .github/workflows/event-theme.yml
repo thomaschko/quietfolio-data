@@ -165,6 +165,7 @@ jobs:
           git add price_history/ 2>/dev/null || true
           [ -f price_stage.json ] && git add price_stage.json || true
           [ -f radar_eval.json ] && git add radar_eval.json || true
+          git add consensus_history/ 2>/dev/null || true   # 2026-11-30 csbt:每日 A 區來源 + G 區
           [ -f investor_day_signals.json ] && git add investor_day_signals.json || true
           [ -f investor_calendar.json ] && git add investor_calendar.json || true
           git add company_history/ 2>/dev/null || true
