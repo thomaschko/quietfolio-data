@@ -442,7 +442,7 @@ def consensus_bt_summary(bt):
                      "n_all": ((r.get("cost") or {}).get("all") or {}).get("n")})
     return {"version": bt.get("version"), "generated_at": bt.get("generated_at"), "period": bt.get("period"),
             "grid_size": bt.get("grid_size"), "n_tests": bt.get("n_tests"), "alpha_bonf": bt.get("alpha_bonf"),
-            "tpex_ok": bt.get("tpex_ok"), "coverage": bt.get("coverage"), "fixes": bt.get("fixes", []),
+            "tpex_ok": bt.get("tpex_ok"), "twse_ok": bt.get("twse_ok"), "coverage": bt.get("coverage"), "fixes": bt.get("fixes", []),
             "notes": bt.get("notes", []), "rows": rows}
 
 

@@ -29,6 +29,7 @@ START = "20260801"          # 第一個訊號 9/22 往前留 MA20 / ATR14 / 10 �
 TWSE_GAP = 3.0              # 證交所約每 5 秒 3 次的限制 → 3 秒一次
 TPEX_GAP = 1.5
 TPEX_DEAD_STREAK = 6
+TWSE_DEAD_STREAK = 5
 MI_INDEX_URLS = ["https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&type=ALL",
                  "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&type=ALL"]
 
@@ -161,14 +162,19 @@ def run(base=".", today=None, sleep=time.sleep, get_mi=fetch_mi_index, get_st43=
 
     # 上市:逐日 MI_INDEX
     done = set(state["twse_dates"])
-    tw_new = 0
+    tw_new, tw_dead = 0, 0
     for d in days:
         if d in done:
             continue
+        if tw_dead >= TWSE_DEAD_STREAK:      # 2026-11-30:連續失敗(多半是被限流)→ 停止本輪,下次再補
+            print(f"  ⚠ MI_INDEX 連續失敗 {tw_dead} 次,本輪停止上市補抓(缺的日期下次執行再抓)")
+            break
         try:
             got, rows = get_mi(d)
+            tw_dead = 0
         except Exception as e:      # noqa: BLE001
             print(f"  ⚠ {e}")
+            tw_dead += 1
             sleep(TWSE_GAP)
             continue
         if got != d:
