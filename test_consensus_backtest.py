@@ -194,3 +194,17 @@ def test_fetch_run_twse_then_tpex(tmp_path):
     calls.clear()
     OF.run(base, today="20261127", sleep=lambda x: None, get_mi=mi, get_st43=st)
     assert not [c for c in calls if c[0] == "mi"] and ("st", "6488", "202611") in calls
+
+
+def test_parse_tpex_new_site():
+    j = {"tables": [{"fields": ["日期", "成交張數", "成交仟元", "開盤", "最高", "最低", "收盤", "漲跌", "筆數"],
+                     "data": [["115/11/26", "1,234", "56,789", "100.5", "103", "99", "102", "+1.5", "300"],
+                              ["115/11/27", "0", "0", "--", "--", "--", "--", "", "0"]]}]}
+    assert OF.parse_tpex_ohlc(j) == {"20261126": [100.5, 103.0, 99.0, 102.0, 1234000.0, 56789000.0]}
+
+
+def test_s1_requires_close_above_ma20():
+    m = flat_bars(80)
+    D = sorted(m)
+    m[D[33]] = [98.0, 99.5, 97.5, 99.0, 1000, 5e7]        # 收紅但收在 MA20(100)下方 → 不觸發
+    assert CB.s1(CB.Bars(m), D[30], CFG, (0, 0), 5, 1.0) is None

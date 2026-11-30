@@ -87,6 +87,32 @@ def parse_mi_index_ohlc(j):
     return _parse_row_date(j.get("date")), out
 
 
+def parse_tpex_ohlc(j):
+    """櫃買新版網站 tradingStock(個股月資料,欄位用名稱找;成交張數 → 股、仟元 → 元)。"""
+    tables = j.get("tables") or []
+    out = {}
+    for t in tables:
+        f = [str(x).strip() for x in (t.get("fields") or [])]
+        if not f or "日期" not in f or "收盤" not in f:
+            continue
+        def fx(*names):
+            for n in names:
+                if n in f:
+                    return f.index(n)
+            return None
+        i_d, i_o, i_h, i_l, i_c = fx("日期"), fx("開盤"), fx("最高"), fx("最低"), fx("收盤")
+        i_lot, i_ksh, i_kv, i_v = fx("成交張數"), fx("成交仟股"), fx("成交仟元"), fx("成交金額")
+        for row in t.get("data") or []:
+            d = _parse_row_date(str(row[i_d]).replace("/", ""))
+            vals = [_num(row[i]) for i in (i_o, i_h, i_l, i_c)]
+            if not d or not all(v and v > 0 for v in vals):
+                continue
+            vol = (_num(row[i_lot]) or 0) * 1000 if i_lot is not None else (_num(row[i_ksh]) or 0) * 1000 if i_ksh is not None else 0
+            val = (_num(row[i_kv]) or 0) * 1000 if i_kv is not None else (_num(row[i_v]) or 0) if i_v is not None else 0
+            out[d] = vals + [vol, val]
+    return out
+
+
 def parse_st43_ohlc(j):
     """櫃買 st43 個股月資料 → {date: [o,h,l,c,vol(股),value(元)]};欄位:日期、成交仟股、成交仟元、開盤、最高、最低、收盤、漲跌、筆數。"""
     rows = j.get("aaData")
@@ -154,10 +180,23 @@ def run(base=".", today=None, sleep=time.sleep, get_mi=fetch_mi_index, get_st43=
 
     # 上櫃:不在上市表裡的股票,逐月 st43
     def st43(code, ym):
+        # 2026-11-30:舊網址 st43_result.php 回非 JSON(PR #111 run 1)→ 先用櫃買新版網站同一份個股月資料,失敗再退回舊網址
+        last = None
+        url_new = ("https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock"
+                   f"?code={code}&date={ym[:4]}/{ym[4:6]}/01&response=json")
+        try:
+            rows = parse_tpex_ohlc(_get_json(url_new, verify=False, timeout=20, tries=2))
+            if rows:
+                return rows
+        except Exception as e:      # noqa: BLE001
+            last = e
         roc = f"{int(ym[:4]) - 1911}/{ym[4:6]}"
         url = ("https://www.tpex.org.tw/web/stock/aftertrading/daily_trading_info/"
                f"st43_result.php?l=zh-tw&d={roc}&stkno={code}")
-        return parse_st43_ohlc(_get_json(url, verify=False, timeout=20, tries=2))
+        try:
+            return parse_st43_ohlc(_get_json(url, verify=False, timeout=20, tries=2))
+        except Exception as e:      # noqa: BLE001
+            raise RuntimeError(f"新版 {last};舊版 {e}")
     get_st43 = get_st43 or st43
     months = sorted({d[:6] for d in days})
     cur = today[:6]

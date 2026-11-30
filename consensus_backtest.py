@@ -224,7 +224,9 @@ def s1(b, d, cfg, cost, N, k):
         m, a = b.ma(t, 20), b.atr(t)
         if m is None or a is None:
             continue
-        if b.l[t] <= m + a and b.c[t] >= m - a and b.c[t] > b.o[t]:
+        # 回測到 MA20 附近(最低價 ≤ MA20 + 1 ATR)、收盤守住 MA20、收紅。
+        # 2026-11-30 實作修正(非參數變更):第一版寫成「收盤 ≥ MA20 − 1 ATR」,與出場條件「收盤跌破 MA20」矛盾(進場當天就會被出場)
+        if b.l[t] <= m + a and b.c[t] >= m and b.c[t] > b.o[t]:
             ei = t + 1
             if not tradeable(b, ei, t, cfg):
                 return None
@@ -309,7 +311,8 @@ def summarize(trades, key_ret, key_r, cfg, rng, b0=None, idx=None):
            "PF": round(sum(wins) / sum(loss), 2) if loss and sum(loss) > 0 else None,
            "MDD_R": round(mdd, 2), "avg_hold": round(st.mean(t["hold"] for t in trades), 1),
            "p_star": round(100 * L / (W + L), 1) if (W + L) else None,
-           "ci_pct": boot_ci(trades, key_ret, cfg["bootstrap"], rng)}
+           "ci_pct": boot_ci(trades, key_ret, cfg["bootstrap"], rng),
+           "exits": {k: sum(1 for t in trades if t["why"] == k) for k in sorted({t["why"] for t in trades})}}
     if idx:
         ex = []
         for t in trades:
