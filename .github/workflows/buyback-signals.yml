@@ -1,0 +1,56 @@
+name: Buyback signals (庫藏股訊號)
+
+# 2026-11-30 v2026-11-30-bbsig:公司開始實施庫藏股(董事會決議買回)/ 執行完畢公告。
+# 官方重大訊息 OpenAPI 只給當日 → 每個交易日 18:47、22:17(台北)各抓一次、去重累積。只描述,不構成買賣建議。
+# PR 上:測試 + 抓一次印出(不 commit)。
+on:
+  schedule:
+    - cron: '47 10 * * 1-5'
+    - cron: '17 14 * * 1-5'
+  pull_request:
+    paths:
+      - buyback_signals.py
+      - test_buyback_signals.py
+      - .github/workflows/buyback-signals.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: buyback-signals
+
+jobs:
+  bbsig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pytest
+      - name: Unit tests
+        run: python -m pytest -q test_buyback_signals.py
+      - name: Fetch
+        run: python buyback_signals.py
+      - name: Show raw bodies (PR,核對解析格式)
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          import json
+          ev = json.load(open("buyback_signals/events.json", encoding="utf-8"))
+          for e in ev[-5:]:
+              print("=====", e["date"], e["code"], e["name"], e["title"])
+              print(e["body"][:1500])
+              print("parsed:", json.dumps(e["parsed"], ensure_ascii=False))
+          PY
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add buyback_signals.json buyback_signals
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -q -m "Buyback signals update"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((2**i)); done
+          exit 1
