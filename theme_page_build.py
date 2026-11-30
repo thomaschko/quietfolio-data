@@ -253,7 +253,8 @@ def theme_margin_crowd(codes_by_theme, base=".", min_days=120):
             continue
         share = [ev[tid][d] / total[d] for d in days]
         lt = [lots[tid][d] for d in days]
-        o = {"asof": days[-1], "n_days": len(days), "share_pct": round(share[-1] * 100, 3), "lots": int(lt[-1])}
+        o = {"asof": days[-1], "n_days": len(days), "share_pct": round(share[-1] * 100, 3), "lots": int(lt[-1]),
+             "lots_range": value_range(list(zip(days, lt)))}
         if len(days) - 1 >= min_days:
             o["share_pctile"] = pct(share[:-1], share[-1])
             o["lots_pctile"] = pct(lt[:-1], lt[-1])
@@ -302,7 +303,12 @@ def theme_futures_crowd(codes_by_theme, base=".", min_days=120):
             out[tid] = {"asof": last, "stock_n": 0}
             continue
         med = ps[len(ps) // 2] if len(ps) % 2 else round((ps[len(ps) // 2 - 1] + ps[len(ps) // 2]) / 2, 1)
-        out[tid] = {"asof": last, "stock_n": len(ps), "pctile_median": med, "hi_n": sum(1 for x in ps if x >= 90)}
+        tot = {}
+        for c in cs:
+            for d, v in (ser.get(c) or {}).items():
+                tot[d] = tot.get(d, 0) + v / 1000
+        out[tid] = {"asof": last, "stock_n": len(ps), "pctile_median": med, "hi_n": sum(1 for x in ps if x >= 90),
+                    "oi_range": value_range(sorted(tot.items()))}
     return out
 
 
@@ -334,6 +340,69 @@ def theme_herd(codes, base="."):
             "herd_n": herd, "holders_chg_pct": round(holders_chg / base_h * 100, 2) if base_h else None,
             "margin_up_inst_sell_n": sum(1 for c in codes if c in mu),
             "consensus_window": (cons.get("window") or {}).get("t")}
+
+
+RANGE_DAYS = 60   # 2026-11-30:「近期」= 最近 60 個交易日(約 3 個月);只描述,不影響任何判斷
+
+
+def value_range(series, days=RANGE_DAYS):
+    """series:[(日期, 數值)] 依日期排序 → 最近 days 筆的最高、最低、目前,以及目前距最高 / 最低(%)。
+    0–1 之間的位置:0 = 在最低、1 = 在最高。不足 5 筆不給。"""
+    pts = [(d, v) for d, v in series if v is not None][-days:]
+    if len(pts) < 5:
+        return None
+    cur = pts[-1][1]
+    hi_d, hi = max(pts, key=lambda x: x[1])
+    lo_d, lo = min(pts, key=lambda x: x[1])
+    out = {"cur": round(cur, 4), "hi": round(hi, 4), "lo": round(lo, 4), "hi_date": str(hi_d), "lo_date": str(lo_d),
+           "days": len(pts), "from": str(pts[0][0]),
+           "pos": round((cur - lo) / (hi - lo), 3) if hi > lo else None}
+    if hi > 0 and lo > 0:
+        out["from_hi_pct"] = round((cur / hi - 1) * 100, 1)
+        out["from_lo_pct"] = round((cur / lo - 1) * 100, 1)
+    return out
+
+
+def theme_price_index(px_by_code, days=RANGE_DAYS):
+    """題材股等權指數(每檔以窗口第一天 = 100,同日有價的股票取平均)→ [(日期, 指數)]"""
+    dates = sorted({d for px in px_by_code.values() for d, _ in px})[-(days + 1):]
+    if not dates:
+        return []
+    first = {}
+    for c, px in px_by_code.items():
+        m = dict(px)
+        f = next((m[d] for d in dates if m.get(d)), None)
+        if f:
+            first[c] = (f, m)
+    out = []
+    for d in dates:
+        v = [m[d] / f * 100 for f, m in first.values() if m.get(d)]
+        if len(v) >= max(1, len(first) // 2):
+            out.append((d, sum(v) / len(v)))
+    return out
+
+
+def theme_big_holder_series(codes, base="."):
+    """集保大戶(≥ 400 張)比重,題材個股平均,逐週 → [(MM-DD, %)]"""
+    chip = _read(os.path.join(base, "chip_structure_full.json"), {}) or {}
+    st = chip.get("stocks") or {}
+    by = {}
+    for c in codes:
+        for w in (st.get(c) or {}).get("w") or []:
+            if w and w[1] is not None:
+                by.setdefault(w[0], []).append(w[1])
+    return [(k, sum(v) / len(v)) for k, v in sorted(by.items()) if len(v) >= 1]
+
+
+def crowd_validation(base="."):
+    """2026-11-30 v2026-11-30-themecrowd:融資擁擠度(≥ 90 → 擁擠)的預先登記驗證結果,頁面顯示用;不影響階段判斷"""
+    r = _read(os.path.join(base, "backtest_out", "theme_crowd_eval.json"), None)
+    if not r or not r.get("main"):
+        return "not_built"
+    m = r["main"]
+    return {"version": r.get("version"), "period": r.get("period"), "verdict": m.get("verdict"), "hot_obs": m.get("hot_obs"),
+            "pair_dates": m.get("pair_dates"), "mean_diff": m.get("mean_diff"), "ci": m.get("ci"),
+            "report": "reports/theme_crowd_eval.md", "prereg": r.get("prereg")}
 
 
 def radar_verification(base="."):
@@ -879,6 +948,12 @@ def run(base=".", fm=None, now=None, mops=None, idx_px=None, llm=None):
             th_pub["lifecycle"]["herd"] = theme_herd(list(px_by_code), base)
             th_pub["lifecycle"]["futures"] = fut if isinstance(fut, str) else (fut.get(th["id"]) or {"stock_n": 0})
             th_pub["lifecycle"]["tech"] = theme_tech(stocks)
+            # 2026-11-30:每一項「目前值在近 60 個交易日最高 / 最低之間的位置」(只描述)
+            th_pub["lifecycle"]["ranges"] = {
+                "price": value_range(theme_price_index(px_by_code)),
+                "heat": value_range(th["auto"].get("heat_hist") or []),
+                "big_holder": value_range(theme_big_holder_series(list(px_by_code), base)),
+                "days": RANGE_DAYS}
             th_pub["exit"] = A.theme_exit(th["id"], th["auto"], th_pub["lifecycle"], base, asof)
             th_pub["auto"] = {k: v for k, v in th["auto"].items() if k != "heat_hist"}
         if not th_pub.get("notes") and ai_notes.get(th["id"]):
@@ -924,7 +999,7 @@ def run(base=".", fm=None, now=None, mops=None, idx_px=None, llm=None):
                      "errors": (manual_all.get("errors") or [])[:20]} if manual_all else "not_built",
            "drawdown_active": bool(dd.get("active")), "log": log, "auto_meta": auto_meta,
            "lifecycle_cfg": A.LIFECYCLE_CFG, "stages": A.STAGES, "tracking_start": tracking_start,
-           "radar_verification": radar_verification(base),
+           "radar_verification": radar_verification(base), "crowd_validation": crowd_validation(base),
            "px_basis": log.get("px_basis"), "tech_cfg": TECH_CFG,
            "notes": ["研究優先順序用途,不是買賣訊號;沒有分數、不依分數排序"]}
     _write(os.path.join(base, OUT_DIR, "index.json"), doc)

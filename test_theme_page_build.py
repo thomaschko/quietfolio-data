@@ -321,3 +321,16 @@ class TestBuild(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_value_range_and_price_index():
+    import datetime as dt
+    import theme_page_build as T
+    r = T.value_range([("d%02d" % i, v) for i, v in enumerate([10, 12, 8, 11, 9, 10])])
+    assert r["hi"] == 12 and r["lo"] == 8 and r["cur"] == 10 and r["pos"] == 0.5
+    assert r["from_hi_pct"] == round((10 / 12 - 1) * 100, 1) and r["from_lo_pct"] == 25.0
+    assert T.value_range([("a", 1), ("b", 2)]) is None                     # 不足 5 筆不給
+    assert len(T.value_range([(i, i) for i in range(100)])["from"].split()) == 1 and T.value_range([(i, i) for i in range(100)])["days"] == 60
+    d = [dt.date(2026, 11, k) for k in (2, 3, 4)]
+    idx = T.theme_price_index({"A": [(d[0], 10), (d[1], 11), (d[2], 12)], "B": [(d[0], 20), (d[1], 18), (d[2], 20)]})
+    assert [round(v, 1) for _, v in idx] == [100.0, 100.0, 110.0]          # 每檔以第一天 = 100,等權平均
