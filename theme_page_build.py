@@ -336,6 +336,17 @@ def theme_herd(codes, base="."):
             "consensus_window": (cons.get("window") or {}).get("t")}
 
 
+def crowd_validation(base="."):
+    """2026-11-30 v2026-11-30-themecrowd:融資擁擠度(≥ 90 → 擁擠)的預先登記驗證結果,頁面顯示用;不影響階段判斷"""
+    r = _read(os.path.join(base, "backtest_out", "theme_crowd_eval.json"), None)
+    if not r or not r.get("main"):
+        return "not_built"
+    m = r["main"]
+    return {"version": r.get("version"), "period": r.get("period"), "verdict": m.get("verdict"), "hot_obs": m.get("hot_obs"),
+            "pair_dates": m.get("pair_dates"), "mean_diff": m.get("mean_diff"), "ci": m.get("ci"),
+            "report": "reports/theme_crowd_eval.md", "prereg": r.get("prereg")}
+
+
 def radar_verification(base="."):
     """雷達驗證台帳(verification_ledger.py → daily_digest.json H_verification_summary)原樣帶出,頁面顯示用"""
     dg = _read(os.path.join(base, "daily_digest.json"), {}) or {}
@@ -924,7 +935,7 @@ def run(base=".", fm=None, now=None, mops=None, idx_px=None, llm=None):
                      "errors": (manual_all.get("errors") or [])[:20]} if manual_all else "not_built",
            "drawdown_active": bool(dd.get("active")), "log": log, "auto_meta": auto_meta,
            "lifecycle_cfg": A.LIFECYCLE_CFG, "stages": A.STAGES, "tracking_start": tracking_start,
-           "radar_verification": radar_verification(base),
+           "radar_verification": radar_verification(base), "crowd_validation": crowd_validation(base),
            "px_basis": log.get("px_basis"), "tech_cfg": TECH_CFG,
            "notes": ["研究優先順序用途,不是買賣訊號;沒有分數、不依分數排序"]}
     _write(os.path.join(base, OUT_DIR, "index.json"), doc)

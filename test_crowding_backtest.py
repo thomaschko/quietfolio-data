@@ -36,3 +36,16 @@ def test_theme_crowd_live_pct_matches_page():
     import theme_crowd_eval as TE
     assert TE.live_pct([1.0, 2.0, 3.0, 4.0], 4.0) == 87.5      # 與 theme_page_build.pct 同一公式
     assert TE.median([10, 90, 95]) == 90 and TE.median([10, 20, 90, 100]) == 55.0
+
+
+def test_theme_page_crowd_validation_passthrough(tmp_path):
+    import json
+    import os
+    import theme_page_build as T
+    assert T.crowd_validation(str(tmp_path)) == "not_built"
+    os.makedirs(tmp_path / "backtest_out")
+    json.dump({"version": "v", "period": ["a", "b"], "prereg": "p",
+               "main": {"verdict": "沒有證據", "hot_obs": 51, "pair_dates": 42, "mean_diff": -3.74, "ci": [-7.78, 1.49]}},
+              open(tmp_path / "backtest_out" / "theme_crowd_eval.json", "w"))
+    v = T.crowd_validation(str(tmp_path))
+    assert v["verdict"] == "沒有證據" and v["ci"] == [-7.78, 1.49] and v["hot_obs"] == 51

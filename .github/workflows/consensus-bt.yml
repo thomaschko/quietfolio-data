@@ -36,6 +36,12 @@ jobs:
         run: python ohlc_fetch.py
       - name: Backtest
         run: python consensus_backtest.py
+      # 2026-11-30:題材頁融資擁擠度的預先登記驗證(docs/prereg_theme_crowd_existing.md),每週同一方法重跑,門檻不變
+      - name: Theme crowding validation
+        continue-on-error: true
+        run: |
+          pip install numpy
+          python theme_crowd_eval.py
       - name: Show OHLC sample (PR)
         if: github.event_name == 'pull_request'
         run: |
@@ -67,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ohlc_hist backtest_out/consensus_bt.json
+          git add ohlc_hist backtest_out/consensus_bt.json backtest_out/consensus_bt_r0.json backtest_out/theme_crowd_eval.json reports/theme_crowd_eval.md
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -q -m "Consensus backtest (csbt) update"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((2**i)); done
