@@ -30,3 +30,9 @@ def test_states_follow_prereg_order():
     assert [r["state"] for r in rs] == ["hot", "against", "healthy", "delever", "neutral"]
     assert rs[0]["components"] == ["margin"]                            # 沒有股期 → 只用融資(權重重新正規化)
     assert abs(rs[0]["crowd"] - 100) < 1e-9
+
+
+def test_theme_crowd_live_pct_matches_page():
+    import theme_crowd_eval as TE
+    assert TE.live_pct([1.0, 2.0, 3.0, 4.0], 4.0) == 87.5      # 與 theme_page_build.pct 同一公式
+    assert TE.median([10, 90, 95]) == 90 and TE.median([10, 20, 90, 100]) == 55.0
