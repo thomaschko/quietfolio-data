@@ -422,11 +422,35 @@ def build_digest(today=None):
                     r["event_tag"] = t
     except Exception as e:
         print(f"  ⚠ 大會日曆略過: {e}")
+    # 2026-11-30 v2026-11-30-bbsig:庫藏股訊號(近 5 日的董事會決議買回 / 執行完畢;只描述)
+    bb = load_json("buyback_signals.json")
+    if bb:
+        digest["K_buyback"] = buyback_summary(bb, digest, now)
     # 2026-11-30 v2026-11-30-csbt:共識策略回測的歷史統計(只描述;樣本不足時頁面不顯示數字)
     bt = load_json("backtest_out/consensus_bt.json")
     if bt:
         digest["J_consensus_bt"] = consensus_bt_summary(bt)
     return digest
+
+
+def buyback_summary(bb, digest, now, days=5):
+    """近 days 日的庫藏股公告;同時出現在 A 區多源共振或錯殺回檔名單的,加註交叉標記"""
+    cut = (now.date() - dt.timedelta(days=days)).isoformat()
+    a_codes = {str(r.get("code")) for r in digest.get("A_multi_source_resonance") or []}
+    dis = set()
+    try:
+        dis = {str(x.get("stock_id")) for x in ((load_json("daily.json") or {}).get("disloc") or {}).get("items") or []}
+    except Exception:      # noqa: BLE001
+        pass
+    ev = []
+    for e in bb.get("events") or []:
+        if (e.get("date") or "") < cut or e.get("type") not in ("resolution", "completed"):
+            continue
+        x = dict(e)
+        x["cross"] = [t for t, s in (("多源共振", a_codes), ("錯殺回檔", dis)) if e.get("code") in s]
+        ev.append(x)
+    return {"version": bb.get("version"), "generated_at": bb.get("generated_at"), "tracking_since": bb.get("tracking_since"),
+            "market": bb.get("market"), "sources": bb.get("sources"), "notes": bb.get("notes", []), "days": days, "events": ev}
 
 
 def consensus_bt_summary(bt):
@@ -442,7 +466,7 @@ def consensus_bt_summary(bt):
                      "n_all": ((r.get("cost") or {}).get("all") or {}).get("n")})
     return {"version": bt.get("version"), "generated_at": bt.get("generated_at"), "period": bt.get("period"),
             "grid_size": bt.get("grid_size"), "n_tests": bt.get("n_tests"), "alpha_bonf": bt.get("alpha_bonf"),
-            "tpex_ok": bt.get("tpex_ok"), "coverage": bt.get("coverage"), "fixes": bt.get("fixes", []),
+            "tpex_ok": bt.get("tpex_ok"), "twse_ok": bt.get("twse_ok"), "coverage": bt.get("coverage"), "fixes": bt.get("fixes", []),
             "notes": bt.get("notes", []), "rows": rows}
 
 

@@ -262,3 +262,17 @@ def test_parse_tpex_spaced_or_missing_fields():
     want = {"20261102": [1825.0, 1905.0, 1805.0, 1875.0, 2692000.0, 4998248000.0]}
     assert OF.parse_tpex_ohlc({"tables": [{"fields": ["日 期", "成交張數", "成交仟元", "開盤", "最高", "最低", "收盤", "漲跌", "筆數"], "data": [row]}]}) == want
     assert OF.parse_tpex_ohlc({"tables": [{"title": "個股日成交資訊", "data": [row]}]}) == want     # 沒有欄名 → 用實測欄序
+
+
+def test_twse_dead_streak_stops_fetch(tmp_path):
+    base = str(tmp_path)
+    os.makedirs(os.path.join(base, "theme_page", "cache"))
+    json.dump({"px": [["2026-11-%02d" % d, 1] for d in range(2, 28)]}, open(os.path.join(base, "theme_page", "cache", "_TAIEX.json"), "w"))
+    json.dump([{"code": "2330"}], open(os.path.join(base, "verification_ledger.json"), "w"))
+    calls = []
+
+    def mi(d):
+        calls.append(d)
+        raise RuntimeError("MI_INDEX 失敗: 沒有個股表")
+    OF.run(base, today="20261127", sleep=lambda x: None, get_mi=mi, get_st43=lambda c, ym: {})
+    assert len(calls) == OF.TWSE_DEAD_STREAK                          # 連續失敗就停,不繼續打

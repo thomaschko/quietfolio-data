@@ -453,6 +453,8 @@ def run(base=".", now=None, s1_rule="r1", out_path=OUT, only=None):
     tp, un = coverage.get("TPEx") or {"events": 0, "with_prices": 0}, coverage.get("未知") or {"events": 0, "with_prices": 0}
     den = tp["events"] + (un["events"] - un["with_prices"])
     tpex_ok = bool(den and tp["with_prices"] / den >= 0.8)
+    tw = coverage.get("TWSE") or {"events": 0, "with_prices": 0}
+    twse_ok = bool(tw["events"] and tw["with_prices"] / tw["events"] >= 0.8)
     basket = defaultdict(set)
     for e in ev_ok:
         for t in e["themes"]:
@@ -548,7 +550,7 @@ def run(base=".", now=None, s1_rule="r1", out_path=OUT, only=None):
            "generated_at": (now or dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))).isoformat(timespec="seconds"),
            "period": [dates_sorted[0], dates_sorted[-1]] if dates_sorted else None, "split_cut": cut,
            "grid_size": len(grid), "groups": cfg["groups"], "n_tests": n_tests, "alpha_bonf": round(alphas[1], 5),
-           "events": len(events), "events_with_prices": len(ev_ok), "coverage": coverage, "tpex_ok": tpex_ok,
+           "events": len(events), "events_with_prices": len(ev_ok), "coverage": coverage, "tpex_ok": tpex_ok, "twse_ok": twse_ok,
            "adjusted_stocks": sum(1 for b in bars.values() if b.adjusted), "stocks_with_prices": len(bars),
            "level_counts": {str(k): v for k, v in sorted(lv.items())},
            "fund_known": sum(e["cons"]["fund"] is not None for e in ev_ok),
@@ -560,7 +562,8 @@ def run(base=".", now=None, s1_rule="r1", out_path=OUT, only=None):
                      "成本:手續費 × 折扣 + 證交稅 + 滑價,費率需核對現行規定",
                      "有還原係數的股票用還原價,其餘未還原;漲停開盤、一字跌停鎖死、20 日均成交值 < 2,000 萬已處理;處置股未排除(沒有資料)",
                      "國際端與來源組成從 2026-11-30 起才開始每日存檔,之前的事件國際票記為不明"] +
-                    ([] if tpex_ok else ["上櫃資料不足(有價格的上櫃事件 < 80%),結果以上市股為主"]),
+                    ([] if tpex_ok else ["上櫃資料不足(有價格的上櫃事件 < 80%)"]) +
+                    ([] if twse_ok else ["上市資料不足(有價格的上市事件 < 80%),缺的日 K 下次執行會補抓"]),
            "results": results}
     os.makedirs(os.path.join(base, "backtest_out"), exist_ok=True)
     with open(os.path.join(base, out_path), "w", encoding="utf-8") as f:

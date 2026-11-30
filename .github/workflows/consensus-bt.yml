@@ -32,7 +32,9 @@ jobs:
       - run: pip install requests pytest
       - name: Unit tests
         run: python -m pytest -q test_consensus_backtest.py
+      # 2026-11-30:PR 上不抓日 K(只用 main 上已存的資料做檢查),避免重複打證交所被限流
       - name: Fetch daily OHLC
+        if: github.event_name != 'pull_request'
         run: python ohlc_fetch.py
       - name: Backtest
         run: python consensus_backtest.py
@@ -43,7 +45,7 @@ jobs:
           pip install numpy
           python theme_crowd_eval.py
       - name: Show OHLC sample (PR)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && hashFiles('ohlc_hist/_state.json') != ''
         run: |
           python - <<'PY'
           import json, glob
