@@ -88,11 +88,26 @@ def parse_items(body):
     return out
 
 
-def _pick(items, *keys):
-    for k in items:
-        if any(x in k for x in keys):
-            return items[k]
-    return None
+def _pick_kv(items, *keys, exclude=()):
+    """依 keys 的優先順序找標籤(不是依公告項目順序);標籤含 exclude 任一字的跳過。回 (標籤, 值)"""
+    for x in keys:
+        for k in items:
+            if x in k and not any(e in k for e in exclude):
+                return k, items[k]
+    return None, None
+
+
+def _pick(items, *keys, exclude=()):
+    return _pick_kv(items, *keys, exclude=exclude)[1]
+
+
+def _shares(items, *keys):
+    """股數:排除期間 / 金額 / 價格 / 比率的標籤;單位寫在標籤或值裡,「張」→ × 1000"""
+    k, v = _pick_kv(items, *keys, exclude=("期間", "金額", "價格", "比率", "日期"))
+    n = _num(v)
+    if n is not None and "張" in (k or "") + (v or "") and "股" not in (v or "") and "(股)" not in (k or ""):
+        n *= 1000
+    return n
 
 
 def parse_body(body):
@@ -105,10 +120,7 @@ def parse_body(body):
             lo, hi = min(nums[:2]), max(nums[:2])
     period = _pick(it, "預定買回之期間", "預定買回期間", "買回期間")
     ds = re.findall(r"\d{2,3}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{1,2}", period or "")
-    shares = _pick(it, "預定買回之數量", "預定買回數量", "預定買回股數")
-    sh = _num(shares)
-    if sh is not None and shares and "張" in shares and "股" not in shares:
-        sh *= 1000
+    sh = _shares(it, "預定買回之數量", "預定買回數量", "預定買回股數")
     return {
         "board_date": roc_date(re.sub(r"\s", "", _pick(it, "董事會決議日期", "決議日期") or "")),
         "purpose": _pick(it, "買回股份目的", "買回目的"),
@@ -117,8 +129,9 @@ def parse_body(body):
         "planned_shares": sh,
         "price_low": lo, "price_high": hi,
         "method": _pick(it, "買回方式"),
-        "bought_shares": _num(_pick(it, "本次已買回股份數量", "已買回股份數量", "實際買回")),
+        "bought_shares": _shares(it, "本次已買回股份數量", "已買回股份數量", "實際買回股數", "實際買回數量"),
         "bought_amount": _num(_pick(it, "本次已買回股份總金額", "已買回股份總金額")),
+        "held_pct_issued": _num(_pick(it, "占公司已發行股份總數之比率")),
         "avg_price": _num(_pick(it, "平均每股買回價格", "平均買回價格")),
         "unfinished_reason": _pick(it, "未執行完畢之原因", "未執行完畢原因"),
         "n_items": len(it),
