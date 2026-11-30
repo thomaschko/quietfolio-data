@@ -154,9 +154,46 @@ def section_finmind():
             record("FinMind " + ds, url, status=r.status_code, err="not_json")
 
 
+def section_round2():
+    """第二輪:新版 MOPS 的 robots 與空殼頁內容;TWSE / TPEx OpenAPI 端點清單裡找庫藏股、設質、減資相關資料集"""
+    r = get("https://mops.twse.com.tw/robots.txt")
+    record("MOPS robots.txt", "https://mops.twse.com.tw/robots.txt", status=getattr(r, "status_code", type(r).__name__),
+           text=(r.text[:1500] if hasattr(r, "text") else None))
+    r = get("https://mops.twse.com.tw/mops/web/ajax_t35sc09", method="POST", data={"encodeURIComponent": "1", "step": "1", "TYPEK": "sii", "year": "113"})
+    record("MOPS 舊 ajax 空殼頁內容", "https://mops.twse.com.tw/mops/web/ajax_t35sc09", body=(r.text[:947] if hasattr(r, "text") else None))
+    kw = re.compile(r"庫藏|買回|設質|質押|減資|註銷")
+    for name, url in (("TWSE OpenAPI", "https://openapi.twse.com.tw/v1/swagger.json"),
+                      ("TPEx OpenAPI", "https://www.tpex.org.tw/openapi/swagger.json")):
+        if not robots_ok(url):
+            record(name + " swagger", url, status="robots_disallow")
+            continue
+        r = get(url)
+        try:
+            j = r.json()
+        except Exception as e:      # noqa: BLE001
+            record(name + " swagger", url, status=getattr(r, "status_code", None), err=str(e)[:100])
+            continue
+        hits = []
+        for path, ops in (j.get("paths") or {}).items():
+            for op in ops.values():
+                txt = " ".join(str(op.get(k, "")) for k in ("summary", "description", "tags"))
+                if kw.search(txt):
+                    hits.append([path, op.get("summary")])
+        record(name + " swagger 相關端點", url, n_paths=len(j.get("paths") or {}), hits=hits)
+        for path, _ in hits[:6]:
+            base = "https://openapi.twse.com.tw/v1" if "twse" in url else "https://www.tpex.org.tw/openapi"
+            rr = get(base + path)
+            try:
+                rows = rr.json()
+                record(name + " 樣本 " + path, base + path, status=rr.status_code, n=len(rows) if isinstance(rows, list) else None,
+                       keys=list(rows[0].keys()) if isinstance(rows, list) and rows else None, first=rows[:2] if isinstance(rows, list) else None)
+            except Exception as e:      # noqa: BLE001
+                record(name + " 樣本 " + path, base + path, status=getattr(rr, "status_code", None), err=str(e)[:100])
+
+
 if __name__ == "__main__":
-    print("[bbprobe] v2026-11-30-bbprobe")
-    for f in (section_buyback, section_pledge, section_capital_reduction, section_index_pb, section_finmind):
+    print("[bbprobe] v2026-11-30-bbprobe r2")
+    for f in (section_round2,):
         try:
             f()
         except Exception as e:      # noqa: BLE001
