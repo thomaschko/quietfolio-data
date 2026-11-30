@@ -102,11 +102,55 @@ def test_consensus_votes():
     assert CB.consensus(e, {"20261127": {"2344": [1, 2, 3, -5]}}, gh)["fund"] == 0
 
 
-def test_status_small_sample():
-    assert CB.status_of({"n": 10, "dates": 5, "ci_pct": [1, 2]}, CFG) == "樣本不足"
-    assert CB.status_of({"n": 40, "dates": 31, "ci_pct": [0.1, 2]}, CFG) == "為正"
-    assert CB.status_of({"n": 40, "dates": 31, "ci_pct": [-2, -0.1]}, CFG) == "較差"
-    assert CB.status_of({"n": 40, "dates": 31, "ci_pct": [-1, 1]}, CFG) == "未證明"
+def test_status_uses_excess_vs_b0d():
+    ok = {"n": 40, "dates": 31, "vs_b0d_dates": 31}
+    assert CB.status_of({"n": 10, "dates": 5, "vs_b0d_dates": 5, "vs_b0d_ci": [1, 2]}, CFG) == "樣本不足"
+    assert CB.status_of(dict(ok, vs_b0d_ci=[0.1, 2], ci_pct=[-5, -1]), CFG) == "超額為正"   # 絕對報酬為負也看超額
+    assert CB.status_of(dict(ok, vs_b0d_ci=[-2, -0.1]), CFG) == "超額較差"
+    assert CB.status_of(dict(ok, vs_b0d_ci=[-1, 1]), CFG) == "未證明"
+    assert CB.status_of(dict(ok, vs_b0d_ci=[0.1, 2], vs_b0d_ci_bonf=[-0.5, 3]), CFG, "vs_b0d_ci_bonf") == "未證明"
+
+
+def test_excess_vs_b0d_pairs_by_signal_date():
+    import random
+    T = [{"signal": "d1", "ret": 2.0}, {"signal": "d1", "ret": 4.0}, {"signal": "d2", "ret": -1.0}]
+    B = [{"signal": "d1", "ret": 1.0}, {"signal": "d2", "ret": -3.0}, {"signal": "d3", "ret": 9.0}]
+    o = CB.excess_vs_b0d(T, B, "ret", 200, random.Random(1), (0.05, 0.01))
+    assert o["vs_b0d_dates"] == 2 and o["vs_b0d_pct"] == 2.0          # (3−1 + −1+3) / 2
+
+
+def test_disloc_asof_no_lookahead():
+    snaps = [("20261001", {"1111": 30}), ("20261002", {"2222": 40})]   # 10/01 的檔其實 10/02 才產生 → 可得日 10/02
+    assert CB.disloc_asof(snaps, "20260930") is None
+    assert CB.disloc_asof(snaps, "20261001") == {"1111": 30}
+    assert CB.disloc_asof(snaps, "20261002") == {"2222": 40}
+
+
+def test_load_context_uses_generated_date(tmp_path):
+    base = str(tmp_path)
+    json.dump({"disloc": {"generated": "2026-10-02", "items": [{"stock_id": "2222", "drawdown": 40}]}},
+              open(os.path.join(base, "daily_20261001.json"), "w"))
+    _, _, snaps = CB.load_context(base)
+    assert CB.disloc_asof(snaps, "20261001") is None                   # 10/01 訊號看不到 10/02 才產生的名單
+
+
+def test_locked_limit_down_defers_exit():
+    m = flat_bars(60)
+    D = sorted(m)
+    m[D[31]] = [90, 90, 90, 90, 1000, 5e7]                            # 一字跌停
+    m[D[32]] = [81, 81, 81, 81, 1000, 5e7]                            # 又一字跌停
+    m[D[33]] = [78, 80, 75, 79, 1000, 5e7]
+    r = CB.manage(CB.Bars(m), 30, 100.0, 95.0, CFG)
+    assert r[0] == 33 and r[1] == 78 and r[2].startswith("locked")
+
+
+def test_adjusted_bars():
+    m = flat_bars(30)
+    D = sorted(m)
+    adj = [[D[0][:4] + "-" + D[0][4:6] + "-" + D[0][6:], 0.9], [D[20][:4] + "-" + D[20][4:6] + "-" + D[20][6:], 1.0]]
+    b = CB.Bars(m, adj)
+    assert b.adjusted and abs(b.c[0] - 90) < 1e-9 and b.c[25] == 100
+    assert not CB.Bars(m).adjusted
 
 
 def _mini_base(tmp):
@@ -137,7 +181,10 @@ def test_run_deterministic_and_marks_small_samples(tmp_path):
     o1.pop("generated_at"), o2.pop("generated_at")
     assert json.dumps(o1, sort_keys=True) == json.dumps(o2, sort_keys=True)
     assert o1["grid_size"] == 11 and len(o1["results"]) == 33
-    assert all(r["status"] == "樣本不足" for r in o1["results"])         # 這麼少的資料一律樣本不足
+    assert all(r["status"] == "樣本不足" and r["status_bonf"] == "樣本不足" for r in o1["results"])
+    r0 = CB.run(base, s1_rule="r0", out_path="r0.json", only={"S1"})
+    assert len(r0["results"]) == 18 and r0["version"].endswith("-S1r0") and all(r["rule"] == "r0" for r in r0["results"])   # 這麼少的資料一律樣本不足
+    assert o1["n_tests"] == 33 and "coverage" in o1 and o1["tpex_ok"] is False
     # 成本 0 與實際成本兩版都有
     r = [x for x in o1["results"] if x["strategy"] == "S3" and x["group"] == "ALL"][0]
     if r["cost"]["all"]["n"]:
@@ -150,7 +197,7 @@ def test_digest_summary_and_history(tmp_path):
           "results": [{"strategy": "S3", "label": "L", "params": {"hold": 5}, "group": "ALL", "status": "樣本不足",
                        "cost": {"oos": {"n": 3, "dates": 2, "E_pct": -1.0}, "all": {"n": 9}}}]}
     s = DG.consensus_bt_summary(bt)
-    assert s["rows"][0]["status"] == "樣本不足" and s["rows"][0]["n_all"] == 9
+    assert s["rows"][0]["status"] == "樣本不足" and s["rows"][0]["n_all"] == 9 and "status_bonf" in s["rows"][0]
     p = DG.save_consensus_history({"date": "20261130", "A_multi_source_resonance": [{"code": "2344", "sources": ["wiki"], "themes": ["NAND"]}],
                                    "G_cross_confirmed": [{"theme": "NAND", "dual_confirmed": True, "intl_companies": ["AMAT"]}]}, str(tmp_path))
     h = json.load(open(p, encoding="utf-8"))

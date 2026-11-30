@@ -37,7 +37,20 @@ def _load(p, default):
 class Bars:
     """單一股票的日 K,依交易日排序;所有指標只用 ≤ 指定日的資料。"""
 
-    def __init__(self, m):
+    def __init__(self, m, adj=None):
+        # r1 [F8]:有還原係數就套用(係數 × 原始價 = 還原價);沒有的標 adjusted=False
+        self.adjusted = bool(adj)
+        if adj:
+            segs = sorted((a.replace("-", ""), f) for a, f in adj)
+            def fac(d):
+                f = segs[0][1]
+                for a, x in segs:
+                    if a <= d:
+                        f = x
+                    else:
+                        break
+                return f
+            m = {d: [v[0] * fac(d), v[1] * fac(d), v[2] * fac(d), v[3] * fac(d)] + list(v[4:]) for d, v in m.items()}
         self.d = sorted(m)
         self.ix = {d: i for i, d in enumerate(self.d)}
         self.o = [m[d][0] for d in self.d]
@@ -125,11 +138,27 @@ def load_context(base):
     for p in glob.glob(os.path.join(base, "consensus_history", "2*.json")):
         h = _load(p, {})
         gh[h.get("date") or os.path.basename(p)[:8]] = {g["theme"] for g in h.get("G", []) if g.get("dual_confirmed")}
-    disloc = {}
+    # r1 [F2]:錯殺名單用「產生日 ≤ 訊號日」的版本(有些 daily_YYYYMMDD.json 是之後才重算覆寫的)
+    snaps = []
     for p in glob.glob(os.path.join(base, "daily_2*.json")):
-        it = ((_load(p, {}).get("disloc") or {}).get("items")) or []
-        disloc[os.path.basename(p)[6:14]] = {str(x.get("stock_id")): x.get("drawdown") for x in it}
-    return insti, gh, disloc
+        dl = _load(p, {}).get("disloc") or {}
+        it = dl.get("items") or []
+        fd = os.path.basename(p)[6:14]
+        gen = str(dl.get("generated") or "").replace("-", "")[:8] or fd
+        snaps.append((max(fd, gen), {str(x.get("stock_id")): x.get("drawdown") for x in it}))
+    snaps.sort(key=lambda x: x[0])
+    return insti, gh, snaps
+
+
+def disloc_asof(snaps, d):
+    """訊號日 d 能看到的最新錯殺名單:可得日(檔名日與產生日較晚者)≤ d;沒有就回 None,不插補。"""
+    best = None
+    for avail, m in snaps:
+        if avail <= d:
+            best = m
+        else:
+            break
+    return best
 
 
 def consensus(e, insti, gh):
@@ -176,7 +205,21 @@ def manage(b, ei, entry, stop, cfg):
     target = entry + ex["target_R"] * R
     last = min(len(b.d) - 1, ei + ex["time_stop_days"] - 1)
     i = ei
-    while i <= last:
+    pending = None
+    while i <= len(b.d) - 1:
+        # r1 [F5]:一字跌停(開=高=低=收 且 ≤ 前收 × 0.905)當天賣不掉 → 順延到第一個沒鎖死的交易日開盤
+        locked = i > 0 and b.o[i] == b.h[i] == b.l[i] == b.c[i] and b.c[i] <= b.c[i - 1] * 0.905
+        if pending:
+            if locked:
+                i += 1
+                continue
+            return i, b.o[i], pending
+        if i > last:
+            break
+        if locked and i > ei and (b.l[i] <= stop or (b.ma(i, ex["ma_exit"]) or 0) > b.c[i] or i == last):
+            pending = "locked_" + ("stop" if b.l[i] <= stop else "exit")
+            i += 1
+            continue
         o = b.o[i] if i > ei else entry
         if i > ei and o <= stop:
             return i, o, "gap_stop"
@@ -192,8 +235,8 @@ def manage(b, ei, entry, stop, cfg):
                 return i + 1, b.o[i + 1], "ma_break"
             return i, b.c[i], "ma_break_close"
         i += 1
-    if last < ei + ex["time_stop_days"] - 1:
-        return None   # 還沒走完(資料到今天為止),不計
+    if pending or last < ei + ex["time_stop_days"] - 1:
+        return None   # 還沒走完 / 鎖死還沒賣掉(資料到今天為止),不計
     return last, b.c[last], "time"
 
 
@@ -215,7 +258,7 @@ def s3(b, d, cfg, cost, hold):
     return mk_trade(b, d, ei, b.o[ei], xi, b.c[xi], "time", atr, cost)
 
 
-def s1(b, d, cfg, cost, N, k):
+def s1(b, d, cfg, cost, N, k, rule="r1"):
     si = b.last_on_or_before(d)
     t0 = b.first_after(d)
     if si is None or t0 is None:
@@ -226,7 +269,8 @@ def s1(b, d, cfg, cost, N, k):
             continue
         # 回測到 MA20 附近(最低價 ≤ MA20 + 1 ATR)、收盤守住 MA20、收紅。
         # 2026-11-30 實作修正(非參數變更):第一版寫成「收盤 ≥ MA20 − 1 ATR」,與出場條件「收盤跌破 MA20」矛盾(進場當天就會被出場)
-        if b.l[t] <= m + a and b.c[t] >= m and b.c[t] > b.o[t]:
+        floor = m if rule == "r1" else m - a      # r0 = 第一版(與出場條件矛盾),只用來存檔對照
+        if b.l[t] <= m + a and b.c[t] >= floor and b.c[t] > b.o[t]:
             ei = t + 1
             if not tradeable(b, ei, t, cfg):
                 return None
@@ -240,7 +284,7 @@ def s1(b, d, cfg, cost, N, k):
 
 def s2(b, d, cfg, cost, disloc_day):
     p = cfg["strategies"]["S2"]
-    dd = (disloc_day or {}).get(b._code)
+    dd = (disloc_day or {}).get(b._code)   # disloc_day = 訊號日當時已產生的錯殺名單(disloc_asof)
     if dd is None or dd < p["min_drawdown"]:
         return None
     si = b.last_on_or_before(d)
@@ -275,7 +319,13 @@ def b1(b, d, cfg, cost):
 
 
 # ------------------------------------------------------------------ 統計
-def boot_ci(trades, key, n_boot, rng):
+def _q(ms, a):
+    n = len(ms)
+    return [round(ms[max(0, int((a / 2) * n))], 2), round(ms[min(n - 1, int((1 - a / 2) * n) - 1)], 2)]
+
+
+def boot_ci(trades, key, n_boot, rng, alphas=(0.05,)):
+    """以訊號日為單位重抽,回傳各 alpha 的 [下, 上](第一個是 95%)。"""
     by = defaultdict(list)
     for t in trades:
         by[t["signal"]].append(t[key])
@@ -288,10 +338,29 @@ def boot_ci(trades, key, n_boot, rng):
         flat = [x for g in pick for x in g]
         ms.append(sum(flat) / len(flat))
     ms.sort()
-    return [round(ms[int(0.025 * n_boot)], 2), round(ms[int(0.975 * n_boot) - 1], 2)]
+    out = [_q(ms, a) for a in alphas]
+    return out[0] if len(out) == 1 else out
 
 
-def summarize(trades, key_ret, key_r, cfg, rng, b0=None, idx=None):
+def excess_vs_b0d(trades, b0d, key, n_boot, rng, alphas):
+    """r1 [F3/F4]:每個訊號日 = 當日事件平均 − 當日 B0d(同日、同題材籃子隨機股)平均;對訊號日重抽。"""
+    ev, bb = defaultdict(list), defaultdict(list)
+    for t in trades:
+        ev[t["signal"]].append(t[key])
+    for t in b0d or []:
+        bb[t["signal"]].append(t[key])
+    diffs = [st.mean(ev[d]) - st.mean(bb[d]) for d in sorted(ev) if bb.get(d)]
+    if not diffs:
+        return {"vs_b0d_pct": None, "vs_b0d_dates": 0}
+    out = {"vs_b0d_pct": round(st.mean(diffs), 2), "vs_b0d_dates": len(diffs)}
+    if len(diffs) >= 2:
+        ms = sorted(st.mean(diffs[rng.randrange(len(diffs))] for _ in diffs) for _ in range(n_boot))
+        out["vs_b0d_ci"] = _q(ms, alphas[0])
+        out["vs_b0d_ci_bonf"] = _q(ms, alphas[1])
+    return out
+
+
+def summarize(trades, key_ret, key_r, cfg, rng, b0=None, idx=None, b0d=None, alphas=(0.05, 0.05)):
     if not trades:
         return {"n": 0, "dates": 0}
     rets = [t[key_ret] for t in trades]
@@ -312,7 +381,8 @@ def summarize(trades, key_ret, key_r, cfg, rng, b0=None, idx=None):
            "MDD_R": round(mdd, 2), "avg_hold": round(st.mean(t["hold"] for t in trades), 1),
            "p_star": round(100 * L / (W + L), 1) if (W + L) else None,
            "ci_pct": boot_ci(trades, key_ret, cfg["bootstrap"], rng),
-           "exits": {k: sum(1 for t in trades if t["why"] == k) for k in sorted({t["why"] for t in trades})}}
+           "exits": {k: sum(1 for t in trades if t["why"] == k) for k in sorted({t["why"] for t in trades})},
+           "unadjusted_trades": sum(1 for t in trades if not t.get("adjusted", True))}
     if idx:
         ex = []
         for t in trades:
@@ -321,46 +391,68 @@ def summarize(trades, key_ret, key_r, cfg, rng, b0=None, idx=None):
                 ex.append(t[key_ret] - (b_ / a - 1) * 100)
         out["vs_index_pct"] = round(st.mean(ex), 2) if ex else None
     if b0:
-        out["vs_b0_pct"] = round(out["E_pct"] - st.mean(t[key_ret] for t in b0), 2)
+        out["vs_b0_random_timing_pct"] = round(out["E_pct"] - st.mean(t[key_ret] for t in b0), 2)
         out["b0_n"] = len(b0)
+    if b0d is not None:
+        out.update(excess_vs_b0d(trades, b0d, key_ret, cfg["bootstrap"], rng, alphas))
+        out["b0d_n"] = len(b0d)
     return out
 
 
-def status_of(m, cfg):
-    if (m.get("n") or 0) < cfg["min_n"] or (m.get("dates") or 0) < cfg["min_dates"]:
+def status_of(m, cfg, key="vs_b0d_ci"):
+    """r1 [F3]:判定看「相對同日同籃子隨機股(B0d)的超額」的 CI,不看絕對報酬(避免大盤漲跌主導結論)。"""
+    if (m.get("n") or 0) < cfg["min_n"] or (m.get("dates") or 0) < cfg["min_dates"] or (m.get("vs_b0d_dates") or 0) < cfg["min_dates"]:
         return "樣本不足"
-    ci = m.get("ci_pct")
+    ci = m.get(key)
     if not ci:
         return "樣本不足"
     if ci[0] > 0:
-        return "為正"
+        return "超額為正"
     if ci[1] < 0:
-        return "較差"
+        return "超額較差"
     return "未證明"
 
 
+def market_map(base):
+    mk = dict(_load(os.path.join(base, "price_history", "market.json"), {}))
+    mk.update((_load(os.path.join(base, "ohlc_hist", "_state.json"), {}).get("market")) or {})
+    return mk
+
+
 # ------------------------------------------------------------------ 主程式
-def run(base=".", now=None):
+def run(base=".", now=None, s1_rule="r1", out_path=OUT, only=None):
     cfg = _load(os.path.join(base, CFG_FILE), None)
     rng_seed = cfg["seed"]
     cost = costs(cfg)
     cost0 = (0.0, 0.0)
     idx = {d.replace("-", ""): v for d, v in (_load(os.path.join(base, "theme_page", "cache", "_TAIEX.json"), {}).get("px") or [])}
     TD = sorted(idx)
+    adj = (_load(os.path.join(base, "adj_factors.json"), {}).get("stocks")) or {}
     bars = {}
     for p in glob.glob(os.path.join(base, "ohlc_hist", "[0-9]*.json")):
         c = os.path.basename(p)[:-5]
         m = _load(p, {})
         if len(m) >= 25:
-            b = Bars(m)
+            b = Bars(m, adj.get(c))
             b._code = c
             bars[c] = b
     events = load_events(base, cfg)
-    insti, gh, disloc = load_context(base)
+    insti, gh, dsnaps = load_context(base)
     for e in events:
         e["cons"] = consensus(e, insti, gh)
     ev_ok = [e for e in events if e["code"] in bars]
-    # 題材籃子(B0 用):同一個題材詞出現過的股票
+    # r1 [F6]:各市場的覆蓋率
+    mk = market_map(base)
+    cov = defaultdict(lambda: [0, 0])
+    for e in events:
+        k = mk.get(e["code"], "未知")
+        cov[k][0] += 1
+        cov[k][1] += e["code"] in bars
+    coverage = {k: {"events": v[0], "with_prices": v[1], "ratio": round(v[1] / v[0], 3) if v[0] else None} for k, v in sorted(cov.items())}
+    # 上櫃覆蓋率:市場不明又沒價格的事件也算進分母(保守)
+    tp, un = coverage.get("TPEx") or {"events": 0, "with_prices": 0}, coverage.get("未知") or {"events": 0, "with_prices": 0}
+    den = tp["events"] + (un["events"] - un["with_prices"])
+    tpex_ok = bool(den and tp["with_prices"] / den >= 0.8)
     basket = defaultdict(set)
     for e in ev_ok:
         for t in e["themes"]:
@@ -371,15 +463,23 @@ def run(base=".", now=None):
     S = cfg["strategies"]
     grid = [("S1", {"N": N, "k": k}) for N in S["S1"]["N"] for k in S["S1"]["k"]] + [("S2", {})] + \
            [("S3", {"hold": h}) for h in S["S3"]["hold"]] + [("B1", {})]
+    if only:
+        grid = [g for g in grid if g[0] in only]
+    n_tests = len(grid) * len(cfg["groups"])
+    alphas = (0.05, 0.05 / n_tests)
 
     def fn(name, prm, b, d, c_):
         if name == "S1":
-            return s1(b, d, cfg, c_, prm["N"], prm["k"])
-        if name == "S2":
-            return s2(b, d, cfg, c_, disloc.get(d))
-        if name == "S3":
-            return s3(b, d, cfg, c_, prm["hold"])
-        return b1(b, d, cfg, c_)
+            t = s1(b, d, cfg, c_, prm["N"], prm["k"], s1_rule)
+        elif name == "S2":
+            t = s2(b, d, cfg, c_, disloc_asof(dsnaps, d))
+        elif name == "S3":
+            t = s3(b, d, cfg, c_, prm["hold"])
+        else:
+            t = b1(b, d, cfg, c_)
+        if t:
+            t["adjusted"] = b.adjusted
+        return t
 
     in_group = {"ALL": lambda e: True, "C2+": lambda e: e["cons"]["level"] >= 2, "C3": lambda e: e["cons"]["level"] >= 3}
     dates_sorted = sorted({e["date"] for e in ev_ok})
@@ -387,7 +487,7 @@ def run(base=".", now=None):
     results = []
     for name, prm in grid:
         rng = random.Random(f"{rng_seed}-{name}-{json.dumps(prm, sort_keys=True)}")
-        tr, tr0, b0 = [], [], []
+        tr, tr0, b0, b0d = [], [], [], []
         for e in ev_ok:
             b = bars[e["code"]]
             t = fn(name, prm, b, e["date"], cost)
@@ -395,70 +495,93 @@ def run(base=".", now=None):
                 continue
             t0 = fn(name, prm, b, e["date"], cost0)
             t["group"] = {g: f(e) for g, f in in_group.items()}
-            t["cons"] = e["cons"]
             tr.append(t)
             if t0:
                 t0["group"] = t["group"]
                 tr0.append(t0)
-            # B0:同題材籃子、隨機日期、同規則(S2 的錯殺名單條件改用該隨機日當天的名單)
             peers = sorted(set().union(*[basket[x] for x in e["themes"]]) if e["themes"] else set()) or all_codes
+            peers_x = [c for c in peers if c != e["code"]] or [c for c in all_codes if c != e["code"]]
             for _ in range(cfg["b0_draws_per_event"]):
+                # B0(隨機時機):同題材籃子、隨機日期、同規則
                 pc = peers[rng.randrange(len(peers))]
                 pdd = pool_days[rng.randrange(len(pool_days))]
                 bt = fn(name, prm, bars[pc], pdd, cost)
                 if bt:
                     bt["group"] = t["group"]
                     b0.append(bt)
+                # B0d(同日):同題材籃子的其他股票、同一個訊號日、同規則 → 只衡量「選股」
+                qc = peers_x[rng.randrange(len(peers_x))]
+                bd = fn(name, prm, bars[qc], e["date"], cost)
+                if bd:
+                    bd["group"] = t["group"]
+                    b0d.append(bd)
         for g in cfg["groups"]:
             T = [t for t in tr if t["group"][g]]
             T0 = [t for t in tr0 if t["group"][g]]
             B = [t for t in b0 if t["group"][g]]
+            BD = [t for t in b0d if t["group"][g]]
             srng = random.Random(f"{rng_seed}-{name}-{g}")
 
-            def three(X, kr, krr, BB):
-                return {"all": summarize(X, kr, krr, cfg, srng, BB, idx),
-                        "is": summarize([t for t in X if cut and t["signal"] < cut], kr, krr, cfg, srng,
-                                        [t for t in BB if cut and t["signal"] < cut] if BB else None, idx),
-                        "oos": summarize([t for t in X if cut and t["signal"] >= cut], kr, krr, cfg, srng,
-                                         [t for t in BB if cut and t["signal"] >= cut] if BB else None, idx)}
+            def part(X, lo, hi):
+                return [t for t in X if cut and lo(t["signal"])] if X is not None else None
+
+            def three(X, kr, krr, BB, BBD):
+                before, after = (lambda d: d < cut), (lambda d: d >= cut)
+                return {"all": summarize(X, kr, krr, cfg, srng, BB, idx, BBD, alphas),
+                        "is": summarize(part(X, before, None), kr, krr, cfg, srng, part(BB, before, None) if BB else None, idx,
+                                        part(BBD, before, None) if BBD is not None else None, alphas),
+                        "oos": summarize(part(X, after, None), kr, krr, cfg, srng, part(BB, after, None) if BB else None, idx,
+                                         part(BBD, after, None) if BBD is not None else None, alphas)}
             res = {"strategy": name, "label": S[name]["label"], "params": prm, "group": g,
-                   "cost": three(T, "ret", "r", B), "cost0": three(T0, "ret0", "r0", None),
-                   "b0": summarize(B, "ret", "r", cfg, srng)}
+                   "cost": three(T, "ret", "r", B, BD), "cost0": three(T0, "ret0", "r0", None, None),
+                   "b0": summarize(B, "ret", "r", cfg, srng), "b0d": summarize(BD, "ret", "r", cfg, srng)}
             res["status"] = status_of(res["cost"]["oos"], cfg)
+            res["status_bonf"] = status_of(res["cost"]["oos"], cfg, "vs_b0d_ci_bonf")
+            if name == "S1":
+                res["rule"] = s1_rule
             results.append(res)
 
     lv = defaultdict(int)
     for e in ev_ok:
         lv[e["cons"]["level"]] += 1
-    out = {"version": cfg["version"], "registered": cfg["registered"],
+    out = {"version": cfg["version"] + ("" if s1_rule == "r1" else "-S1r0"), "registered": cfg["registered"], "fixes": cfg.get("_fixes", []),
            "generated_at": (now or dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))).isoformat(timespec="seconds"),
            "period": [dates_sorted[0], dates_sorted[-1]] if dates_sorted else None, "split_cut": cut,
-           "grid_size": len(grid), "groups": cfg["groups"], "events": len(events), "events_with_prices": len(ev_ok),
+           "grid_size": len(grid), "groups": cfg["groups"], "n_tests": n_tests, "alpha_bonf": round(alphas[1], 5),
+           "events": len(events), "events_with_prices": len(ev_ok), "coverage": coverage, "tpex_ok": tpex_ok,
+           "adjusted_stocks": sum(1 for b in bars.values() if b.adjusted), "stocks_with_prices": len(bars),
            "level_counts": {str(k): v for k, v in sorted(lv.items())},
            "fund_known": sum(e["cons"]["fund"] is not None for e in ev_ok),
            "intl_known": sum(e["cons"]["intl"] is not None for e in ev_ok),
            "notes": ["只描述歷史統計,不構成買賣建議",
-                     "主結果 = 實際成本、後段樣本(依訊號日前 70% / 後 30% 切分);後段樣本數 < 30 或訊號日 < 30 → 樣本不足",
+                     "判定看相對「同日、同題材籃子隨機股」(B0d)的超額報酬 CI;絕對報酬另列,會受大盤漲跌主導",
+                     "主結果 = 實際成本、後段樣本(依訊號日前 70% / 後 30% 切分);後段樣本數或訊號日 < 30 → 樣本不足",
+                     f"共 {n_tests} 列,每列單獨看約有 5% 機率碰巧顯示超額為正或較差;另列 Bonferroni 校正(α = {round(alphas[1], 4)})的判定",
                      "成本:手續費 × 折扣 + 證交稅 + 滑價,費率需核對現行規定",
-                     "未還原價;漲停開盤與 20 日均成交值 < 2,000 萬排除;處置股未排除(沒有資料)",
-                     "國際端與來源組成從 2026-11-30 起才開始每日存檔,之前的事件國際票記為不明"],
+                     "有還原係數的股票用還原價,其餘未還原;漲停開盤、一字跌停鎖死、20 日均成交值 < 2,000 萬已處理;處置股未排除(沒有資料)",
+                     "國際端與來源組成從 2026-11-30 起才開始每日存檔,之前的事件國際票記為不明"] +
+                    ([] if tpex_ok else ["上櫃資料不足(有價格的上櫃事件 < 80%),結果以上市股為主"]),
            "results": results}
     os.makedirs(os.path.join(base, "backtest_out"), exist_ok=True)
-    with open(os.path.join(base, OUT), "w", encoding="utf-8") as f:
+    with open(os.path.join(base, out_path), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     return out
 
 
 def print_summary(o):
     print(f"[csbt] {o['version']} 期間 {o['period']} 切分 {o['split_cut']} 事件 {o['events']}(有價格 {o['events_with_prices']})"
-          f" 等級 {o['level_counts']} 資金已知 {o['fund_known']} 國際已知 {o['intl_known']} 網格 {o['grid_size']}")
+          f" 覆蓋 {json.dumps(o['coverage'], ensure_ascii=False)} 還原 {o['adjusted_stocks']}/{o['stocks_with_prices']}"
+          f" 等級 {o['level_counts']} 資金已知 {o['fund_known']} 國際已知 {o['intl_known']} 檢定 {o['n_tests']}")
     for r in o["results"]:
         a, s = r["cost"]["all"], r["cost"]["oos"]
-        print(f"  {r['strategy']} {json.dumps(r['params'])} {r['group']:4s} | 全部 n={a.get('n')} E={a.get('E_pct')} vsB0={a.get('vs_b0_pct')}"
-              f" | 後段 n={s.get('n')} 日={s.get('dates')} 勝率={s.get('win')} E={s.get('E_pct')}% E_R={s.get('E_R')} CI={s.get('ci_pct')}"
-              f" vsB0={s.get('vs_b0_pct')} → {r['status']}")
+        print(f"  {r['strategy']} {json.dumps(r['params'])} {r['group']:4s} | 全部 n={a.get('n')} E={a.get('E_pct')} vsB0d={a.get('vs_b0d_pct')} CI={a.get('vs_b0d_ci')}"
+              f" 出場={a.get('exits')} | 後段 n={s.get('n')} 日={s.get('dates')} 勝率={s.get('win')} E={s.get('E_pct')}% vsB0d={s.get('vs_b0d_pct')}"
+              f" CI={s.get('vs_b0d_ci')} → {r['status']} / Bonf {r['status_bonf']}")
 
 
 if __name__ == "__main__":
     print_summary(run())
+    # r1 [F1]:第一版 S1 規則(與出場條件矛盾)另存,供對照,不進頁面判定
+    r0 = run(s1_rule="r0", out_path=os.path.join("backtest_out", "consensus_bt_r0.json"), only={"S1"})
+    print(f"[csbt] r0 對照另存 backtest_out/consensus_bt_r0.json({len(r0['results'])} 列)")
     sys.exit(0)

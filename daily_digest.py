@@ -430,16 +430,20 @@ def build_digest(today=None):
 
 
 def consensus_bt_summary(bt):
-    """頁面用的精簡版:每個策略 × 參數一列(含失敗與樣本不足),只取主結果(實際成本、後段樣本)。"""
+    """頁面用的精簡版:每個策略 × 參數 × 分組一列(含樣本不足),主結果 = 實際成本、後段樣本、相對 B0d 的超額(r1)。"""
     rows = []
     for r in bt.get("results", []):
         m = (r.get("cost") or {}).get("oos") or {}
         rows.append({"strategy": r.get("strategy"), "label": r.get("label"), "params": r.get("params"),
-                     "group": r.get("group"), "status": r.get("status"), "n": m.get("n"), "dates": m.get("dates"),
-                     "win": m.get("win"), "E_pct": m.get("E_pct"), "E_R": m.get("E_R"), "ci_pct": m.get("ci_pct"),
-                     "vs_b0_pct": m.get("vs_b0_pct"), "n_all": ((r.get("cost") or {}).get("all") or {}).get("n")})
+                     "group": r.get("group"), "status": r.get("status"), "status_bonf": r.get("status_bonf"),
+                     "n": m.get("n"), "dates": m.get("dates"), "win": m.get("win"), "E_pct": m.get("E_pct"),
+                     "ci_pct": m.get("ci_pct"), "vs_b0d_pct": m.get("vs_b0d_pct"), "vs_b0d_ci": m.get("vs_b0d_ci"),
+                     "vs_b0d_dates": m.get("vs_b0d_dates"),
+                     "n_all": ((r.get("cost") or {}).get("all") or {}).get("n")})
     return {"version": bt.get("version"), "generated_at": bt.get("generated_at"), "period": bt.get("period"),
-            "grid_size": bt.get("grid_size"), "notes": bt.get("notes", []), "rows": rows}
+            "grid_size": bt.get("grid_size"), "n_tests": bt.get("n_tests"), "alpha_bonf": bt.get("alpha_bonf"),
+            "tpex_ok": bt.get("tpex_ok"), "coverage": bt.get("coverage"), "fixes": bt.get("fixes", []),
+            "notes": bt.get("notes", []), "rows": rows}
 
 
 def save_consensus_history(d, base="."):

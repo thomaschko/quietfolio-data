@@ -177,6 +177,10 @@ def run(base=".", today=None, sleep=time.sleep, get_mi=fetch_mi_index, get_st43=
             tw_new += 1
         sleep(TWSE_GAP)
     state["twse_dates"] = sorted(done)
+    # 抓過上市資料、卻從沒出現在上市表的股票 → 視為上櫃(覆蓋率統計用;上櫃抓不到時也不會被算成「未知」)
+    if done:
+        for c in codes:
+            state["market"].setdefault(c, "TPEx")
 
     # 上櫃:不在上市表裡的股票,逐月 st43
     def st43(code, ym):
