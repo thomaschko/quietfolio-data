@@ -426,6 +426,10 @@ def build_digest(today=None):
     bb = load_json("buyback_signals.json")
     if bb:
         digest["K_buyback"] = buyback_summary(bb, digest, now)
+        ev = load_json("buyback_eval.json")      # 2026-11-30 bbeval:預先登記的事後表現追蹤(只帶主結果)
+        if ev:
+            digest["K_buyback"]["eval"] = {k: ev.get(k) for k in ("version", "prereg", "n_events", "pending", "tracking_since")}
+            digest["K_buyback"]["eval"]["main"] = ev.get("main")
     # 2026-11-30 v2026-11-30-csbt:共識策略回測的歷史統計(只描述;樣本不足時頁面不顯示數字)
     bt = load_json("backtest_out/consensus_bt.json")
     if bt:
