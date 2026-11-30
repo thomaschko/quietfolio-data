@@ -255,3 +255,10 @@ def test_s1_requires_close_above_ma20():
     D = sorted(m)
     m[D[33]] = [98.0, 99.5, 97.5, 99.0, 1000, 5e7]        # 收紅但收在 MA20(100)下方 → 不觸發
     assert CB.s1(CB.Bars(m), D[30], CFG, (0, 0), 5, 1.0) is None
+
+
+def test_parse_tpex_spaced_or_missing_fields():
+    row = ["115/11/02", "2,692", "4,998,248", "1,825.00", "1,905.00", "1,805.00", "1,875.00", "-55.00", "13,171"]
+    want = {"20261102": [1825.0, 1905.0, 1805.0, 1875.0, 2692000.0, 4998248000.0]}
+    assert OF.parse_tpex_ohlc({"tables": [{"fields": ["日 期", "成交張數", "成交仟元", "開盤", "最高", "最低", "收盤", "漲跌", "筆數"], "data": [row]}]}) == want
+    assert OF.parse_tpex_ohlc({"tables": [{"title": "個股日成交資訊", "data": [row]}]}) == want     # 沒有欄名 → 用實測欄序

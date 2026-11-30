@@ -92,9 +92,14 @@ def parse_tpex_ohlc(j):
     tables = j.get("tables") or []
     out = {}
     for t in tables:
-        f = [str(x).strip() for x in (t.get("fields") or [])]
-        if not f or "日期" not in f or "收盤" not in f:
-            continue
+        # 欄名去掉所有空白(實際回應有「日 期」這種寫法);沒有欄名時,用實測的欄位順序:
+        # 日期、成交張數、成交仟元、開盤、最高、最低、收盤、漲跌、筆數(PR #111 run 2 探測:8299 2,692 張 × 1,875 ≈ 4,998,248 仟元)
+        f = [re.sub(r"\s+", "", str(x)) for x in (t.get("fields") or [])]
+        if not ("日期" in f and "收盤" in f):
+            rows9 = [r for r in (t.get("data") or []) if len(r) >= 7]
+            if not rows9:
+                continue
+            f = ["日期", "成交張數", "成交仟元", "開盤", "最高", "最低", "收盤", "漲跌", "筆數"][:max(len(r) for r in rows9)]
         def fx(*names):
             for n in names:
                 if n in f:
@@ -143,7 +148,7 @@ def fetch_mi_index(date):
 
 
 def run(base=".", today=None, sleep=time.sleep, get_mi=fetch_mi_index, get_st43=None):
-    today = today or dt.datetime.utcnow().strftime("%Y%m%d")
+    today = today or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
     state = _load(os.path.join(base, STATE), {"twse_dates": [], "tpex_done": {}, "market": {}})
     codes = universe(base)
     days = [d for d in trading_days(base) if START <= d <= today]
