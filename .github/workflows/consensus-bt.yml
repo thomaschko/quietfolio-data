@@ -1,0 +1,74 @@
+name: Consensus strategy backtest (共識策略回測)
+
+# 2026-11-30 v2026-11-30-csbt:每週六台北 10:17 補日 K(ohlc_fetch.py,既有 TWSE MI_INDEX / TPEx st43)→ 回測(consensus_backtest.py)
+# → backtest_out/consensus_bt.json;daily_digest.py(每天 16:30)讀這份檔案給發酵雷達的「共識策略(歷史統計)」卡片。
+# 只描述歷史統計;參數網格寫死在 consensus_bt_config.json(2026-11-30 登記)。PR 上只檢查、不 commit。
+on:
+  schedule:
+    - cron: '17 2 * * 6'
+  pull_request:
+    paths:
+      - ohlc_fetch.py
+      - consensus_backtest.py
+      - consensus_bt_config.json
+      - test_consensus_backtest.py
+      - .github/workflows/consensus-bt.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: consensus-bt
+
+jobs:
+  csbt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pytest
+      - name: Unit tests
+        run: python -m pytest -q test_consensus_backtest.py
+      - name: Fetch daily OHLC
+        run: python ohlc_fetch.py
+      - name: Backtest
+        run: python consensus_backtest.py
+      - name: Show OHLC sample (PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          python - <<'PY'
+          import json, glob
+          s = json.load(open("ohlc_hist/_state.json"))
+          print("twse dates", len(s["twse_dates"]), s["twse_dates"][:2], s["twse_dates"][-2:])
+          mk = list(s["market"].values()); print("market", {m: mk.count(m) for m in set(mk)})
+          for c in ("2330", "2344", "8299", "6488"):
+              try:
+                  m = json.load(open(f"ohlc_hist/{c}.json")); ks = sorted(m); print(c, len(ks), ks[0], m[ks[0]], ks[-1], m[ks[-1]])
+              except Exception as e:
+                  print(c, "無", e)
+          PY
+      - name: Rerun (結果應一致)
+        if: github.event_name == 'pull_request'
+        run: |
+          cp backtest_out/consensus_bt.json /tmp/a.json
+          python consensus_backtest.py > /dev/null
+          python - <<'PY'
+          import json
+          a, b = json.load(open("/tmp/a.json")), json.load(open("backtest_out/consensus_bt.json"))
+          a.pop("generated_at"); b.pop("generated_at")
+          print("identical:", a == b)
+          assert a == b
+          PY
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ohlc_hist backtest_out/consensus_bt.json
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -q -m "Consensus backtest (csbt) update"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((2**i)); done
+          exit 1
