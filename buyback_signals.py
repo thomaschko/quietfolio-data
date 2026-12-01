@@ -4,11 +4,12 @@
 來源(官方 OpenAPI,只有當日、沒有歷史 → 每天累積):
   上市重大訊息 openapi.twse.com.tw/v1/opendata/t187ap04_L、上櫃 www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O
   (反脆弱 af_daily.py 已使用同一來源;這裡另存「說明」全文,解析決議內容)
-重大訊息常在盤後到晚上公告 → 每天 18:47、22:17(台北)各抓一次,依(日期、代號、主旨)去重。
+實測(2026-12-01):OpenAPI 只放最近一天,D 日的公告在 D+1 早上(07:43 前)才出現、D+1 晚上 23:06 仍是 D 日
+→ 每天 08:17、12:17、20:17(台北)各抓一次(含週末),依(日期、代號、主旨)去重。
 
 判讀用的數字(只描述;查不到 → null,不推估):
   預定買回占已發行股數、買回區間價格與目前收盤的位置、近期高點回落、PB 與自身歷史位置、
-  淨現金 vs 買回金額上限、董監設質比率(> 30% 標「設質偏高」)、大盤距一年高點、本系統累積期間內的過往公告次數。
+  淨現金 vs 預定股數 × 區間上限(公告的「總金額上限」是法定上限,不用)、董監設質比率(> 30% 標「設質偏高」)、大盤距一年高點、本系統累積期間內的過往公告次數。
 輸出:buyback_signals/events.json(全部事件,含原始說明)、buyback_signals.json(近 60 日事件 + 判讀數字)。
 """
 import csv
@@ -23,7 +24,7 @@ import time
 
 import requests
 
-VERSION = "v2026-11-30-bbsig"
+VERSION = "v2026-12-01-bbsig-r1"
 UA = {"User-Agent": "quietfolio-bbsig/1.0 (read-only research)"}
 SOURCES = [("twse", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"),
            ("tpex", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O")]
@@ -110,6 +111,20 @@ def _shares(items, *keys):
     return n
 
 
+def classify_body(title, parsed):
+    """2026-12-01:標題寫法不一(「董事會通過第二十七次買回庫藏股」)→ 先看說明內容:
+    有董事會決議日期 + 預定買回數量、沒有已買回數量 → 開始實施;有已買回數量 → 執行完畢;其他照標題判斷。"""
+    t = classify(title)
+    if t == "change":
+        return t
+    p = parsed or {}
+    if p.get("bought_shares") is not None and p.get("planned_shares"):
+        return "completed"
+    if p.get("board_date") and p.get("planned_shares") and p.get("bought_shares") is None:
+        return "resolution"
+    return t
+
+
 def parse_body(body):
     it = parse_items(body)
     lo = hi = None
@@ -123,15 +138,17 @@ def parse_body(body):
     sh = _shares(it, "預定買回之數量", "預定買回數量", "預定買回股數")
     return {
         "board_date": roc_date(re.sub(r"\s", "", _pick(it, "董事會決議日期", "決議日期") or "")),
-        "purpose": _pick(it, "買回股份目的", "買回目的"),
+        "purpose": (_pick(it, "買回股份目的", "買回目的") or "").rstrip("。") or None,
         "amount_cap": _num(_pick(it, "買回股份總金額上限", "總金額上限")),
         "period": [roc_date(re.sub(r"\s", "", x)) for x in ds[:2]] if ds else None,
         "planned_shares": sh,
         "price_low": lo, "price_high": hi,
-        "method": _pick(it, "買回方式"),
+        "method": (_pick(it, "買回方式") or "").rstrip("。") or None,
         "bought_shares": _shares(it, "本次已買回股份數量", "已買回股份數量", "實際買回股數", "實際買回數量"),
         "bought_amount": _num(_pick(it, "本次已買回股份總金額", "已買回股份總金額")),
-        "held_pct_issued": _num(_pick(it, "占公司已發行股份總數之比率")),
+        # 2026-12-01 實際公告:「預定買回股份占…比率」(決議)與「累積已持有…占…比率」(執行完畢)要分開
+        "planned_pct_filed": _num(_pick(it, "預定買回股份占公司已發行股份總數之比率")),
+        "held_pct_issued": _num(_pick(it, "累積已持有自己公司股份數量占公司已發行股份總數之比率", exclude=("預定",))),
         "avg_price": _num(_pick(it, "平均每股買回價格", "平均買回價格")),
         "unfinished_reason": _pick(it, "未執行完畢之原因", "未執行完畢原因"),
         "n_items": len(it),
@@ -233,8 +250,12 @@ def enrich(ev, ctx):
     c, p = ev["code"], ev.get("parsed") or {}
     e = {}
     iss = ctx["issued"].get(c)
-    if iss and p.get("planned_shares"):
+    if p.get("planned_pct_filed") is not None:          # 2026-12-01:優先用公司公告的比率
+        e["planned_pct_issued"] = p["planned_pct_filed"]
+    elif iss and p.get("planned_shares"):
         e["planned_pct_issued"] = round(p["planned_shares"] / iss * 100, 2)
+    if p.get("planned_shares") and p.get("price_high"):
+        e["planned_cost_max"] = round(p["planned_shares"] * p["price_high"])
     px = ctx["px"].get(c) or []
     if px:
         d0, cur = px[-1]
@@ -260,8 +281,9 @@ def enrich(ev, ctx):
             debt = sum(b.get(k, 0) for k in ("ShorttermBorrowings", "LongtermBorrowings", "LongtermLiabilitiesCurrentPortion"))
             net = b["CashAndCashEquivalents"] - debt
             e.update({"bs_quarter": q, "net_cash": net})
-            if p.get("amount_cap"):
-                e["net_cash_vs_cap"] = round(net / p["amount_cap"], 2) if p["amount_cap"] else None
+            # 2026-12-01:「買回股份總金額上限」是法定上限(大東電 34.7 億 vs 董事會實際 3.6 億)→ 改用預定股數 × 區間上限
+            if e.get("planned_cost_max"):
+                e["net_cash_vs_cost"] = round(net / e["planned_cost_max"], 2)
     pl = ctx["pledge"].get(c) or {}
     if pl:
         ym = max(pl)
@@ -300,11 +322,15 @@ def run(base=".", now=None, get=None, sleep=time.sleep):
         if k in seen:
             continue
         seen.add(k)
-        r["type"] = classify(r["title"])
         r["parsed"] = parse_body(r["body"])
+        r["type"] = classify_body(r["title"], r["parsed"])
         r["first_seen"] = now.isoformat(timespec="seconds")
         events.append(r)
         new += 1
+    # 2026-12-01:解析規則修正後,舊事件也依原始說明重新解析(公告內容本身不變;metrics_at_seen 不重算)
+    for e in events:
+        e["parsed"] = parse_body(e.get("body"))
+        e["type"] = classify_body(e.get("title"), e["parsed"])
     # 2026-11-30 bbeval:公告當下的數字第一次看到就凍結(事後表現追蹤的分組用,之後不改寫;見 docs/prereg_buyback_signals.md)
     for e in events:
         if "metrics_at_seen" not in e:
@@ -337,7 +363,7 @@ def run(base=".", now=None, get=None, sleep=time.sleep):
     out = {"version": VERSION, "generated_at": now.isoformat(timespec="seconds"), "tracking_since": since,
            "sources": status, "new_today": new, "market": market_state(ctx),
            "notes": ["只描述公告內容與當下數字,不構成買賣建議",
-                     "官方 OpenAPI 只提供當日公告;本系統從 tracking_since 起每天累積,「過往公告次數」只算累積期間",
+                     "官方 OpenAPI 只提供最近一天的公告(實測隔天早上才換成前一天的);本系統從 tracking_since 起每天累積,「過往公告次數」只算累積期間",
                      "近期高點 = price_history 可得的近 2 個月收盤最高;PB 歷史自 af_data 可得最早日期起算,未滿 250 筆不給百分位",
                      f"董監設質 > {PLEDGE_HIGH:.0f}% 標「設質偏高」:買回可能兼有穩定股價、保護質押部位的動機"],
            "events": recent[::-1]}

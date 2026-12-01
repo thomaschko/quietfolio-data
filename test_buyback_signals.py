@@ -106,3 +106,37 @@ def test_live_completed_format_6841():
     assert p["period"] == ["2026-09-30", "2026-11-27"]
     assert p["held_pct_issued"] == 1.22
     assert p["unfinished_reason"].startswith("為兼顧市場機制")
+
+
+LIVE_1623 = """1.董事會決議日期:115/11/30
+2.買回股份目的:轉讓股份予員工
+3.買回股份種類:普通股
+4.買回股份總金額上限(元):3,474,598,152
+5.預定買回之期間:115/12/01~116/01/31
+6.預定買回之數量(股):1,500,000
+7.買回區間價格(元):130.00~237.00，公司股價低於區間價格下限，將繼續買回
+8.買回方式:自集中交易市場買回。
+9.預定買回股份占公司已發行股份總數之比率(%):2.27
+10.申報時已持有本公司股份之累積股數(股):0
+11.申報前五年內買回公司股份之情形:
+無買回"""
+
+
+def test_live_resolution_1623_and_title_variant():
+    """12/01 實抓:大東電(決議)、燁輝標題「董事會通過第二十七次買回庫藏股」也要判成開始實施"""
+    p = B.parse_body(LIVE_1623)
+    assert p["board_date"] == "2026-11-30" and p["planned_shares"] == 1500000
+    assert (p["price_low"], p["price_high"]) == (130.0, 237.0)
+    assert p["period"] == ["2026-12-01", "2027-01-31"]
+    assert p["planned_pct_filed"] == 2.27 and p["held_pct_issued"] is None
+    assert p["purpose"] == "轉讓股份予員工" and p["method"] == "自集中交易市場買回"
+    assert B.classify_body("公告本公司董事會通過第二十七次買回庫藏股", p) == "resolution"
+    assert B.classify_body("公告本公司買回股份金額達新台幣三億元以上", {}) == "other"
+    assert B.classify_body("公告本公司辦理庫藏股註銷減資變更登記", p) == "change"
+    assert B.classify_body("公告本公司買回庫藏股期間屆滿及執行情形", B.parse_body(LIVE_6841)) == "completed"
+    ctx = {"issued": {"1623": 66000000}, "pb": {}, "bs": {"1623": {"2026-09-30": {"CashAndCashEquivalents": 500e6}}},
+           "pledge": {}, "px": {}, "taiex": []}
+    m = B.enrich({"code": "1623", "parsed": p}, ctx)
+    assert m["planned_pct_issued"] == 2.27                    # 用公告比率
+    assert m["planned_cost_max"] == 1500000 * 237
+    assert m["net_cash_vs_cost"] == round(500e6 / (1500000 * 237), 2)

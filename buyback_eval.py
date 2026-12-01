@@ -110,7 +110,9 @@ def run(base=".", now=None):
         i0 = next((i for i, d in enumerate(days) if d > d8), None)
         r = {"date": e["date"], "code": e["code"], "name": e.get("name"), "market": e.get("market"),
              "industry": ind.get(e["code"]), "entry_date": days[i0] if i0 is not None else None,
-             "m": e.get("metrics_at_seen") or {}, "cross": e.get("cross_at_seen") or [], "frozen_late": e.get("frozen_late")}
+             "m": dict(e.get("metrics_at_seen") or {}, **({"planned_pct_issued": (e.get("parsed") or {})["planned_pct_filed"]}
+                                                           if (e.get("parsed") or {}).get("planned_pct_filed") is not None else {})),
+             "cross": e.get("cross_at_seen") or [], "frozen_late": e.get("frozen_late")}
         c = e["code"]
         if i0 is not None and c in px and days[i0] in px[c]:
             ent = days[i0]
