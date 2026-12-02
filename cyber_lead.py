@@ -135,8 +135,41 @@ def bs_signal(cache, hardware):
 
 
 # ------------------------------------------------------------------ 標案(g0v 政府採購 API)
+FULLNAME_CACHE = os.path.join("theme_groups_history", "cyber_fullnames.json")
+FULLNAME_SOURCES = ("https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+                    "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O")
+
+
 def _query_name(name):
     return re.sub(r"-KY.*$|\*", "", name)
+
+
+def full_names(today, base=".", get=None):
+    """官方公司全名(證交所 / 櫃買 OpenAPI 公司基本資料;每 30 天更新)→ {code: 全名去掉「股份有限公司」}
+    2026-12-02:標案 API 用簡稱查,全名差很多的公司(華電網 = 華電聯網)會查不到 → 改用全名"""
+    p = os.path.join(base, FULLNAME_CACHE)
+    doc = _load(p, {})
+    if doc.get("at") and (today - dt.date.fromisoformat(doc["at"])).days < 30 and doc.get("names"):
+        return doc["names"]
+    if get is None:
+        import requests
+        get = lambda u: requests.get(u, headers=PCC_UA, timeout=30, verify="tpex.org.tw" not in u).json()   # noqa: E731
+    names = {}
+    for u in FULLNAME_SOURCES:
+        try:
+            for r in get(u) or []:
+                c = str(r.get("公司代號") or r.get("SecuritiesCompanyCode") or r.get("CompanyCode") or "").strip()
+                n = str(r.get("公司名稱") or r.get("CompanyName") or "").strip()
+                if c and n:
+                    names[c] = re.sub(r"股份有限公司$|\s+", "", n)
+        except Exception:      # noqa: BLE001
+            pass
+    if names:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump({"at": today.isoformat(), "names": names}, f, ensure_ascii=False, separators=(",", ":"))
+        return names
+    return doc.get("names") or {}
 
 
 def pcc_awards(records, qname, since8):
@@ -156,7 +189,7 @@ def pcc_awards(records, qname, since8):
     return out
 
 
-def pcc_signal(stocks, today, base=".", get=None, sleep=time.sleep):
+def pcc_signal(stocks, today, base=".", get=None, sleep=time.sleep, fullnames=None):
     """每天每檔查一次(快取);→ ({code: [awards]}, notes)"""
     p = os.path.join(base, PCC_CACHE)
     cache = _load(p, {})
@@ -168,7 +201,8 @@ def pcc_signal(stocks, today, base=".", get=None, sleep=time.sleep):
         get = lambda url, params: s.get(url, params=params, timeout=40).json()      # noqa: E731
     failed = 0
     for st_ in stocks:
-        c, q = st_["code"], _query_name(st_["name"])
+        c = st_["code"]
+        q = (fullnames or {}).get(c) or _query_name(st_["name"])
         if (cache.get(c) or {}).get("at") == today.isoformat():
             continue
         if failed >= 3:
@@ -225,7 +259,8 @@ def cyber_lead_signals(stocks, hist_days, today, days_px, px, base=".", fm=None,
     hw_up, hw_why = us_turned_positive(lead_doc, LEAD_HW_TICKERS, "hw")
     ai_up, ai_why = us_turned_positive(lead_doc, LEAD_AI_TICKERS, "ai")
     try:
-        pcc, pnotes = pcc_signal(stocks, today, base, pcc_get, sleep)
+        fn = full_names(today, base, (lambda u: []) if pcc_get is not None else None)
+        pcc, pnotes = pcc_signal(stocks, today, base, pcc_get, sleep, fn)
         limits += pnotes
     except Exception as e:      # noqa: BLE001
         pcc = {}
