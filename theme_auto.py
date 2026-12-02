@@ -39,6 +39,8 @@ def heat_of(signals):
     hit = [name for _, name, keys in HEAT_GROUPS if any(k in signals for k in keys)]
     return len(hit), hit
 AI_REFRESH_DAYS = 7
+CYBER_SURGE_RATIO = 1.5
+CYBER_SURGE_Z = 2.0
 AUTO_DIR = "theme_page"
 
 
@@ -102,6 +104,10 @@ def radar_hits(digest, tmap):
             add("dual", x.get("theme"))
     for x in digest.get("E_new_candidates") or []:
         add("new", x.get("term"), x.get("stocks"))
+    # 2026-12-02:資安題材分組模組(cyber_theme.py)總熱度暴增 → 資安「關鍵字暴增」(門檻同 src1 1.5 倍,另要 z ≥ 2)
+    cy = digest.get("cyber") or {}
+    if (cy.get("surge_ratio") or 0) >= CYBER_SURGE_RATIO and (cy.get("z") or 0) >= CYBER_SURGE_Z:
+        add("surge", "資安", [b.get("code") for b in cy.get("beneficiaries") or [] if b.get("code")], cy.get("surge_ratio"))
     return hits, codes, ratio, sorted(set(u for u in unmatched if u))
 
 
