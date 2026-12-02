@@ -38,6 +38,7 @@ AV_URL = "https://www.alphavantage.co/query"
 # ── 監控公司:NVDA 生態系(上下游+競爭+客戶)──
 # 角色標註幫你解讀:不同角色講的話領先性不同
 COMPANIES = {
+    "SNDK": "早期SSD先驅(現為WDC)(AI反查-SSD)",
     "PSTG": "全快閃企業級儲存方案(AI反查-SSD)",
     "MU": "NAND快閃記憶體供應(AI反查-SSD)",
     "WDC": "NAND快閃記憶體製造(AI反查-SSD)",
