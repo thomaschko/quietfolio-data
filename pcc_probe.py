@@ -75,7 +75,37 @@ def probe(name, url, params=None, show_json=True):
     return r
 
 
+def round2():
+    """第二輪:官方 robots 再試一次;data.gov.tw 搜尋改 POST;g0v API 新網址 pcc-api.openfun.app"""
+    r = get("https://web.pcc.gov.tw/robots.txt")
+    rec("官方 robots 重試", "https://web.pcc.gov.tw/robots.txt", status=getattr(r, "status_code", type(r).__name__),
+        text=(r.text[:800] if hasattr(r, "text") else None))
+    for q in ("決標", "政府電子採購網"):
+        url = "https://data.gov.tw/api/v2/rest/dataset"
+        h = host_of(url)
+        t = time.time() - _last.get(h, 0)
+        if t < 3:
+            time.sleep(3 - t)
+        _last[h] = time.time()
+        try:
+            rr = requests.post(url, headers=H, json={"query": q, "size": 10, "page": 1}, timeout=40)
+            try:
+                j = rr.json()
+                rec("data.gov.tw POST " + q, url, status=rr.status_code, sample=json.dumps(j, ensure_ascii=False)[:2000])
+            except ValueError:
+                rec("data.gov.tw POST " + q, url, status=rr.status_code, head=rr.text[:300])
+        except Exception as e:      # noqa: BLE001
+            rec("data.gov.tw POST " + q, url, status="error", err=type(e).__name__)
+    base = "https://pcc-api.openfun.app"
+    probe("g0v(新)標題查詢 資安", base + "/api/searchbytitle", params={"query": "資安", "page": 1})
+    probe("g0v(新)廠商查詢 中華資安", base + "/api/searchbycompanyname", params={"query": "中華資安國際", "page": 1})
+    probe("g0v(新)資料日期", base + "/api/getinfo")
+
+
 if __name__ == "__main__":
+    print("[pccprobe] v2026-12-02-pccprobe r2")
+    round2()
+    sys.exit(0)
     print("[pccprobe] v2026-12-02-pccprobe")
     # (1) 官方
     probe("官方首頁", "https://web.pcc.gov.tw/pis/", show_json=False)
