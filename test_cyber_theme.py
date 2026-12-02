@@ -242,3 +242,19 @@ def test_pcc_lead_points(tmp_path):
     out, _ = CL.cyber_lead_signals(stocks, {}, dt.date(2026, 12, 2), [], {}, str(tmp_path), None,
                                    lambda u, p: rec, lambda s: None)
     assert out["7765"]["score"] == 25                       # 得標 +15、5 千萬 ≥ 年營收 3.6 億的 10% +10
+
+
+def test_pcc_uses_full_name(tmp_path):
+    asked = []
+    def get(u, p):
+        asked.append(p["query"])
+        return {"records": [{"date": 20261130, "brief": {"type": "決標公告", "title": "資安監控服務",
+                "companies": {"name_key": {"華電聯網股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}},
+                "award_amount": 1000000, "unit_name": "X"}]}
+    stocks = [{"code": "6163", "name": "華電網"}]
+    out, _ = CL.pcc_signal(stocks, dt.date(2026, 12, 2), str(tmp_path), get, lambda s: None, {"6163": "華電聯網"})
+    assert asked == ["華電聯網"] and len(out["6163"]) == 1
+    names = CL.full_names(dt.date(2026, 12, 2), str(tmp_path),
+                          lambda u: [{"公司代號": "6163", "公司名稱": "華電聯網股份有限公司"}] if "twse" in u else
+                          [{"SecuritiesCompanyCode": "7765", "CompanyName": "中華資安國際股份有限公司"}])
+    assert names == {"6163": "華電聯網", "7765": "中華資安國際"}
