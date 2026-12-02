@@ -471,6 +471,8 @@ def cyber_summary(cy):
             "groups": [{k: g.get(k) for k in keep} for g in cy.get("groups") or [] if (g.get("score") or 0) > 0.05 or g.get("today_src4")],
             "beneficiaries": (cy.get("beneficiaries") or [])[:10], "victims": cy.get("victims") or [],
             "watch_warnings": cy.get("watch_warnings") or [], "data_limitation": cy.get("data_limitation") or [],
+            "lead_candidates": cy.get("lead_candidates") or [], "divergence": cy.get("divergence"),
+            "n_purity_stale": len(cy.get("purity_stale") or []),
             "notes": cy.get("notes") or []}
 
 

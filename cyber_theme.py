@@ -16,6 +16,7 @@ import re
 import sys
 import time
 
+import cyber_lead as CL
 import theme_groups as TG
 
 VERSION = TG.VERSION
@@ -32,6 +33,10 @@ ROTATION_AI_DROP = -2.0
 ROTATION_MULT = 2.0
 EXCLUDE_TOTAL = {"G09_si_rotation"}
 KIND = {"short": "事件", "medium": "中期", "long": "結構"}
+TIER_ORDER = {"A": 0, "B": 1, "?": 2, "C": 3, "N": 4}
+DIVERGENCE_PP = 3.0
+DIVERGENCE_MIN = 3.0
+LEAD_MIN = 50
 
 
 def _load(p, default):
@@ -144,6 +149,8 @@ def price_series(base="."):
         for c, v in snap.items():
             if v and v[0]:
                 px.setdefault(c, {})[d] = float(v[0])
+                if len(v) > 1 and v[1]:
+                    px[c][d + "_v"] = float(v[1])         # 成交量(價先於量用)
     return days, px
 
 
@@ -178,7 +185,7 @@ def rotation_flag(ai_ret, g09_today, g09_hist):
 
 # ------------------------------------------------------------------ 主流程
 def score_day(arts, cfg, m, cidx):
-    raw, stocks, terms, victims, flags, ment = {}, {}, {}, [], [], set()
+    raw, stocks, terms, victims, flags, ment, proj = {}, {}, {}, [], [], set(), set()
     for a in arts:
         r = TG.score_article(a["text"], cfg, m, cidx)
         for gid, g in r["groups"].items():
@@ -194,10 +201,13 @@ def score_day(arts, cfg, m, cidx):
                 stocks.setdefault(code, {})
                 stocks[code]["_mention"] = round(stocks[code].get("_mention", 0) + 0.5, 4)
         ment |= r["mentioned"]
+        if (r["groups"].get("G14_security_hw_platform") or {}).get("term") == "新專案":   # §6c-5:新專案 / 開案 / design-win
+            proj |= r["mentioned"]
         victims += r["victims"]
         flags += r["flags"]
     return {"raw": {k: round(v, 4) for k, v in raw.items()}, "stocks": stocks, "terms": terms,
-            "victims": victims, "flags": flags, "mentioned": sorted(ment), "n_articles": len(arts)}
+            "victims": victims, "flags": flags, "mentioned": sorted(ment), "g14_project": sorted(proj),
+            "n_articles": len(arts)}
 
 
 def run(base=".", now=None, search=None, fetch4=None, names=None):
@@ -321,17 +331,66 @@ def run(base=".", now=None, search=None, fetch4=None, names=None):
                     sc[code][gid] = round(sc[code].get(gid, 0) + v, 4)
     watch = {w["code"]: w for w in cfg.get("watch_negative_stocks", [])}
     byname = {s["code"]: s for s in stocks_ok}
+    pm = {k: v for k, v in (cfg.get("purity_multiplier") or {}).items() if k != "def"}
+    am = cfg.get("ai_capability_multiplier") or {}
+    am_groups = set(am.get("applies_to_groups") or [])
+    # 領先指標(§6c)
+    fm = None
+    tok = os.environ.get("FINMIND_TOKEN", "").strip()
+    if tok:
+        from theme_page_build import FinMind
+        fm = FinMind(tok, budget=2 * len(stocks_ok) + 5)
+    lead, lead_limits = CL.cyber_lead_signals(stocks_ok, hist["days"], today, days_px, px, base, fm)
+    limits += lead_limits
     bens = []
     for code, gs in sc.items():
         if code in vcodes or code in watch or code not in byname:
             continue
-        tot = round(sum(gs.values()), 2)
+        st_ = byname[code]
+        tier = st_.get("purity_tier") or "?"
+        # §6b-2:AI 防禦能力倍數只用在 G01 / G08 / G13;§6b:純度倍數乘在最後
+        raw_ = sum(v * (am.get(st_.get("ai_capability") or "none", 1.0) if g in am_groups else 1.0)
+                   for g, v in gs.items())
+        tot = round(raw_ * pm.get(tier, 1.0), 2)
         if tot <= 0:
             continue
-        bens.append({"code": code, "name": byname[code]["name"], "score": tot,
+        tags = []
+        if tier == "C":
+            if not rot:
+                continue                                   # C 級只在輪動訊號成立時列出
+            tags.append("輪動／低純度")
+        bens.append({"code": code, "name": st_["name"], "score": tot, "raw_score": round(raw_, 2),
+                     "purity_tier": tier, "cyber_rev_pct": st_.get("cyber_rev_pct"),
+                     "ai_native": st_.get("ai_capability") == "native", "tags": tags + lead.get(code, {}).get("tags", []),
+                     "lead_score": lead.get(code, {}).get("score"),
                      "groups": sorted(g for g, v in gs.items() if g != "_mention" and v > 0),
                      "mentioned": "_mention" in gs, "price_pos": price_pos(code, days_px, px)})
-    bens.sort(key=lambda x: -x["score"])
+    bens.sort(key=lambda x: (TIER_ORDER.get(x["purity_tier"], 9), -x["score"]))
+    # 純度資料過期(as_of 超過 400 天或沒填)
+    stale = [{"code": s_["code"], "name": s_["name"], "as_of": s_.get("purity_as_of")} for s_ in stocks_ok
+             if not s_.get("purity_as_of") or (today - dt.date.fromisoformat(s_["purity_as_of"])).days > 400]
+    # 背離:當日 C 級平均漲幅 − A 級 ≥ 3 個百分點且 C 級 ≥ +3% → 資金追逐低純度資安股
+    div = None
+    if len(days_px) >= 2:
+        a_, b_ = days_px[-2], days_px[-1]
+        def ret(c):
+            return (px[c][b_] / px[c][a_] - 1) * 100 if c in px and a_ in px[c] and b_ in px[c] else None
+        ra = [x for x in (ret(s_["code"]) for s_ in stocks_ok if s_.get("purity_tier") == "A") if x is not None]
+        rc = [x for x in (ret(s_["code"]) for s_ in stocks_ok if s_.get("purity_tier") == "C") if x is not None]
+        if ra and rc:
+            ma, mc = sum(ra) / len(ra), sum(rc) / len(rc)
+            div = {"day": b_, "a_mean_pct": round(ma, 2), "c_mean_pct": round(mc, 2),
+                   "flag": mc - ma >= DIVERGENCE_PP and mc >= DIVERGENCE_MIN}
+    # 領先訊號 + 未反映 候選(lead ≥ 50、純度 A/B、價格位置 🟢/🟡)
+    cands = []
+    for s_ in stocks_ok:
+        L = lead.get(s_["code"]) or {}
+        pp = price_pos(s_["code"], days_px, px)
+        if (L.get("score") or 0) >= LEAD_MIN and s_.get("purity_tier") in ("A", "B") and pp in ("🟢", "🟡"):
+            cands.append({"code": s_["code"], "name": s_["name"], "lead_score": L["score"], "purity_tier": s_["purity_tier"],
+                          "price_pos": pp, "parts": L.get("parts")})
+    hist["days"].setdefault(today.isoformat(), {})["candidates"] = [c["code"] for c in cands]
+    json.dump(hist, open(os.path.join(base, HIST_PATH), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     warnings = []
     for code, w in watch.items():
         hit = code in ment or any(any(n in (f.get("stocks") or []) for n in [w["name"]]) for f in flags)
@@ -344,12 +403,16 @@ def run(base=".", now=None, search=None, fetch4=None, names=None):
            "baseline_days": tot_stat["baseline_days"],
            "groups": groups, "rotation_flag": rot, "ai_group_return_pct": ai_ret, "ai_group_day": ai_day,
            "beneficiaries": bens[:15], "victims": victims, "watch_warnings": warnings,
+           "lead": {c: v for c, v in lead.items() if v.get("score") or v.get("tags") or v.get("parts")},
+           "lead_candidates": cands, "divergence": div, "purity_stale": stale,
            "penalties": flags[-10:],
            "sources": {"cnyes_articles": len(arts), "cnyes_anchors": ANCHORS, "src4_titles": len(a4)},
            "code_check": vtable, "data_limitation": limits,
            "notes": ["只描述新聞熱度,不構成買賣建議", "權重與半衰期為事先設定,未經驗證",
                      "暴增比與 z 只用鉅亨主幹詞文章(有歷史);23 源標題只計入今日提及與熱門詞",
-                     "G09 資服輪動不計入總分;AI 族群下跌日且 G09 升溫標「防禦性輪動」,不視為基本面題材升溫"]}
+                     "G09 資服輪動不計入總分;AI 族群下跌日且 G09 升溫標「防禦性輪動」,不視為基本面題材升溫",
+                     "個股分數 × 純度倍數(A 1.0 / B 0.6 / ? 0.4 / C 0.25 / N 0.3);G01 / G08 / G13 另 × AI 防禦能力倍數;排序先純度再分數",
+                     "lead_score(0–100)配分照規格,未經驗證;只描述"]}
     json.dump(out, open(os.path.join(base, OUT), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return out
 
@@ -361,7 +424,13 @@ if __name__ == "__main__":
           f"鉅亨 {o['sources']['cnyes_articles']} 篇、23源 {o['sources']['src4_titles']} 則;輪動 {o['rotation_flag']}")
     for g in o["groups"][:6]:
         print(f"  {g['id']} {g['kind']} 分數 {g['score']} 比 {g['ratio']} 今日 {g['today_raw']}+{g['today_src4']} {g['top_terms']}")
-    print("  受惠股:", [(b["code"], b["name"], b["score"], b["price_pos"]) for b in o["beneficiaries"][:10]])
+    print("  受惠股:", [(b["code"], b["name"], b["purity_tier"], b["score"], b["price_pos"], b["tags"]) for b in o["beneficiaries"][:12]])
+    print("  領先分數:", sorted(((c, v["score"], v["tags"]) for c, v in o["lead"].items()), key=lambda x: -x[1])[:12])
+    for c, v in list(o["lead"].items())[:40]:
+        if v.get("parts"):
+            print("   ", c, v["parts"])
+    print("  領先＋未反映候選:", [(x["code"], x["name"], x["lead_score"]) for x in o["lead_candidates"]],
+          " 背離:", o["divergence"], " 純度待更新:", len(o["purity_stale"]))
     print("  受害者:", [(v["code"], v["name"], v["trigger"], v.get("sentence")) for v in o["victims"][:8]], " 觀察:", o["watch_warnings"])
     print("  代號驗證:")
     for r in o["code_check"]:

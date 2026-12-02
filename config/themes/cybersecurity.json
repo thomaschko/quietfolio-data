@@ -1,7 +1,7 @@
 {
  "theme_id": "cybersecurity",
  "theme_name": "資安",
- "version": "2026-12-02",
+ "version": "2026-12-02d",
  "notes": "股票代號 code_verified=false 者需由實作端對照 My-TW-Coverage / TWSE 清單驗證，不符則剔除並記 log。",
  "windows": {
   "short": {
@@ -799,6 +799,88 @@
      ]
     }
    ]
+  },
+  {
+   "id": "G14_security_hw_platform",
+   "name": "資安硬體平台（網安白牌／ODM）",
+   "weight": 0.9,
+   "window": "medium",
+   "keywords": [
+    {
+     "term": "網安平台",
+     "aliases": [
+      "網路安全平台",
+      "網安伺服器",
+      "網路安全硬體"
+     ],
+     "w": 1.0
+    },
+    {
+     "term": "白牌防火牆",
+     "aliases": [
+      "防火牆ODM",
+      "網安ODM"
+     ],
+     "w": 1.0
+    },
+    {
+     "term": "防火牆換機",
+     "aliases": [
+      "firewall refresh",
+      "換機潮"
+     ],
+     "w": 1.0,
+     "requires_any": [
+      "防火牆",
+      "firewall",
+      "網安"
+     ]
+    },
+    {
+     "term": "NGFW",
+     "w": 0.8
+    },
+    {
+     "term": "SASE",
+     "w": 0.6
+    },
+    {
+     "term": "uCPE",
+     "aliases": [
+      "SASE CPE"
+     ],
+     "w": 0.6
+    },
+    {
+     "term": "SD-WAN",
+     "w": 0.4,
+     "requires_any": [
+      "資安",
+      "網安",
+      "安全"
+     ]
+    },
+    {
+     "term": "新專案",
+     "aliases": [
+      "開案數",
+      "design-win",
+      "新案"
+     ],
+     "w": 0.7,
+     "requires_any": [
+      "網安",
+      "網路安全",
+      "資安"
+     ]
+    }
+   ],
+   "us_leads": [
+    "FTNT",
+    "PANW",
+    "CHKP"
+   ],
+   "note": "美系品牌（Fortinet/Palo Alto/Check Point）產品營收與 billings 指引，領先台系網安 ODM 出貨約 1–2 季"
   }
  ],
  "global_negative_terms": [
@@ -814,6 +896,12 @@
     "G09_si_rotation"
    ],
    "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "SAP/ERP 為主，資安比重未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none",
    "aliases": [
     "東捷"
    ]
@@ -825,6 +913,13 @@
     "G06_vendor_names"
    ],
    "code_verified": true,
+   "purity_tier": "?",
+   "cyber_rev_pct": null,
+   "purity_source": "智慧資安（OETH 身分認證）＋智能決策雙主軸，比重未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "partial",
+   "ai_capability_note": "FIDO 無密碼身分認證，對應 AI 代理身分（非 AI 防禦本體）",
    "aliases": [
     "偉康"
    ]
@@ -835,7 +930,13 @@
    "groups": [
     "G02_pqc"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "?",
+   "cyber_rev_pct": null,
+   "purity_source": "金融支付／加解密／HSM 為主，目標 2028 PQC 貢獻半數",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "6751",
@@ -844,6 +945,12 @@
     "G09_si_rotation"
    ],
    "code_verified": true,
+   "purity_tier": "?",
+   "cyber_rev_pct": null,
+   "purity_source": "未查",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none",
    "aliases": [
     "智聯"
    ]
@@ -854,7 +961,13 @@
    "groups": [
     "G06_vendor_names"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "系統整合／政府標案，資安為四大領域之一，比重未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "6148",
@@ -863,7 +976,13 @@
     "G06_vendor_names",
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "產品代理及系統整合 80%，資安比重未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "7823",
@@ -872,6 +991,13 @@
     "G01_ai_security"
    ],
    "code_verified": true,
+   "purity_tier": "A",
+   "cyber_rev_pct": 95,
+   "purity_source": "2025 營收 >90% 軟體訂閱（XCockpit），AI 資安原廠",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "native",
+   "ai_capability_note": "XCockpit AI 自動化平台；XecGuard（LLM 防火牆）、XecART（LLM 紅隊）",
    "aliases": [
     "奧義賽博",
     "奧義智慧"
@@ -883,7 +1009,14 @@
    "groups": [
     "G06_vendor_names"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": 10,
+   "purity_source": "約 10%（2024 公司說法）",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "reseller",
+   "ai_capability_note": "代理與導入國際平台"
   },
   {
    "code": "7765",
@@ -892,7 +1025,14 @@
     "G01_ai_security",
     "G06_vendor_names"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "A",
+   "cyber_rev_pct": 100,
+   "purity_source": "MoneyDJ 2025：資安專業服務55/上網資安28/資安商品17",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "native",
+   "ai_capability_note": "AI Archway 自研；SOC 平台整合自主 AI；檢測採四家前沿模型＋專家"
   },
   {
    "code": "6690",
@@ -902,6 +1042,13 @@
     "G06_vendor_names"
    ],
    "code_verified": true,
+   "purity_tier": "A",
+   "cyber_rev_pct": 100,
+   "purity_source": "MoneyDJ 2025 年報：資訊安全業務 100%",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "native",
+   "ai_capability_note": "AI SOC 自研模型（建置到訓練自主完成），多 AI 代理架構",
    "aliases": [
     "安碁"
    ]
@@ -912,7 +1059,14 @@
    "groups": [
     "G06_vendor_names"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "B",
+   "cyber_rev_pct": 44,
+   "purity_source": "2025 資安軟硬體 44%；2026 AI 伺服器成長稀釋中",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "reseller",
+   "ai_capability_note": "代理國際品牌 AI 資安產品"
   },
   {
    "code": "2453",
@@ -920,7 +1074,13 @@
    "groups": [
     "G06_vendor_names"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "系統整合，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "6112",
@@ -929,7 +1089,14 @@
     "G06_vendor_names",
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "代理與整合，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "reseller",
+   "ai_capability_note": "代理國際品牌"
   },
   {
    "code": "2471",
@@ -937,7 +1104,14 @@
    "groups": [
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "系統整合，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "partial",
+   "ai_capability_note": "資料加密／遮罩／身分存取產品"
   },
   {
    "code": "6140",
@@ -945,7 +1119,16 @@
    "groups": [
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "資服／系統整合，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none",
+   "aliases": [
+    "訊達電腦"
+   ]
   },
   {
    "code": "6870",
@@ -953,7 +1136,13 @@
    "groups": [
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "電商系統，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "2468",
@@ -961,7 +1150,13 @@
    "groups": [
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "金融系統整合，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "6689",
@@ -970,31 +1165,61 @@
     "G08_cloud_agent",
     "G09_si_rotation"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "雲端託管延伸資安託管，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "3564",
    "name": "其陽",
    "groups": [
-    "G03_ot_semi"
+    "G03_ot_semi",
+    "G14_security_hw_platform"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "A",
+   "cyber_rev_pct": 88,
+   "purity_source": "網路通訊設備 94%（2024），以網安平台為主，伺服器約 12%",
+   "security_hw_pct": 88,
+   "hw_source": "網路通訊設備 94%（2024），以網安平台為主，伺服器約 12%",
+   "recent_note": "2026Q3 營收 9.2 億創高",
+   "ai_capability": "none"
   },
   {
    "code": "6245",
    "name": "立端",
    "groups": [
-    "G03_ot_semi"
+    "G03_ot_semi",
+    "G14_security_hw_platform"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "A",
+   "cyber_rev_pct": 74,
+   "purity_source": "網路安全約 74%（2025 法說），其餘電信應用／工業智能",
+   "security_hw_pct": 74,
+   "hw_source": "網路安全約 74%（2025 法說），其餘電信應用／工業智能",
+   "recent_note": "2026-07 單月營收年增 102%",
+   "ai_capability": "none"
   },
   {
    "code": "6416",
    "name": "瑞祺電通",
    "groups": [
-    "G03_ot_semi"
+    "G03_ot_semi",
+    "G14_security_hw_platform"
    ],
    "code_verified": true,
+   "purity_tier": "B",
+   "cyber_rev_pct": 66,
+   "purity_source": "網路安全 66%、SD-WAN 21%（2026 前三季）",
+   "security_hw_pct": 66,
+   "hw_source": "網路安全 66%、SD-WAN 21%（2026 前三季）",
+   "recent_note": "前十月營收年增 37.7%",
+   "ai_capability": "none",
    "aliases": [
     "瑞祺"
    ]
@@ -1005,7 +1230,12 @@
    "groups": [
     "G07_security_chip"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "4919",
@@ -1013,7 +1243,12 @@
    "groups": [
     "G07_security_chip"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "2344",
@@ -1023,6 +1258,11 @@
     "G10_pqc_network_finance"
    ],
    "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none",
    "aliases": [
     "華邦"
    ]
@@ -1033,7 +1273,12 @@
    "groups": [
     "G07_security_chip"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "5274",
@@ -1041,7 +1286,12 @@
    "groups": [
     "G07_security_chip"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "2412",
@@ -1049,15 +1299,27 @@
    "groups": [
     "G10_pqc_network_finance"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "3704",
    "name": "合勤控",
    "groups": [
-    "G10_pqc_network_finance"
+    "G10_pqc_network_finance",
+    "G14_security_hw_platform"
    ],
    "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "資安為附加題材，占營收比重有限（主力 Wi-Fi 7／PON／FWA）",
+   "security_hw_pct": null,
+   "hw_source": "資安為附加題材，占營收比重有限（主力 Wi-Fi 7／PON／FWA）",
+   "ai_capability": "none",
    "aliases": [
     "合勤"
    ]
@@ -1068,7 +1330,12 @@
    "groups": [
     "G10_pqc_network_finance"
    ],
-   "code_verified": true
+   "code_verified": true,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "3558",
@@ -1077,7 +1344,12 @@
     "G10_pqc_network_finance",
     "G13_identity_sovereign"
    ],
-   "code_verified": false
+   "code_verified": false,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "2458",
@@ -1085,7 +1357,12 @@
    "groups": [
     "G11_nonred_drone"
    ],
-   "code_verified": false
+   "code_verified": false,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "6695",
@@ -1093,7 +1370,12 @@
    "groups": [
     "G11_nonred_drone"
    ],
-   "code_verified": false
+   "code_verified": false,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
    "code": "6243",
@@ -1101,23 +1383,101 @@
    "groups": [
     "G11_nonred_drone"
    ],
-   "code_verified": false
+   "code_verified": false,
+   "purity_tier": "N",
+   "cyber_rev_pct": null,
+   "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+   "security_hw_pct": null,
+   "ai_capability": "none"
   },
   {
-   "code": null,
+   "code": "7714",
    "name": "創泓科技",
    "groups": [
-    "G06_vendor_names"
+    "G06_vendor_names",
+    "G11_nonred_drone",
+    "G14_security_hw_platform"
    ],
-   "code_verified": false
+   "code_verified": true,
+   "purity_tier": "A",
+   "cyber_rev_pct": 93,
+   "purity_source": "MoneyDJ 2025：資安硬體37/軟體29/訂閱26/人力及雲端7",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": 37,
+   "hw_source": "資安硬體轉售 37%＋軟體 29%（代理商）",
+   "ai_capability": "reseller",
+   "ai_capability_note": "代理國際品牌，AI 資安產品占營收一成以上",
+   "aliases": [
+    "創泓"
+   ]
   },
   {
-   "code": null,
+   "code": "6811",
    "name": "宏碁資訊",
    "groups": [
     "G06_vendor_names"
    ],
-   "code_verified": false
+   "code_verified": true,
+   "purity_tier": "C",
+   "cyber_rev_pct": null,
+   "purity_source": "雲端與系統整合，未揭露",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "reseller",
+   "ai_capability_note": "雲端與系統整合"
+  },
+  {
+   "code": "8272",
+   "name": "全景軟體",
+   "groups": [
+    "G02_pqc",
+    "G03_ot_semi",
+    "G13_identity_sovereign"
+   ],
+   "code_verified": true,
+   "purity_tier": "B",
+   "cyber_rev_pct": 40,
+   "purity_source": "零信任身分認證／MFA 約 40%，其餘多為 PKI／憑證安全軟體，實際純度可能更高，待年報確認",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "ai_capability": "partial",
+   "ai_capability_note": "PKI／身分認證／PQC，非 AI 防禦本體",
+   "aliases": [
+    "全景"
+   ]
+  },
+  {
+   "code": "3664",
+   "name": "安瑞-KY",
+   "groups": [
+    "G06_vendor_names",
+    "G14_security_hw_platform"
+   ],
+   "code_verified": true,
+   "purity_tier": "B",
+   "cyber_rev_pct": null,
+   "purity_source": "網路安全＋應用交付控制器（ADC 含流量加速，不全是資安）；2025 EPS -6.02 虧損",
+   "purity_as_of": "2026-12-02",
+   "security_hw_pct": null,
+   "hw_source": "自有品牌 ADC／SSL VPN／WAF 設備，連年虧損",
+   "ai_capability": "none",
+   "aliases": [
+    "安瑞"
+   ]
+  },
+  {
+   "code": "8234",
+   "name": "新漢",
+   "groups": [
+    "G03_ot_semi",
+    "G14_security_hw_platform"
+   ],
+   "code_verified": true,
+   "purity_tier": "?",
+   "cyber_rev_pct": null,
+   "security_hw_pct": null,
+   "purity_source": "網安平台＋工業電腦，比重未查；子公司椰棗科技做 OT 資安",
+   "ai_capability": "none"
   }
  ],
  "watch_negative_stocks": [
@@ -1130,6 +1490,26 @@
    ]
   }
  ],
- "_schema": "通用題材分組關鍵詞格式 v2026-12-02-cyber(theme_groups.py 讀取;之後其他題材沿用同一格式)。groups[].keywords[]:term / aliases / w / requires_any(同句);groups[].group_requires_any(該組任一詞都須同句含其一);penalty_terms(同句 → 該組扣分);victim_detection(同句 trigger + 上市櫃公司名 → victim);stocks[].aliases:文章裡的公司簡稱(使用端加的,原表沒有);code_verified=false / code=null 由程式用官方名單驗證。",
- "_source": "使用者 2026-12-02 提供的 cybersecurity_theme.json(關鍵詞、權重、半衰期原樣保留,只加 stocks[].aliases 與本說明)"
+ "purity_multiplier": {
+  "A": 1.0,
+  "B": 0.6,
+  "?": 0.4,
+  "C": 0.25,
+  "N": 0.3,
+  "def": "A=資安營收≥80%；B=40–80%；C=<20%或未揭露的系統整合／資服；?=未揭露待查；N=非資安本業的題材關聯股"
+ },
+ "ai_capability_multiplier": {
+  "native": 1.5,
+  "partial": 1.1,
+  "reseller": 1.0,
+  "none": 1.0,
+  "def": "native=自研 AI 防禦產品／模型；partial=特定功能（身分、加密）；reseller=代理國際 AI 資安產品；none=無",
+  "applies_to_groups": [
+   "G01_ai_security",
+   "G08_cloud_agent",
+   "G13_identity_sovereign"
+  ]
+ },
+ "_schema": "通用題材分組關鍵詞格式 v2026-12-02-cyber(theme_groups.py 讀取;之後其他題材沿用同一格式)。groups[].keywords[]:term / aliases / w / requires_any(同句);groups[].group_requires_any;penalty_terms;victim_detection;stocks[]:purity_tier / cyber_rev_pct / ai_capability(加權,見 purity_multiplier / ai_capability_multiplier)、aliases(使用端加的文章簡稱);code_verified=false / code=null 由程式用官方名單驗證。",
+ "_source": "使用者 2026-12-02 提供的 cybersecurity_theme.json 版本 2026-12-02d(原樣保留,只加 stocks[].aliases 與本說明)"
 }

@@ -134,3 +134,82 @@ def test_victim_false_positives():
     assert [v["code"] for v in r["victims"]] == []                # 「大量」是常用詞
     r = TG.score_article("技嘉遭駭客攻擊,部分系統停擺", CFG, TG.Matcher(), idx)
     assert [v["code"] for v in r["victims"]] == ["2376"]
+
+
+# ------------------------------------------------------------------ §6b / §6b-2 / §6c
+import cyber_lead as CL
+
+
+def _run(tmp_path, titles, rot=False, px_days=None):
+    base = str(tmp_path)
+    os.makedirs(os.path.join(base, "config", "themes"), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(__file__), C.CFG_PATH), os.path.join(base, C.CFG_PATH))
+    now = dt.datetime(2026, 12, 2, 17, 0, tzinfo=C.TPE)
+
+    def search(kw, start_ts):
+        if kw != "資安":
+            return []
+        out = []
+        for i in range(25):
+            day = dt.datetime(2026, 12, 2, 10, tzinfo=C.TPE) - dt.timedelta(days=i)
+            if day.timestamp() >= start_ts:
+                for t in (titles if i == 0 else [f"資安署 宣導第{i}則"]):
+                    out.append({"title": t, "summary": "", "publishAt": int(day.timestamp())})
+        return out
+    cfg = json.load(open(C.CFG_PATH, encoding="utf-8"))
+    names = ({s["name"]: s["code"] for s in cfg["stocks"]}, {s["code"]: s["name"] for s in cfg["stocks"]})
+    os.environ.pop("FINMIND_TOKEN", None)
+    return C.run(base, now=now, search=search, fetch4=lambda: {}, names=names)
+
+
+def test_6b2_ai_native_rank_above_resellers(tmp_path):
+    o = _run(tmp_path, ["AI 代理人攻擊升溫，企業導入 AI SOC 資安監控", "零壹 代理 AI 資安 產品", "精誠 資安 事業擴大"])
+    order = [b["code"] for b in o["beneficiaries"]]
+    for top in ("6690", "7765", "7823"):                 # 安碁、中華資安、奧義
+        assert top in order
+        for low in ("3029", "6214"):                     # 零壹、精誠
+            assert low not in order or order.index(top) < order.index(low)
+    b = {x["code"]: x for x in o["beneficiaries"]}
+    assert b["6690"]["ai_native"] and b["6690"]["purity_tier"] == "A"
+    assert "6214" not in b                               # 精誠 C 級,沒有輪動訊號 → 不列入
+
+
+def test_6b_tier_order_and_multiplier(tmp_path):
+    o = _run(tmp_path, ["普鴻 PQC 演算法", "華邦推出具 PQC 的 NOR Flash 安全快閃記憶體"])
+    tiers = [b["purity_tier"] for b in o["beneficiaries"]]
+    assert tiers == sorted(tiers, key=lambda t: C.TIER_ORDER[t])
+    b = {x["code"]: x for x in o["beneficiaries"]}
+    assert abs(b["2344"]["score"] - round(b["2344"]["raw_score"] * 0.3, 2)) < 0.02     # 華邦電 N 級 × 0.3
+    assert o["purity_stale"] and all(x["as_of"] is None for x in o["purity_stale"])   # 沒填 as_of 的列出提醒
+
+
+def test_lead_rev_accel_and_bs():
+    rev = [[y, m, 100.0] for y in (2024, 2025) for m in range(1, 13)]
+    rev += [[2026, m, 110.0 if m <= 9 else 150.0] for m in range(1, 12)]   # 近 3 月 +50%,前面 +10%
+    rev = [r for r in rev if not (r[0] == 2024)] + [[2024, m, 100.0] for m in range(1, 13)]
+    acc = CL.rev_accel(rev)
+    assert acc is not None and acc > 10
+    assert CL.rev_accel(rev[:10]) is None
+    cache = {"bs": {"2025-09-30": {"CurrentContractLiabilities": 100.0}, "2026-09-30": {"CurrentContractLiabilities": 140.0}}}
+    assert CL.bs_signal(cache, False)[0] == 20
+    hw = {"rev": [[2025, 7, 10], [2025, 8, 10], [2025, 9, 10], [2026, 7, 20], [2026, 8, 20], [2026, 9, 20]],
+          "bs": {"2025-09-30": {"Inventories": 30.0}, "2026-09-30": {"Inventories": 40.0}}}
+    assert CL.bs_signal(hw, True)[0] == 15                # 存貨增、存貨 / 季營收 1.0 → 0.67
+
+
+def test_lead_us_turned_positive():
+    doc = {"FTNT": {"2026Q2": {"hw": {"n": 5, "sent": 0.1}}, "2026Q3": {"hw": {"n": 7, "sent": 0.4}}},
+           "PANW": {"2026Q2": {"hw": {"n": 3, "sent": 0.5}}, "2026Q3": {"hw": {"n": 3, "sent": 0.2}}}}
+    up, why = CL.us_turned_positive(doc, CL.LEAD_HW_TICKERS, "hw")
+    assert up and why[0].startswith("FTNT")
+    assert not CL.us_turned_positive(doc, ("PANW",), "hw")[0]
+
+
+def test_us_cyber_lead_stats():
+    import us_transcripts as U
+    segs = [{"content": "Product revenue grew and billings were strong", "sentiment": "0.6"},
+            {"content": "Our agentic AI SOC platform", "sentiment": "0.8"},
+            {"content": "hardware refresh slowed", "sentiment": "-0.2"},
+            {"content": "nothing here", "sentiment": "0.9"}]
+    s = U.cyber_lead_stats(segs)
+    assert s["hw"] == {"n": 2, "sent": 0.2} and s["ai"] == {"n": 1, "sent": 0.8}

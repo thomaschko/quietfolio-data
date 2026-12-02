@@ -7,6 +7,8 @@ on:
     paths:
       - theme_groups.py
       - cyber_theme.py
+      - cyber_lead.py
+      - us_transcripts.py
       - test_cyber_theme.py
       - config/themes/**
       - .github/workflows/cyber-theme-check.yml
@@ -23,6 +25,8 @@ jobs:
           python-version: '3.12'
       - run: pip install requests jieba beautifulsoup4 opencc-python-reimplemented pytest
       - name: Unit tests
-        run: python -m pytest -q test_cyber_theme.py
+        run: python -m pytest -q test_cyber_theme.py test_us_transcripts.py
       - name: Live run (no commit)
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
         run: python cyber_theme.py
