@@ -251,3 +251,15 @@ class TestLifecycle(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+def test_cyber_module_surge_signal():
+    import theme_auto as TA
+    tmap = {"cyber": {"name": "資安", "aliases": ["資安", "PQC", "後量子密碼"]}}
+    dg = {"cyber": {"surge_ratio": 1.6, "z": 2.4, "beneficiaries": [{"code": "7765"}, {"code": "6690"}]}}
+    hits, codes, ratio, _ = TA.radar_hits(dg, tmap)
+    assert hits["cyber"]["surge"] == ["資安"] and codes["cyber"] == ["7765", "6690"] and ratio["cyber"] == 1.6
+    hits, _, _, _ = TA.radar_hits({"cyber": {"surge_ratio": 1.6, "z": 1.2}}, tmap)
+    assert "cyber" not in hits                                   # z 不夠 → 不算暴增
+    assert TA.match_terms("PQC晶片", tmap) == ["cyber"] and TA.match_terms("資安署", tmap) == []
