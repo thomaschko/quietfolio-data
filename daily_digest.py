@@ -430,6 +430,10 @@ def build_digest(today=None):
         if ev:
             digest["K_buyback"]["eval"] = {k: ev.get(k) for k in ("version", "prereg", "n_events", "pending", "tracking_since")}
             digest["K_buyback"]["eval"]["main"] = ev.get("main")
+    # 2026-12-02 v2026-12-02-cyber:資安題材分組關鍵詞(cyber_theme.py;只描述,權重未經驗證)
+    cy = load_json("cyber_theme.json")
+    if cy:
+        digest["cyber"] = cyber_summary(cy)
     # 2026-11-30 v2026-11-30-csbt:共識策略回測的歷史統計(只描述;樣本不足時頁面不顯示數字)
     bt = load_json("backtest_out/consensus_bt.json")
     if bt:
@@ -455,6 +459,19 @@ def buyback_summary(bb, digest, now, days=5):
         ev.append(x)
     return {"version": bb.get("version"), "generated_at": bb.get("generated_at"), "tracking_since": bb.get("tracking_since"),
             "market": bb.get("market"), "sources": bb.get("sources"), "notes": bb.get("notes", []), "days": days, "events": ev}
+
+
+def cyber_summary(cy):
+    """頁面用:有分數的組(依事件 / 中期 / 結構分開)、受惠股前 10、受害者、觀察名單、資料限制"""
+    keep = ("id", "name", "kind", "window", "in_total", "score", "ratio", "z", "today_raw", "today_src4", "top_terms")
+    return {"version": cy.get("version"), "date": cy.get("date"), "generated_at": cy.get("generated_at"),
+            "total": cy.get("total"), "surge_ratio": cy.get("surge_ratio"), "z": cy.get("z"),
+            "baseline_days": cy.get("baseline_days"), "rotation_flag": cy.get("rotation_flag"),
+            "ai_group_return_pct": cy.get("ai_group_return_pct"),
+            "groups": [{k: g.get(k) for k in keep} for g in cy.get("groups") or [] if (g.get("score") or 0) > 0.05 or g.get("today_src4")],
+            "beneficiaries": (cy.get("beneficiaries") or [])[:10], "victims": cy.get("victims") or [],
+            "watch_warnings": cy.get("watch_warnings") or [], "data_limitation": cy.get("data_limitation") or [],
+            "notes": cy.get("notes") or []}
 
 
 def consensus_bt_summary(bt):
