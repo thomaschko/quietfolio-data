@@ -38,6 +38,9 @@ AV_URL = "https://www.alphavantage.co/query"
 # ── 監控公司:NVDA 生態系(上下游+競爭+客戶)──
 # 角色標註幫你解讀:不同角色講的話領先性不同
 COMPANIES = {
+    "PSTG": "全快閃企業級儲存方案(AI反查-SSD)",
+    "MU": "NAND快閃記憶體供應(AI反查-SSD)",
+    "WDC": "NAND快閃記憶體製造(AI反查-SSD)",
     # ── 核心供應鏈(你持股的上游/同業)──
     "NVDA": "本尊-需求指引",
     "TSM":  "上游-晶圓封裝(CoWoS)",
