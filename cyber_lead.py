@@ -6,7 +6,9 @@
    CRWD / PANW / FTNT「agentic / AI SOC / Charlotte / AgentiX / AI security」轉正 → 代理商(reseller)+10
 2. 月營收加速度:近 3 月 YoY 平均 − 近 12 月 YoY 平均 > 10 個百分點 → +20(FinMind 月營收)
 3. 合約負債(服務 / 軟體股):最近一季 YoY > 30% → +20;硬體股:存貨 YoY > 0 且 存貨 / 季營收 比一年前低 → +15(FinMind 資產負債表)
-4. 標案:政府電子採購網決標資料 —— 探測中,取不到 → data_limitation
+4. 標案:近 90 日以該公司為「得標廠商」、標題含資安詞的決標公告 → +15;得標金額合計 ≥ 近 12 個月營收 10% → 再 +10
+   來源:g0v 社群整理的政府電子採購網 API(pcc-api.openfun.app,非官方;資料出處為行政院公共工程委員會政府電子採購網)。
+   2026-12-02 探測:官方網站 robots.txt 連不上(不直接抓官方)、政府資料開放平台需 API 金鑰;g0v API 可查、聲明歡迎介接並註明出處。
 5. 新專案 / 開案數 / design-win 新聞(G14 命中且同篇點名該公司,近 30 日)→ +10
 6. 價先於量(只標記,不加分):20 日報酬 > 資安股中位數、今日量 > 20 日均量 1.5 倍、近 3 日新聞沒有點名
 只描述,不構成買賣建議。
@@ -14,13 +16,21 @@
 import datetime as dt
 import json
 import os
+import re
 import statistics as st
+import time
 
 LEAD_HW_TICKERS = ("FTNT", "PANW", "CHKP")
 LEAD_AI_TICKERS = ("CRWD", "PANW", "FTNT")
 CACHE_DIR = os.path.join("theme_groups_history", "cyber_fin")
 REV_REFRESH_DAYS = 5
 BS_REFRESH_DAYS = 30
+PCC_API = "https://pcc-api.openfun.app/api/searchbycompanyname"
+PCC_CACHE = os.path.join("theme_groups_history", "cyber_pcc.json")
+PCC_DAYS = 90
+PCC_GAP = 3.0
+PCC_UA = {"User-Agent": "quietfolio-research/1.0 (+https://github.com/thomaschko/quietfolio-data)"}
+PCC_TITLE_RE = re.compile(r"資安|資通安全|網路安全|資訊安全|防火牆|弱點|滲透|零信任|SOC|入侵偵測|防毒|端點防護|社交工程|資安健診|個資")
 
 
 def _load(p, default):
@@ -124,6 +134,65 @@ def bs_signal(cache, hardware):
     return (15 if g > 0 and ra < rb else 0), f"存貨 YoY {g:+.0f}%、存貨 / 季營收 {ra:.2f}(一年前 {rb:.2f})"
 
 
+# ------------------------------------------------------------------ 標案(g0v 政府採購 API)
+def _query_name(name):
+    return re.sub(r"-KY.*$|\*", "", name)
+
+
+def pcc_awards(records, qname, since8):
+    """→ [{"date","title","amount","unit"}]:該公司是「得標廠商」、標題含資安詞、日期 ≥ since8 的決標公告"""
+    out = []
+    for r in records or []:
+        b = r.get("brief") or {}
+        if b.get("type") != "決標公告" or int(r.get("date") or 0) < int(since8):
+            continue
+        title = b.get("title") or ""
+        if not PCC_TITLE_RE.search(title):
+            continue
+        won = [n for n, keys in ((b.get("companies") or {}).get("name_key") or {}).items()
+               if n.startswith(qname) and any("得標廠商" in k for k in keys)]
+        if won:
+            out.append({"date": r["date"], "title": title[:60], "amount": r.get("award_amount"), "unit": r.get("unit_name")})
+    return out
+
+
+def pcc_signal(stocks, today, base=".", get=None, sleep=time.sleep):
+    """每天每檔查一次(快取);→ ({code: [awards]}, notes)"""
+    p = os.path.join(base, PCC_CACHE)
+    cache = _load(p, {})
+    notes, since8 = [], (today - dt.timedelta(days=PCC_DAYS)).strftime("%Y%m%d")
+    if get is None:
+        import requests
+        s = requests.Session()
+        s.headers.update(PCC_UA)
+        get = lambda url, params: s.get(url, params=params, timeout=40).json()      # noqa: E731
+    failed = 0
+    for st_ in stocks:
+        c, q = st_["code"], _query_name(st_["name"])
+        if (cache.get(c) or {}).get("at") == today.isoformat():
+            continue
+        if failed >= 3:
+            break
+        try:
+            j = get(PCC_API, {"query": q, "page": 1})
+            cache[c] = {"at": today.isoformat(), "query": q, "awards": pcc_awards(j.get("records"), q, since8)}
+        except Exception as e:      # noqa: BLE001
+            failed += 1
+            notes.append(f"標案 API {c} 失敗:{str(e)[:60]}")
+        sleep(PCC_GAP)
+    if failed >= 3:
+        notes.append("標案 API 連續失敗,本次停止(用快取)")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+    return {c: [a for a in (v.get("awards") or []) if str(a["date"]) >= since8] for c, v in cache.items()}, notes
+
+
+def rev_12m(rev):
+    vals = [v for _, _, v in sorted(rev)[-12:]]
+    return sum(vals) if len(vals) == 12 else None
+
+
 # ------------------------------------------------------------------ 美系法說
 def us_turned_positive(lead_doc, tickers, group):
     """回 (是否轉正, 說明)。任一家:本季平均情緒 > 上季 且 > 0"""
@@ -142,7 +211,7 @@ def us_turned_positive(lead_doc, tickers, group):
 
 
 # ------------------------------------------------------------------ 主函式
-def cyber_lead_signals(stocks, hist_days, today, days_px, px, base=".", fm=None):
+def cyber_lead_signals(stocks, hist_days, today, days_px, px, base=".", fm=None, pcc_get=None, sleep=time.sleep):
     """→ ({code: {"score", "parts", "tags"}}, data_limitation)"""
     limits = []
     codes = [s["code"] for s in stocks]
@@ -155,7 +224,12 @@ def cyber_lead_signals(stocks, hist_days, today, days_px, px, base=".", fm=None)
         limits.append("美系法說領先指標:尚無 FTNT / PANW / CHKP / CRWD 段落情緒資料(us_transcripts 逐季累積)")
     hw_up, hw_why = us_turned_positive(lead_doc, LEAD_HW_TICKERS, "hw")
     ai_up, ai_why = us_turned_positive(lead_doc, LEAD_AI_TICKERS, "ai")
-    limits.append("標案(政府電子採購網決標資料):探測中,尚未納入")
+    try:
+        pcc, pnotes = pcc_signal(stocks, today, base, pcc_get, sleep)
+        limits += pnotes
+    except Exception as e:      # noqa: BLE001
+        pcc = {}
+        limits.append(f"標案資料取得失敗:{str(e)[:80]}")
     # 近 30 日 G14 新專案點名;近 3 日新聞點名
     proj, ment3 = set(), set()
     for i in range(30):
@@ -190,6 +264,16 @@ def cyber_lead_signals(stocks, hist_days, today, days_px, px, base=".", fm=None)
         if why:
             score += pts or 0
             parts.append(why + (f" +{pts}" if pts else ""))
+        aw = pcc.get(c) or []
+        if aw:
+            score += 15
+            amt = sum(a.get("amount") or 0 for a in aw)
+            r12 = rev_12m((fin.get(c) or {}).get("rev") or [])
+            big = bool(r12 and amt >= 0.1 * r12)
+            if big:
+                score += 10
+            parts.append(f"近 {PCC_DAYS} 日資安標案得標 {len(aw)} 件、{amt / 1e6:.1f} 百萬元 +15" + (
+                f"(≥ 近 12 月營收 10%)+10" if big else ""))
         if c in proj:
             score += 10
             parts.append("近 30 日新聞:新專案 / 開案 / design-win 點名 +10")

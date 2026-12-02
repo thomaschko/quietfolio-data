@@ -210,7 +210,7 @@ def score_day(arts, cfg, m, cidx):
             "n_articles": len(arts)}
 
 
-def run(base=".", now=None, search=None, fetch4=None, names=None):
+def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, sleep=time.sleep):
     print(f"[cyber] {VERSION}")
     now = now or dt.datetime.now(TPE)
     today = now.date()
@@ -340,7 +340,7 @@ def run(base=".", now=None, search=None, fetch4=None, names=None):
     if tok:
         from theme_page_build import FinMind
         fm = FinMind(tok, budget=2 * len(stocks_ok) + 5)
-    lead, lead_limits = CL.cyber_lead_signals(stocks_ok, hist["days"], today, days_px, px, base, fm)
+    lead, lead_limits = CL.cyber_lead_signals(stocks_ok, hist["days"], today, days_px, px, base, fm, pcc_get, sleep)
     limits += lead_limits
     bens = []
     for code, gs in sc.items():

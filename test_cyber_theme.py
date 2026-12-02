@@ -113,7 +113,7 @@ def test_run_end_to_end(tmp_path):
         return out
     names = ({"中華資安": "7765", "普鴻": "6590", "永豐金": "2890"}, {"7765": "中華資安", "6590": "普鴻", "2890": "永豐金"})
     o = C.run(base, now=now, search=search, fetch4=lambda: {"cna": ["普鴻 PQC 演算法通過認證", "永豐銀行遭駭 個資外洩"]},
-              names=names)
+              names=names, pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
     assert o["baseline_days"] == 20 and o["surge_ratio"] is not None
     gid = {g["id"]: g for g in o["groups"]}
     assert gid["G05_incident"]["today_raw"] > 0 and gid["G01_ai_security"]["today_raw"] > 0
@@ -159,7 +159,8 @@ def _run(tmp_path, titles, rot=False, px_days=None):
     cfg = json.load(open(C.CFG_PATH, encoding="utf-8"))
     names = ({s["name"]: s["code"] for s in cfg["stocks"]}, {s["code"]: s["name"] for s in cfg["stocks"]})
     os.environ.pop("FINMIND_TOKEN", None)
-    return C.run(base, now=now, search=search, fetch4=lambda: {}, names=names)
+    return C.run(base, now=now, search=search, fetch4=lambda: {}, names=names,
+                 pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
 
 
 def test_6b2_ai_native_rank_above_resellers(tmp_path):
@@ -213,3 +214,31 @@ def test_us_cyber_lead_stats():
             {"content": "nothing here", "sentiment": "0.9"}]
     s = U.cyber_lead_stats(segs)
     assert s["hw"] == {"n": 2, "sent": 0.2} and s["ai"] == {"n": 1, "sent": 0.8}
+
+
+def test_pcc_awards_winner_and_title():
+    recs = [{"date": 20261130, "brief": {"type": "決標公告", "title": "116年資安監控 SOC 服務",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["投標廠商:投標廠商1:廠商名稱", "決標品項:第1品項:得標廠商1:得標廠商"]}}},
+             "award_amount": 4000000, "unit_name": "基隆市政府"},
+            {"date": 20261130, "brief": {"type": "決標公告", "title": "資安健診",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["投標廠商:投標廠商1:廠商名稱"]}}}, "award_amount": 1},   # 只投標、沒得標
+            {"date": 20261130, "brief": {"type": "決標公告", "title": "辦公室清潔",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}}, "award_amount": 1},  # 非資安
+            {"date": 20260101, "brief": {"type": "決標公告", "title": "資安服務",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}}, "award_amount": 1}]  # 太舊
+    a = CL.pcc_awards(recs, "中華資安", "20260903")
+    assert [x["amount"] for x in a] == [4000000]
+    assert CL._query_name("奧義賽博-KY創") == "奧義賽博"
+
+
+def test_pcc_lead_points(tmp_path):
+    stocks = [{"code": "7765", "name": "中華資安", "groups": ["G01_ai_security"], "purity_tier": "A"}]
+    rec = {"records": [{"date": 20261130, "brief": {"type": "決標公告", "title": "資安監控服務",
+           "companies": {"name_key": {"中華資安國際股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}},
+           "award_amount": 50_000_000, "unit_name": "X"}]}
+    os.makedirs(os.path.join(str(tmp_path), CL.CACHE_DIR))
+    json.dump({"rev": [[2026, m, 30_000_000.0] for m in range(1, 13)], "bs": {}, "meta": {}},
+              open(os.path.join(str(tmp_path), CL.CACHE_DIR, "7765.json"), "w"))
+    out, _ = CL.cyber_lead_signals(stocks, {}, dt.date(2026, 12, 2), [], {}, str(tmp_path), None,
+                                   lambda u, p: rec, lambda s: None)
+    assert out["7765"]["score"] == 25                       # 得標 +15、5 千萬 ≥ 年營收 3.6 億的 10% +10
