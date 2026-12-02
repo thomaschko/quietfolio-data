@@ -124,3 +124,13 @@ def test_run_end_to_end(tmp_path):
     assert any("輪動" in x for x in o["data_limitation"])                                  # 沒有價格資料 → 標資料限制
     h = json.load(open(os.path.join(base, C.HIST_PATH)))
     assert len(h["days"]) == C.BACKFILL_DAYS + 1
+
+
+def test_victim_false_positives():
+    idx = dict(CIDX, **{"3167": ["大量"], "2376": ["技嘉"]})
+    r = TG.score_article("技嘉受害於記憶體缺料,毛利下滑", CFG, TG.Matcher(), idx)
+    assert r["victims"] == []                                     # 沒有資安事件詞 → 不是受害者
+    r = TG.score_article("駭客竊取大量資料,個資外洩", CFG, TG.Matcher(), idx)
+    assert [v["code"] for v in r["victims"]] == []                # 「大量」是常用詞
+    r = TG.score_article("技嘉遭駭客攻擊,部分系統停擺", CFG, TG.Matcher(), idx)
+    assert [v["code"] for v in r["victims"]] == ["2376"]

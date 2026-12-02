@@ -17,6 +17,8 @@ VERSION = "v2026-12-02-cyber"
 SENT_SPLIT = re.compile(r"[。！？；\n!?;]+")
 CJK = re.compile(r"[㐀-鿿豈-﫿]")
 ALNUM = "A-Za-z0-9"
+# 公司簡稱同時是常用詞 → 受害者偵測不用(2026-12-02 實測:「大量」3167 被「大量資料外洩」誤判)
+COMMON_WORD_NAMES = {"大量", "統一", "全家", "大同", "中華", "台灣", "國產", "新光", "遠東", "大眾", "第一"}
 
 
 def sentences(text):
@@ -109,12 +111,14 @@ def score_article(text, cfg, m=None, company_names=None):
         # 受害者
         vd = g.get("victim_detection")
         if vd and company_names:
+            gterms = [t for kw in g["keywords"] for t in [kw["term"]] + list(kw.get("aliases") or [])]
             for s, sn in sents:
                 trig = m.any(vd.get("triggers"), s, sn)
-                if not trig:
+                # 2026-12-02 實測:「受害」常是「受害於缺料」→ 同句還要有本組事件詞(駭客攻擊 / 遭駭 / 勒索軟體 / 資料外洩…)
+                if not trig or not m.any(gterms, s, sn):
                     continue
                 for code, names in company_names.items():
-                    if any(n in sn for n in names):
+                    if any(n in sn for n in names if n not in COMMON_WORD_NAMES):
                         victims.append({"code": code, "name": names[0], "trigger": trig, "sentence": s[:80]})
     # 受惠股:組命中 → 該組個股得分(負分組不加);文章點名再 +0.5
     for gid, r in groups_out.items():

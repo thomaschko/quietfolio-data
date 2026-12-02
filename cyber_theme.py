@@ -311,7 +311,8 @@ def run(base=".", now=None, search=None, fetch4=None, names=None):
             for v in p.get("victims") or []:
                 if v["code"] not in vcodes:
                     vcodes.add(v["code"])
-                    victims.append({"code": v["code"], "name": v["name"], "trigger": v["trigger"], "date": k})
+                    victims.append({"code": v["code"], "name": v["name"], "trigger": v["trigger"], "date": k,
+                                    "sentence": v.get("sentence")})
             flags += p.get("flags") or []
             ment |= set(p.get("mentioned") or [])
             for code, gs in (p.get("stocks") or {}).items():
@@ -361,7 +362,7 @@ if __name__ == "__main__":
     for g in o["groups"][:6]:
         print(f"  {g['id']} {g['kind']} 分數 {g['score']} 比 {g['ratio']} 今日 {g['today_raw']}+{g['today_src4']} {g['top_terms']}")
     print("  受惠股:", [(b["code"], b["name"], b["score"], b["price_pos"]) for b in o["beneficiaries"][:10]])
-    print("  受害者:", o["victims"][:5], " 觀察:", o["watch_warnings"])
+    print("  受害者:", [(v["code"], v["name"], v["trigger"], v.get("sentence")) for v in o["victims"][:8]], " 觀察:", o["watch_warnings"])
     print("  代號驗證:")
     for r in o["code_check"]:
         print("   ", r)
