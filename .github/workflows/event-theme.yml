@@ -114,6 +114,13 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python gnews_term_heat.py
 
+      # 2026-12-02 v2026-12-02-cyber:資安題材分組關鍵詞(config/themes/cybersecurity.json;鉅亨主幹詞 + 23 源今日標題)
+      - name: Cyber theme groups
+        continue-on-error: true
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}   # 領先指標:資安股月營收 / 合約負債 / 存貨(有快取)
+        run: python cyber_theme.py
+
       - name: Build daily digest
         continue-on-error: true
         run: python daily_digest.py
@@ -177,6 +184,8 @@ jobs:
           [ -f watchlist_auto_state.json ] && git add watchlist_auto_state.json || true
           [ -f gnews_term_heat.json ] && git add gnews_term_heat.json || true
           [ -f daily_digest.json ] && git add daily_digest.json || true
+          [ -f cyber_theme.json ] && git add cyber_theme.json || true
+          git add theme_groups_history/ 2>/dev/null || true
           [ -f daily_report.json ] && git add daily_report.json || true
           [ -f verification_ledger.json ] && git add verification_ledger.json || true
           git add industry_news/ 2>/dev/null || true

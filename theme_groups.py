@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""題材分組關鍵詞引擎 v2026-12-02-cyber —— 通用(config/themes/*.json),第一個使用者是「資安」。
+
+比對規則(config.match_rules):
+- 含中日韓字的詞:去掉空白後子字串比對(「NIST 認證」= 「NIST認證」);詞的頭尾若是英數字,前後不可緊鄰英數字(OT資安 不中 BOT資安)
+- 純英數詞(PQC、SOC、OT…):單字邊界 + 大小寫敏感(OT 不中 HOT / BOT)
+- aliases 與 term 視為同一詞;requires_any 同句;group_requires_any 該組任一詞都要同句含其一
+- 每篇文章每組最多 1 次,取命中詞最高的 w;單篇單組分數 = group.weight × w
+扣分:global_negative_terms 同句 → 該句的命中改計負分;組的 penalty_terms 同句且同句提到該組個股 / 觀察名單股 → 該組扣分、該股計負分
+受害者:victim_detection 的 trigger 與上市櫃公司名同句 → victim(不入受惠名單)
+只描述,不構成買賣建議。
+"""
+import math
+import re
+
+VERSION = "v2026-12-02-cyber"
+SENT_SPLIT = re.compile(r"[。！？；\n!?;]+")
+CJK = re.compile(r"[㐀-鿿豈-﫿]")
+ALNUM = "A-Za-z0-9"
+# 公司簡稱同時是常用詞 → 受害者偵測不用(2026-12-02 實測:「大量」3167 被「大量資料外洩」誤判)
+COMMON_WORD_NAMES = {"大量", "統一", "全家", "大同", "中華", "台灣", "國產", "新光", "遠東", "大眾", "第一"}
+
+
+def sentences(text):
+    return [s.strip() for s in SENT_SPLIT.split(text or "") if s.strip()]
+
+
+def _compile(term):
+    """回 (pattern, needs_nospace)。純英數:原句、單字邊界、大小寫敏感;含中文:去空白後比對,頭尾英數加邊界"""
+    t = term.strip()
+    if CJK.search(t):
+        t2 = re.sub(r"\s+", "", t)
+        pre = f"(?<![{ALNUM}])" if re.match(f"[{ALNUM}]", t2) else ""
+        post = f"(?![{ALNUM}])" if re.search(f"[{ALNUM}]$", t2) else ""
+        return re.compile(pre + re.escape(t2) + post), True
+    return re.compile(f"(?<![{ALNUM}])" + re.escape(t) + f"(?![{ALNUM}])"), False
+
+
+class Matcher:
+    def __init__(self):
+        self._cache = {}
+
+    def has(self, term, sent, sent_ns=None):
+        if term not in self._cache:
+            self._cache[term] = _compile(term)
+        pat, ns = self._cache[term]
+        if ns:
+            return bool(pat.search(sent_ns if sent_ns is not None else re.sub(r"\s+", "", sent)))
+        return bool(pat.search(sent))
+
+    def any(self, terms, sent, sent_ns=None):
+        return next((t for t in (terms or []) if self.has(t, sent, sent_ns)), None)
+
+
+def stock_names(stock):
+    names = [stock["name"]] + list(stock.get("aliases") or [])
+    if stock["name"].endswith("-KY"):
+        names.append(stock["name"][:-3])
+    return [n for n in dict.fromkeys(names) if n]
+
+
+def score_article(text, cfg, m=None, company_names=None):
+    """單篇文章 → {"groups": {gid: {"score", "term", "w"}}, "stock_hits": {code: {gid: score}}, "mentioned": set(code),
+                   "victims": [{"code","name","trigger"}], "flags": [...]}"""
+    m = m or Matcher()
+    sents = [(s, re.sub(r"\s+", "", s)) for s in sentences(text)]
+    groups_out, stock_hits, mentioned, victims, flags = {}, {}, set(), [], []
+    stocks = [s for s in cfg.get("stocks", []) if s.get("code")]
+    watch = cfg.get("watch_negative_stocks", [])
+    gneg = cfg.get("global_negative_terms", [])
+
+    def names_in(sent, sent_ns, lst):
+        return [s for s in lst if any(m.has(n, sent, sent_ns) for n in stock_names(s))]
+
+    for s, sn in sents:
+        for st in names_in(s, sn, stocks):
+            mentioned.add(st["code"])
+    for g in cfg["groups"]:
+        best = None
+        for s, sn in sents:
+            if g.get("group_requires_any") and not m.any(g["group_requires_any"], s, sn):
+                continue
+            for kw in g["keywords"]:
+                terms = [kw["term"]] + list(kw.get("aliases") or [])
+                hit = m.any(terms, s, sn)
+                if not hit:
+                    continue
+                if kw.get("requires_any") and not m.any(kw["requires_any"], s, sn):
+                    continue
+                neg = bool(m.any(gneg, s, sn))
+                sc = g["weight"] * kw["w"] * (-1 if neg else 1)
+                if best is None or abs(sc) > abs(best["score"]) or (abs(sc) == abs(best["score"]) and sc < best["score"]):
+                    best = {"score": round(sc, 4), "term": kw["term"], "w": kw["w"], "negated": neg}
+        # 組的扣分詞:同句提到該組個股或觀察名單股才算(避免無關新聞的「搜索」「羈押」扣到整個題材)
+        for s, sn in sents:
+            p = m.any(g.get("penalty_terms"), s, sn)
+            if not p:
+                continue
+            who = [x for x in names_in(s, sn, stocks + watch) if g["id"] in (x.get("groups") or [])]
+            if not who:
+                continue
+            pen = -g["weight"] * 1.0
+            best = {"score": round(pen, 4), "term": p, "w": 1.0, "negated": True, "penalty": True}
+            for x in who:
+                if x.get("code"):
+                    stock_hits.setdefault(x["code"], {})[g["id"]] = round(pen, 4)
+            flags.append({"group": g["id"], "penalty": p, "stocks": [x["name"] for x in who]})
+            break
+        if best:
+            groups_out[g["id"]] = best
+        # 受害者
+        vd = g.get("victim_detection")
+        if vd and company_names:
+            gterms = [t for kw in g["keywords"] for t in [kw["term"]] + list(kw.get("aliases") or [])]
+            for s, sn in sents:
+                trig = m.any(vd.get("triggers"), s, sn)
+                # 2026-12-02 實測:「受害」常是「受害於缺料」→ 同句還要有本組事件詞(駭客攻擊 / 遭駭 / 勒索軟體 / 資料外洩…)
+                if not trig or not m.any(gterms, s, sn):
+                    continue
+                for code, names in company_names.items():
+                    if any(n in sn for n in names if n not in COMMON_WORD_NAMES):
+                        victims.append({"code": code, "name": names[0], "trigger": trig, "sentence": s[:80]})
+    # 受惠股:組命中 → 該組個股得分(負分組不加);文章點名再 +0.5
+    for gid, r in groups_out.items():
+        if r["score"] <= 0 or r.get("penalty"):
+            continue
+        for st in stocks:
+            if gid in (st.get("groups") or []):
+                stock_hits.setdefault(st["code"], {})
+                stock_hits[st["code"]][gid] = max(stock_hits[st["code"]].get(gid, 0), r["score"])
+    return {"groups": groups_out, "stock_hits": stock_hits, "mentioned": mentioned,
+            "victims": victims, "flags": flags}
+
+
+def decay_factor(half_life_days, gap_days=1):
+    return 0.5 ** (gap_days / half_life_days)
+
+
+def accumulate(prev_value, prev_date, today_raw, today, half_life):
+    """score_t = today + score_prev × 0.5^(gap/half_life)(gap = 日曆天,缺日照衰減)"""
+    if prev_value is None or prev_date is None:
+        return today_raw
+    gap = max(1, (today - prev_date).days)
+    return today_raw + prev_value * decay_factor(half_life, gap)
+
+
+def surge_stats(series, today_value, min_days=20):
+    """series = 前 20 天的值(不含今天)。回 ratio、z;不滿 min_days → None 並標樣本不足"""
+    vals = [v for v in series if v is not None]
+    if len(vals) < min_days:
+        return {"ratio": None, "z": None, "baseline_days": len(vals), "insufficient": True}
+    mu = sum(vals) / len(vals)
+    sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / len(vals))
+    return {"ratio": round(today_value / mu, 2) if mu > 0 else None,
+            "z": round((today_value - mu) / sd, 2) if sd > 0 else None,
+            "baseline_mean": round(mu, 3), "baseline_days": len(vals), "insufficient": False}

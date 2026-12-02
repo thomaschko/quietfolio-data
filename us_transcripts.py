@@ -34,6 +34,12 @@ import requests
 AV_URL = "https://www.alphavantage.co/query"
 OUT_HITS = "us_transcript_hits.json"          # 摘要:各詞跨公司彙總、名單
 OUT_STATE = "us_transcript_state.json"
+# 2026-12-02 v2026-12-02-cyber:資安領先指標(規格 §6c-1、§6b-2)—— 這幾家法說另存「含領先詞段落」的段數與平均情緒(AV 段落 sentiment)
+CYBER_LEAD_TICKERS = ("FTNT", "PANW", "CHKP", "CRWD", "ZS")
+CYBER_LEAD_TERMS = {"hw": ["product revenue", "billings", "firewall refresh", "hardware"],
+                    "ai": ["agentic", "AI SOC", "Charlotte", "AgentiX", "AI security"]}
+CYBER_LEAD_FILE = "us_transcripts/cyber_lead.json"
+CYBER_LEAD_BACKFILL = 4                          # 每次最多回補幾份(已抓過、但還沒有領先詞統計的季)
 OUT_DIR = "us_transcripts"                     # 每季一份:counts_<季>.json(次數)、snippets_<季>.json(片段)
 SNIPPETS_PER_COMPANY = 2                       # 每家每季最多 2 個片段(問答優先);超過字數再減
 SIZE_LIMIT = 45000
@@ -121,6 +127,22 @@ def split_sections(segments):
             in_qa = True
         (qa if in_qa else prepared).append(str(s.get("content") or ""))
     return prepared, qa
+
+
+def cyber_lead_stats(segments):
+    """→ {"hw"/"ai": {"n": 含任一詞的段數, "sent": 這些段落 AV sentiment 平均(沒有就 None)}}"""
+    out = {}
+    for g, words in CYBER_LEAD_TERMS.items():
+        regs = [term_regex(w) for w in words]
+        hit = [s for s in segments or [] if any(r.search(str(s.get("content") or "")) for r in regs)]
+        ss = []
+        for x in hit:
+            try:
+                ss.append(float(x.get("sentiment")))
+            except (TypeError, ValueError):
+                pass
+        out[g] = {"n": len(hit), "sent": round(sum(ss) / len(ss), 3) if ss else None}
+    return out
 
 
 def snippet(text, m):
@@ -398,6 +420,11 @@ def run(av=None, today=None, budget=DAILY_BUDGET, base="."):
     state = st_doc.setdefault("tickers", {})
     items = load_store(base, quarters)
     try:
+        with open(j(CYBER_LEAD_FILE), encoding="utf-8") as f:
+            lead_doc = json.load(f)
+    except (OSError, ValueError):
+        lead_doc = {}
+    try:
         cal = av.calendar()
         # 行事曆只列未來的;記下每家最新一次看到的財報日,過了之後就知道「已發表」
         for t, d in cal.items():
@@ -418,6 +445,8 @@ def run(av=None, today=None, budget=DAILY_BUDGET, base="."):
                     rec[q] = {"status": "empty", "at": today.isoformat()}
                     continue
                 hits = match_transcript(segs, compiled)
+                if t in CYBER_LEAD_TICKERS:
+                    lead_doc.setdefault(t, {})[q] = cyber_lead_stats(segs)
                 n_chars = sum(len(str(x.get("content") or "")) for x in segs)
                 del segs
                 rec[q] = {"status": "ok", "at": today.isoformat(), "chars": n_chars}
@@ -428,6 +457,18 @@ def run(av=None, today=None, budget=DAILY_BUDGET, base="."):
             # 本季做完還有額度 → 回補上季(才能比較兩季)
             done_cur = True
             todo = [(t, prev) for t in backfill_candidates(universe, state, today, cur, prev)]
+        # 已抓過、但還沒有資安領先詞統計的季 → 回補(只重算統計,不改其他輸出)
+        nb = 0
+        for t in CYBER_LEAD_TICKERS:
+            for q in (cur, prev):
+                if nb >= CYBER_LEAD_BACKFILL or av.used >= budget:
+                    break
+                if (state.get(t) or {}).get(q, {}).get("status") == "ok" and q not in (lead_doc.get(t) or {}):
+                    segs = av.transcript(t, q)
+                    nb += 1
+                    if segs:
+                        lead_doc.setdefault(t, {})[q] = cyber_lead_stats(segs)
+                        log["fetched"].append("%s:%s(資安領先詞)" % (t, q))
     except Quota as e:
         log["stopped"] = "額度 / 限速:%s" % e
     except requests.RequestException as e:
@@ -482,6 +523,8 @@ def run(av=None, today=None, budget=DAILY_BUDGET, base="."):
         write_atomic(j(k), v)
     write_atomic(j(OUT_HITS), s_hits)
     write_atomic(j(OUT_STATE), s_state)
+    lead_doc = {t: {q: v for q, v in qs.items() if q in quarters} for t, qs in lead_doc.items()}
+    write_atomic(j(CYBER_LEAD_FILE), json.dumps(lead_doc, ensure_ascii=False, separators=(",", ":")))
     print(json.dumps(log, ensure_ascii=False))   # 只印代號與次數,不印逐字稿
     return 0, log
 

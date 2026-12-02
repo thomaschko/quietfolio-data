@@ -1,0 +1,32 @@
+name: Cyber theme check (資安題材 PR 驗證)
+
+# 2026-12-02 v2026-12-02-cyber:PR 上跑測試 + 實抓一次(鉅亨主幹詞回補、23 源標題、官方名單代號驗證),只印結果不 commit。
+# 每日正式執行在 event-theme.yml(16:30)裡,不另設排程。
+on:
+  pull_request:
+    paths:
+      - theme_groups.py
+      - cyber_theme.py
+      - cyber_lead.py
+      - us_transcripts.py
+      - test_cyber_theme.py
+      - config/themes/**
+      - .github/workflows/cyber-theme-check.yml
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests jieba beautifulsoup4 opencc-python-reimplemented pytest
+      - name: Unit tests
+        run: python -m pytest -q test_cyber_theme.py test_us_transcripts.py
+      - name: Live run (no commit)
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+        run: python cyber_theme.py

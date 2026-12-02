@@ -1,0 +1,244 @@
+# -*- coding: utf-8 -*-
+"""規格 §9 驗收句 + 代號驗證 + 整體流程(v2026-12-02-cyber)"""
+import datetime as dt
+import json
+import os
+import shutil
+
+import cyber_theme as C
+import theme_groups as TG
+
+CFG = json.load(open(os.path.join(os.path.dirname(__file__), "config", "themes", "cybersecurity.json"), encoding="utf-8"))
+CIDX = {"2890": ["永豐金", "永豐銀行", "永豐銀", "永豐金控"], "2330": ["台積電"], "3230": ["錦明"]}
+
+
+def sc(text):
+    return TG.score_article(text, CFG, TG.Matcher(), CIDX)
+
+
+def test_1_pqc_nist_puhong():
+    r = sc("普鴻 13 項 PQC 演算法通過 NIST 認證")
+    assert "G02_pqc" in r["groups"] and r["groups"]["G02_pqc"]["score"] > 0
+    assert r["stock_hits"].get("6590", {}).get("G02_pqc", 0) > 0
+    assert "6590" in r["mentioned"]
+
+
+def test_2_winbond_dram_not_g07():
+    r = sc("華邦電 DRAM 報價上漲")
+    assert "G07_security_chip" not in r["groups"]
+    assert "2344" not in r["stock_hits"]
+
+
+def test_3_winbond_pqc_nor_flash():
+    r = sc("華邦推出具 PQC 的 NOR Flash 安全快閃記憶體")
+    assert "G07_security_chip" in r["groups"] and "G10_pqc_network_finance" in r["groups"]
+    assert r["stock_hits"]["2344"]["G07_security_chip"] > 0
+
+
+def test_4_hot_bot_no_ot_soc():
+    r = sc("HOT 新聞：BOT 機器人")
+    assert r["groups"] == {}
+    m = TG.Matcher()
+    assert not m.has("OT", "HOT 新聞") and not m.has("OT資安", "BOT資安") and m.has("OT資安", "強化 OT 資安")
+    assert not m.has("SOC", "SOCKET") and m.has("SOC", "設立 SOC 監控")
+
+
+def test_5_bank_hacked_victim():
+    r = sc("永豐銀行遭駭，個資外洩")
+    assert r["groups"]["G05_incident"]["score"] > 0
+    assert [v["code"] for v in r["victims"]] == ["2890"]
+
+
+def test_6_jinming_penalty():
+    r = sc("錦明涉偽造產地遭羈押")
+    assert r["groups"]["G11_nonred_drone"]["score"] < 0
+    # 無關新聞裡的「搜索」「羈押」不扣題材分
+    assert "G11_nonred_drone" not in sc("檢調搜索詐騙集團據點")["groups"]
+
+
+def test_7_rotation():
+    r = sc("大盤重挫，資金轉進資服族群")
+    assert r["groups"]["G09_si_rotation"]["score"] > 0
+    g = r["groups"]["G09_si_rotation"]["score"]
+    ok, note = C.rotation_flag(-3.0, g, [0.1] * 20)
+    assert ok and note is None
+    assert C.rotation_flag(-1.0, g, [0.1] * 20)[0] is False       # AI 跌幅不夠
+    assert C.rotation_flag(-3.0, g, [0.1] * 5)[0] is False         # 基準不足 → 不判定
+
+
+def test_rules_requires_and_once_per_group():
+    assert "G01_ai_security" not in sc("台積電 SOC 晶片出貨")["groups"]           # SOC 需同句含資安/監控/營運中心
+    r = sc("零時差漏洞與 AI資安 成焦點。AI對抗AI 時代來臨")
+    assert r["groups"]["G01_ai_security"]["score"] == 1.0                         # 每篇每組只計 1 次,取最高
+    assert "G01_ai_security" in sc("資安險 與 AI資安 商品")["groups"] and sc("資安險 與 AI資安 商品")["groups"]["G01_ai_security"]["score"] < 0
+
+
+def test_accumulate_and_surge():
+    d0 = dt.date(2026, 12, 1)
+    v = TG.accumulate(4.0, d0, 1.0, d0 + dt.timedelta(days=3), 3)
+    assert abs(v - (1.0 + 4.0 * 0.5)) < 1e-9
+    s = TG.surge_stats([1.0] * 19, 5)
+    assert s["insufficient"]
+    s = TG.surge_stats([1.0, 3.0] * 10, 6)
+    assert s["ratio"] == 3.0 and s["z"] == 4.0
+
+
+def test_verify_stocks():
+    name2code = {"神準": "3558", "義隆": "2458", "芯鼎": "6695", "迅杰": "6243", "宏碁資訊": "6811", "普鴻": "6590"}
+    code2name = {"3558": "神準", "2458": "義隆", "6695": "芯鼎", "6243": "迅杰", "6811": "宏碁資訊", "6590": "普鴻"}
+    cfg = {"stocks": [{"code": "3558", "name": "神準", "code_verified": False},
+                      {"code": "1234", "name": "普鴻", "code_verified": True},
+                      {"code": None, "name": "宏碁資訊", "code_verified": False},
+                      {"code": None, "name": "創泓科技", "code_verified": False}]}
+    ok, table = C.verify_stocks(cfg, name2code, code2name)
+    assert [s["code"] for s in ok] == ["3558", "6590", "6811"]
+    assert [t["result"][:4] for t in table] == ["符合(原", "代號更正", "補上代號", "查無上市"]
+
+
+def test_run_end_to_end(tmp_path):
+    base = str(tmp_path)
+    os.makedirs(os.path.join(base, "config", "themes"))
+    shutil.copy(os.path.join(os.path.dirname(__file__), C.CFG_PATH), os.path.join(base, C.CFG_PATH))
+    now = dt.datetime(2026, 12, 2, 17, 0, tzinfo=C.TPE)
+
+    def search(kw, start_ts):
+        if kw != "資安":
+            return []
+        out = []
+        for i in range(25):
+            day = dt.datetime(2026, 12, 2, 10, tzinfo=C.TPE) - dt.timedelta(days=i)
+            if day.timestamp() >= start_ts:
+                t = "中華資安 推出 AI資安 服務" if i < 1 else f"資安署 宣導第{i}則"
+                out.append({"title": t, "summary": "勒索軟體攻擊頻傳", "publishAt": int(day.timestamp())})
+        return out
+    names = ({"中華資安": "7765", "普鴻": "6590", "永豐金": "2890"}, {"7765": "中華資安", "6590": "普鴻", "2890": "永豐金"})
+    o = C.run(base, now=now, search=search, fetch4=lambda: {"cna": ["普鴻 PQC 演算法通過認證", "永豐銀行遭駭 個資外洩"]},
+              names=names, pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
+    assert o["baseline_days"] == 20 and o["surge_ratio"] is not None
+    gid = {g["id"]: g for g in o["groups"]}
+    assert gid["G05_incident"]["today_raw"] > 0 and gid["G01_ai_security"]["today_raw"] > 0
+    assert gid["G02_pqc"]["today_src4"] > 0 and gid["G02_pqc"]["today_raw"] == 0          # 23 源不進暴增分數
+    codes = [b["code"] for b in o["beneficiaries"]]
+    assert "7765" in codes and "6590" in codes
+    assert [v["code"] for v in o["victims"]] == ["2890"] and "2890" not in codes
+    assert any("輪動" in x for x in o["data_limitation"])                                  # 沒有價格資料 → 標資料限制
+    h = json.load(open(os.path.join(base, C.HIST_PATH)))
+    assert len(h["days"]) == C.BACKFILL_DAYS + 1
+
+
+def test_victim_false_positives():
+    idx = dict(CIDX, **{"3167": ["大量"], "2376": ["技嘉"]})
+    r = TG.score_article("技嘉受害於記憶體缺料,毛利下滑", CFG, TG.Matcher(), idx)
+    assert r["victims"] == []                                     # 沒有資安事件詞 → 不是受害者
+    r = TG.score_article("駭客竊取大量資料,個資外洩", CFG, TG.Matcher(), idx)
+    assert [v["code"] for v in r["victims"]] == []                # 「大量」是常用詞
+    r = TG.score_article("技嘉遭駭客攻擊,部分系統停擺", CFG, TG.Matcher(), idx)
+    assert [v["code"] for v in r["victims"]] == ["2376"]
+
+
+# ------------------------------------------------------------------ §6b / §6b-2 / §6c
+import cyber_lead as CL
+
+
+def _run(tmp_path, titles, rot=False, px_days=None):
+    base = str(tmp_path)
+    os.makedirs(os.path.join(base, "config", "themes"), exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(__file__), C.CFG_PATH), os.path.join(base, C.CFG_PATH))
+    now = dt.datetime(2026, 12, 2, 17, 0, tzinfo=C.TPE)
+
+    def search(kw, start_ts):
+        if kw != "資安":
+            return []
+        out = []
+        for i in range(25):
+            day = dt.datetime(2026, 12, 2, 10, tzinfo=C.TPE) - dt.timedelta(days=i)
+            if day.timestamp() >= start_ts:
+                for t in (titles if i == 0 else [f"資安署 宣導第{i}則"]):
+                    out.append({"title": t, "summary": "", "publishAt": int(day.timestamp())})
+        return out
+    cfg = json.load(open(C.CFG_PATH, encoding="utf-8"))
+    names = ({s["name"]: s["code"] for s in cfg["stocks"]}, {s["code"]: s["name"] for s in cfg["stocks"]})
+    os.environ.pop("FINMIND_TOKEN", None)
+    return C.run(base, now=now, search=search, fetch4=lambda: {}, names=names,
+                 pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
+
+
+def test_6b2_ai_native_rank_above_resellers(tmp_path):
+    o = _run(tmp_path, ["AI 代理人攻擊升溫，企業導入 AI SOC 資安監控", "零壹 代理 AI 資安 產品", "精誠 資安 事業擴大"])
+    order = [b["code"] for b in o["beneficiaries"]]
+    for top in ("6690", "7765", "7823"):                 # 安碁、中華資安、奧義
+        assert top in order
+        for low in ("3029", "6214"):                     # 零壹、精誠
+            assert low not in order or order.index(top) < order.index(low)
+    b = {x["code"]: x for x in o["beneficiaries"]}
+    assert b["6690"]["ai_native"] and b["6690"]["purity_tier"] == "A"
+    assert "6214" not in b                               # 精誠 C 級,沒有輪動訊號 → 不列入
+
+
+def test_6b_tier_order_and_multiplier(tmp_path):
+    o = _run(tmp_path, ["普鴻 PQC 演算法", "華邦推出具 PQC 的 NOR Flash 安全快閃記憶體"])
+    tiers = [b["purity_tier"] for b in o["beneficiaries"]]
+    assert tiers == sorted(tiers, key=lambda t: C.TIER_ORDER[t])
+    b = {x["code"]: x for x in o["beneficiaries"]}
+    assert abs(b["2344"]["score"] - round(b["2344"]["raw_score"] * 0.3, 2)) < 0.02     # 華邦電 N 級 × 0.3
+    assert o["purity_stale"] and all(x["as_of"] is None for x in o["purity_stale"])   # 沒填 as_of 的列出提醒
+
+
+def test_lead_rev_accel_and_bs():
+    rev = [[y, m, 100.0] for y in (2024, 2025) for m in range(1, 13)]
+    rev += [[2026, m, 110.0 if m <= 9 else 150.0] for m in range(1, 12)]   # 近 3 月 +50%,前面 +10%
+    rev = [r for r in rev if not (r[0] == 2024)] + [[2024, m, 100.0] for m in range(1, 13)]
+    acc = CL.rev_accel(rev)
+    assert acc is not None and acc > 10
+    assert CL.rev_accel(rev[:10]) is None
+    cache = {"bs": {"2025-09-30": {"CurrentContractLiabilities": 100.0}, "2026-09-30": {"CurrentContractLiabilities": 140.0}}}
+    assert CL.bs_signal(cache, False)[0] == 20
+    hw = {"rev": [[2025, 7, 10], [2025, 8, 10], [2025, 9, 10], [2026, 7, 20], [2026, 8, 20], [2026, 9, 20]],
+          "bs": {"2025-09-30": {"Inventories": 30.0}, "2026-09-30": {"Inventories": 40.0}}}
+    assert CL.bs_signal(hw, True)[0] == 15                # 存貨增、存貨 / 季營收 1.0 → 0.67
+
+
+def test_lead_us_turned_positive():
+    doc = {"FTNT": {"2026Q2": {"hw": {"n": 5, "sent": 0.1}}, "2026Q3": {"hw": {"n": 7, "sent": 0.4}}},
+           "PANW": {"2026Q2": {"hw": {"n": 3, "sent": 0.5}}, "2026Q3": {"hw": {"n": 3, "sent": 0.2}}}}
+    up, why = CL.us_turned_positive(doc, CL.LEAD_HW_TICKERS, "hw")
+    assert up and why[0].startswith("FTNT")
+    assert not CL.us_turned_positive(doc, ("PANW",), "hw")[0]
+
+
+def test_us_cyber_lead_stats():
+    import us_transcripts as U
+    segs = [{"content": "Product revenue grew and billings were strong", "sentiment": "0.6"},
+            {"content": "Our agentic AI SOC platform", "sentiment": "0.8"},
+            {"content": "hardware refresh slowed", "sentiment": "-0.2"},
+            {"content": "nothing here", "sentiment": "0.9"}]
+    s = U.cyber_lead_stats(segs)
+    assert s["hw"] == {"n": 2, "sent": 0.2} and s["ai"] == {"n": 1, "sent": 0.8}
+
+
+def test_pcc_awards_winner_and_title():
+    recs = [{"date": 20261130, "brief": {"type": "決標公告", "title": "116年資安監控 SOC 服務",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["投標廠商:投標廠商1:廠商名稱", "決標品項:第1品項:得標廠商1:得標廠商"]}}},
+             "award_amount": 4000000, "unit_name": "基隆市政府"},
+            {"date": 20261130, "brief": {"type": "決標公告", "title": "資安健診",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["投標廠商:投標廠商1:廠商名稱"]}}}, "award_amount": 1},   # 只投標、沒得標
+            {"date": 20261130, "brief": {"type": "決標公告", "title": "辦公室清潔",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}}, "award_amount": 1},  # 非資安
+            {"date": 20260101, "brief": {"type": "決標公告", "title": "資安服務",
+             "companies": {"name_key": {"中華資安國際股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}}, "award_amount": 1}]  # 太舊
+    a = CL.pcc_awards(recs, "中華資安", "20260903")
+    assert [x["amount"] for x in a] == [4000000]
+    assert CL._query_name("奧義賽博-KY創") == "奧義賽博"
+
+
+def test_pcc_lead_points(tmp_path):
+    stocks = [{"code": "7765", "name": "中華資安", "groups": ["G01_ai_security"], "purity_tier": "A"}]
+    rec = {"records": [{"date": 20261130, "brief": {"type": "決標公告", "title": "資安監控服務",
+           "companies": {"name_key": {"中華資安國際股份有限公司": ["決標品項:第1品項:得標廠商1:得標廠商"]}}},
+           "award_amount": 50_000_000, "unit_name": "X"}]}
+    os.makedirs(os.path.join(str(tmp_path), CL.CACHE_DIR))
+    json.dump({"rev": [[2026, m, 30_000_000.0] for m in range(1, 13)], "bs": {}, "meta": {}},
+              open(os.path.join(str(tmp_path), CL.CACHE_DIR, "7765.json"), "w"))
+    out, _ = CL.cyber_lead_signals(stocks, {}, dt.date(2026, 12, 2), [], {}, str(tmp_path), None,
+                                   lambda u, p: rec, lambda s: None)
+    assert out["7765"]["score"] == 25                       # 得標 +15、5 千萬 ≥ 年營收 3.6 億的 10% +10
