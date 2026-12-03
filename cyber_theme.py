@@ -33,6 +33,7 @@ ROTATION_AI_DROP = -2.0
 ROTATION_MULT = 2.0
 EXCLUDE_TOTAL = {"G09_si_rotation"}
 KIND = {"short": "事件", "medium": "中期", "long": "結構"}
+ANCHOR_PREV_DAY_BEFORE_HOUR = 8
 TIER_ORDER = {"A": 0, "B": 1, "?": 2, "C": 3, "N": 4}
 DIVERGENCE_PP = 3.0
 DIVERGENCE_MIN = 3.0
@@ -213,7 +214,8 @@ def score_day(arts, cfg, m, cidx):
 def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, sleep=time.sleep):
     print(f"[cyber] {VERSION}")
     now = now or dt.datetime.now(TPE)
-    today = now.date()
+    # 2026-12-03:跟雷達一樣,台北 08:00 前執行(排程延誤過午夜、手動補跑)以前一天當「今天」(event_theme_radar.ANCHOR_PREV_DAY_BEFORE_HOUR)
+    today = now.date() - dt.timedelta(days=1) if now.hour < ANCHOR_PREV_DAY_BEFORE_HOUR else now.date()
     cfg = _load(os.path.join(base, CFG_PATH), None)
     limits = []
     # 1. 代號驗證
