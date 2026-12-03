@@ -258,3 +258,12 @@ def test_pcc_uses_full_name(tmp_path):
                           lambda u: [{"公司代號": "6163", "公司名稱": "華電聯網股份有限公司"}] if "twse" in u else
                           [{"SecuritiesCompanyCode": "7765", "CompanyName": "中華資安國際股份有限公司"}])
     assert names == {"6163": "華電聯網", "7765": "中華資安國際"}
+
+
+def test_anchor_before_8am(tmp_path):
+    base = str(tmp_path)
+    os.makedirs(os.path.join(base, "config", "themes"))
+    shutil.copy(os.path.join(os.path.dirname(__file__), C.CFG_PATH), os.path.join(base, C.CFG_PATH))
+    kw = dict(search=lambda k, s: [], fetch4=lambda: {}, names=({}, {}), pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
+    assert C.run(base, now=dt.datetime(2026, 12, 3, 0, 42, tzinfo=C.TPE), **kw)["date"] == "2026-12-02"
+    assert C.run(base, now=dt.datetime(2026, 12, 3, 17, 30, tzinfo=C.TPE), **kw)["date"] == "2026-12-03"
