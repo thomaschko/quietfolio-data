@@ -1,6 +1,6 @@
 {
  "version": "v2026-11-25-mood-lev-etf",
- "today": "2026-12-02",
+ "today": "2026-12-03",
  "US_FINRA": {
   "market": "US",
   "ok": true,
@@ -295,23 +295,21 @@
     "SPXU"
    ]
   },
-  "historyDays": 3247,
+  "historyDays": 3249,
   "methodNote": "看多 AUM ÷(看多 + 看空);ProShares TQQQ/UPRO vs SQQQ/SPXU",
-  "bull_aum_b": 35.67,
-  "bear_aum_b": 1.69,
-  "flow20Bull": 4.03,
-  "flow20Bear": -0.939,
+  "bull_aum_b": 36.6,
+  "bear_aum_b": 1.72,
+  "flow20Bull": 3.739,
+  "flow20Bear": -0.682,
   "flowDays": 20,
   "suspect": [],
-  "asOf": "2026-11-30",
-  "value": 95.481,
+  "asOf": "2026-12-02",
+  "value": 95.521,
   "pctl": 100.0,
   "zone": "hot",
   "n_hist": 2511,
-  "first_seen": "2026-12-01",
+  "first_seen": "2026-12-03",
   "spark": [
-   93.463,
-   94.31,
    94.776,
    95.107,
    94.951,
@@ -429,7 +427,9 @@
    93.856,
    94.259,
    95.344,
-   95.481
+   95.481,
+   95.647,
+   95.521
   ]
  },
  "US_SOX": {
@@ -442,7 +442,7 @@
   "needDays": 250,
   "vote": null,
   "stale": false,
-  "note": "本次抓取失敗(Direxion SOXL 資料不完整);最新 2026-12-01",
+  "note": "累積中(4/250 日)",
   "methodNote": "Direxion 官網只有當日快照,自 2026-11-25 起每日累積;只顯示、不投票",
   "asOf": "2026-12-01",
   "value": 94.958,
@@ -455,8 +455,7 @@
    92.23,
    94.533,
    94.958
-  ],
-  "fetch_failed": true
+  ]
  },
  "US_composite": {
   "valid": true,
@@ -487,14 +486,18 @@
   "ETF": {
    "err": null,
    "info": {
-    "rows": 12988,
-    "added": 0,
-    "last": "2026-11-30"
+    "rows": 12996,
+    "added": 8,
+    "last": "2026-12-02"
    }
   },
   "SOX": {
-   "err": "Direxion SOXL 資料不完整",
-   "info": null
+   "err": null,
+   "info": {
+    "rows": 9,
+    "added": 1,
+    "last": "2026-12-02"
+   }
   },
   "JP": {
    "err": null,
@@ -518,5 +521,7 @@
    "info": null
   }
  },
- "warnings": []
+ "warnings": [
+  "SOX SOXS 2026-12-02 流通股數 17168272.0 → 28418272.0 變動 > 30%,不採用"
+ ]
 }
