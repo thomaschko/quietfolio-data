@@ -37,6 +37,10 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python theme_dynamic.py
+      # 2026-12-03 第 3 階段:社群討論(Google Trends 熱搜、PTT 股票版標題、Hacker News 標題;只存今天的標題)
+      - name: Social heat
+        continue-on-error: true
+        run: python social_heat.py
       - name: Build
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
@@ -52,6 +56,7 @@ jobs:
           [ -e theme_page ] && git add theme_page
           [ -e coverage_business.json ] && git add coverage_business.json
           [ -e theme_auto_dynamic.json ] && git add theme_auto_dynamic.json
+          [ -e social_heat.json ] && git add social_heat.json
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -q -m "Theme page update"
           for i in 1 2 3 4; do
