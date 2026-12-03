@@ -27,11 +27,16 @@ import time
 
 FORBIDDEN = ("買進", "賣出", "推薦", "目標價", "主力", "必漲", "加碼", "減碼")
 SIGNALS = [("preferment", "發酵前"), ("surge", "關鍵字暴增"), ("dual", "雙邊確認"), ("new", "新題材"),
-           ("us", "美股升溫"), ("tw_chip", "台股籌碼同向")]
+           ("discovery", "主動發現"), ("us", "美股升溫"), ("tw_chip", "台股籌碼同向")]
 # 2026-11-15 審查 T1(使用者核准):前 4 項都來自同一份雷達摘要(daily_digest.json),不是獨立來源 →
 #   熱度改成 3 類:雷達(4 項任一)/ 美股 / 台股籌碼,0–3。6 項訊號仍逐項顯示。
 #   熱度歷史改存 auto_state 的 heat3(舊的 0–6 紀錄 heat 保留不動,不混用)。
-HEAT_GROUPS = [("radar", "雷達", ("preferment", "surge", "dual", "new")), ("us", "美股", ("us",)), ("tw_chip", "台股籌碼", ("tw_chip",))]
+HEAT_GROUPS = [("radar", "雷達", ("preferment", "surge", "dual", "new")), ("discovery", "主動發現", ("discovery",)),
+               ("us", "美股", ("us",)), ("tw_chip", "台股籌碼", ("tw_chip",))]
+# 2026-12-03 v2026-12-03-dyn:加「主動發現」類(theme_tracker 23 源跨源 / AI 語意萃取的連續追蹤、Gemini 上網搜尋;不在雷達摘要的計數裡)
+#   動態題材池(theme_dynamic.py)的題材與固定清單一起參與;非固定題材改用上下頁門檻(LIFE)
+LIFE = {"promote_days": 3, "promote_need": 2, "promote_min_groups": 2, "min_stocks": 4,
+        "retain_days": 10, "max_new_per_day": 2}
 
 
 def heat_of(signals):
@@ -111,6 +116,79 @@ def radar_hits(digest, tmap):
     return hits, codes, ratio, sorted(set(u for u in unmatched if u))
 
 
+def discovery_hits(base, tmap, asof):
+    """「主動發現」類:theme_dynamic.collect_terms 的 discovery 詞 → 題材 id → [詞]"""
+    try:
+        import theme_dynamic as TD
+        terms = TD.collect_terms(base, asof)
+    except Exception:      # noqa: BLE001
+        return {}
+    out = {}
+    for t, v in terms.items():
+        if "discovery" not in v["families"]:
+            continue
+        for i in match_terms(t, tmap):
+            out.setdefault(i, []).append(t)
+    return out
+
+
+def lifecycle_select(cands, st, day, slots, base="."):
+    """非固定題材的上下頁(2026-12-03 v2026-12-03-dyn,門檻見 LIFE):
+    升上:最近 promote_days 天中 ≥ promote_need 天有 ≥ promote_min_groups 類訊號,且個股 ≥ min_stocks;每天最多 max_new_per_day 個
+    留下:最近 retain_days 天有任 1 類訊號;下架:否則(保留歷史)。名額不夠時,熱度低的先下。
+    第一次執行:以目前頁面上的題材為起點(避免整頁重排)。"""
+    L = st.setdefault("_lifecycle", {"active": {}, "log": []})
+    by = {c["id"]: c for c in cands}
+    for c in cands:
+        fam = st.setdefault(c["id"], {"first": None, "days": []}).setdefault("fam", {})
+        fam[day] = c["auto"]["heat_groups"]
+        for k in sorted(fam)[:-30]:
+            del fam[k]
+
+    def recent(cid, n):
+        fam = (st.get(cid) or {}).get("fam") or {}
+        return [fam[d] for d in sorted(d for d in fam if d <= day)[-n:]]
+    act = L["active"]
+    if not act and not L.get("bootstrapped"):
+        idx = _read(os.path.join(base, AUTO_DIR, "index.json"), {}) or {}
+        prev = [t["id"] for t in idx.get("themes") or [] if t.get("id") in by and (t.get("auto") or {}).get("selected") != "固定"]
+        if not prev:              # 沒有舊頁面 → 用舊規則(有雷達 / 美股訊號、依熱度)起步
+            prev = sorted((c["id"] for c in cands if any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "us"))),
+                          key=lambda cid: (-by[cid]["auto"]["heat"], -(by[cid]["auto"]["max_ratio"] or 0), cid))[:slots]
+        for cid in prev:
+            act[cid] = {"since": day, "reason": "bootstrap"}
+        L["bootstrapped"] = day
+    log = []
+    keep = []
+    for cid in list(act):
+        if cid not in by:
+            log.append({"date": day, "id": cid, "action": "drop", "why": "不在候選(固定清單或動態池已移除)"})
+            del act[cid]
+        elif any(recent(cid, LIFE["retain_days"])):
+            keep.append(cid)
+        else:
+            log.append({"date": day, "id": cid, "action": "drop", "why": "%d 天沒有任何訊號" % LIFE["retain_days"]})
+            del act[cid]
+    rank = lambda cid: (-by[cid]["auto"]["heat"], -(by[cid]["auto"]["max_ratio"] or 0), cid)   # noqa: E731
+    keep.sort(key=rank)
+    for cid in keep[slots:]:
+        log.append({"date": day, "id": cid, "action": "drop", "why": "名額不足(熱度較低)"})
+        del act[cid]
+    keep = keep[:slots]
+    elig = [cid for cid in by if cid not in act and by[cid]["auto"]["n_stocks"] >= LIFE["min_stocks"]
+            and sum(1 for g in recent(cid, LIFE["promote_days"]) if len(g) >= LIFE["promote_min_groups"]) >= LIFE["promote_need"]]
+    elig.sort(key=rank)
+    for cid in elig[:min(LIFE["max_new_per_day"], slots - len(keep))]:
+        act[cid] = {"since": day, "reason": "promote", "groups": by[cid]["auto"]["heat_groups"]}
+        log.append({"date": day, "id": cid, "action": "promote", "groups": by[cid]["auto"]["heat_groups"],
+                    "dynamic": bool(by[cid].get("dynamic"))})
+        keep.append(cid)
+    L["log"] = (L.get("log") or [])[-300:] + log
+    L["candidates_today"] = {"date": day, "eligible": elig, "active": list(act)}
+    keep.sort(key=rank)
+    return [by[c] for c in keep]
+
+
 def tw_chip_signal(codes, base):
     """題材個股的籌碼同向檔數(沿用 us_tw_resonance 的規則)"""
     import us_tw_resonance as R
@@ -124,7 +202,11 @@ def tw_chip_signal(codes, base):
 def select_themes(base=".", asof=None):
     asof = asof or dt.date.today()
     cfg = _read(os.path.join(base, "theme_auto_map.json"), {}) or {}
-    tmap = cfg.get("themes") or {}
+    tmap = dict(cfg.get("themes") or {})
+    dyn = (_read(os.path.join(base, "theme_auto_dynamic.json"), {}) or {}).get("themes") or {}
+    for tid, d in dyn.items():
+        if tid not in tmap:
+            tmap[tid] = d
     digest = _read(os.path.join(base, "daily_digest.json"))
     cov = (_read(os.path.join(base, "margin_share_themes.json"), {}) or {}).get("themes") or {}
     bas = (_read(os.path.join(base, "intl_theme_baskets.json"), {}) or {}).get("themes") or {}
@@ -132,6 +214,7 @@ def select_themes(base=".", asof=None):
     res = _read(os.path.join(base, "us_tw_resonance.json"), {}) or {}
     groups = {g["g"]: g for g in res.get("groups") or []}
     hits, rcodes, ratio, unmatched = radar_hits(digest, tmap)
+    disc = discovery_hits(base, tmap, asof)
     cap = int(cfg.get("max_stocks_per_theme", 12))
     cands = []
     for tid, d in tmap.items():
@@ -166,6 +249,8 @@ def select_themes(base=".", asof=None):
                 stocks.append((c, "雷達點名"))
         stocks = stocks[:cap]
         sig = {k: v for k, v in (hits.get(tid) or {}).items()}
+        if disc.get(tid):
+            sig["discovery"] = disc[tid]
         ug = [groups[g] for g in d.get("us_groups") or [] if g in groups]
         us_on = [g["g"] for g in ug if g.get("label") in ("共振", "美股升溫") or (g.get("pr_n30") or 0) >= 3]
         if us_on:
@@ -174,24 +259,25 @@ def select_themes(base=".", asof=None):
         if chip_on:
             sig["tw_chip"] = ["同向 %d / 反向 %d" % (up, dn)]
         cands.append({"id": tid, "name": d["name"], "radar_terms": d.get("aliases") or [], "us_groups": d.get("us_groups") or [],
+                      "dynamic": ({"created": d["dynamic"].get("created"), "method": d["dynamic"].get("method"),
+                                   "stock_sources": d.get("stock_sources") or []} if d.get("dynamic") else None),
                       "coverage": d.get("coverage") or [], "baskets": d.get("baskets") or [], "extra": [str(c) for c in d.get("extra") or []],
                       "_auto_stocks": stocks,
                       "auto": {"signals": {k: sig[k][:6] for k, _ in SIGNALS if k in sig}, "heat": heat_of(sig)[0], "heat_groups": heat_of(sig)[1],
                                "max_ratio": ratio.get(tid), "tw_up": up, "tw_down": dn, "n_stocks": len(stocks),
                                "us": [[g["g"], g.get("pr_n30"), g.get("tr_cur"), g.get("label")] for g in ug]}})
     fixed = cfg.get("fixed") or []
-    chosen = [c for c in cands if c["id"] in fixed]
-    rest = [c for c in cands if c["id"] not in fixed and any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "us"))]
-    rest.sort(key=lambda c: (-c["auto"]["heat"], -(c["auto"]["max_ratio"] or 0), c["id"]))
-    chosen += rest[:max(0, int(cfg.get("max_themes", 15)) - len(chosen))]
-    # 連續天數(有雷達或美股訊號的日子)
     sp = os.path.join(base, AUTO_DIR, "auto_state.json")
     st = _read(sp, {}) or {}
     day = (digest or {}).get("date")
     day = "%s-%s-%s" % (day[:4], day[4:6], day[6:]) if day and len(day) == 8 else asof.isoformat()
+    chosen = [c for c in cands if c["id"] in fixed]
+    chosen += lifecycle_select([c for c in cands if c["id"] not in fixed], st, day,
+                               max(0, int(cfg.get("max_themes", 15)) - len(chosen)), base)
+    # 連續天數(有雷達或美股訊號的日子)
     for c in cands:
         s = st.setdefault(c["id"], {"first": None, "days": []})
-        on = any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "us"))
+        on = any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "discovery", "us"))
         if on and day not in s["days"]:
             s["days"] = (s["days"] + [day])[-90:]
             s["first"] = s["first"] or day
@@ -210,7 +296,12 @@ def select_themes(base=".", asof=None):
         c["auto"]["first_seen"] = st.get(c["id"], {}).get("first")
         c["auto"]["heat_hist"] = sorted((st.get(c["id"], {}).get("heat3") or {}).items())[-20:]
         c["auto"]["days_on"] = len(st.get(c["id"], {}).get("days") or [])
-        c["auto"]["selected"] = "固定" if c["id"] in fixed else "自動"
+        c["auto"]["selected"] = "固定" if c["id"] in fixed else ("動態" if c.get("dynamic") else "自動")
+        lc = (st.get("_lifecycle") or {}).get("active", {}).get(c["id"]) or {}
+        c["auto"]["promoted"] = lc.get("since")
+        c["auto"]["is_new"] = bool(lc.get("since") and (dt.date.fromisoformat(day) - dt.date.fromisoformat(lc["since"])).days <= 3
+                                   and lc.get("reason") == "promote")
+        c["auto"]["dynamic"] = c.get("dynamic")
     os.makedirs(os.path.join(base, AUTO_DIR), exist_ok=True)
     _write(sp, st)
     meta = {"digest_date": day, "unmatched": unmatched[:40], "n_candidates": len(cands),

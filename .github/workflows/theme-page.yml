@@ -29,6 +29,14 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Timeverse/My-TW-Coverage /tmp/twcov
           git -C /tmp/twcov sparse-checkout set Pilot_Reports
           TW_COVERAGE_REPORTS=/tmp/twcov/Pilot_Reports TW_COVERAGE_SHA=$(git -C /tmp/twcov rev-parse HEAD) python coverage_business.py
+      # 2026-12-03 v2026-12-03-dyn:動態題材池(對不到固定 20 題材的詞 → 歸群、對應個股);上下頁門檻在 theme_auto.py
+      - name: Dynamic theme pool
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python theme_dynamic.py
       - name: Build
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
@@ -43,6 +51,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [ -e theme_page ] && git add theme_page
           [ -e coverage_business.json ] && git add coverage_business.json
+          [ -e theme_auto_dynamic.json ] && git add theme_auto_dynamic.json
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -q -m "Theme page update"
           for i in 1 2 3 4; do
