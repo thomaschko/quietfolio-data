@@ -203,10 +203,14 @@ def select_themes(base=".", asof=None):
     asof = asof or dt.date.today()
     cfg = _read(os.path.join(base, "theme_auto_map.json"), {}) or {}
     tmap = dict(cfg.get("themes") or {})
-    dyn = (_read(os.path.join(base, "theme_auto_dynamic.json"), {}) or {}).get("themes") or {}
-    for tid, d in dyn.items():
+    dyn_doc = _read(os.path.join(base, "theme_auto_dynamic.json"), {}) or {}
+    for tid, d in (dyn_doc.get("themes") or {}).items():
         if tid not in tmap:
             tmap[tid] = d
+    for sid, terms in (dyn_doc.get("alias_ext") or {}).items():     # LLM 判定屬於既有題材的新詞 → 加入別名
+        if sid in tmap:
+            tmap[sid] = dict(tmap[sid], aliases=list(dict.fromkeys((tmap[sid].get("aliases") or []) + list(terms))),
+                             alias_ext=sorted(terms))
     digest = _read(os.path.join(base, "daily_digest.json"))
     cov = (_read(os.path.join(base, "margin_share_themes.json"), {}) or {}).get("themes") or {}
     bas = (_read(os.path.join(base, "intl_theme_baskets.json"), {}) or {}).get("themes") or {}

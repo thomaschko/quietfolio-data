@@ -110,14 +110,17 @@ CLUSTER_SYSTEM = (
     "請只使用輸入裡的詞,把屬於同一個『產業 / 技術 / 產品』投資題材的詞分成一群,並給題材一個簡短中文名稱。"
     "剔除:人名、公司名本身、時間詞、總體經濟詞、市場行情詞、太泛的詞(例如 AI、半導體、需求)。"
     "每群另外可建議最多 8 個與該題材直接相關的台股代號(4 碼,只能是你有把握的)。"
-    '只輸出 JSON:{"themes":[{"name":"題材名","terms":["詞",...],"codes":["1234",...]}]}。不要給買賣建議。')
+    "如果一群詞其實屬於『既有題材』清單中的某一個,existing 填那個題材的 id(這些詞會併入既有題材);是全新題材才填 null。"
+    '只輸出 JSON:{"themes":[{"name":"題材名","terms":["詞",...],"codes":["1234",...],"existing":"id 或 null"}]}。不要給買賣建議。')
 
 
-def cluster_llm(terms, llm):
+def cluster_llm(terms, llm, existing=None):
     if llm is None or not getattr(llm, "available", None):
         return None
     lines = [f"{t}|{','.join(v['codes'][:6])}|{'+'.join(sorted(v['families']))}" for t, v in terms.items()]
-    out, _ = llm.ask_json(CLUSTER_SYSTEM, "詞|點名代號|來源類別\n" + "\n".join(lines[:150]))
+    ex = "\n".join(f"{k}: {v}" for k, v in (existing or {}).items())
+    out, _ = llm.ask_json(CLUSTER_SYSTEM, ("既有題材(id: 名稱)\n" + ex + "\n\n" if ex else "") +
+                          "詞|點名代號|來源類別\n" + "\n".join(lines[:150]))
     if not isinstance(out, dict):
         return None
     res = []
@@ -125,7 +128,8 @@ def cluster_llm(terms, llm):
         ts = [t for t in th.get("terms") or [] if t in terms]           # 只接受輸入裡的詞
         name = str(th.get("name") or "").strip()[:20]
         if ts and name:
-            res.append({"name": name, "terms": ts,
+            exid = th.get("existing")
+            res.append({"name": name, "terms": ts, "existing": exid if exid in (existing or {}) else None,
                         "llm_codes": [c for c in th.get("codes") or [] if re.fullmatch(r"[1-9]\d{3}", str(c))][:8]})
     return res
 
@@ -193,7 +197,7 @@ def map_stocks(cl, terms, base=".", coverage_lookup=None):
 
 
 # ------------------------------------------------------------------ 主流程
-def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None):
+def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None, existing=None):
     """static_match(term) → 對到的固定題材 id 列表(theme_auto.match_terms 包一層)"""
     today = today or dt.date.today()
     print(f"[dyn] {VERSION}")
@@ -215,14 +219,22 @@ def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None)
             x["families"] |= set(v["families"])
             x["sources"] |= set(v["sources"])
             x["codes"] += [c for c in v["codes"] if c not in x["codes"]]
-    method, clusters = "llm", cluster_llm(merged, llm)
+    method, clusters = "llm", cluster_llm(merged, llm, existing)
     if clusters is None:
         method, clusters = "fallback", cluster_fallback(merged)
     themes = doc.setdefault("themes", {})
     alias_owner = {a: tid for tid, th in themes.items() for a in th.get("aliases") or []}
     created, updated, rejected = [], [], []
+    # 2026-12-03 實測:LLM 歸出的群多半屬於既有題材(Blackwell → AI 伺服器、CDU → 液冷)→ 併入既有題材的別名(當天起算訊號)
+    ext = doc.setdefault("alias_ext", {})
     for cl in clusters:
         if cl["name"] in block:
+            continue
+        if cl.get("existing"):
+            e = ext.setdefault(cl["existing"], {})
+            for t in cl["terms"]:
+                e[t] = today.isoformat()
+            updated.append(cl["existing"] + "(既有題材加詞)")
             continue
         owner = next((alias_owner[t] for t in cl["terms"] if t in alias_owner), None)
         owner = (ov.get("merge") or {}).get(owner, owner)
@@ -248,6 +260,10 @@ def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None)
         for a in cl["terms"]:
             alias_owner[a] = tid
         created.append(tid)
+    for sid in list(ext):                         # 既有題材的延伸別名:30 天沒再出現就移除
+        ext[sid] = {t: d for t, d in ext[sid].items() if (today - dt.date.fromisoformat(d)).days <= KEEP_DAYS}
+        if not ext[sid]:
+            del ext[sid]
     for tid in [t for t, th in themes.items() if t in block or
                 (today - dt.date.fromisoformat(th.get("last_seen") or today.isoformat())).days > KEEP_DAYS]:
         del themes[tid]
@@ -273,5 +289,6 @@ if __name__ == "__main__":
     except Exception:      # noqa: BLE001
         cov = None
     tmap = (_read("theme_auto_map.json", {}) or {}).get("themes") or {}
-    run(".", llm=L.LLMChain(), coverage_lookup=cov, static_match=lambda t: A.match_terms(t, tmap))
+    run(".", llm=L.LLMChain(), coverage_lookup=cov, static_match=lambda t: A.match_terms(t, tmap),
+        existing={k: v["name"] for k, v in tmap.items()})
     sys.exit(0)

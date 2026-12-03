@@ -45,7 +45,7 @@ def test_collect_terms_families_and_stopwords(tmp_path):
 def test_cluster_llm_only_uses_given_terms():
     terms = {"玻璃基板": {"codes": ["3481"], "families": {"radar"}}, "TGV": {"codes": [], "families": {"radar"}}}
     out = D.cluster_llm(terms, FakeLLM({"themes": [{"name": "玻璃基板", "terms": ["玻璃基板", "TGV", "亂編的詞"], "codes": ["3481", "12"]}]}))
-    assert out == [{"name": "玻璃基板", "terms": ["玻璃基板", "TGV"], "llm_codes": ["3481"]}]
+    assert out == [{"name": "玻璃基板", "terms": ["玻璃基板", "TGV"], "existing": None, "llm_codes": ["3481"]}]
 
 
 def test_cluster_fallback_by_stock_overlap():
@@ -115,3 +115,18 @@ def test_lifecycle_capacity(tmp_path):
     sel = A.lifecycle_select([_cand("a", ["雷達"]), _cand("b", ["雷達", "美股"]), _cand("c", ["雷達", "美股", "台股籌碼"])],
                              st, "2026-12-03", slots=2, base=str(tmp_path))
     assert [c["id"] for c in sel] == ["c", "b"]                     # 名額不足 → 熱度低的先下
+
+
+def test_existing_theme_gets_terms(tmp_path):
+    base = str(tmp_path)
+    _digest(base)
+    llm = FakeLLM({"themes": [{"name": "AI 伺服器", "terms": ["TGV"], "codes": [], "existing": "ai_server"},
+                              {"name": "亂", "terms": ["玻璃基板"], "codes": [], "existing": "不存在的id"}]})
+    doc = D.run(base, dt.date(2026, 12, 2), llm=llm, coverage_lookup=lambda q: [], static_match=lambda t: [],
+                existing={"ai_server": "AI 伺服器 / 網通"})
+    assert doc["alias_ext"] == {"ai_server": {"TGV": "2026-12-02"}}
+    w(base, "theme_auto_map.json", {"fixed": [], "max_themes": 5, "themes": {
+        "ai_server": {"name": "AI 伺服器", "aliases": ["GB300"], "coverage": [], "baskets": [], "us_groups": []}}})
+    hits, _, _, _ = A.radar_hits({"D2_term_heat": [{"term": "TGV", "status": "surge"}]},
+                                 {"ai_server": {"name": "AI 伺服器", "aliases": ["GB300", "TGV"]}})
+    assert hits["ai_server"]["surge"] == ["TGV"]

@@ -30,7 +30,8 @@ def robots_ok(url):
             _robots[h] = (rp, r.status_code, r.text[:500] if ok else None)
         except Exception as e:      # noqa: BLE001
             _robots[h] = (None, type(e).__name__, None)
-        print(json.dumps({"robots": h, "status": _robots[h][1], "text": _robots[h][2]}, ensure_ascii=False), flush=True)
+        print(json.dumps({"robots": h, "status": _robots[h][1], "text": _robots[h][2],
+                          "content_signal": re.findall(r"(?im)^content-signal:.*$", r.text) if ok else None}, ensure_ascii=False), flush=True)
     rp = _robots[h][0]
     return True if rp is None else rp.can_fetch(UA, url)
 
@@ -51,7 +52,7 @@ def probe(name, url, params=None, headers=None, parse=None):
         return
     txt = r.text
     info = {"name": name, "url": r.url, "status": r.status_code, "bytes": len(r.content), "ctype": r.headers.get("content-type"),
-            "blocked": bool(re.search(r"(?i)captcha|驗證碼|cf-challenge|just a moment|attention required", txt[:20000])),
+            "blocked": bool(re.search(r"(?i)captcha|cf-challenge|just a moment|attention required", txt[:3000])),   # 只看頁首(文章標題可能含「驗證碼」)
             "blocked_by": (re.search(r"(?i).{0,60}(captcha|驗證碼|cf-challenge|just a moment|attention required).{0,60}", txt[:20000]) or [None])[0]}
     if r.status_code in (401, 403, 429) or info["blocked"]:
         info["note"] = "受限,跳過"
