@@ -220,7 +220,7 @@ def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None)
         method, clusters = "fallback", cluster_fallback(merged)
     themes = doc.setdefault("themes", {})
     alias_owner = {a: tid for tid, th in themes.items() for a in th.get("aliases") or []}
-    created, updated = [], []
+    created, updated, rejected = [], [], []
     for cl in clusters:
         if cl["name"] in block:
             continue
@@ -236,6 +236,7 @@ def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None)
             updated.append(owner)
             continue
         if len(stocks) < MIN_STOCKS:
+            rejected.append({"name": cl["name"], "terms": cl["terms"][:8], "stocks": stocks, "llm_codes": cl.get("llm_codes")})
             continue
         tid = slug(cl["name"], set(themes))
         if tid in block:
@@ -254,10 +255,12 @@ def run(base=".", today=None, llm=None, coverage_lookup=None, static_match=None)
                 "notes": ["自動歸群,需人工核對;覆寫請改 theme_dynamic_overrides.json(block / rename / merge)",
                           "上下頁門檻由 theme_auto.py 決定;只描述,不構成買賣建議"],
                 "log": (doc.get("log") or [])[-60:] + [{"date": today.isoformat(), "method": method, "n_terms": len(merged),
-                                                       "created": created, "updated": updated}]})
+                                                       "created": created, "updated": updated, "rejected": rejected[:20]}]})
     _write(os.path.join(base, OUT), doc)
     print(f"[dyn] 候選詞 {len(terms)}(對不到固定題材 {len(unmatched)})、歸群 {method} {len(clusters)} 群、"
           f"新建 {created}、更新 {updated}、動態候選共 {len(themes)}")
+    for r in rejected:
+        print(f"  個股不足 {MIN_STOCKS} 檔未成立:{r['name']} 詞 {r['terms']} 個股 {r['stocks']} AI 建議 {r['llm_codes']}")
     return doc
 
 

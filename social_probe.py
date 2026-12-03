@@ -51,7 +51,8 @@ def probe(name, url, params=None, headers=None, parse=None):
         return
     txt = r.text
     info = {"name": name, "url": r.url, "status": r.status_code, "bytes": len(r.content), "ctype": r.headers.get("content-type"),
-            "blocked": bool(re.search(r"(?i)captcha|驗證碼|cf-challenge|just a moment|attention required", txt[:20000]))}
+            "blocked": bool(re.search(r"(?i)captcha|驗證碼|cf-challenge|just a moment|attention required", txt[:20000])),
+            "blocked_by": (re.search(r"(?i).{0,60}(captcha|驗證碼|cf-challenge|just a moment|attention required).{0,60}", txt[:20000]) or [None])[0]}
     if r.status_code in (401, 403, 429) or info["blocked"]:
         info["note"] = "受限,跳過"
     elif parse:
