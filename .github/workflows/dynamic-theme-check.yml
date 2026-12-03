@@ -1,0 +1,44 @@
+name: Dynamic theme check (動態題材 PR 驗證)
+
+# 2026-12-03 v2026-12-03-dyn:PR 上跑測試 + 實際歸群一次(LLM、My-TW-Coverage)+ 依新規則試選題材,只印結果不 commit。
+# 每日正式執行在 theme-page.yml(週一~五 21:47)。
+on:
+  pull_request:
+    paths:
+      - theme_dynamic.py
+      - theme_auto.py
+      - test_theme_dynamic.py
+      - .github/workflows/dynamic-theme-check.yml
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pytest
+      - name: Unit tests
+        run: python -m pytest -q test_theme_dynamic.py test_theme_auto.py test_theme_page_build.py
+      - name: Live clustering + selection (no commit)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python theme_dynamic.py
+          python - <<'PY'
+          import json, theme_auto as A
+          d = json.load(open("theme_auto_dynamic.json", encoding="utf-8"))
+          print("method:", d.get("method"))
+          for tid, th in d["themes"].items():
+              print(" ", tid, th["name"], th["aliases"][:8], list(zip(th["extra"], th.get("stock_sources") or []))[:12])
+          ch, meta = A.select_themes(".")
+          print("選出:", [(c["id"], c["name"], c["auto"]["selected"], c["auto"]["heat_groups"]) for c in ch])
+          st = json.load(open("theme_page/auto_state.json", encoding="utf-8"))["_lifecycle"]
+          print("lifecycle:", json.dumps({k: st[k] for k in ("candidates_today", "bootstrapped")}, ensure_ascii=False)[:1500])
+          print("log:", st["log"][-10:])
+          PY
