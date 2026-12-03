@@ -130,3 +130,65 @@ def test_existing_theme_gets_terms(tmp_path):
     hits, _, _, _ = A.radar_hits({"D2_term_heat": [{"term": "TGV", "status": "surge"}]},
                                  {"ai_server": {"name": "AI 伺服器", "aliases": ["GB300", "TGV"]}})
     assert hits["ai_server"]["surge"] == ["TGV"]
+
+
+# ------------------------------------------------------------------ 第 2 / 3 階段
+def test_intl_flow_hits(tmp_path):
+    base = str(tmp_path)
+    w(base, "group_flow.json", {"generated": "2026-12-02 05:00:00", "themes": [
+        {"theme": "PCB/CCL/載板", "status": "partial", "direction": "up", "hot_up": ["tw", "jp"], "overseas_lead": False},
+        {"theme": "記憶體", "status": "partial", "direction": "up", "hot_up": ["tw"], "overseas_lead": False},
+        {"theme": "軟體/SaaS/資安", "status": "quiet", "direction": None, "hot_up": [], "overseas_lead": True},
+        {"theme": "AI GPU", "status": "consensus", "direction": "up", "hot_up": ["us", "tw", "kr"], "overseas_lead": False}]})
+    tmap = {"pcb": {"baskets": ["PCB/CCL/載板"]}, "memory": {"baskets": ["記憶體"]},
+            "cyber": {"baskets": [], "flow_baskets": ["軟體/SaaS/資安"]}, "gpu": {"baskets": ["AI GPU"]}}
+    h = A.intl_flow_hits(base, tmap, dt.date(2026, 12, 3))
+    assert set(h) == {"pcb", "cyber", "gpu"}                       # 記憶體只有台股熱 → 不算
+    assert "海外先動" in h["cyber"][0] and "跨市場共識流入" in h["gpu"][0]
+    assert A.intl_flow_hits(base, tmap, dt.date(2026, 12, 9)) == {}   # 資料太舊不用
+
+
+def test_sellside_hits(tmp_path):
+    base = str(tmp_path)
+    w(base, "sellside_insights.json", {"theme_heat": [{"theme": "低軌衛星", "surge": True, "banks": ["DB", "MS"]},
+                                                      {"theme": "記憶體", "surge": False, "banks": ["DB"]}]})
+    h = A.sellside_hits(base, {"leo_sat": {"name": "低軌衛星", "aliases": []}, "memory": {"name": "記憶體", "aliases": []}})
+    assert h == {"leo_sat": ["低軌衛星(DB、MS)"]}
+
+
+def test_social_signal_trends_and_baseline():
+    d = {"name": "資安", "aliases": ["資安", "PQC", "零信任"]}
+    names = {"6690": "安碁資訊", "7765": "中華資安"}
+    social = {"gt": [{"q": "6690", "news": []}, {"q": "益生菌", "news": []}], "ptt": [], "hn": []}
+    st = {}
+    out = A.social_signal("cyber", d, ["6690", "7765"], social, st, "2026-12-03", names)
+    assert out == ["Google 熱搜:6690"]
+    # PTT / HN:基準不足 5 天不判定;夠了且 ≥ 2 倍 → 訊號
+    for i in range(5):
+        A.social_signal("cyber", d, [], {"gt": [], "ptt": ["閒聊"], "hn": []}, st, f"2026-11-2{i}", names)
+    soc = {"gt": [], "ptt": ["[新聞] 資安股大漲", "[情報] 中華資安 法說", "[標的] 資安 零信任"], "hn": ["PQC migration starts", "PQCX tool"]}
+    out = A.social_signal("cyber", d, ["7765"], soc, st, "2026-12-04", names)
+    assert out and out[0].startswith("PTT / HN 標題 4 則")            # PQCX 不算(單字邊界)
+    assert st["cyber"]["social"]["2026-12-04"] == 4
+
+
+def test_social_heat_parsers():
+    import social_heat as S
+
+    class R:
+        def __init__(self, text=None, j=None):
+            self.text, self._j = text or "", j
+
+        def json(self):
+            return self._j
+    pages = {"https://www.ptt.cc/bbs/Stock/index.html":
+             '<div class="title"> <a href="/a">[新聞] 資安股</a></div><div class="title"><a href="/b">[公告] 板規</a></div>'
+             '<a class="btn wide" href="/bbs/Stock/index9.html">&lsaquo; 上頁</a>',
+             "https://www.ptt.cc/bbs/Stock/index9.html": '<div class="title"><a href="/c">[標的] PQC &amp; 量子</a></div>'}
+    get = lambda u, p: R(pages.get(u, ""))      # noqa: E731
+    assert S.ptt_titles(get, lambda s: None) == ["[新聞] 資安股", "[標的] PQC & 量子"]
+    rss = "<item><title>6690</title><ht:news_item_title>安碁 資安</ht:news_item_title></item>"
+    assert S.google_trends(lambda u, p: R(rss), lambda s: None) == [{"q": "6690", "news": ["安碁 資安"]}]
+    hn = S.hn_titles(dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc), lambda u, p: R(j={"hits": [{"title": "PQC"}, {"x": 1}]}),
+                     lambda s: None)
+    assert hn == ["PQC"]

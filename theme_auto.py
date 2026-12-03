@@ -27,14 +27,20 @@ import time
 
 FORBIDDEN = ("買進", "賣出", "推薦", "目標價", "主力", "必漲", "加碼", "減碼")
 SIGNALS = [("preferment", "發酵前"), ("surge", "關鍵字暴增"), ("dual", "雙邊確認"), ("new", "新題材"),
-           ("discovery", "主動發現"), ("us", "美股升溫"), ("tw_chip", "台股籌碼同向")]
+           ("discovery", "主動發現"), ("intl_flow", "國際金流"), ("us", "美股升溫"), ("sellside", "投行觀點"),
+           ("social", "社群討論"), ("tw_chip", "台股籌碼同向")]
 # 2026-11-15 審查 T1(使用者核准):前 4 項都來自同一份雷達摘要(daily_digest.json),不是獨立來源 →
 #   熱度改成 3 類:雷達(4 項任一)/ 美股 / 台股籌碼,0–3。6 項訊號仍逐項顯示。
 #   熱度歷史改存 auto_state 的 heat3(舊的 0–6 紀錄 heat 保留不動,不混用)。
 HEAT_GROUPS = [("radar", "雷達", ("preferment", "surge", "dual", "new")), ("discovery", "主動發現", ("discovery",)),
-               ("us", "美股", ("us",)), ("tw_chip", "台股籌碼", ("tw_chip",))]
+               ("intl_flow", "國際金流", ("intl_flow",)), ("us", "美股", ("us", "sellside")),
+               ("social", "社群", ("social",)), ("tw_chip", "台股籌碼", ("tw_chip",))]
+# 2026-12-03 第 2 / 3 階段:國際金流(group_flow.json 族群成交值)、投行觀點(src7,與美股法說同屬「海外企業端」一類)、
+#   社群(social_heat.json:Google Trends 熱搜、PTT 股票版標題、Hacker News 標題)
 # 2026-12-03 v2026-12-03-dyn:加「主動發現」類(theme_tracker 23 源跨源 / AI 語意萃取的連續追蹤、Gemini 上網搜尋;不在雷達摘要的計數裡)
 #   動態題材池(theme_dynamic.py)的題材與固定清單一起參與;非固定題材改用上下頁門檻(LIFE)
+FLOW_MAX_AGE_DAYS = 4
+SOCIAL = {"min_count": 3, "mult": 2.0, "base_days": 5, "keep_days": 30}
 LIFE = {"promote_days": 3, "promote_need": 2, "promote_min_groups": 2, "min_stocks": 4,
         "retain_days": 10, "max_new_per_day": 2}
 
@@ -132,6 +138,87 @@ def discovery_hits(base, tmap, asof):
     return out
 
 
+def intl_flow_hits(base, tmap, asof):
+    """國際金流:題材對應的族群(baskets / flow_baskets)在 group_flow.json:跨市場共識流入、海外先動、
+    或方向向上且 ≥ 2 個市場成交值偏熱(至少 1 個海外)→ 訊號。資料超過 FLOW_MAX_AGE_DAYS 天不用。"""
+    g = _read(os.path.join(base, "group_flow.json"), {}) or {}
+    try:
+        if (asof - dt.date.fromisoformat(str(g.get("generated") or "")[:10])).days > FLOW_MAX_AGE_DAYS:
+            return {}
+    except ValueError:
+        return {}
+    hot = {}
+    for x in g.get("themes") or []:
+        hu = x.get("hot_up") or []
+        why = None
+        if x.get("status") == "consensus" and x.get("direction") == "up":
+            why = "跨市場共識流入"
+        elif x.get("overseas_lead"):
+            why = "海外先動"
+        elif x.get("direction") == "up" and len(hu) >= 2 and any(m != "tw" for m in hu):
+            why = "成交值偏熱:" + "、".join({"tw": "台", "us": "美", "jp": "日", "kr": "韓"}.get(m, m) for m in hu)
+        if why:
+            hot[x["theme"]] = why
+    out = {}
+    for tid, d in tmap.items():
+        for b in d.get("flow_baskets") or d.get("baskets") or []:
+            if b in hot:
+                out.setdefault(tid, []).append(f"{b}({hot[b]})")
+    return out
+
+
+def sellside_hits(base, tmap):
+    """投行觀點:src7 sellside_insights.json 的 theme_heat surge → 對到題材"""
+    s = _read(os.path.join(base, "sellside_insights.json"), {}) or {}
+    out = {}
+    for x in s.get("theme_heat") or []:
+        if x.get("surge"):
+            for i in match_terms(x.get("theme"), tmap):
+                out.setdefault(i, []).append(f"{x['theme']}({'、'.join(x.get('banks') or [])})")
+    return out
+
+
+def _title_hit(title, words, ascii_only=False):
+    t = title or ""
+    for w in words:
+        if not w:
+            continue
+        if re.fullmatch(r"[\x00-\x7f]+", w):
+            if len(w) >= 3 and re.search(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", t, re.I):
+                return True
+        elif not ascii_only and len(w) >= 2 and w in t:
+            return True
+    return False
+
+
+def social_signal(tid, d, codes, social, st, day, names):
+    """社群:Google Trends 熱搜命中題材詞 / 個股代號或名稱 → 訊號;
+    PTT + HN 標題提及數 ≥ min_count 且 ≥ 前 base_days 天以上平均 × mult → 訊號(次數存 auto_state[tid]["social"])"""
+    if not social:
+        return None
+    try:
+        from theme_groups import COMMON_WORD_NAMES
+    except Exception:      # noqa: BLE001
+        COMMON_WORD_NAMES = set()
+    words = [d.get("name")] + list(d.get("aliases") or [])
+    snames = [n for n in (names.get(c) for c in codes) if n and len(n) >= 2 and n not in COMMON_WORD_NAMES]
+    out = []
+    for g in social.get("gt") or []:
+        q = g.get("q") or ""
+        if q in codes or _title_hit(q, words + snames) or any(_title_hit(n, words) for n in g.get("news") or []):
+            out.append("Google 熱搜:" + q)
+    cnt = sum(1 for t in social.get("ptt") or [] if _title_hit(t, words + snames)) + \
+        sum(1 for t in social.get("hn") or [] if _title_hit(t, words, ascii_only=True))
+    rec = st.setdefault(tid, {}).setdefault("social", {})
+    rec[day] = cnt
+    for k in sorted(rec)[:-SOCIAL["keep_days"]]:
+        del rec[k]
+    prev = [rec[k] for k in sorted(rec) if k < day]
+    if cnt >= SOCIAL["min_count"] and len(prev) >= SOCIAL["base_days"] and cnt >= SOCIAL["mult"] * max(sum(prev) / len(prev), 0.5):
+        out.append(f"PTT / HN 標題 {cnt} 則(前 {len(prev)} 天平均 {sum(prev) / len(prev):.1f})")
+    return out[:6] or None
+
+
 def lifecycle_select(cands, st, day, slots, base="."):
     """非固定題材的上下頁(2026-12-03 v2026-12-03-dyn,門檻見 LIFE):
     升上:最近 promote_days 天中 ≥ promote_need 天有 ≥ promote_min_groups 類訊號,且個股 ≥ min_stocks;每天最多 max_new_per_day 個
@@ -219,6 +306,13 @@ def select_themes(base=".", asof=None):
     groups = {g["g"]: g for g in res.get("groups") or []}
     hits, rcodes, ratio, unmatched = radar_hits(digest, tmap)
     disc = discovery_hits(base, tmap, asof)
+    flow = intl_flow_hits(base, tmap, asof)
+    sell = sellside_hits(base, tmap)
+    social = _read(os.path.join(base, "social_heat.json"), {}) or {}
+    names = {c: v.get("name") for c, v in ((_read(os.path.join(base, "coverage_business.json"), {}) or {}).get("stocks") or {}).items()}
+    st_soc = (_read(os.path.join(base, AUTO_DIR, "auto_state.json"), {}) or {})
+    day_soc = (digest or {}).get("date")
+    day_soc = "%s-%s-%s" % (day_soc[:4], day_soc[4:6], day_soc[6:]) if day_soc and len(day_soc) == 8 else asof.isoformat()
     cap = int(cfg.get("max_stocks_per_theme", 12))
     cands = []
     for tid, d in tmap.items():
@@ -255,6 +349,13 @@ def select_themes(base=".", asof=None):
         sig = {k: v for k, v in (hits.get(tid) or {}).items()}
         if disc.get(tid):
             sig["discovery"] = disc[tid]
+        if flow.get(tid):
+            sig["intl_flow"] = flow[tid]
+        if sell.get(tid):
+            sig["sellside"] = sell[tid]
+        soc = social_signal(tid, d, [c for c, _ in stocks], social, st_soc, day_soc, names)
+        if soc:
+            sig["social"] = soc
         ug = [groups[g] for g in d.get("us_groups") or [] if g in groups]
         us_on = [g["g"] for g in ug if g.get("label") in ("共振", "美股升溫") or (g.get("pr_n30") or 0) >= 3]
         if us_on:
@@ -273,6 +374,9 @@ def select_themes(base=".", asof=None):
     fixed = cfg.get("fixed") or []
     sp = os.path.join(base, AUTO_DIR, "auto_state.json")
     st = _read(sp, {}) or {}
+    for tid, rec in st_soc.items():                       # social_signal 寫入的社群次數(同一份 state)
+        if isinstance(rec, dict) and rec.get("social"):
+            st.setdefault(tid, {})["social"] = rec["social"]
     day = (digest or {}).get("date")
     day = "%s-%s-%s" % (day[:4], day[4:6], day[6:]) if day and len(day) == 8 else asof.isoformat()
     chosen = [c for c in cands if c["id"] in fixed]
@@ -281,7 +385,8 @@ def select_themes(base=".", asof=None):
     # 連續天數(有雷達或美股訊號的日子)
     for c in cands:
         s = st.setdefault(c["id"], {"first": None, "days": []})
-        on = any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "discovery", "us"))
+        on = any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "discovery", "intl_flow", "us",
+                                                     "sellside", "social"))
         if on and day not in s["days"]:
             s["days"] = (s["days"] + [day])[-90:]
             s["first"] = s["first"] or day

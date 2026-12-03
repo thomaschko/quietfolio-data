@@ -1,5 +1,5 @@
 {
- "_note": "題材頁「建議關注趨勢題材」自動選題材用的對照表(2026-11-09)。雷達(daily_digest)與美股詞組的詞 → 固定題材;對不到的詞(公司名、泛用詞)不列入,並在輸出列出供檢查。coverage = My-TW-Coverage 題材名;baskets = intl_theme_baskets.json 題材名;us_groups = src6 詞組。可由使用者修改,不影響雷達本身。exclude = 不列入本題材的代號;extra = 人工指定加入的代號(排在題材籃子之後)(2026-11-12:定穎投控 3715 歸 PCB、禾伸堂 3026 移出 ASIC)。industries = My-TW-Coverage 公司報告產業別(coverage_business.json),依代號排序帶入(2026-11-16:低軌衛星補 SpaceX / Starlink 等詞、新增太陽能、Kessel 歸 PCB)。2026-11-16:新增 space_compute 太空算力;pcb 補中板/M10/石英布/PTFE(extra 補台玻 1802、富喬 1815);液冷補快接頭;太陽能補 HJT/鈣鈦礦/砷化鎵太陽能;低軌衛星補穩懋/乙盛/信錦/晶技(穩懋、信錦已由 My-TW-Coverage 帶入;乙盛、晶技待使用者決定)。同一詞完全等於某題材別名時只歸該題材(不再以子字串另歸其他題材)。2026-11-17:space_compute 補 Suncatcher/Sunrise/TeraWave/Starcloud;leo_sat 補 Amazon Leo。 2026-12-02:新增 cyber 資安(使用者核准固定顯示);個股取 config/themes/cybersecurity.json 純度 A/B 級(中華資安、安碁、奧義、創泓、其陽、立端、瑞祺、全景、零壹、安瑞),不帶題材籃子以免低純度股占名額;資安模組總熱度對基準 ≥ 1.5 倍且 z ≥ 2 也算「關鍵字暴增」。 cyber exclude 2546 根基(營建,2026-12-02 被「後量子密碼」新聞順帶點名,非資安)。",
+ "_note": "題材頁「建議關注趨勢題材」自動選題材用的對照表(2026-11-09)。雷達(daily_digest)與美股詞組的詞 → 固定題材;對不到的詞(公司名、泛用詞)不列入,並在輸出列出供檢查。coverage = My-TW-Coverage 題材名;baskets = intl_theme_baskets.json 題材名;us_groups = src6 詞組。可由使用者修改,不影響雷達本身。exclude = 不列入本題材的代號;extra = 人工指定加入的代號(排在題材籃子之後)(2026-11-12:定穎投控 3715 歸 PCB、禾伸堂 3026 移出 ASIC)。industries = My-TW-Coverage 公司報告產業別(coverage_business.json),依代號排序帶入(2026-11-16:低軌衛星補 SpaceX / Starlink 等詞、新增太陽能、Kessel 歸 PCB)。2026-11-16:新增 space_compute 太空算力;pcb 補中板/M10/石英布/PTFE(extra 補台玻 1802、富喬 1815);液冷補快接頭;太陽能補 HJT/鈣鈦礦/砷化鎵太陽能;低軌衛星補穩懋/乙盛/信錦/晶技(穩懋、信錦已由 My-TW-Coverage 帶入;乙盛、晶技待使用者決定)。同一詞完全等於某題材別名時只歸該題材(不再以子字串另歸其他題材)。2026-11-17:space_compute 補 Suncatcher/Sunrise/TeraWave/Starcloud;leo_sat 補 Amazon Leo。 2026-12-02:新增 cyber 資安(使用者核准固定顯示);個股取 config/themes/cybersecurity.json 純度 A/B 級(中華資安、安碁、奧義、創泓、其陽、立端、瑞祺、全景、零壹、安瑞),不帶題材籃子以免低純度股占名額;資安模組總熱度對基準 ≥ 1.5 倍且 z ≥ 2 也算「關鍵字暴增」。 cyber exclude 2546 根基(營建,2026-12-02 被「後量子密碼」新聞順帶點名,非資安)。 2026-12-03:cyber 加 flow_baskets「軟體/SaaS/資安」(只用於國際金流訊號,不帶入個股)。",
  "fixed": [
   "hvdc800",
   "cpo",
@@ -476,6 +476,9 @@
    ],
    "exclude": [
     "2546"
+   ],
+   "flow_baskets": [
+    "軟體/SaaS/資安"
    ]
   }
  }

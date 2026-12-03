@@ -7,6 +7,8 @@ on:
     paths:
       - theme_dynamic.py
       - theme_auto.py
+      - social_heat.py
+      - theme_auto_map.json
       - test_theme_dynamic.py
       - .github/workflows/dynamic-theme-check.yml
   workflow_dispatch:
@@ -30,6 +32,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python theme_dynamic.py
+          python social_heat.py
           python - <<'PY'
           import json, theme_auto as A
           d = json.load(open("theme_auto_dynamic.json", encoding="utf-8"))
@@ -38,6 +41,12 @@ jobs:
               print(" ", tid, th["name"], th["aliases"][:8], list(zip(th["extra"], th.get("stock_sources") or []))[:12])
           ch, meta = A.select_themes(".")
           print("選出:", [(c["id"], c["name"], c["auto"]["selected"], c["auto"]["heat_groups"]) for c in ch])
+          ch_all = ch
+          for c in ch_all:
+              x = {k: v for k, v in c["auto"]["signals"].items() if k in ("intl_flow", "sellside", "social", "discovery")}
+              if x:
+                  print("  新類別訊號", c["id"], x)
+
           st = json.load(open("theme_page/auto_state.json", encoding="utf-8"))["_lifecycle"]
           print("lifecycle:", json.dumps({k: st[k] for k in ("candidates_today", "bootstrapped")}, ensure_ascii=False)[:1500])
           print("log:", st["log"][-10:])
