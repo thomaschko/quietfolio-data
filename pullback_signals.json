@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-02 12:19:00",
- "data_date": "2026-12-02",
+ "generated_at": "2026-12-03 16:56:32",
+ "data_date": "2026-12-03",
  "universe": "前200大(前60日平均成交值)",
  "universe_size": 200,
  "market_scan": {
   "上市": {
-   "scan_date": "2026-12-02",
+   "scan_date": "2026-12-03",
    "members": 145,
    "scanned": 145
   },
   "上櫃": {
-   "scan_date": "2026-12-02",
+   "scan_date": "2026-12-03",
    "members": 55,
    "scanned": 55
   }
@@ -28,81 +28,157 @@
   "COOLDOWN": 5
  },
  "market": {
-  "index_date": "2026-12-02",
-  "drawdown_from_20d_high": 0.0631,
+  "index_date": "2026-12-03",
+  "drawdown_from_20d_high": 0.05,
   "market_stress": true
  },
  "backtest_note": "回測(2019–2026,前200大成交值股票池):扣成本後平均報酬為正,但與同一天在池內隨機買股、持有相同天數相比沒有顯著差異(樣本外 −0.42%,95% 信賴區間 −1.48%~+0.74%),報酬主要來自大盤急殺後的反彈。",
  "counts": {
-  "confirm": 0,
-  "noconfirm": 1,
-  "watch": 1
+  "confirm": 1,
+  "noconfirm": 0,
+  "watch": 5
  },
- "confirm": [],
- "noconfirm": [
+ "confirm": [
+  {
+   "code": "8021",
+   "name": "尖點",
+   "market": "上市",
+   "signal_date": "2026-12-03",
+   "turnover_rank": 90,
+   "close": 324.5,
+   "chg_today": 0.1,
+   "drawdown_3d_max": 0.2522,
+   "drawdown_today": 0.1774,
+   "vol_mult_max_3d": 2.11,
+   "cap_dates": [
+    "2026-12-02"
+   ],
+   "ref_high": 394.5,
+   "trough_3d": 295.0,
+   "target": 354.7,
+   "stop": 276.15
+  }
+ ],
+ "noconfirm": [],
+ "watch": [
+  {
+   "code": "3081",
+   "name": "聯亞",
+   "market": "上櫃",
+   "signal_date": "2026-12-03",
+   "turnover_rank": 32,
+   "close": 1830.0,
+   "chg_today": 0.0991,
+   "drawdown_3d_max": 0.2483,
+   "drawdown_today": 0.1738,
+   "vol_mult_max_3d": 2.04,
+   "cap_dates": [
+    "2026-12-02"
+   ],
+   "ref_high": 2215.0,
+   "trough_3d": 1665.0,
+   "target": 1995.0,
+   "stop": 1550.5
+  },
+  {
+   "code": "6217",
+   "name": "中探針",
+   "market": "上櫃",
+   "signal_date": "2026-12-03",
+   "turnover_rank": 173,
+   "close": 112.0,
+   "chg_today": 0.098,
+   "drawdown_3d_max": 0.2214,
+   "drawdown_today": 0.145,
+   "vol_mult_max_3d": 2.07,
+   "cap_dates": [
+    "2026-12-02"
+   ],
+   "ref_high": 131.0,
+   "trough_3d": 102.0,
+   "target": 119.4,
+   "stop": 91.7
+  },
   {
    "code": "4971",
    "name": "IET-KY",
    "market": "上櫃",
-   "signal_date": "2026-12-02",
-   "turnover_rank": 180,
-   "close": 333.5,
-   "chg_today": -0.0552,
-   "drawdown_3d_max": 0.2113,
-   "drawdown_today": 0.1806,
-   "vol_mult_max_3d": 2.1,
+   "signal_date": "2026-12-03",
+   "turnover_rank": 197,
+   "close": 348.0,
+   "chg_today": 0.0642,
+   "drawdown_3d_max": 0.1966,
+   "drawdown_today": 0.145,
+   "vol_mult_max_3d": 2.46,
    "cap_dates": [
     "2026-12-02"
    ],
    "ref_high": 407.0,
-   "trough_3d": 321.0,
-   "target": 372.6,
+   "trough_3d": 327.0,
+   "target": 375.0,
    "stop": 284.9
-  }
- ],
- "watch": [
+  },
   {
-   "code": "2615",
-   "name": "萬海",
-   "market": "上市",
-   "signal_date": "2026-12-02",
-   "turnover_rank": 104,
-   "close": 101.5,
-   "chg_today": 0.005,
-   "drawdown_3d_max": 0.1602,
-   "drawdown_today": 0.1018,
-   "vol_mult_max_3d": 4.95,
+   "code": "3441",
+   "name": "聯一光",
+   "market": "上櫃",
+   "signal_date": "2026-12-03",
+   "turnover_rank": 107,
+   "close": 172.0,
+   "chg_today": 0.0178,
+   "drawdown_3d_max": 0.1465,
+   "drawdown_today": 0.1313,
+   "vol_mult_max_3d": 2.33,
    "cap_dates": [
-    "2026-11-30"
+    "2026-12-02"
    ],
-   "ref_high": 113.0,
-   "trough_3d": 97.0,
-   "target": 106.6,
-   "stop": 79.1
+   "ref_high": 198.0,
+   "trough_3d": 169.0,
+   "target": 186.4,
+   "stop": 138.6
+  },
+  {
+   "code": "2455",
+   "name": "全新",
+   "market": "上市",
+   "signal_date": "2026-12-03",
+   "turnover_rank": 61,
+   "close": 361.0,
+   "chg_today": 0.0712,
+   "drawdown_3d_max": 0.1403,
+   "drawdown_today": 0.0791,
+   "vol_mult_max_3d": 2.62,
+   "cap_dates": [
+    "2026-12-02"
+   ],
+   "ref_high": 392.0,
+   "trough_3d": 337.0,
+   "target": 370.0,
+   "stop": 274.4
   }
  ],
  "data_quality": {
   "usable": 1985,
   "failed": 5,
   "official_dates": {
-   "上市": "2026-12-01",
-   "上櫃": "2026-12-01"
+   "上市": "2026-12-03",
+   "上櫃": "2026-12-03"
   },
   "official_source": {
-   "上市": "官方最新",
+   "上市": "證交所MI_INDEX(指定日期)",
    "上櫃": "官方最新"
   },
   "yahoo_last_dates": {
    "上市": {
-    "2026-12-02": 1081,
-    "2026-12-01": 8
+    "2026-12-03": 1085,
+    "2026-12-02": 4
    },
    "上櫃": {
-    "2026-12-02": 849,
-    "2026-12-01": 47
+    "2026-12-03": 869,
+    "2026-12-02": 27
    }
   },
-  "official_replaced": 47,
+  "official_replaced": 1956,
   "official_appended": 0,
   "official_inserted": 0
  }
