@@ -238,6 +238,13 @@ def _yf_fx():
 # ============================================================
 # 標籤
 # ============================================================
+def _role_tag(role):
+    """src6 角色 → 短標籤:先去掉括號說明,再取「-」後面。
+    v2026-12-04:theme_tracker 自動加入的「NAND快閃記憶體供應(AI反查-SSD)」原本被切成「SSD)」"""
+    core = re.sub(r"[(（][^()（）]*[)）]", "", str(role or "")).strip()
+    return (core.split("-", 1)[-1].strip() or core) if core else ""
+
+
 def load_tags(path=WATCH_FILE):
     try:
         with open(path, encoding="utf-8") as f:
@@ -250,8 +257,7 @@ def load_tags(path=WATCH_FILE):
         extra = [s for s in tags["us"] if s not in COMPANIES]
         if extra:
             log(f"  標籤:{extra} 不在 src6 COMPANIES,忽略")
-        tags["us"] = {s: tags["us"].get(s) or re.split(r"[(（]", role.split("-", 1)[-1])[0].strip()
-                      for s, role in COMPANIES.items()}
+        tags["us"] = {s: tags["us"].get(s) or _role_tag(role) for s, role in COMPANIES.items()}
     except Exception as e:
         log(f"  ⚠ 讀不到 earnings_keywords.COMPANIES,美股標籤照 intl_watch.json:{e}")
     return tags

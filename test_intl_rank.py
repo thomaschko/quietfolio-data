@@ -150,7 +150,12 @@ def test_us_tags_follow_src6():
     tags = ir.load_tags()
     from earnings_keywords import COMPANIES
     assert set(tags["us"]) == set(COMPANIES) and tags["us"]["NVDA"] == "AI晶片"
-    assert "MU" not in tags["us"]
+    # 2026-12-04:COMPANIES 會由 theme_tracker 自動新增(12/02 加了 MU 等),不能寫死某檔不在清單
+    assert "ZZZZ_NOT_LISTED" not in tags["us"]
+    assert all(t and not any(c in t for c in "()（）") for t in tags["us"].values()), tags["us"]
+    assert ir._role_tag("NAND快閃記憶體供應(AI反查-SSD)") == "NAND快閃記憶體供應"
+    assert ir._role_tag("早期SSD先驅(現為WDC)(AI反查-SSD)") == "早期SSD先驅"
+    assert ir._role_tag("上游-晶圓封裝(CoWoS)") == "晶圓封裝"
 
 
 def test_save_totals_merges_and_trims():
