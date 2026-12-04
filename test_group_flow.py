@@ -237,10 +237,11 @@ def test_load_names_uses_listing_then_cache():
                "jp": {"285A.T": {"code": "285A", "name": "キオクシア"}},
                "kr": {"005930.KS": {"code": "005930", "name": "삼성전자"}}}
         by = {"us": ["MU", "BRK-B"], "jp": ["285A"], "kr": ["005930"], "tw": ["2408"]}
-        n = gf.load_names(by, fetch=lambda m: uni[m], path=path)
-        assert n == {"us": {"BRK-B": "Berkshire", "MU": "Micron"}, "jp": {"285A": "キオクシア"}, "kr": {"005930": "삼성전자"}}
+        n = gf.load_names(by, fetch=lambda m: uni[m], path=path, tw_fetch=lambda: {"2408": "南亞科", "2330": "台積電"})
+        assert n == {"us": {"BRK-B": "Berkshire", "MU": "Micron"}, "jp": {"285A": "キオクシア"}, "kr": {"005930": "삼성전자"},
+                     "tw": {"2408": "南亞科"}}
 
-        def boom(m):
+        def boom(*a):
             raise RuntimeError("down")
-        assert gf.load_names(by, fetch=boom, path=path) == n                     # 清單抓不到 → 快取
+        assert gf.load_names(by, fetch=boom, path=path, tw_fetch=boom) == n      # 清單抓不到 → 快取
 

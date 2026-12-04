@@ -317,8 +317,14 @@ def basket_codes(baskets):
     return {m: sorted({str(c) for th in baskets.values() for c in th.get(m, [])}) for m in MARKET_ORDER}
 
 
-def load_names(by_market, fetch=None, path=NAMES_FILE):
-    """美日韓成分股名稱(台股由網頁自己查)。用 intl_rank 的交易所股票清單(不是 Yahoo,不會撞限流);
+def _tw_code2name():
+    from event_theme_radar import build_name2code
+    return build_name2code()[1]
+
+
+def load_names(by_market, fetch=None, path=NAMES_FILE, tw_fetch=_tw_code2name):
+    """成分股名稱。美日韓用 intl_rank 的交易所股票清單(不是 Yahoo,不會撞限流);
+    台股(2026-12-04 使用者:台股只顯示代號 → 加名稱)用證交所 / 櫃買中心公司基本資料(event_theme_radar.build_name2code)。
     某市場清單抓不到 → 用 intl_names.json 快取。→ {市場: {代碼: 名稱}}"""
     if fetch is None:
         from intl_rank import fetch_universe as fetch
@@ -341,6 +347,16 @@ def load_names(by_market, fetch=None, path=NAMES_FILE):
             except Exception as e:
                 log(f"  ⚠ {CFG[m]['label']} 股票清單抓不到,名稱用快取:{e}")
         out[m] = {c: got[c] for c in sorted(want) if c in got}
+    want = {str(c) for c in by_market.get("tw") or []}
+    got = dict(cache.get("tw") or {})
+    if want - set(got):
+        try:
+            c2n = tw_fetch() or {}
+            got.update({c: c2n[c] for c in want if c2n.get(c)})
+        except Exception as e:
+            log(f"  ⚠ 台股公司清單抓不到,名稱用快取:{e}")
+    if want:
+        out["tw"] = {c: got[c] for c in sorted(want) if c in got}
     try:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
