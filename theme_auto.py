@@ -82,9 +82,16 @@ def match_terms(term, tmap):
         als = [a.lower() for a in [d["name"]] + d.get("aliases", [])]
         if t in als:
             exact.append(tid)
-        elif any(len(al) >= 3 and al in t for al in als):
+        elif any(len(al) >= 3 and _contains(t, al) for al in als):
             out.append(tid)
     return exact or out
+
+
+def _contains(t, al):
+    """子字串比對;英數別名要求前面不是英文字母(v2026-12-04:「SiC」不再命中「ASIC客製化晶片」)"""
+    if re.fullmatch(r"[0-9a-z.+\-/ ]+", al):
+        return re.search(r"(?<![a-z])" + re.escape(al), t) is not None
+    return al in t
 
 
 def radar_hits(digest, tmap):

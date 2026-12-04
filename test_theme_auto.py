@@ -263,3 +263,17 @@ def test_cyber_module_surge_signal():
     hits, _, _, _ = TA.radar_hits({"cyber": {"surge_ratio": 1.6, "z": 1.2}}, tmap)
     assert "cyber" not in hits                                   # z 不夠 → 不算暴增
     assert TA.match_terms("PQC晶片", tmap) == ["cyber"] and TA.match_terms("資安署", tmap) == []
+
+
+def test_match_terms_ascii_alias_needs_leading_boundary():
+    """2026-12-04:「SiC」(功率)不應命中「ASIC客製化晶片」;HBM4、800VDC 照舊命中"""
+    import theme_auto as T
+    tmap = {"power_semi": {"name": "功率", "aliases": ["SiC", "GaN"]},
+            "asic": {"name": "ASIC 客製晶片", "aliases": ["ASIC"]},
+            "memory": {"name": "記憶體", "aliases": ["HBM"]},
+            "hvdc": {"name": "HVDC", "aliases": ["800V"]}}
+    assert T.match_terms("ASIC客製化晶片", tmap) == ["asic"]
+    assert T.match_terms("organic", tmap) == []
+    assert T.match_terms("碳化矽SiC", tmap) == ["power_semi"]
+    assert T.match_terms("HBM4", tmap) == ["memory"]
+    assert T.match_terms("800VDC", tmap) == ["hvdc"]
