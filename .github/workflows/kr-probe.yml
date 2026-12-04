@@ -9,17 +9,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - run: |
-          curl -s -m 30 -A "quietfolio-research/1.0" https://www.data.go.kr/data/15094809/openapi.do -o p.html; wc -c p.html
+          curl -s -m 30 -A "quietfolio-research/1.0" "https://www.data.go.kr/data/15094809/openapi.do?format=md" -o m.md; wc -c m.md
           python3 - <<'PY'
-          import re,html
-          s=open('p.html',encoding='utf-8',errors='ignore').read()
-          t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
-          t=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\s+',' ',t)
-          for kw in ['신용공여','End Point','EndPoint','서비스URL','데이터포맷','이용허락','트래픽','심의','갱신주기','업데이트 주기','수정일','오퍼레이션']:
-              for m in list(re.finditer(kw,t))[:3]:
-                  print('##',kw,'::',t[max(0,m.start()-80):m.start()+260])
-          for u in sorted(set(re.findall(r'https?://apis\.data\.go\.kr/[^\s"\'<>]+',s)))[:20]: print('URL',u)
-          for u in sorted(set(re.findall(r'(?:swagger|oas|openapi)[^"\'<>\s]{0,120}\.(?:json|do)[^"\'<>\s]*',s)))[:20]: print('DOC',u)
+          import re
+          t=open('m.md',encoding='utf-8',errors='ignore').read()
+          i=t.find('신용공여')
+          print(t[:600]); print('....')
+          for m in re.finditer(r'(?i)credit|신용공여',t):
+              pass
+          j=t.find('getGrantingOfCreditBalanceInfo')
+          print('OPIDX',j)
+          k=max(0,(j if j>=0 else i)-300); print(t[k:k+4500])
           PY
-          echo; echo "== call without key"
-          curl -s -m 20 "https://apis.data.go.kr/1160100/service/GetKofiaStatisticsInfoService/getGrantingOfCreditBalanceInfo?resultType=json&numOfRows=1" | head -c 400; echo
+          echo "== call without key"
+          curl -s -m 20 "https://apis.data.go.kr/1160100/service/GetKofiaStatisticsInfoService/getGrantingOfCreditBalanceInfo?resultType=json&numOfRows=1" | tr -d '\n ' | head -c 500; echo
