@@ -1,61 +1,32 @@
 {
- "version": "v2026-11-24-runstat",
- "generated": "2026-12-03T22:31:41+08:00",
- "freshness_checked_at": "2026-12-03 22:31",
- "triggers": 15,
+ "version": "v2026-12-03-runhist",
+ "generated": "2026-12-04T22:31:19+08:00",
+ "freshness_checked_at": "2026-12-04 22:31",
+ "triggers": 16,
  "stale": [
   {
    "key": "mainforce",
    "label": "最大分點排行",
-   "have": "2026-12-02",
-   "expected": "2026-12-03",
-   "note": "今天已補跑過 3 次,等結果"
+   "have": "2026-12-03",
+   "expected": "2026-12-04",
+   "note": null
   },
   {
    "key": "foreign_pos",
    "label": "外資期權判讀",
-   "have": "2026-12-02",
-   "expected": "2026-12-03",
+   "have": "2026-12-03",
+   "expected": "2026-12-04",
    "note": "今天已補跑過 3 次,等結果"
   }
  ],
- "warn": [
-  {
-   "key": "intl_us",
-   "label": "國際排行 美股",
-   "have": "2026-12-01",
-   "expected": "2026-12-02",
-   "note": "不認得當地假日,只提醒"
-  },
-  {
-   "key": "intl_jp",
-   "label": "國際排行 日股",
-   "have": "2026-12-01",
-   "expected": "2026-12-03",
-   "note": "不認得當地假日,只提醒"
-  },
-  {
-   "key": "intl_kr",
-   "label": "國際排行 韓股",
-   "have": "2026-12-01",
-   "expected": "2026-12-03",
-   "note": "不認得當地假日,只提醒"
-  },
-  {
-   "key": "groupflow",
-   "label": "族群金流",
-   "have": "2026-12-02 05:32",
-   "expected": "",
-   "note": "落後:tw 2026-12-01、us 2026-12-01、jp 2026-12-01、kr 2026-12-01"
-  }
- ],
+ "warn": [],
  "items": [
   {
    "key": "bias",
    "label": "乖離追蹤",
    "view": "bias",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1530,
    "fix": "updateQuietfolio",
@@ -68,8 +39,8 @@
    "key": "rank",
    "label": "排行榜(台股)",
    "view": "rank",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": "retryRunRankings",
@@ -82,8 +53,8 @@
    "key": "vix",
    "label": "市場氛圍 VIX",
    "view": "bias",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": null,
@@ -96,8 +67,8 @@
    "key": "screen",
    "label": "融資選股",
    "view": "screen",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": "runScreener",
@@ -110,8 +81,8 @@
    "key": "disloc",
    "label": "錯殺回檔",
    "view": "disloc",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": "runDislocation",
@@ -124,8 +95,8 @@
    "key": "newhigh",
    "label": "創新高",
    "view": "newhigh",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": "runNewHighLow",
@@ -138,8 +109,8 @@
    "key": "flowstrength",
    "label": "量價強度",
    "view": "flowstrength",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": "runFlowStrength",
@@ -152,23 +123,22 @@
    "key": "mainforce",
    "label": "最大分點排行",
    "view": "mainforce",
-   "have": "2026-12-02",
-   "expected": "2026-12-03",
+   "have": "2026-12-03",
+   "expected": "2026-12-04",
    "status": "stale",
    "ready": 1800,
    "fix": "runMainForceRankingStart",
    "workflow": null,
    "safe": true,
    "maxFix": 3,
-   "fn": "runMainForceRankingStart",
-   "fix_note": "今天已補跑過 3 次,等結果"
+   "fn": "runMainForceRankingStart"
   },
   {
    "key": "flowradar",
    "label": "金流雷達",
    "view": "flowradar",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1800,
    "fix": "dailyInstitutionalFlowPipeline",
@@ -181,8 +151,8 @@
    "key": "branchflow",
    "label": "券商分點",
    "view": "branchflow",
-   "have": "2026-12-03",
-   "expected": "2026-12-02",
+   "have": "2026-12-04",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 1700,
    "fix": "runBranchFlow",
@@ -195,8 +165,8 @@
    "key": "activeetf",
    "label": "主動ETF",
    "view": "activeetf",
-   "have": "2026-12-03",
-   "expected": "2026-12-02",
+   "have": "2026-12-04",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 900,
    "fix": "runActiveETFFlow",
@@ -209,8 +179,8 @@
    "key": "squeeze",
    "label": "糾結突破",
    "view": "squeeze",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 2000,
    "fix": "runSqueezeDaily",
@@ -223,8 +193,8 @@
    "key": "margindrop",
    "label": "融資增減",
    "view": "margindrop",
-   "have": "2026-12-03",
-   "expected": "2026-12-02",
+   "have": "2026-12-04",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 2300,
    "fix": "runMarginDrop",
@@ -237,8 +207,8 @@
    "key": "pullback",
    "label": "急跌反轉",
    "view": "pullback",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1700,
    "fix": null,
@@ -254,8 +224,8 @@
    "key": "themeradar",
    "label": "題材雷達",
    "view": "themeradar",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1930,
    "fix": null,
@@ -271,8 +241,8 @@
    "key": "digest",
    "label": "發酵雷達",
    "view": "digest",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1930,
    "fix": null,
@@ -288,8 +258,8 @@
    "key": "trend",
    "label": "趨勢題材",
    "view": "trend",
-   "have": "2026-12-03",
-   "expected": "2026-12-02",
+   "have": "2026-12-04",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 2300,
    "fix": null,
@@ -302,8 +272,8 @@
    "key": "marginshare",
    "label": "融資占比",
    "view": "marginshare",
-   "have": "2026-12-02",
-   "expected": "2026-12-02",
+   "have": "2026-12-03",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 2400,
    "fix": null,
@@ -316,8 +286,8 @@
    "key": "consensus",
    "label": "共識",
    "view": "consensus",
-   "have": "2026-12-02",
-   "expected": "2026-12-01",
+   "have": "2026-12-03",
+   "expected": "2026-12-02",
    "status": "ok",
    "ready": 2400,
    "fix": null,
@@ -330,8 +300,8 @@
    "key": "consensus_fut",
    "label": "共識・期貨/選擇權",
    "view": "consensus",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1800,
    "fix": null,
@@ -347,8 +317,8 @@
    "key": "foreign_pos",
    "label": "外資期權判讀",
    "view": "consensus",
-   "have": "2026-12-02",
-   "expected": "2026-12-03",
+   "have": "2026-12-03",
+   "expected": "2026-12-04",
    "status": "stale",
    "ready": 1830,
    "fix": null,
@@ -365,8 +335,8 @@
    "key": "usearn",
    "label": "美股法說",
    "view": "usearn",
-   "have": "2026-12-03",
-   "expected": "2026-12-02",
+   "have": "2026-12-04",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 2400,
    "fix": null,
@@ -379,8 +349,8 @@
    "key": "antifragile",
    "label": "反脆弱",
    "view": "antifragile",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 1800,
    "fix": null,
@@ -393,8 +363,8 @@
    "key": "industrynews",
    "label": "產業新聞",
    "view": "industrynews",
-   "have": "2026-12-03 18:59",
-   "expected": "2026-12-03 晚報",
+   "have": "2026-12-04 17:59",
+   "expected": "2026-12-04 晚報",
    "status": "ok",
    "ready": 1900,
    "workflow": [
@@ -408,8 +378,8 @@
    "key": "claudereport",
    "label": "Claude報告",
    "view": "claudereport",
-   "have": "2026-12-03",
-   "expected": "2026-12-03",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
    "status": "ok",
    "ready": 500,
    "note": "外部來源,不自動補跑"
@@ -418,9 +388,9 @@
    "key": "intl_us",
    "label": "國際排行 美股",
    "view": "rank",
-   "have": "2026-12-01",
-   "expected": "2026-12-02",
-   "status": "warn",
+   "have": "2026-12-03",
+   "expected": "2026-12-03",
+   "status": "ok",
    "note": "不認得當地假日,只提醒",
    "workflow": [
     "intl-rank.yml",
@@ -433,9 +403,9 @@
    "key": "intl_jp",
    "label": "國際排行 日股",
    "view": "rank",
-   "have": "2026-12-01",
-   "expected": "2026-12-03",
-   "status": "warn",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
+   "status": "ok",
    "note": "不認得當地假日,只提醒",
    "workflow": [
     "intl-rank.yml",
@@ -448,9 +418,9 @@
    "key": "intl_kr",
    "label": "國際排行 韓股",
    "view": "rank",
-   "have": "2026-12-01",
-   "expected": "2026-12-03",
-   "status": "warn",
+   "have": "2026-12-04",
+   "expected": "2026-12-04",
+   "status": "ok",
    "note": "不認得當地假日,只提醒",
    "workflow": [
     "intl-rank.yml",
@@ -463,10 +433,10 @@
    "key": "groupflow",
    "label": "族群金流",
    "view": "rank",
-   "have": "2026-12-02 05:32",
+   "have": "2026-12-04 20:55",
    "expected": "",
-   "status": "warn",
-   "note": "落後:tw 2026-12-01、us 2026-12-01、jp 2026-12-01、kr 2026-12-01",
+   "status": "ok",
+   "note": "",
    "workflow": [
     "intl-rank.yml",
     {
@@ -478,8 +448,8 @@
    "key": "dailyjson",
    "label": "GitHub daily.json",
    "view": "",
-   "have": "2026-12-03",
-   "expected": "2026-12-02",
+   "have": "2026-12-04",
+   "expected": "2026-12-03",
    "status": "ok",
    "ready": 2330,
    "fix": "pushDailyToGitHub",
@@ -487,124 +457,242 @@
    "safe": true
   }
  ],
- "fixes_last_check": [],
+ "fixes_last_check": [
+  {
+   "key": "mainforce",
+   "label": "最大分點排行",
+   "action": "1 分鐘後執行 runMainForceRankingStart(今天第 3 次)"
+  }
+ ],
  "runs": {
   "runRankings": {
-   "at": "2026-12-03 19:01",
+   "at": "2026-12-04 18:59",
    "ok": true,
-   "ms": 35727,
+   "ms": 45867,
    "err": null,
    "warn": null
   },
   "updateQuietfolio": {
-   "at": "2026-12-03 14:35",
+   "at": "2026-12-04 14:35",
    "ok": true,
-   "ms": 8241,
+   "ms": 9354,
    "err": null,
    "warn": null
   },
   "runScreener": {
-   "at": "2026-12-03 19:02",
+   "at": "2026-12-04 19:00",
    "ok": true,
-   "ms": 37719,
+   "ms": 30470,
    "err": null,
    "warn": null
   },
   "runFlowStrength": {
-   "at": "2026-12-03 20:59",
+   "at": "2026-12-04 20:59",
    "ok": true,
-   "ms": 115885,
+   "ms": 129690,
    "err": null,
-   "warn": null
+   "warn": null,
+   "stage": "4 寫結果"
   },
   "runMainForceRankingStart": {
-   "at": "2026-12-03 15:32",
+   "at": "2026-12-04 21:59",
    "ok": true,
-   "ms": 310978,
+   "ms": 283194,
    "err": null,
-   "warn": "Thu Dec 03 15:38:03 CST 2026 INFO:   報價資料日:上市 20261203、上櫃 20261202 ⚠ 上櫃還沒更新 / Thu Dec 03 15:38:03 CST 2026 INFO:   ⚠ 上櫃報價還是 20261202、上市已是 20261203 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑"
+   "warn": "Fri Dec 04 22:04:14 CST 2026 INFO:   本批處理 173 檔（0 檔失敗），本批寫入 174 筆達門檻結果，累計進度 173/779　※時間到，提前結束本批",
+   "stage": "3 第一批(已耗時 21 秒)"
   },
   "runNewHighLow": {
-   "at": "2026-12-03 19:59",
+   "at": "2026-12-04 19:59",
    "ok": true,
-   "ms": 16040,
+   "ms": 39125,
    "err": null,
-   "warn": null
+   "warn": null,
+   "stage": "4 推 price_high_state 到 GitHub"
   },
   "runDislocation": {
-   "at": "2026-12-03 15:46",
+   "at": "2026-12-04 15:46",
    "ok": true,
-   "ms": 100712,
+   "ms": 151750,
    "err": null,
-   "warn": "Thu Dec 03 15:47:22 CST 2026 INFO:   ⚠ 未精算 428 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Thu Dec 03 15:48:15 CST 2026 INFO:   處理錯誤         ：0"
+   "warn": "Fri Dec 04 15:48:16 CST 2026 INFO:   ⚠ 未精算 430 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Fri Dec 04 15:49:06 CST 2026 INFO:   處理錯誤         ：0"
   },
   "runAntifragile": {
-   "at": "2026-12-03 18:58",
+   "at": "2026-12-04 16:57",
    "ok": true,
-   "ms": 37881,
+   "ms": 28032,
    "err": null,
    "warn": null
   },
   "dailyInstitutionalFlowPipeline": {
-   "at": "2026-12-03 17:00",
+   "at": "2026-12-04 17:00",
    "ok": true,
-   "ms": 72108,
+   "ms": 39287,
    "err": null,
-   "warn": "Thu Dec 03 17:01:54 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 158→102，上櫃 85→55"
+   "warn": "Fri Dec 04 17:01:21 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 347→93，上櫃 175→47"
   },
   "pushChipDaily": {
-   "at": "2026-12-03 19:57",
+   "at": "2026-12-04 19:57",
    "ok": true,
-   "ms": 4107,
+   "ms": 15708,
    "err": null,
-   "warn": null
+   "warn": null,
+   "stage": null
   },
   "runActiveETFFlow": {
-   "at": "2026-12-03 21:32",
+   "at": "2026-12-04 21:32",
    "ok": true,
-   "ms": 7921,
+   "ms": 7411,
    "err": null,
-   "warn": null
+   "warn": null,
+   "stage": null
   },
   "runBranchFlow": {
-   "at": "2026-12-03 21:36",
+   "at": "2026-12-04 21:36",
    "ok": true,
-   "ms": 297560,
+   "ms": 307764,
    "err": null,
-   "warn": "Thu Dec 03 21:41:28 CST 2026 INFO:   本批處理 192 檔（0 檔失敗），本批命中 1826 筆追蹤席位紀錄，累計進度 192/753　※時間到，提前結束本批"
+   "warn": "Fri Dec 04 21:41:47 CST 2026 INFO:   本批處理 189 檔（0 檔失敗），本批命中 1805 筆追蹤席位紀錄，累計進度 189/779　※時間到，提前結束本批",
+   "stage": null
   },
   "runMarginDrop": {
-   "at": "2026-12-03 22:05",
+   "at": "2026-12-04 22:05",
    "ok": true,
-   "ms": 91811,
+   "ms": 165255,
    "err": null,
-   "warn": null
+   "warn": null,
+   "stage": null
   },
   "pushDailyToGitHub": {
-   "at": "2026-12-03 22:31",
+   "at": "2026-12-04 22:30",
+   "t0": 1796394645951,
    "ok": null,
-   "running": true
+   "running": true,
+   "stage": null
   },
   "runSqueezeDaily": {
-   "at": "2026-12-03 19:01",
+   "at": "2026-12-04 19:01",
    "ok": true,
-   "ms": 205725,
+   "ms": 186379,
    "err": null,
-   "warn": "Thu Dec 03 19:04:39 CST 2026 INFO:   2348 失敗：FinMind 用量超上限（600/hr） / Thu Dec 03 19:04:39 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）"
+   "warn": "Fri Dec 04 19:04:19 CST 2026 INFO:   2348 失敗：FinMind 用量超上限（600/hr） / Fri Dec 04 19:04:20 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）"
+  },
+  "runMainForceRankingBatch": {
+   "at": "2026-12-04 22:15",
+   "t0": 1796393715748,
+   "ok": false,
+   "running": true,
+   "stage": "抓分點 373~573/779",
+   "stage_at": "22:15:17",
+   "presumed_timeout": true,
+   "err": "推定逾時(開始後超過 6.5 分鐘未結束)"
   }
  },
+ "run_history": {
+  "runBranchFlow": [
+   {
+    "at": "2026-12-04 21:36",
+    "ok": true,
+    "ms": 307764,
+    "err": null,
+    "warn": "Fri Dec 04 21:41:47 CST 2026 INFO:   本批處理 189 檔（0 檔失敗），本批命中 1805 筆追蹤席位紀錄，累計進度 189/779　※時間到，提前結束本批",
+    "stage": null
+   }
+  ],
+  "runFlowStrength": [
+   {
+    "at": "2026-12-04 20:59",
+    "ok": true,
+    "ms": 129690,
+    "err": null,
+    "warn": null,
+    "stage": "4 寫結果"
+   }
+  ],
+  "runMarginDrop": [
+   {
+    "at": "2026-12-04 22:05",
+    "ok": true,
+    "ms": 165255,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runNewHighLow": [
+   {
+    "at": "2026-12-04 19:59",
+    "ok": true,
+    "ms": 39125,
+    "err": null,
+    "warn": null,
+    "stage": "4 推 price_high_state 到 GitHub"
+   }
+  ],
+  "pushChipDaily": [
+   {
+    "at": "2026-12-04 19:57",
+    "ok": true,
+    "ms": 15708,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runMainForceRankingStart": [
+   {
+    "at": "2026-12-04 21:59",
+    "ok": true,
+    "ms": 283194,
+    "err": null,
+    "warn": "Fri Dec 04 22:04:14 CST 2026 INFO:   本批處理 173 檔（0 檔失敗），本批寫入 174 筆達門檻結果，累計進度 173/779　※時間到，提前結束本批",
+    "stage": "3 第一批(已耗時 21 秒)"
+   }
+  ],
+  "runActiveETFFlow": [
+   {
+    "at": "2026-12-04 21:32",
+    "ok": true,
+    "ms": 7411,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runMainForceRankingBatch": [
+   {
+    "at": "2026-12-04 21:59",
+    "ok": true,
+    "ms": 260376,
+    "err": null,
+    "warn": "Fri Dec 04 22:04:14 CST 2026 INFO:   本批處理 173 檔（0 檔失敗），本批寫入 174 筆達門檻結果，累計進度 173/779　※時間到，提前結束本批",
+    "stage": "寫入本批(處理 174 檔,已耗時 280 秒)"
+   },
+   {
+    "at": "2026-12-04 22:08",
+    "ok": true,
+    "ms": 238708,
+    "err": null,
+    "warn": "Fri Dec 04 22:12:00 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 199 筆達門檻結果，累計進度 373/779",
+    "stage": "寫入本批(處理 200 檔,已耗時 237 秒)"
+   }
+  ]
+ },
+ "presumed_timeouts": {
+  "runMainForceRankingBatch": 1
+ },
  "af_last_run": {
-  "at": "2026-12-03 18:58",
-  "day": "2026-12-03",
+  "at": "2026-12-04 16:57",
+  "day": "2026-12-04",
   "source": "catchup",
   "stage": "done",
   "ok": true,
   "err": null,
-  "tries": 3,
-  "data_date": "2026-12-03",
+  "tries": 2,
+  "data_date": "2026-12-04",
   "summary": {
-   "green": 189,
-   "yellow": 73,
+   "green": 187,
+   "yellow": 75,
    "neutral": 384,
    "fragile": 1279,
    "insufficient": 170,
@@ -612,49 +700,49 @@
   },
   "stored_kb": 364,
   "counts": {
-   "valuation": 1985,
+   "valuation": 1984,
    "highs": 1988,
-   "margin_date": "20261202",
+   "margin_date": "20261203",
    "kb": 2006
   }
  },
  "hourly": {
-  "at": "2026-12-03 21:57",
-  "total_ms": 24224,
+  "at": "2026-12-04 21:57",
+  "total_ms": 24541,
   "steps": [
    {
     "fn": "runHourlyDailyJobs",
-    "ms": 136,
+    "ms": 419,
     "err": null
    },
    {
     "fn": "updatePullback",
-    "ms": 3394,
+    "ms": 1195,
     "err": null
    },
    {
     "fn": "importClaudeReports",
-    "ms": 3780,
+    "ms": 2186,
     "err": null
    },
    {
     "fn": "updateIndustryNews",
-    "ms": 723,
+    "ms": 855,
     "err": null
    },
    {
     "fn": "updateIntlRank",
-    "ms": 617,
+    "ms": 1201,
     "err": null
    },
    {
     "fn": "updateDigest",
-    "ms": 371,
+    "ms": 529,
     "err": null
    },
    {
     "fn": "updateEventThemeRadar",
-    "ms": 258,
+    "ms": 362,
     "err": null
    },
    {
@@ -669,42 +757,42 @@
    },
    {
     "fn": "updateChipStructure",
-    "ms": 1708,
+    "ms": 1400,
     "err": null
    },
    {
     "fn": "updateMarginShare",
-    "ms": 2557,
+    "ms": 2390,
     "err": null
    },
    {
     "fn": "exportThemeNotes",
-    "ms": 651,
+    "ms": 998,
     "err": null
    },
    {
     "fn": "updateThemePage",
-    "ms": 356,
+    "ms": 487,
     "err": null
    },
    {
     "fn": "resumeStuckJobChains",
-    "ms": 441,
+    "ms": 767,
     "err": null
    },
    {
     "fn": "antifragileCatchUp",
-    "ms": 72,
+    "ms": 48,
     "err": null
    },
    {
     "fn": "vixMoodCatchUp",
-    "ms": 139,
+    "ms": 116,
     "err": null
    },
    {
     "fn": "checkPageFreshness",
-    "ms": 8763,
+    "ms": 11247,
     "err": null
    }
   ]
