@@ -307,3 +307,17 @@ def test_compute_uses_etf_when_finra_missing(tmp_path):
     assert out["US_ETF"]["vote"] == "hot" and out["US_ETF"]["historyDays"] == 400
     assert out["US_composite"]["zone"] == "hot" and out["votes"]["markets"]["US"] == "hot"
     assert out["votes"]["valid"] == 1 and out["votes"]["intlLeverage"] is None
+
+
+def test_sox_filter_confirms_new_level_next_day():
+    """2026-12-04:SOXS 17.2M → 29.4M(可疑,待確認)→ 33.4M(與待確認值差 < 30%)→ 採用"""
+    last = {"SOXS": {"shares": "17168272.0"}}
+    w = []
+    keep, pend = L.sox_filter(last, [{"ticker": "SOXS", "date": "2026-12-03", "shares": 29368272.0}], {}, w)
+    assert keep == [] and pend["SOXS"]["date"] == "2026-12-03"
+    keep, pend = L.sox_filter(last, [{"ticker": "SOXS", "date": "2026-12-04", "shares": 33418272.0}], pend, w)
+    assert [r["date"] for r in keep] == ["2026-12-04"] and "SOXS" not in pend
+    # 單日暴衝後回到原水位 → 回到原水位那天正常採用、待確認清掉
+    keep, pend = L.sox_filter(last, [{"ticker": "SOXS", "date": "2026-12-05", "shares": 40000000.0}], {}, w)
+    keep, pend = L.sox_filter(last, [{"ticker": "SOXS", "date": "2026-12-06", "shares": 17200000.0}], pend, w)
+    assert len(keep) == 1 and pend == {}

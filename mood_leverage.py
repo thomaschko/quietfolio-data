@@ -727,6 +727,30 @@ def fetch_etf(f, keep_from=LEV_CFG["etf_keep_from"]):
     return out
 
 
+def sox_filter(last, new, pending, warn):
+    """規格 3.2:單日流通股數變動 > 30% → 可疑,不採用。
+    v2026-12-04:原本一直拿「最後採用的那天」比,真的換到新水位(12/03 SOXS 17.2M → 29.4M → 33.4M)就永遠不採用。
+    改成:可疑值先記成待確認;之後另一天的值和待確認值相差 ≤ 30%(新水位持續)→ 採用。→ (keep, pending)"""
+    th = LEV_CFG["etf_suspect_move"]
+    keep, pending = [], dict(pending or {})
+    for r in new:
+        t, o = r["ticker"], last.get(r["ticker"])
+        if o and num(o["shares"]) and abs(r["shares"] / num(o["shares"]) - 1) * 100 > th:
+            p = pending.get(t)
+            if p and p["date"] < r["date"] and p["shares"] and abs(r["shares"] / p["shares"] - 1) * 100 <= th:
+                warn.append("SOX %s %s 流通股數 %s → %s:與 %s 的待確認值一致,確認為新水位、採用"
+                            % (t, r["date"], o["shares"], r["shares"], p["date"]))
+                pending.pop(t, None)
+                keep.append(r)
+                continue
+            warn.append("SOX %s %s 流通股數 %s → %s 變動 > 30%%,先不採用(待下一天確認)" % (t, r["date"], o["shares"], r["shares"]))
+            pending[t] = {"date": r["date"], "shares": r["shares"]}
+            continue
+        pending.pop(t, None)
+        keep.append(r)
+    return keep, pending
+
+
 def fetch_sox(f):
     """→ 每檔一列:資料日 = holdings 的 TradeDate,淨值取產品頁(記下淨值日期)"""
     navs = parse_direxion_nav(f.get(DIREXION_PAGE).text)
@@ -800,13 +824,15 @@ def update(base=".", fetcher=None, today=None, backfill=None):
         for r in old:
             if r["date"] < new[0]["date"]:
                 last[r["ticker"]] = r
-        keep = []
-        for r in new:
-            o = last.get(r["ticker"])
-            if o and num(o["shares"]) and abs(r["shares"] / num(o["shares"]) - 1) * 100 > LEV_CFG["etf_suspect_move"]:
-                warn.append("SOX %s %s 流通股數 %s → %s 變動 > 30%%,不採用" % (r["ticker"], r["date"], o["shares"], r["shares"]))
-                continue
-            keep.append(r)
+        pp = os.path.join(base, HIST, "sox_pending.json")
+        try:
+            with open(pp, encoding="utf-8") as fh:
+                pending = json.load(fh)
+        except Exception:
+            pending = {}
+        keep, pending = sox_filter(last, new, pending, warn)
+        with open(pp, "w", encoding="utf-8") as fh:
+            json.dump(pending, fh, ensure_ascii=False)
         rows, n = merge(old, keep, "key", today, warn, "shares")
         write_csv(base, "SOX", rows)
         return {"rows": len(rows), "added": n, "last": max(r["date"] for r in rows) if rows else None}
