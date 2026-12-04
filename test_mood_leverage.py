@@ -321,3 +321,16 @@ def test_sox_filter_confirms_new_level_next_day():
     keep, pend = L.sox_filter(last, [{"ticker": "SOXS", "date": "2026-12-05", "shares": 40000000.0}], {}, w)
     keep, pend = L.sox_filter(last, [{"ticker": "SOXS", "date": "2026-12-06", "shares": 17200000.0}], pend, w)
     assert len(keep) == 1 and pend == {}
+
+
+def test_outage_after_3_days_exits_zero_but_new_failure_still_2():
+    t = D(2026, 12, 5)
+    assert L.fail_since(None, "timeout", t) == "2026-12-05"
+    assert L.fail_since({"err": "x", "fail_since": "2026-11-27"}, "timeout", t) == "2026-11-27"
+    assert L.fail_since({"err": "x", "at": "2026-12-01T16:00:00+00:00"}, "timeout", t) == "2026-12-01"
+    assert L.fail_since({"err": "x", "fail_since": "2026-11-27"}, None, t) is None
+    fs = {"KR": {"err": "timeout", "fail_since": "2026-11-27"}, "JP": {"err": "boom", "fail_since": "2026-12-05"}}
+    o = L.outages(fs, t)
+    assert o == {"KR": "2026-11-27"}
+    assert L.exit_code({"KR": "timeout", "US": None}, o) == 0
+    assert L.exit_code({"KR": "timeout", "JP": "boom"}, o) == 2
