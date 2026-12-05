@@ -113,7 +113,7 @@ def test_run_end_to_end(tmp_path):
         return out
     names = ({"中華資安": "7765", "普鴻": "6590", "永豐金": "2890"}, {"7765": "中華資安", "6590": "普鴻", "2890": "永豐金"})
     o = C.run(base, now=now, search=search, fetch4=lambda: {"cna": ["普鴻 PQC 演算法通過認證", "永豐銀行遭駭 個資外洩"]},
-              names=names, pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
+              names=names, pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None, emerging=({}, {}, None))
     assert o["baseline_days"] == 20 and o["surge_ratio"] is not None
     gid = {g["id"]: g for g in o["groups"]}
     assert gid["G05_incident"]["today_raw"] > 0 and gid["G01_ai_security"]["today_raw"] > 0
@@ -160,7 +160,7 @@ def _run(tmp_path, titles, rot=False, px_days=None):
     names = ({s["name"]: s["code"] for s in cfg["stocks"]}, {s["code"]: s["name"] for s in cfg["stocks"]})
     os.environ.pop("FINMIND_TOKEN", None)
     return C.run(base, now=now, search=search, fetch4=lambda: {}, names=names,
-                 pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
+                 pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None, emerging=({}, {}, None))
 
 
 def test_6b2_ai_native_rank_above_resellers(tmp_path):
@@ -267,3 +267,89 @@ def test_anchor_before_8am(tmp_path):
     kw = dict(search=lambda k, s: [], fetch4=lambda: {}, names=({}, {}), pcc_get=lambda u, p: {"records": []}, sleep=lambda s: None)
     assert C.run(base, now=dt.datetime(2026, 12, 3, 0, 42, tzinfo=C.TPE), **kw)["date"] == "2026-12-02"
     assert C.run(base, now=dt.datetime(2026, 12, 3, 17, 30, tzinfo=C.TPE), **kw)["date"] == "2026-12-03"
+
+
+# ------------------------------------------------------------------ v2026-12-06:§6b-3 ~ §6b-6 驗收
+def _hits(text):
+    return TG.score_article(text, CFG, TG.Matcher(), CIDX)
+
+
+def test_6b3_quantum_link_no_stock_map_and_boost():
+    r = _hits("Google 宣布量子糾錯突破")
+    assert "G15_quantum_link" in r["groups"]
+    assert not any("G15_quantum_link" in gs for gs in r["stock_hits"].values())      # 量子股 / 中華電不因 G15 加分
+    qm, note = C.quantum_catalyst(CFG, 3.0, [1.0] * 20)
+    assert note is None and qm == {"G02_pqc": 1.3, "G07_security_chip": 1.3, "G10_pqc_network_finance": 1.3}
+    assert C.quantum_catalyst(CFG, 1.5, [1.0] * 20)[0] == {}
+    assert C.quantum_catalyst(CFG, 3.0, [1.0] * 5)[1]                                   # 基準不足
+
+
+def test_6b3_cert_clm():
+    r = _hits("憑證效期 2027 年縮短至 100 天，企業導入 ACME 自動化")
+    assert "G16_cert_clm" in r["groups"] and "8272" in r["stock_hits"]                    # 全景軟體
+
+
+def test_6b3_countdown_20261204():
+    cd, nxt = C.countdown_mults(CFG, dt.date(2026, 12, 4))
+    assert cd["G02_pqc"]["mult"] == 1.3 and cd["G10_pqc_network_finance"]["mult"] == 1.3 and cd["G14_security_hw_platform"]["mult"] == 1.3
+    assert cd["G02_pqc"]["date"] == "2027-01-01" and cd["G02_pqc"]["days"] == 28
+    assert nxt["date"] == "2026-12-24"                                                  # 最近的節點是 EUDI 錢包(G20)
+    assert C.countdown_mults(CFG, dt.date(2027, 1, 20))[0]["G02_pqc"]["mult"] == 1.3     # 節點過後 30 天內維持
+    assert "G01_ai_security" not in cd
+
+
+def test_6b4_pqc_ready_tpm_and_embedded_rule():
+    r = _hits("TCG 發布 PTP 1.07，定義 PQC-ready TPM")
+    assert "G17_pqc_hw_spec" in r["groups"] and "4919" in r["stock_hits"]                # 新唐(pqc_embedded、N;句中有 PQC)
+    r = _hits("新唐推出 TPM 安全晶片")                                                    # G07 命中但句中沒有 PQC / 後量子 / 安全開機
+    assert "G07_security_chip" in r["groups"] and "4919" not in r["stock_hits"]
+    r = _hits("達發 DRAM 價格")
+    assert "6526" not in r["stock_hits"]
+    r = _hits("達發 50G-PON 網通閘道器支援 PQC")
+    assert "G10_pqc_network_finance" in r["groups"] and "6526" in r["stock_hits"]
+
+
+def test_6b4_upgradable_risk_flag_and_stage_window():
+    r = _hits("新款 TPM 標榜 PQC-upgradable 安全晶片")
+    assert r["risk_flags"] and r["risk_flags"][0]["flag"] == "firmware_upgrade_reduces_refresh"
+    st = next(x for x in CFG["stocks"] if x["code"] == "3529")                          # 力旺 ip_license + ip_royalty → long
+    assert C.stock_window(st, "G07_security_chip", CFG) == "long"
+    st = next(x for x in CFG["stocks"] if x["code"] == "8272")                          # 全景 service / software → medium
+    assert C.stock_window(st, "G02_pqc", CFG) == "medium" and C.stock_window(st, "G03_ot_semi", CFG) == "long"
+
+
+def test_6b5_accelerator():
+    st = next(x for x in CFG["stocks"] if x["code"] == "3529")
+    assert C.effective_tier(st, CFG) == ("C+", 0.8)
+    st = next(x for x in CFG["stocks"] if x["code"] == "4919")
+    assert C.effective_tier(st, CFG) == ("N", 0.3)
+
+
+def test_6b6_new_groups():
+    r = _hits("普鴻 PQC HSM 取得 NIST CAVP，發卡銀行導入")
+    assert "G17_pqc_hw_spec" in r["groups"] and "6590" in r["stock_hits"]
+    r = _hits("凱鈿點點簽整合行動自然人憑證")
+    assert "G19_e_signature" in r["groups"] and "7737" in r["stock_hits"]
+    r = _hits("企業機器身分是人類 109 倍，AI 代理人需要憑證")
+    assert "G21_ai_agent_identity" in r["groups"] and "G08_cloud_agent" not in r["groups"]
+    assert "8272" in r["stock_hits"] and "6865" in r["stock_hits"]                      # 全景、偉康
+    assert "G20_digital_wallet" not in _hits("VC 創投基金加碼新創")["groups"]
+    assert "G20_digital_wallet" in _hits("發行 VC 可驗證憑證給民眾")["groups"]
+
+
+def test_6b6_unlisted_entity_proxy():
+    r = _hits("TWCA 推出 PQC 憑證")
+    assert "G16_cert_clm" in r["groups"] and "G19_e_signature" in r["groups"]
+    assert r["groups"]["G19_e_signature"].get("entity")
+    assert [e["name"] for e in r["entities"]] == ["臺灣網路認證"]
+    assert "G16_cert_clm" in r["stock_hits"]["8272"]                                   # 全景(G16 本身就有)
+    assert _hits("NXP 第三季財報優於預期")["entities"] == []                               # 沒有資安關鍵詞同句 → 不算
+
+
+def test_6b6_observe_and_emerging_tags(tmp_path):
+    o = _run(tmp_path, ["凱鈿點點簽整合行動自然人憑證", "訊連 C2PA 內容憑證 簽章 上線"])
+    codes = [b["code"] for b in o["beneficiaries"]]
+    assert "5203" not in codes and "5203" in [b["code"] for b in o["observe"]]            # relation_verified=false → 觀察區
+    kd = next(b for b in o["beneficiaries"] if b["code"] == "7737")
+    assert "興櫃" in kd["tags"] and kd["multipliers"]["purity"] == 0.4
+    assert [x["stage"] for x in o["pqc_progress"]][:3] == ["service", "software", "ip_license"]

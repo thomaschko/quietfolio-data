@@ -7,6 +7,15 @@
   (沒有歷史,混入會讓今天相對基準虛胖——與 src1 不混 23 源的理由相同)
 計分(theme_groups.py):單篇單組 = group.weight × w;日分數依該組半衰期累積;暴增比 / z 對前 20 天;G09 不計入總分。
 輸出 cyber_theme.json;每日分數存 theme_groups_history/cybersecurity.json。只描述,不構成買賣建議;權重未經驗證。
+
+v2026-12-06(使用者 2026-12-05 規格增量 §6b-3~6b-6,設定檔 2026-12-06,23 組 46 檔):
+- 量子催化:G15 當日分數 ≥ 前 20 天平均 × 2 → G02 / G07 / G10 當日 ×1.3(G15 不映射受惠股)
+- 法規倒數:各組最近的節點剩 ≤180 / 90 / 30 天 → ×1.1 / 1.2 / 1.3,節點過後 30 天內維持 ×1.3
+- 倍數只乘在「顯示的組分數」與「個股分數」;暴增比 / z 用未乘倍數的序列(避免倒數跨級時假暴增)
+- 個股分數:近 3 天依組窗口半衰期加權;命中 G02 / G07 / G10 / G17 的股票改用 pqc_stage 的窗口(多值取最長)
+- 加速股:純度 C / N 且資安營收年增 ≥ 100% → C+ × 0.8;purity_as_of 超過 120 天標 accelerator_stale
+- relation_verified=false → 只列「觀察」區;listing=Emerging → 標「興櫃」(代號用櫃買中心興櫃公司清單驗證)
+- 新組(G15~G23)從加入日起累積基準,未滿 20 天不算該組暴增比,也不納入總分的暴增比比較
 """
 import datetime as dt
 import glob
@@ -34,7 +43,14 @@ ROTATION_MULT = 2.0
 EXCLUDE_TOTAL = {"G09_si_rotation"}
 KIND = {"short": "事件", "medium": "中期", "long": "結構"}
 ANCHOR_PREV_DAY_BEFORE_HOUR = 8
-TIER_ORDER = {"A": 0, "B": 1, "?": 2, "C": 3, "N": 4}
+TIER_ORDER = {"A": 0, "B": 1, "?": 2, "C+": 3, "C": 4, "N": 5}
+QUANTUM_GROUP = "G15_quantum_link"
+QUANTUM_MULT_TH = 2.0
+PQC_GROUPS = {"G02_pqc", "G07_security_chip", "G10_pqc_network_finance", "G17_pqc_hw_spec"}
+PQC_STAGE_ORDER = ["service", "software", "ip_license", "ip_royalty", "module", "chip", "equipment"]
+ACCEL_STALE_DAYS = 120
+WINDOW_RANK = {"short": 0, "medium": 1, "long": 2}
+LEGACY_GROUP_MAX = 14          # G01~G14 是 2026-12-02 起就有的組(基準從歷史第一天算)
 DIVERGENCE_PP = 3.0
 DIVERGENCE_MIN = 3.0
 LEAD_MIN = 50
@@ -76,6 +92,36 @@ def verify_stocks(cfg, name2code, code2name):
                 res = "查無上市櫃代號,剔除" + (f"(原代號 {code} 官方名 {off})" if code else "")
         table.append({"code": code, "name": name, "official": code2name.get(code) if code else None, "result": res})
     return ok, table
+
+
+def fetch_emerging_names(get=None):
+    """櫃買中心興櫃公司清單 → (name2code, code2name)。只用來驗證 listing=Emerging 的股票(規格 §1,2026-12-05 使用者同意)"""
+    urls = ["https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_R",
+            "https://www.tpex.org.tw/openapi/v1/tpex_esb_latest_statistics"]
+    if get is None:
+        from event_theme_radar import _get_retry, UA
+
+        def get(u):     # 櫃買中心憑證鏈缺中繼憑證,沿用雷達既有、限定 tpex.org.tw 的設定
+            return _get_retry(u, headers=UA, timeout=20, verify=False).json()
+    errs = []
+    for u in urls:
+        try:
+            rows = get(u) or []
+        except Exception as e:      # noqa: BLE001
+            errs.append(f"{u.rsplit('/', 1)[-1]}: {str(e)[:60]}")
+            continue
+        n2c, c2n = {}, {}
+        for r in rows:
+            code = next((str(r[k]).strip() for k in ("SecuritiesCompanyCode", "CompanyCode", "Code", "公司代號") if r.get(k)), None)
+            name = next((str(r[k]).strip() for k in ("CompanyAbbreviation", "CompanyName", "Name", "公司簡稱", "公司名稱") if r.get(k)), None)
+            if code and name:
+                name = re.sub(r"股份有限公司$", "", name)
+                n2c.setdefault(name, code)
+                c2n.setdefault(code, name)
+        if c2n:
+            return n2c, c2n, None
+        errs.append(f"{u.rsplit('/', 1)[-1]}: 0 筆")
+    return {}, {}, "; ".join(errs)
 
 
 def company_name_index(code2name):
@@ -184,9 +230,65 @@ def rotation_flag(ai_ret, g09_today, g09_hist):
     return ok, None
 
 
+# ------------------------------------------------------------------ 倍數(§6b-3 ~ 6b-5)
+def countdown_mults(cfg, today):
+    """→ ({組: {"mult", "date", "event", "days"}}, 下一個節點)。各組取倍數最大的節點;節點過後 30 天內維持最高級"""
+    rule = cfg.get("countdown_rule") or {}
+    wins, mults = rule.get("window_days") or [180, 90, 30], rule.get("multiplier") or [1.1, 1.2, 1.3]
+    out, nxt = {}, None
+    for node in sorted(cfg.get("regulatory_countdown") or [], key=lambda x: x["date"]):
+        days = (dt.date.fromisoformat(node["date"]) - today).days
+        if days >= 0 and nxt is None:
+            nxt = {"date": node["date"], "event": node["event"], "days": days, "groups": node.get("groups") or []}
+        if days < -30 or days > max(wins):
+            continue
+        mult = mults[-1] if days < 0 else max((m_ for w, m_ in zip(wins, mults) if days <= w), default=1.0)
+        for gid in node.get("groups") or []:
+            if mult > out.get(gid, {}).get("mult", 1.0):
+                out[gid] = {"mult": mult, "date": node["date"], "event": node["event"], "days": days}
+    return out, nxt
+
+
+def quantum_catalyst(cfg, g15_today, g15_hist):
+    """G15 當日 ≥ 前 20 天平均 × 2(且平均 > 0)→ ({目標組: 1.3}, 狀態)"""
+    g = next((x for x in cfg["groups"] if x["id"] == QUANTUM_GROUP), None)
+    if not g:
+        return {}, None
+    cb = g.get("cross_boost") or {}
+    vals = [v for v in g15_hist if v is not None]
+    if len(vals) < BASELINE_DAYS:
+        return {}, f"G15 基準只有 {len(vals)} 天(需 {BASELINE_DAYS} 天)"
+    mu = sum(vals) / len(vals)
+    if g15_today > 0 and (mu == 0 or g15_today >= QUANTUM_MULT_TH * mu):
+        return {t: cb.get("multiplier", 1.3) for t in cb.get("target_groups") or []}, None
+    return {}, None
+
+
+def effective_tier(st, cfg):
+    """→ (tier, 倍數)。純度 C / N 且資安營收年增 ≥ 100% → C+(accelerator_rule)"""
+    pm = {k: v for k, v in (cfg.get("purity_multiplier") or {}).items() if k != "def"}
+    tier = st.get("purity_tier") or "?"
+    ar = cfg.get("accelerator_rule") or {}
+    if tier in ("C", "N") and (st.get("security_rev_yoy") or 0) >= 100 and ar:
+        return ar.get("tier_label", "C+"), ar.get("multiplier", 0.8)
+    return tier, pm.get(tier, 1.0)
+
+
+def stock_window(st, gid, cfg):
+    """個股在某組的窗口:命中 PQC 組且有 pqc_stage → 用 pqc_stage_def 的窗口(多值取最長),否則用組窗口"""
+    gw = next((g["window"] for g in cfg["groups"] if g["id"] == gid), "medium")
+    if gid in PQC_GROUPS and st.get("pqc_stage"):
+        sd = cfg.get("pqc_stage_def") or {}
+        ws = [sd[x]["window"] for x in st["pqc_stage"] if x in sd]
+        if ws:
+            return max(ws, key=lambda w: WINDOW_RANK.get(w, 0))
+    return gw
+
+
 # ------------------------------------------------------------------ 主流程
 def score_day(arts, cfg, m, cidx):
     raw, stocks, terms, victims, flags, ment, proj = {}, {}, {}, [], [], set(), set()
+    ents, risk = [], []
     for a in arts:
         r = TG.score_article(a["text"], cfg, m, cidx)
         for gid, g in r["groups"].items():
@@ -206,12 +308,14 @@ def score_day(arts, cfg, m, cidx):
             proj |= r["mentioned"]
         victims += r["victims"]
         flags += r["flags"]
+        ents += [e["name"] for e in r.get("entities") or []]
+        risk += r.get("risk_flags") or []
     return {"raw": {k: round(v, 4) for k, v in raw.items()}, "stocks": stocks, "terms": terms,
             "victims": victims, "flags": flags, "mentioned": sorted(ment), "g14_project": sorted(proj),
-            "n_articles": len(arts)}
+            "entities": sorted(set(ents)), "risk_flags": risk[:5], "n_articles": len(arts)}
 
 
-def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, sleep=time.sleep):
+def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, sleep=time.sleep, emerging=None):
     print(f"[cyber] {VERSION}")
     now = now or dt.datetime.now(TPE)
     # 2026-12-03:跟雷達一樣,台北 08:00 前執行(排程延誤過午夜、手動補跑)以前一天當「今天」(event_theme_radar.ANCHOR_PREV_DAY_BEFORE_HOUR)
@@ -227,12 +331,18 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
             names = ({}, {})
             limits.append(f"上市櫃名單取得失敗,代號未驗證、受害者偵測停用:{str(e)[:80]}")
     name2code, code2name = names
+    emg = [s for s in cfg["stocks"] if s.get("listing") == "Emerging"]
+    if emg and code2name:
+        en2c, ec2n, eerr = fetch_emerging_names() if emerging is None else emerging
+        if eerr:
+            limits.append(f"興櫃公司清單取得失敗,興櫃股({'、'.join(s['name'] for s in emg)})無法驗證、剔除:{eerr[:100]}")
+        name2code, code2name = dict(en2c, **name2code), dict(ec2n, **code2name)
     if code2name:
         stocks_ok, vtable = verify_stocks(cfg, name2code, code2name)
     else:
         stocks_ok, vtable = [s for s in cfg["stocks"] if s.get("code")], []
     cfg = dict(cfg, stocks=stocks_ok)
-    cidx = company_name_index(code2name)
+    cidx = company_name_index({c: n for c, n in code2name.items() if c not in {s["code"] for s in emg}} if emg else code2name)
     m = TG.Matcher()
 
     # 2. 歷史 + 鉅亨重抓 / 回補
@@ -269,6 +379,12 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
 
     # 4. 半衰期累積(鉅亨分數,逐日曆天)+ 暴增比 / z
     first = min(dt.date.fromisoformat(k) for k in hist["days"])
+    since = hist.setdefault("group_since", {})
+    for g in cfg["groups"]:
+        if g["id"] not in since:
+            num = int(re.match(r"G(\d+)", g["id"]).group(1)) if re.match(r"G\d+", g["id"]) else 99
+            since[g["id"]] = first.isoformat() if num <= LEGACY_GROUP_MAX else today.isoformat()
+    json.dump(hist, open(os.path.join(base, HIST_PATH), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     cal = [first + dt.timedelta(days=i) for i in range((today - first).days + 1)]
     gcfg = {g["id"]: g for g in cfg["groups"]}
     acc, series = {}, {gid: [] for gid in gcfg}
@@ -282,14 +398,31 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
             series[gid].append(acc[gid])
             raw_series[gid].append(raw.get(gid, 0.0))
     total_series = [sum(series[g][i] for g in gcfg if g not in EXCLUDE_TOTAL) for i in range(len(cal))]
-    tot_stat = TG.surge_stats(total_series[-1 - BASELINE_DAYS:-1], total_series[-1], BASELINE_DAYS)
+    # 暴增比只比「基準滿 20 天的組」(新組加入當天不會讓總分相對基準虛胖)
+    base_start = (today - dt.timedelta(days=BASELINE_DAYS)).isoformat()
+    full = [g for g in gcfg if g not in EXCLUDE_TOTAL and since.get(g, today.isoformat()) <= base_start]
+    cmp_series = [sum(series[g][i] for g in full) for i in range(len(cal))]
+    tot_stat = TG.surge_stats(cmp_series[-1 - BASELINE_DAYS:-1], cmp_series[-1], BASELINE_DAYS)
+    newg = sorted(g for g in gcfg if since.get(g, "") > base_start)
+    if newg:
+        limits.append(f"新組 {len(newg)} 個({newg[0][:3]}…{newg[-1][:3]})自 {min(since[g] for g in newg)} 起累積基準,"
+                      f"滿 {BASELINE_DAYS} 天前不算該組暴增比,也不納入總分暴增比的比較")
     if tot_stat["insufficient"]:
         limits.append(f"基準只有 {tot_stat['baseline_days']} 天(需 {BASELINE_DAYS} 天),暴增比與 z 暫不計算")
 
     recent_keys = [(today - dt.timedelta(days=i)).isoformat() for i in range(RECENT_STOCK_DAYS)]
+    # 倍數:量子催化(G15 原始日分數 vs 前 20 天)× 法規倒數
+    g15n = max(0, (today - dt.date.fromisoformat(since.get(QUANTUM_GROUP, today.isoformat()))).days)
+    qm, q_note = quantum_catalyst(cfg, raw_series.get(QUANTUM_GROUP, [0])[-1] if QUANTUM_GROUP in raw_series else 0,
+                                  raw_series.get(QUANTUM_GROUP, [])[-1 - min(BASELINE_DAYS, g15n):-1] if g15n else [])
+    if q_note:
+        limits.append("量子催化:" + q_note)
+    cdm, next_node = countdown_mults(cfg, today)
+    gmult = {gid: round(qm.get(gid, 1.0) * cdm.get(gid, {}).get("mult", 1.0), 3) for gid in gcfg}
     groups = []
     for gid, g in gcfg.items():
-        st = TG.surge_stats(series[gid][-1 - BASELINE_DAYS:-1], series[gid][-1], BASELINE_DAYS)
+        gn = max(0, (today - dt.date.fromisoformat(since.get(gid, today.isoformat()))).days)
+        st = TG.surge_stats(series[gid][-1 - min(BASELINE_DAYS, gn):-1] if gn else [], series[gid][-1], BASELINE_DAYS)
         tc = {}
         for k in recent_keys:
             dd = hist["days"].get(k) or {}
@@ -298,8 +431,10 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
                     tc[t] = tc.get(t, 0) + n
         today_d = hist["days"].get(today.isoformat()) or {}
         groups.append({"id": gid, "name": g["name"], "window": g["window"], "kind": KIND[g["window"]],
-                       "in_total": gid not in EXCLUDE_TOTAL,
-                       "score": round(series[gid][-1], 3), "ratio": st["ratio"], "z": st["z"],
+                       "in_total": gid not in EXCLUDE_TOTAL, "no_stock_map": bool(g.get("no_stock_map")),
+                       "score": round(series[gid][-1] * gmult[gid], 3), "score_raw": round(series[gid][-1], 3),
+                       "multipliers": {"quantum": qm.get(gid, 1.0), "countdown": cdm.get(gid, {}).get("mult", 1.0)},
+                       "since": since.get(gid), "ratio": st["ratio"], "z": st["z"],
                        "today_raw": round(raw_series[gid][-1], 3),
                        "today_src4": round(((today_d.get("src4") or {}).get("raw") or {}).get(gid, 0.0), 3),
                        "top_terms": [t for t, _ in sorted(tc.items(), key=lambda x: -x[1])[:5]]})
@@ -315,11 +450,14 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
 
     # 6. 受惠股 / 受害者 / 觀察名單
     victims, vcodes, flags, ment = [], set(), [], set()
-    sc = {}
-    for k in recent_keys:
+    sc, ents, risk = {}, [], []
+    cfg_st = {s_["code"]: s_ for s_ in stocks_ok}
+    for age, k in enumerate(recent_keys):
         dd = hist["days"].get(k) or {}
         for part in ("cnyes", "src4"):
             p = dd.get(part) or {}
+            ents += p.get("entities") or []
+            risk += p.get("risk_flags") or []
             for v in p.get("victims") or []:
                 if v["code"] not in vcodes:
                     vcodes.add(v["code"])
@@ -330,10 +468,13 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
             for code, gs in (p.get("stocks") or {}).items():
                 sc.setdefault(code, {})
                 for gid, v in gs.items():
+                    bg = gid.split("@")[0]
+                    if bg in gcfg:     # 依窗口半衰期衰減(PQC 組用個股 pqc_stage 的窗口),再乘當日組倍數
+                        w = stock_window(cfg_st.get(code, {}), bg, cfg)
+                        v = v * TG.decay_factor(cfg["windows"][w]["half_life_days"], age) * gmult.get(bg, 1.0)
                     sc[code][gid] = round(sc[code].get(gid, 0) + v, 4)
     watch = {w["code"]: w for w in cfg.get("watch_negative_stocks", [])}
     byname = {s["code"]: s for s in stocks_ok}
-    pm = {k: v for k, v in (cfg.get("purity_multiplier") or {}).items() if k != "def"}
     am = cfg.get("ai_capability_multiplier") or {}
     am_groups = set(am.get("applies_to_groups") or [])
     # 領先指標(§6c)
@@ -344,16 +485,16 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
         fm = FinMind(tok, budget=2 * len(stocks_ok) + 5)
     lead, lead_limits = CL.cyber_lead_signals(stocks_ok, hist["days"], today, days_px, px, base, fm, pcc_get, sleep)
     limits += lead_limits
-    bens = []
+    bens, observe = [], []
     for code, gs in sc.items():
         if code in vcodes or code in watch or code not in byname:
             continue
         st_ = byname[code]
-        tier = st_.get("purity_tier") or "?"
+        tier, pmul = effective_tier(st_, cfg)
         # §6b-2:AI 防禦能力倍數只用在 G01 / G08 / G13;§6b:純度倍數乘在最後
-        raw_ = sum(v * (am.get(st_.get("ai_capability") or "none", 1.0) if g in am_groups else 1.0)
-                   for g, v in gs.items())
-        tot = round(raw_ * pm.get(tier, 1.0), 2)
+        amul = am.get(st_.get("ai_capability") or "none", 1.0)
+        raw_ = sum(v * (amul if g in am_groups else 1.0) for g, v in gs.items())
+        tot = round(raw_ * pmul, 2)
         if tot <= 0:
             continue
         tags = []
@@ -361,13 +502,48 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
             if not rot:
                 continue                                   # C 級只在輪動訊號成立時列出
             tags.append("輪動／低純度")
-        bens.append({"code": code, "name": st_["name"], "score": tot, "raw_score": round(raw_, 2),
-                     "purity_tier": tier, "cyber_rev_pct": st_.get("cyber_rev_pct"),
-                     "ai_native": st_.get("ai_capability") == "native", "tags": tags + lead.get(code, {}).get("tags", []),
-                     "lead_score": lead.get(code, {}).get("score"),
-                     "groups": sorted(g for g, v in gs.items() if g != "_mention" and v > 0),
-                     "mentioned": "_mention" in gs, "price_pos": price_pos(code, days_px, px)})
+        if tier == "C+":
+            tags.append("資安加速")
+        if st_.get("pqc_embedded") and st_.get("purity_tier") == "N":
+            tags.append("規格受惠（無獨立營收）")
+        if st_.get("listing") == "Emerging":
+            tags.append("興櫃")
+        if any(g.endswith("@proxy") and v > 0 for g, v in gs.items()):
+            tags.append("未上市實體帶動")
+        hit_groups = sorted({g.split("@")[0] for g, v in gs.items() if g != "_mention" and v > 0})
+        row = {"code": code, "name": st_["name"], "score": tot, "raw_score": round(raw_, 2),
+               "purity_tier": tier, "cyber_rev_pct": st_.get("cyber_rev_pct"),
+               "ai_native": st_.get("ai_capability") == "native", "tags": tags + lead.get(code, {}).get("tags", []),
+               "lead_score": lead.get(code, {}).get("score"), "groups": hit_groups,
+               "pqc_stage": st_.get("pqc_stage") or [], "listing": st_.get("listing"),
+               "windows": {g: stock_window(st_, g, cfg) for g in hit_groups if g in gcfg},
+               "multipliers": {"group": {g: gmult.get(g, 1.0) for g in hit_groups if gmult.get(g, 1.0) != 1.0},
+                               "purity": pmul, "ai": amul if any(g in am_groups for g in hit_groups) else 1.0},
+               "mentioned": "_mention" in gs, "price_pos": price_pos(code, days_px, px)}
+        (bens if st_.get("relation_verified", True) else observe).append(row)
     bens.sort(key=lambda x: (TIER_ORDER.get(x["purity_tier"], 9), -x["score"]))
+    observe.sort(key=lambda x: -x["score"])
+    # PQC 傳導進度(近 7 天,依 pqc_stage 彙總 PQC 組的個股原始分數)
+    prog = {k: 0.0 for k in PQC_STAGE_ORDER}
+    for i in range(7):
+        dd = hist["days"].get((today - dt.timedelta(days=i)).isoformat()) or {}
+        for part in ("cnyes", "src4"):
+            for code, gs in ((dd.get(part) or {}).get("stocks") or {}).items():
+                stg = (cfg_st.get(code) or {}).get("pqc_stage") or []
+                v = sum(x for g, x in gs.items() if g.split("@")[0] in PQC_GROUPS and x > 0)
+                for sg in stg:
+                    if sg in prog:
+                        prog[sg] += v / len(stg)
+    pqc_progress = [{"stage": k, "desc": ((cfg.get("pqc_stage_def") or {}).get(k) or {}).get("desc"), "score": round(v, 2)}
+                    for k, v in prog.items()]
+    accel_stale = [{"code": s_["code"], "name": s_["name"], "as_of": s_.get("purity_as_of")} for s_ in stocks_ok
+                   if effective_tier(s_, cfg)[0] == "C+" and (not s_.get("purity_as_of") or
+                                                             (today - dt.date.fromisoformat(s_["purity_as_of"])).days > ACCEL_STALE_DAYS)]
+    rf, seen_rf = [], set()
+    for r_ in risk:
+        if r_["flag"] not in seen_rf:
+            seen_rf.add(r_["flag"])
+            rf.append(r_)
     # 純度資料過期(as_of 超過 400 天或沒填)
     stale = [{"code": s_["code"], "name": s_["name"], "as_of": s_.get("purity_as_of")} for s_ in stocks_ok
              if not s_.get("purity_as_of") or (today - dt.date.fromisoformat(s_["purity_as_of"])).days > 400]
@@ -404,7 +580,10 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
            "total": round(total_series[-1], 3), "surge_ratio": tot_stat["ratio"], "z": tot_stat["z"],
            "baseline_days": tot_stat["baseline_days"],
            "groups": groups, "rotation_flag": rot, "ai_group_return_pct": ai_ret, "ai_group_day": ai_day,
-           "beneficiaries": bens[:15], "victims": victims, "watch_warnings": warnings,
+           "beneficiaries": bens[:15], "observe": observe[:10], "victims": victims, "watch_warnings": warnings,
+           "quantum_catalyst": sorted(qm), "countdown": {g: v for g, v in cdm.items()}, "next_node": next_node,
+           "pqc_progress": pqc_progress, "risk_flags": rf, "unlisted_entities": sorted(set(ents)),
+           "accelerator_stale": accel_stale,
            "lead": {c: v for c, v in lead.items() if v.get("score") or v.get("tags") or v.get("parts")},
            "lead_candidates": cands, "divergence": div, "purity_stale": stale,
            "penalties": flags[-10:],
@@ -414,7 +593,10 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
                      "暴增比與 z 只用鉅亨主幹詞文章(有歷史);23 源標題只計入今日提及與熱門詞",
                      "G09 資服輪動不計入總分;AI 族群下跌日且 G09 升溫標「防禦性輪動」,不視為基本面題材升溫",
                      "個股分數 × 純度倍數(A 1.0 / B 0.6 / ? 0.4 / C 0.25 / N 0.3);G01 / G08 / G13 另 × AI 防禦能力倍數;排序先純度再分數",
-                     "lead_score(0–100)配分照規格,未經驗證;只描述"]}
+                     "lead_score(0–100)配分照規格,未經驗證;只描述",
+                     "組分數 ×(量子催化 1.3)×(法規倒數 1.1/1.2/1.3)→ 個股 × 純度 × AI;暴增比用未乘倍數的序列",
+                     "C+ = 純度 C / N 但資安營收年增 ≥ 100%(× 0.8);relation_verified=false 的股票只列觀察區",
+                     "未上市實體(TWCA 等)與資安關鍵詞同句 → 計入對應組,proxy 個股得 0.3 倍"]}
     json.dump(out, open(os.path.join(base, OUT), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return out
 
