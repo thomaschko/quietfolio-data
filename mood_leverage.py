@@ -727,6 +727,30 @@ def fetch_etf(f, keep_from=LEV_CFG["etf_keep_from"]):
     return out
 
 
+def sox_filter(last, new, pending, warn):
+    """規格 3.2:單日流通股數變動 > 30% → 可疑,不採用。
+    v2026-12-04:原本一直拿「最後採用的那天」比,真的換到新水位(12/03 SOXS 17.2M → 29.4M → 33.4M)就永遠不採用。
+    改成:可疑值先記成待確認;之後另一天的值和待確認值相差 ≤ 30%(新水位持續)→ 採用。→ (keep, pending)"""
+    th = LEV_CFG["etf_suspect_move"]
+    keep, pending = [], dict(pending or {})
+    for r in new:
+        t, o = r["ticker"], last.get(r["ticker"])
+        if o and num(o["shares"]) and abs(r["shares"] / num(o["shares"]) - 1) * 100 > th:
+            p = pending.get(t)
+            if p and p["date"] < r["date"] and p["shares"] and abs(r["shares"] / p["shares"] - 1) * 100 <= th:
+                warn.append("SOX %s %s 流通股數 %s → %s:與 %s 的待確認值一致,確認為新水位、採用"
+                            % (t, r["date"], o["shares"], r["shares"], p["date"]))
+                pending.pop(t, None)
+                keep.append(r)
+                continue
+            warn.append("SOX %s %s 流通股數 %s → %s 變動 > 30%%,先不採用(待下一天確認)" % (t, r["date"], o["shares"], r["shares"]))
+            pending[t] = {"date": r["date"], "shares": r["shares"]}
+            continue
+        pending.pop(t, None)
+        keep.append(r)
+    return keep, pending
+
+
 def fetch_sox(f):
     """→ 每檔一列:資料日 = holdings 的 TradeDate,淨值取產品頁(記下淨值日期)"""
     navs = parse_direxion_nav(f.get(DIREXION_PAGE).text)
@@ -800,13 +824,15 @@ def update(base=".", fetcher=None, today=None, backfill=None):
         for r in old:
             if r["date"] < new[0]["date"]:
                 last[r["ticker"]] = r
-        keep = []
-        for r in new:
-            o = last.get(r["ticker"])
-            if o and num(o["shares"]) and abs(r["shares"] / num(o["shares"]) - 1) * 100 > LEV_CFG["etf_suspect_move"]:
-                warn.append("SOX %s %s 流通股數 %s → %s 變動 > 30%%,不採用" % (r["ticker"], r["date"], o["shares"], r["shares"]))
-                continue
-            keep.append(r)
+        pp = os.path.join(base, HIST, "sox_pending.json")
+        try:
+            with open(pp, encoding="utf-8") as fh:
+                pending = json.load(fh)
+        except Exception:
+            pending = {}
+        keep, pending = sox_filter(last, new, pending, warn)
+        with open(pp, "w", encoding="utf-8") as fh:
+            json.dump(pending, fh, ensure_ascii=False)
         rows, n = merge(old, keep, "key", today, warn, "shares")
         write_csv(base, "SOX", rows)
         return {"rows": len(rows), "added": n, "last": max(r["date"] for r in rows) if rows else None}
@@ -817,7 +843,14 @@ def update(base=".", fetcher=None, today=None, backfill=None):
     run("JP", jp)
     run("JP_MCAP", jp_mcap)
     run("KR", kr)
-    st = {k: {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "err": status[k], "info": info.get(k)}
+    try:
+        with open(os.path.join(base, HIST, "fetch_status.json"), encoding="utf-8") as fh:
+            prev = json.load(fh)
+    except (OSError, ValueError):
+        prev = {}
+    now = dt.datetime.now(dt.timezone.utc)
+    st = {k: {"at": now.isoformat(timespec="seconds"), "err": status[k], "info": info.get(k),
+              "fail_since": fail_since(prev.get(k), status[k], (now + dt.timedelta(hours=8)).date())}
           for k in status}
     os.makedirs(os.path.join(base, HIST), exist_ok=True)
     with open(os.path.join(base, HIST, "fetch_status.json"), "w", encoding="utf-8") as fh:
@@ -825,12 +858,55 @@ def update(base=".", fetcher=None, today=None, backfill=None):
     return status, warn, info
 
 
+OUTAGE_DAYS = 3                                     # 同一來源連續失敗 ≥ 3 天 → 視為「來源中斷」
+CARD_OF = {"US": "US_FINRA", "ETF": "US_ETF", "SOX": "US_SOX", "JP": "JP", "KR": "KR"}
+
+
+def fail_since(prev, err, today):
+    """連續失敗從哪天開始(台北日期字串);這次成功 → None"""
+    if not err:
+        return None
+    prev = prev or {}
+    if prev.get("err"):
+        return prev.get("fail_since") or str(prev.get("at") or today.isoformat())[:10]
+    return today.isoformat()
+
+
+def outages(fs, today, days=OUTAGE_DAYS):
+    """→ {來源: 開始日}:連續失敗 ≥ days 天的來源"""
+    out = {}
+    for k, v in (fs or {}).items():
+        s = (v or {}).get("fail_since")
+        if (v or {}).get("err") and s and (today - dt.date.fromisoformat(s)).days >= days:
+            out[k] = s
+    return out
+
+
+def exit_code(status, outage):
+    """v2026-12-04:只剩「來源中斷」的失敗 → 0(頁面、健康檢查照樣標出來),避免 workflow 一直紅燈蓋掉新的錯誤;
+    有新的失敗 → 2"""
+    return 0 if all(v is None or k in outage for k, v in status.items()) else 2
+
+
 def main(argv):
     base = "."
     bf = True if "--backfill" in argv else None
     status, warn, info = update(base, backfill=bf)
     out = compute(base, status=status)
-    out["fetch"] = {k: {"err": status[k], "info": info.get(k)} for k in status}
+    try:
+        with open(os.path.join(base, HIST, "fetch_status.json"), encoding="utf-8") as fh:
+            fs = json.load(fh)
+    except (OSError, ValueError):
+        fs = {}
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
+    outage = outages(fs, today)
+    out["fetch"] = {k: {"err": status[k], "info": info.get(k), "fail_since": (fs.get(k) or {}).get("fail_since"),
+                        "outage": k in outage} for k in status}
+    for k, since in outage.items():
+        c = out.get(CARD_OF.get(k, ""))
+        if isinstance(c, dict):
+            c["outage_since"] = since
+            c["note"] = "來源中斷(%s 起連續抓取失敗%s)" % (since, ";最新 %s" % c["asOf"] if c.get("asOf") else "")
     out["warnings"] = warn[:30]
     with open(os.path.join(base, LATEST), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
@@ -842,7 +918,9 @@ def main(argv):
     print("fetch", json.dumps(out["fetch"], ensure_ascii=False))
     if warn:
         print("warnings(%d)" % len(warn), warn[:30])
-    return 0 if all(v is None for v in status.values()) else 2
+    if outage:
+        print("⚠ 來源中斷(連續失敗 ≥ %d 天,不讓 workflow 失敗):%s" % (OUTAGE_DAYS, outage))
+    return exit_code(status, outage)
 
 
 if __name__ == "__main__":
