@@ -8,16 +8,25 @@
 - 每篇文章每組最多 1 次,取命中詞最高的 w;單篇單組分數 = group.weight × w
 扣分:global_negative_terms 同句 → 該句的命中改計負分;組的 penalty_terms 同句且同句提到該組個股 / 觀察名單股 → 該組扣分、該股計負分
 受害者:victim_detection 的 trigger 與上市櫃公司名同句 → victim(不入受惠名單)
+v2026-12-06(規格 §6b-3~6b-6):
+- groups[].no_stock_map(G15 量子連動):只計組分數,不映射受惠股
+- stocks[].pqc_embedded 且 purity_tier N:該組命中的那一句要含 PQC / 後量子 / 安全開機才給分(規格受惠)
+- unlisted_entities:未上市實體名稱與任一組關鍵詞同句 → 計入它的組(w = ENTITY_W),proxy_codes 個股得該組分數 × PROXY_MULT
+- risk_flags:命中 RISK_TERMS(PQC-upgradable / 可升級PQC)→ firmware_upgrade_reduces_refresh
 只描述,不構成買賣建議。
 """
 import math
 import re
 
-VERSION = "v2026-12-02-cyber"
+VERSION = "v2026-12-06-cyber"
 SENT_SPLIT = re.compile(r"[。！？；\n!?;]+")
 CJK = re.compile(r"[㐀-鿿豈-﫿]")
 ALNUM = "A-Za-z0-9"
 # 公司簡稱同時是常用詞 → 受害者偵測不用(2026-12-02 實測:「大量」3167 被「大量資料外洩」誤判)
+EMBEDDED_REQ = ["PQC", "後量子", "安全開機"]
+ENTITY_W = 0.6            # 未上市實體帶動的組分數 = group.weight × 0.6(規格未定,事先設定)
+PROXY_MULT = 0.3          # 規格 §6b-6:proxy 個股得 0.3 倍映射分
+RISK_TERMS = {"PQC-upgradable": "firmware_upgrade_reduces_refresh"}
 COMMON_WORD_NAMES = {"大量", "統一", "全家", "大同", "中華", "台灣", "國產", "新光", "遠東", "大眾", "第一"}
 
 
@@ -65,6 +74,7 @@ def score_article(text, cfg, m=None, company_names=None):
     m = m or Matcher()
     sents = [(s, re.sub(r"\s+", "", s)) for s in sentences(text)]
     groups_out, stock_hits, mentioned, victims, flags = {}, {}, set(), [], []
+    best_sent, kw_sents, risk = {}, set(), []
     stocks = [s for s in cfg.get("stocks", []) if s.get("code")]
     watch = cfg.get("watch_negative_stocks", [])
     gneg = cfg.get("global_negative_terms", [])
@@ -89,8 +99,12 @@ def score_article(text, cfg, m=None, company_names=None):
                     continue
                 neg = bool(m.any(gneg, s, sn))
                 sc = g["weight"] * kw["w"] * (-1 if neg else 1)
+                kw_sents.add(sn)
+                if kw["term"] in RISK_TERMS and not neg:
+                    risk.append({"flag": RISK_TERMS[kw["term"]], "group": g["id"], "term": hit, "sentence": s[:80]})
                 if best is None or abs(sc) > abs(best["score"]) or (abs(sc) == abs(best["score"]) and sc < best["score"]):
                     best = {"score": round(sc, 4), "term": kw["term"], "w": kw["w"], "negated": neg}
+                    best_sent[g["id"]] = sn
         # 組的扣分詞:同句提到該組個股或觀察名單股才算(避免無關新聞的「搜索」「羈押」扣到整個題材)
         for s, sn in sents:
             p = m.any(g.get("penalty_terms"), s, sn)
@@ -120,16 +134,45 @@ def score_article(text, cfg, m=None, company_names=None):
                 for code, names in company_names.items():
                     if any(n in sn for n in names if n not in COMMON_WORD_NAMES):
                         victims.append({"code": code, "name": names[0], "trigger": trig, "sentence": s[:80]})
+    # 未上市實體(§6b-6):名稱與任一組關鍵詞同句 → 計入它的組;proxy 個股得 0.3 倍
+    gw = {g["id"]: g for g in cfg["groups"]}
+    entities, proxy = [], {}
+    for ent in cfg.get("unlisted_entities") or []:
+        names = [ent["name"]] + list(ent.get("aliases") or [])
+        hit_s = next(((s, sn) for s, sn in sents if sn in kw_sents and m.any(names, s, sn)), None)
+        if not hit_s:
+            continue
+        entities.append({"name": ent["name"], "groups": ent.get("groups") or [], "proxy_codes": ent.get("proxy_codes") or []})
+        for gid in ent.get("groups") or []:
+            if gid not in gw:
+                continue
+            sc = round(gw[gid]["weight"] * ENTITY_W, 4)
+            cur = groups_out.get(gid)
+            if cur is None or (cur["score"] > 0 and not cur.get("penalty") and cur["score"] < sc):
+                groups_out[gid] = {"score": sc, "term": ent["name"], "w": ENTITY_W, "negated": False, "entity": True}
+                best_sent[gid] = hit_s[1]
+            gsc = groups_out[gid]["score"]
+            if gsc > 0:
+                for c in ent.get("proxy_codes") or []:
+                    proxy.setdefault(c, {})[gid] = max(proxy.get(c, {}).get(gid, 0), round(gsc * PROXY_MULT, 4))
     # 受惠股:組命中 → 該組個股得分(負分組不加);文章點名再 +0.5
     for gid, r in groups_out.items():
-        if r["score"] <= 0 or r.get("penalty"):
+        if r["score"] <= 0 or r.get("penalty") or gw.get(gid, {}).get("no_stock_map"):
             continue
         for st in stocks:
             if gid in (st.get("groups") or []):
+                if st.get("pqc_embedded") and st.get("purity_tier") == "N" and not m.any(EMBEDDED_REQ, best_sent.get(gid, ""), best_sent.get(gid, "")):
+                    continue                    # 規格受惠股:同句沒有 PQC / 後量子 / 安全開機 → 不計分
                 stock_hits.setdefault(st["code"], {})
                 stock_hits[st["code"]][gid] = max(stock_hits[st["code"]].get(gid, 0), r["score"])
+    for c, gs in proxy.items():
+        for gid, v in gs.items():
+            k = gid + "@proxy"
+            stock_hits.setdefault(c, {})
+            if gid not in stock_hits[c]:
+                stock_hits[c][k] = max(stock_hits[c].get(k, 0), v)
     return {"groups": groups_out, "stock_hits": stock_hits, "mentioned": mentioned,
-            "victims": victims, "flags": flags}
+            "victims": victims, "flags": flags, "entities": entities, "risk_flags": risk}
 
 
 def decay_factor(half_life_days, gap_days=1):

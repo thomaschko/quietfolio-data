@@ -463,7 +463,8 @@ def buyback_summary(bb, digest, now, days=5):
 
 def cyber_summary(cy):
     """頁面用:有分數的組(依事件 / 中期 / 結構分開)、受惠股前 10、受害者、觀察名單、資料限制"""
-    keep = ("id", "name", "kind", "window", "in_total", "score", "ratio", "z", "today_raw", "today_src4", "top_terms")
+    keep = ("id", "name", "kind", "window", "in_total", "score", "ratio", "z", "today_raw", "today_src4", "top_terms",
+            "multipliers", "no_stock_map")
     return {"version": cy.get("version"), "date": cy.get("date"), "generated_at": cy.get("generated_at"),
             "total": cy.get("total"), "surge_ratio": cy.get("surge_ratio"), "z": cy.get("z"),
             "baseline_days": cy.get("baseline_days"), "rotation_flag": cy.get("rotation_flag"),
@@ -473,6 +474,11 @@ def cyber_summary(cy):
             "watch_warnings": cy.get("watch_warnings") or [], "data_limitation": cy.get("data_limitation") or [],
             "lead_candidates": cy.get("lead_candidates") or [], "divergence": cy.get("divergence"),
             "n_purity_stale": len(cy.get("purity_stale") or []),
+            # v2026-12-06:量子催化、法規倒數、PQC 傳導、風險旗標、未上市實體、觀察區
+            "observe": (cy.get("observe") or [])[:6], "quantum_catalyst": cy.get("quantum_catalyst") or [],
+            "next_node": cy.get("next_node"), "pqc_progress": cy.get("pqc_progress") or [],
+            "risk_flags": cy.get("risk_flags") or [], "unlisted_entities": cy.get("unlisted_entities") or [],
+            "n_accelerator_stale": len(cy.get("accelerator_stale") or []),
             "notes": cy.get("notes") or []}
 
 
