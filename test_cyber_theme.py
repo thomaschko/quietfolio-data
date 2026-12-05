@@ -305,7 +305,7 @@ def test_6b4_pqc_ready_tpm_and_embedded_rule():
     assert "G07_security_chip" in r["groups"] and "4919" not in r["stock_hits"]
     r = _hits("達發 DRAM 價格")
     assert "6526" not in r["stock_hits"]
-    r = _hits("達發 50G-PON 網通閘道器支援 PQC")
+    r = _hits("達發 50G-PON 閘道器支援 PQC")                                            # 規格原句(2026-12-05 加「閘道器」)
     assert "G10_pqc_network_finance" in r["groups"] and "6526" in r["stock_hits"]
 
 
@@ -327,7 +327,10 @@ def test_6b5_accelerator():
 
 def test_6b6_new_groups():
     r = _hits("普鴻 PQC HSM 取得 NIST CAVP，發卡銀行導入")
-    assert "G17_pqc_hw_spec" in r["groups"] and "6590" in r["stock_hits"]
+    assert "G17_pqc_hw_spec" in r["groups"] and "G18_payment_pqc" in r["groups"] and "6590" in r["stock_hits"]
+    assert "G18_payment_pqc" not in _hits("發卡銀行調降信用卡循環利率")["groups"]
+    r = _hits("力旺 PUF 權利金年增 656%")                                                # G07 group_requires_any 加 PUF
+    assert "G07_security_chip" in r["groups"] and "3529" in r["stock_hits"]
     r = _hits("凱鈿點點簽整合行動自然人憑證")
     assert "G19_e_signature" in r["groups"] and "7737" in r["stock_hits"]
     r = _hits("企業機器身分是人類 109 倍，AI 代理人需要憑證")

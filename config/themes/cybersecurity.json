@@ -1,6 +1,6 @@
 {
   "_schema": "通用題材分組關鍵詞格式 v2026-12-06-cyber(theme_groups.py 讀取;之後其他題材沿用同一格式)。groups[].keywords[]:term / aliases / w / requires_any(同句);groups[].group_requires_any;penalty_terms;victim_detection;stocks[]:purity_tier / cyber_rev_pct / ai_capability(加權,見 purity_multiplier / ai_capability_multiplier)、aliases(使用端加的文章簡稱);code_verified=false / code=null 由程式用官方名單驗證。;groups[].no_stock_map(不映射受惠股);unlisted_entities;pqc_stage_def;accelerator_rule;regulatory_countdown / countdown_rule",
-  "_source": "使用者 2026-12-05 提供的 cybersecurity_theme.json 版本 2026-12-06(原樣保留,只加:stocks[].aliases;G20 的 VC 拆成獨立詞並加 requires_any 憑證;G15 標 no_stock_map;本說明)",
+  "_source": "使用者 2026-12-05 提供的 cybersecurity_theme.json 版本 2026-12-06(原樣保留,只加:stocks[].aliases;G20 的 VC 拆成獨立詞並加 requires_any 憑證;G15 標 no_stock_map;本說明);2026-12-05 使用者同意加詞:G07 group_requires_any 加 PUF、G10 加「閘道器」、G18 加「發卡銀行」(須同句 PQC / HSM)",
   "theme_id": "cybersecurity",
   "theme_name": "資安",
   "version": "2026-12-06",
@@ -404,7 +404,8 @@
         "信任根",
         "加密",
         "RoT",
-        "PQC"
+        "PQC",
+        "PUF"
       ],
       "keywords": [
         {
@@ -661,6 +662,15 @@
             "採購",
             "出口"
           ]
+        },
+        {
+          "term": "閘道器",
+          "aliases": [
+            "Gateway",
+            "PON"
+          ],
+          "w": 0.6,
+          "note": "2026-12-05 使用者同意加入(驗收句「達發 50G-PON 閘道器支援 PQC」)"
         }
       ]
     },
@@ -1226,6 +1236,20 @@
             "Visa Intelligent Commerce"
           ],
           "w": 0.9
+        },
+        {
+          "term": "發卡銀行",
+          "aliases": [
+            "發卡行"
+          ],
+          "w": 0.5,
+          "requires_any": [
+            "PQC",
+            "後量子",
+            "量子",
+            "HSM"
+          ],
+          "note": "2026-12-05 使用者同意加入(驗收句「普鴻 PQC HSM…發卡銀行導入」);須同句有 PQC / HSM"
         }
       ]
     },
