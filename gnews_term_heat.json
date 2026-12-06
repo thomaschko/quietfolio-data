@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06 01:42:47",
+  "generated_at": "2026-12-06 18:22:26",
   "window": {
     "recent_start": "2026-12-02",
     "baseline_days": 20,
@@ -8,11 +8,13 @@
   "n_terms": 144,
   "counts": {
     "surge": 30,
-    "new": 7,
-    "watch": 4,
-    "quiet": 103
+    "new": 5,
+    "watch": 2,
+    "quiet": 107
   },
-  "errors": [],
+  "errors": [
+    "PTFE: HTTP 429"
+  ],
   "ai_lookup": {
     "providers_available": [
       "gemini",
@@ -25,117 +27,59 @@
     "by_provider": {
       "gemini": 10
     },
-    "kept": 21,
-    "dropped": 0,
-    "errors": []
+    "kept": 16,
+    "dropped": 3,
+    "errors": [
+      "gemini: HTTP 503"
+    ]
   },
   "terms": [
     {
+      "term": "XPU",
+      "us": false,
+      "returned": 24,
+      "truncated": false,
+      "recent": 6,
+      "earlier": 2,
+      "earlier_daily": 0.118,
+      "ratio": 17.0,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "(XPU)配息、現金股利發放日總覽 | CMoney美股ETF",
+        "(XPU)折溢價、淨值總覽 | CMoney美股ETF",
+        "KICK CPU Index ETF (XPU) 資產負債表"
+      ],
+      "ai_companies": [],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
       "term": "代理式AI",
       "us": false,
-      "returned": 82,
+      "returned": 92,
       "truncated": false,
-      "recent": 25,
-      "earlier": 12,
-      "earlier_daily": 0.706,
-      "ratio": 11.81,
+      "recent": 28,
+      "earlier": 14,
+      "earlier_daily": 0.824,
+      "ratio": 11.33,
       "status": "surge",
       "codes": [
         "2357"
       ],
       "titles": [
-        "從代理式AI算力與安全邊界、AI工廠到DuckDB數據存取 解析AWS雲端架構的下一步",
-        "以「垂直整合」打破CoWoS產能瓶頸 Trainium3SR改採專屬SRAM迎戰代理式AI浪潮背後想法",
-        "代理式AI進入量產階段，74%美國企業已導入、42%預期兩年內裁員"
+        "「數碼風暴」來襲 代理式AI全天候攻漏洞 網罪科警司林焯豪籲以科技抵禦",
+        "個人資料外洩︱「數碼風暴」襲港詐騙案急升 網罪科總警司：代理式AI攻擊人手難敵 須以科技抵禦",
+        "從代理式AI算力與安全邊界、AI工廠到DuckDB數據存取 解析AWS雲端架構的下一步"
       ],
-      "ai_companies": [
-        {
-          "name": "華碩",
-          "code": "2357",
-          "role": "導入臨床代理式AI平台",
-          "title_ids": [
-            5,
-            13,
-            15,
-            17,
-            19
-          ],
-          "evidence": "討論牆 | 華碩攜北榮導入臨床代理式AI平台，減輕醫護負擔"
-        },
-        {
-          "name": "技嘉",
-          "code": "2376",
-          "role": "推伺服器攻自主代理式AI",
-          "title_ids": [
-            21
-          ],
-          "evidence": "個股：技嘉揮軍GTC DC大會，首推Vera RTX PRO伺服器，攻自主代理式AI商機"
-        }
-      ],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "M10",
-      "us": true,
-      "returned": 63,
-      "truncated": false,
-      "recent": 8,
-      "earlier": 5,
-      "earlier_daily": 0.294,
-      "ratio": 9.07,
-      "status": "surge",
-      "codes": [
-        "6274",
-        "2383",
-        "4764"
-      ],
-      "titles": [
-        "Montra Index (M10) Price Prediction | Forecast for 2026, 2027, 2028, 2030 & Beyond｜MEXC",
-        "Montra Index Price Today: Live M10 to NGN Price Chart & Market Data in Nigeria",
-        "Montra Index Price Today: Live M10 to USD Price Chart & Market Data"
-      ],
-      "ai_companies": [
-        {
-          "name": "雙鍵",
-          "code": "4764",
-          "role": "爭取M9、M10商機",
-          "title_ids": [
-            4,
-            5
-          ],
-          "evidence": "雙鍵明年PPO產能拚倍增；爭取M9、M10商機見進展"
-        },
-        {
-          "name": "台光電",
-          "code": "2383",
-          "role": "M10 CCL驗證與搶單",
-          "title_ids": [
-            7,
-            9,
-            13
-          ],
-          "evidence": "M10 CCL 驗證誰過關？台光電穩居首選、台燿被點名無緣輝達名單"
-        },
-        {
-          "name": "台燿",
-          "code": "6274",
-          "role": "爭取M10大單",
-          "title_ids": [
-            7,
-            10,
-            13
-          ],
-          "evidence": "M10 CCL 驗證誰過關？台光電穩居首選、台燿被點名無緣輝達名單"
-        }
-      ],
+      "ai_companies": [],
       "ai_dropped": [],
       "ai_provider": "gemini"
     },
     {
       "term": "矽中介層",
       "us": false,
-      "returned": 26,
+      "returned": 27,
       "truncated": false,
       "recent": 3,
       "earlier": 2,
@@ -147,14 +91,14 @@
       ],
       "titles": [
         "2330 台積電 - 它讓台積電找上昔日對手代工，半導體新熱點矽中介層誰受惠？ - 股市爆料同學會",
-        "它讓台積電找上昔日對手代工，半導體新熱點矽中介層誰受惠？",
+        "它讓台積電找上昔日對手代工 半導體新熱點矽中介層誰受惠？",
         "2330 台積電 - 一片矽板讓台積電找上昔日對手代工！矽中介層成半導體新熱點誰受惠？ - 股市爆料同學會"
       ],
       "ai_companies": [
         {
           "name": "台積電",
           "code": "2330",
-          "role": "找對手代工的半導體廠",
+          "role": "找對手代工",
           "title_ids": [
             1,
             2,
@@ -165,33 +109,13 @@
         {
           "name": "力積電",
           "code": "6770",
-          "role": "切入美光先進封裝",
+          "role": "切入先進封",
           "title_ids": [
             4
           ],
           "evidence": "矽中介層月產約2500片滿載運作，對力積電後來切入美光先進封... - 股市爆料同學會"
         }
       ],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "XPU",
-      "us": false,
-      "returned": 22,
-      "truncated": false,
-      "recent": 4,
-      "earlier": 3,
-      "earlier_daily": 0.176,
-      "ratio": 7.56,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "(XPU)配息、現金股利發放日總覽 | CMoney美股ETF",
-        "(XPU)折溢價、淨值總覽 | CMoney美股ETF",
-        "KICK CPU Index ETF (XPU) 損益表"
-      ],
-      "ai_companies": [],
       "ai_dropped": [],
       "ai_provider": "gemini"
     },
@@ -220,7 +144,7 @@
     {
       "term": "3奈米",
       "us": false,
-      "returned": 41,
+      "returned": 42,
       "truncated": false,
       "recent": 9,
       "earlier": 8,
@@ -230,8 +154,8 @@
       "codes": [
         "2330",
         "1459",
-        "2454",
         "3529",
+        "2454",
         "3661"
       ],
       "titles": [
@@ -268,7 +192,7 @@
         {
           "name": "安國",
           "code": "8054",
-          "role": "晶片設計",
+          "role": "IC設計",
           "title_ids": [
             3
           ],
@@ -277,7 +201,7 @@
         {
           "name": "聯發科",
           "code": "2454",
-          "role": "車用晶片合作",
+          "role": "晶片設計",
           "title_ids": [
             6,
             7,
@@ -288,7 +212,7 @@
         {
           "name": "聯電",
           "code": "2303",
-          "role": "晶片開發",
+          "role": "晶圓代工",
           "title_ids": [
             9
           ],
@@ -297,7 +221,7 @@
         {
           "name": "創意",
           "code": "3443",
-          "role": "晶片設計",
+          "role": "IC設計",
           "title_ids": [
             10
           ],
@@ -306,7 +230,7 @@
         {
           "name": "世芯-KY",
           "code": "3661",
-          "role": "ASIC放量",
+          "role": "ASIC設計",
           "title_ids": [
             14,
             15
@@ -320,11 +244,11 @@
     {
       "term": "800VDC",
       "us": true,
-      "returned": 26,
+      "returned": 28,
       "truncated": false,
-      "recent": 6,
-      "earlier": 6,
-      "earlier_daily": 0.353,
+      "recent": 7,
+      "earlier": 7,
+      "earlier_daily": 0.412,
       "ratio": 5.67,
       "status": "surge",
       "codes": [],
@@ -337,7 +261,7 @@
         {
           "name": "貿聯-KY",
           "code": "3665",
-          "role": "受惠800VDC升級與帶旺",
+          "role": "受惠800VDC升級",
           "title_ids": [
             1
           ],
@@ -348,25 +272,25 @@
           "code": "6290",
           "role": "布局800VDC",
           "title_ids": [
-            7
+            8
           ],
           "evidence": "良維推100A電源線，布局800VDC與衛星"
         },
         {
-          "name": "順達",
-          "code": "3211",
-          "role": "面對800VDC技術瓶頸",
+          "name": "台達電",
+          "code": "2308",
+          "role": "布局800VDC",
           "title_ids": [
-            9
+            11
           ],
-          "evidence": "3211 順達 - 800VDC架構雖為產業發展趨勢，實際導入仍面臨技術瓶頸。據... - 股市爆料同學會"
+          "evidence": "AI機櫃功耗破100kW 台達電攜羅姆布局日本800VDC"
         },
         {
           "name": "光寶科",
           "code": "2301",
           "role": "布局800VDC",
           "title_ids": [
-            12
+            14
           ],
           "evidence": "光寶科秀AI電力技術 布局800VDC與Edge AI"
         }
@@ -375,14 +299,231 @@
       "ai_provider": "gemini"
     },
     {
-      "term": "FOPLP",
+      "term": "Chiplet",
       "us": false,
-      "returned": 24,
+      "returned": 25,
+      "truncated": false,
+      "recent": 3,
+      "earlier": 3,
+      "earlier_daily": 0.176,
+      "ratio": 5.67,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "Chiplet板塊探底回升 同興達直線升停",
+        "Chiplet概念走弱 易天股份跌超10%",
+        "AMD Zen6傳導入獨立Chiplet電壓曲線設計，有望改善多CCD處理器能源效率"
+      ],
+      "ai_companies": [],
+      "ai_dropped": [
+        {
+          "name": "同興達",
+          "reason": "查無上市櫃股名"
+        },
+        {
+          "name": "易天股份",
+          "reason": "查無上市櫃股名"
+        }
+      ],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "固態變壓器",
+      "us": false,
+      "returned": 15,
       "truncated": false,
       "recent": 2,
       "earlier": 2,
       "earlier_daily": 0.118,
       "ratio": 5.67,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "固態變壓器市場估計2035年達16億美元 SiC與高頻磁性元件需求看增",
+        "道通科技(688208.SH)：固態變壓器（SST）是公司在電力電子領域的研發佈局方向之一",
+        "Tesla推出Powercore 固態變壓器直攻AI資料中心"
+      ],
+      "ai_companies": [],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "固態電池",
+      "us": false,
+      "returned": 59,
+      "truncated": false,
+      "recent": 22,
+      "earlier": 24,
+      "earlier_daily": 1.412,
+      "ratio": 5.19,
+      "status": "surge",
+      "codes": [
+        "1301"
+      ],
+      "titles": [
+        "續航破 200 公里固態電池機車問世！性能強悍還不重 老車也能升級",
+        "迴天新材(300041.SZ)：暫未向半固態電池客户批量供貨",
+        "從19美元巔峰跌至7美元下方，固態電池“黑馬”QuantumScape是抄底良機嗎？"
+      ],
+      "ai_companies": [],
+      "ai_dropped": [
+        {
+          "name": "台塑新智能",
+          "reason": "查無上市櫃股名"
+        }
+      ],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "M10",
+      "us": true,
+      "returned": 59,
+      "truncated": false,
+      "recent": 5,
+      "earlier": 6,
+      "earlier_daily": 0.353,
+      "ratio": 4.72,
+      "status": "surge",
+      "codes": [
+        "2383",
+        "6274",
+        "4764"
+      ],
+      "titles": [
+        "Birkenstock Arizona 43 280 M10 - Birkenstock celebra el 60 50 y 40 aniversario de sus modelos iconicos",
+        "雙鍵明年PPO產能拚倍增；爭取M9、M10商機見進展",
+        "雙鍵明年PPO產能拚倍增；爭取M9、M10商機見進展- 新聞"
+      ],
+      "ai_companies": [
+        {
+          "name": "雙鍵",
+          "code": "4764",
+          "role": "爭取M9、M10商機",
+          "title_ids": [
+            2,
+            3
+          ],
+          "evidence": "雙鍵明年PPO產能拚倍增；爭取M9、M10商機見進展"
+        },
+        {
+          "name": "台光電",
+          "code": "2383",
+          "role": "M10驗證過關與搶攻大單",
+          "title_ids": [
+            5,
+            7,
+            11
+          ],
+          "evidence": "M10 CCL 驗證誰過關？台光電穩居首選、台燿被點名無緣輝達名單"
+        },
+        {
+          "name": "台燿",
+          "code": "6274",
+          "role": "M9、M10相關供應",
+          "title_ids": [
+            5,
+            8,
+            11
+          ],
+          "evidence": "M10 CCL 驗證誰過關？台光電穩居首選、台燿被點名無緣輝達名單"
+        }
+      ],
+      "ai_dropped": [],
+      "ai_provider": "gemini"
+    },
+    {
+      "term": "A14",
+      "us": true,
+      "returned": 140,
+      "truncated": true,
+      "recent": 46,
+      "earlier": 60,
+      "earlier_daily": 3.529,
+      "ratio": 4.34,
+      "status": "surge",
+      "codes": [
+        "2330",
+        "2026"
+      ],
+      "titles": [
+        "魏哲家宣布再砸3兆！台積電在美國總投資衝破8兆 A14製程與它全導入",
+        "魏哲家宣布再砸3兆！台積電在美國總投資衝破8兆 A14製程與它全導入- 尋夢新聞",
+        "TSMC Breaks Ground on Fifth Arizona Fab, Unveils South Campus Featuring A14 Process and Local Advanced Packaging"
+      ]
+    },
+    {
+      "term": "被動元件",
+      "us": false,
+      "returned": 100,
+      "truncated": true,
+      "recent": 38,
+      "earlier": 52,
+      "earlier_daily": 3.059,
+      "ratio": 4.14,
+      "status": "surge",
+      "codes": [
+        "2492",
+        "1605",
+        "3026",
+        "6173",
+        "8042",
+        "2330"
+      ],
+      "titles": [
+        "三星電機吹響被動元件賣方市場 通路商身價水漲船高",
+        "MLCC 需求火熱 被動元件廠訂單滿手 國巨、華邦電 認購夯",
+        "MLCC 需求火熱 被動元件廠訂單滿手 國巨、華邦電 認購夯 | 權證特區 | 證券"
+      ]
+    },
+    {
+      "term": "鑽針",
+      "us": false,
+      "returned": 29,
+      "truncated": false,
+      "recent": 5,
+      "earlier": 7,
+      "earlier_daily": 0.412,
+      "ratio": 4.05,
+      "status": "surge",
+      "codes": [
+        "8021",
+        "5498"
+      ],
+      "titles": [
+        "中國華銳精密砸7.2億人民幣收購明和通達，停牌四日後攜PCB鑽針業務復牌",
+        "華鋭精密：擬購買江西明和通達精工有限公司100%股權切入PCB鑽針領域 股票下週一復牌",
+        "TWA00 加權指數- 從打3,000孔變600孔，鑽針邏輯是良率，不是擴產- 股市爆料同學會"
+      ]
+    },
+    {
+      "term": "邊緣運算",
+      "us": false,
+      "returned": 45,
+      "truncated": false,
+      "recent": 7,
+      "earlier": 10,
+      "earlier_daily": 0.588,
+      "ratio": 3.97,
+      "status": "surge",
+      "codes": [
+        "6166",
+        "6150"
+      ],
+      "titles": [
+        "Qualcomm 計劃於三月推出專用 AI 協處理器 以強化手機及平板裝置的邊緣運算能力",
+        "討論牆 | Variscite 推兩款邊緣運算模組 搭恩智浦晶片保證供貨15年",
+        "開端智能展示邊緣運算私有 AI 底座 攜手產業 ISV 打造多元 AI 落地場景"
+      ]
+    },
+    {
+      "term": "FOPLP",
+      "us": false,
+      "returned": 23,
+      "truncated": false,
+      "recent": 2,
+      "earlier": 3,
+      "earlier_daily": 0.176,
+      "ratio": 3.78,
       "status": "surge",
       "codes": [
         "3580"
@@ -391,227 +532,32 @@
         "討論牆 | 賺贏首季！群創四月EPS暴增26倍 擁FOPLP、SpaceX雙題材飆上70大關",
         "FOPLP 2030年仍供不應求 TGV成高階AI晶片規模化關鍵",
         "PBA推出多款先進封裝精密平台 助攻CoWoS、CoPoS與FOPLP設備技術發展"
-      ],
-      "ai_companies": [],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "NRE",
-      "us": false,
-      "returned": 20,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 2,
-      "earlier_daily": 0.118,
-      "ratio": 5.67,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "神盾繼延伸至IP授權、NRE及ASIC後擬收購收購創星電路設計，投入智慧記憶體開發",
-        "Nokian Tyres PLC (NRE.HA) 分析師評級、估計和預測",
-        "National Real Estate Co. S.A.K.預估值 – KSE:NRE"
-      ],
-      "ai_companies": [
-        {
-          "name": "神盾",
-          "code": "6462",
-          "role": "IP授權與NRE",
-          "title_ids": [
-            1
-          ],
-          "evidence": "神盾繼延伸至IP授權、NRE及ASIC後擬收購收購創星電路設計，投入智慧記憶體開發"
-        }
-      ],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "鑽針",
-      "us": false,
-      "returned": 28,
-      "truncated": false,
-      "recent": 6,
-      "earlier": 7,
-      "earlier_daily": 0.412,
-      "ratio": 4.86,
-      "status": "surge",
-      "codes": [
-        "8021",
-        "5498"
-      ],
-      "titles": [
-        "中國華銳精密砸7.2億人民幣收購明和通達，停牌四日後攜PCB鑽針業務復牌",
-        "華銳精密(688059.SH)：擬約7.2億元收購明和通達 切入PCB鑽針領域 股票於12月7日復牌",
-        "華鋭精密：擬購買江西明和通達精工有限公司100%股權切入PCB鑽針領域 股票下週一復牌"
-      ],
-      "ai_companies": [
-        {
-          "name": "尖點",
-          "code": "8021",
-          "role": "高階鑽針成長題材",
-          "title_ids": [
-            6,
-            7
-          ],
-          "evidence": "【11:17 即時新聞】尖點(8021)亮燈漲停，市場追捧高階鑽針成長題材"
-        },
-        {
-          "name": "凱崴",
-          "code": "5498",
-          "role": "鑽針擴產與營收成長",
-          "title_ids": [
-            8,
-            12
-          ],
-          "evidence": "【12:50 即時新聞】凱崴(5498)股價亮燈漲停，TPCA與鑽針擴產成盤中焦點"
-        }
-      ],
-      "ai_dropped": [],
-      "ai_provider": "gemini"
-    },
-    {
-      "term": "邊緣運算",
-      "us": false,
-      "returned": 49,
-      "truncated": false,
-      "recent": 8,
-      "earlier": 10,
-      "earlier_daily": 0.588,
-      "ratio": 4.53,
-      "status": "surge",
-      "codes": [
-        "6150",
-        "6166"
-      ],
-      "titles": [
-        "Qualcomm 計劃於三月推出專用 AI 協處理器 以強化手機及平板裝置的邊緣運算能力",
-        "討論牆 | Variscite 推兩款邊緣運算模組 搭恩智浦晶片保證供貨15年",
-        "研華啟用加州新總部！結盟 NVIDIA、AMD 引爆邊緣運算商機"
       ]
     },
     {
-      "term": "A14",
-      "us": true,
-      "returned": 137,
-      "truncated": true,
-      "recent": 42,
-      "earlier": 55,
-      "earlier_daily": 3.235,
-      "ratio": 4.33,
-      "status": "surge",
-      "codes": [
-        "2330",
-        "2026"
-      ],
-      "titles": [
-        "TSMC Breaks Ground on Fifth Arizona Fab, Unveils South Campus Featuring A14 Process and Local Advanced Packaging",
-        "台積電亞利桑那州第五座晶圓廠正式動土、公開南方廠區，導入A14製程與在地先進封裝",
-        "Car fire on A14 sparks emergency response as police assist with road closure"
-      ]
-    },
-    {
-      "term": "功率元件",
-      "us": false,
-      "returned": 23,
-      "truncated": false,
-      "recent": 3,
-      "earlier": 4,
-      "earlier_daily": 0.235,
-      "ratio": 4.25,
-      "status": "surge",
-      "codes": [
-        "4923"
-      ],
-      "titles": [
-        "Silvaco推出PowerVeris EDA工具，專為功率元件設計而生 作者 Investing.com - Investing.com 香港",
-        "中系功率元件第二波調漲全面引爆 華潤微喊漲15%起",
-        "意法半導體擴充高效率整合式功率元件系列並推出MasterGaN7"
-      ]
-    },
-    {
-      "term": "固態電池",
-      "us": false,
-      "returned": 63,
-      "truncated": false,
-      "recent": 20,
-      "earlier": 27,
-      "earlier_daily": 1.588,
-      "ratio": 4.2,
-      "status": "surge",
-      "codes": [
-        "1301"
-      ],
-      "titles": [
-        "從19美元巔峰跌至7美元下方，固態電池“黑馬”QuantumScape是抄底良機嗎？",
-        "華盛鋰電(688353.SH)：近年持續關注固態電池材料的研發，目前已完成了多種固態/半固態電池適配材料的實驗室試製",
-        "華盛鋰電(688353.SH)：目前已完成了多種固態/半固態電池適配材料的實驗室試製"
-      ]
-    },
-    {
-      "term": "被動元件",
+      "term": "記憶體漲價",
       "us": false,
       "returned": 100,
       "truncated": true,
-      "recent": 35,
-      "earlier": 50,
-      "earlier_daily": 2.941,
-      "ratio": 3.97,
+      "recent": 12,
+      "earlier": 20,
+      "earlier_daily": 1.176,
+      "ratio": 3.4,
       "status": "surge",
       "codes": [
-        "2492",
-        "1605",
-        "3026",
-        "6173",
-        "6834",
-        "8042"
+        "5474",
+        "6189"
       ],
       "titles": [
-        "MLCC 需求火熱 被動元件廠訂單滿手 國巨、華邦電 認購夯 | 權證特區 | 證券",
-        "被動元件賣方市場態勢確立 華新科、禾伸堂、信昌電漲停 國巨戰400元",
-        "三星電機吹響被動元件賣方市場 通路商身價水漲船高"
-      ]
-    },
-    {
-      "term": "固態變壓器",
-      "us": false,
-      "returned": 19,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 3,
-      "earlier_daily": 0.176,
-      "ratio": 3.78,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "固態變壓器市場估計2035年達16億美元 SiC與高頻磁性元件需求看增",
-        "道通科技(688208.SH)：固態變壓器（SST）是公司在電力電子領域的研發佈局方向之一",
-        "雲路股份(688190.SH)：計劃於今年推出固態變壓器專用納米晶材料"
-      ]
-    },
-    {
-      "term": "光收發模組",
-      "us": false,
-      "returned": 73,
-      "truncated": false,
-      "recent": 5,
-      "earlier": 8,
-      "earlier_daily": 0.471,
-      "ratio": 3.54,
-      "status": "surge",
-      "codes": [
-        "4906"
-      ],
-      "titles": [
-        "TWA00 加權指數- 400G光收發模組看增，聯發科偕台廠擴展版圖- 股市爆料同學會",
-        "正文看好高速光收發模組市場越南新廠明年投產| 個股情報| 股市",
-        "正文看好高速光收發模組市場 越南新廠明年投產"
+        "除了記憶體漲價，iPhone 18 量產延後傳與 Ternus 決策有關",
+        "除了記憶體漲價，iPhone 18 量產延後傳與Ternus 決策有關- 股市爆料同學會",
+        "iPhone 18 延期傳因記憶體漲價 John Ternus 決策影響標準版"
       ]
     },
     {
       "term": "氮化鎵",
       "us": false,
-      "returned": 47,
+      "returned": 39,
       "truncated": false,
       "recent": 3,
       "earlier": 5,
@@ -630,12 +576,12 @@
     {
       "term": "2奈米",
       "us": false,
-      "returned": 99,
-      "truncated": false,
+      "returned": 100,
+      "truncated": true,
       "recent": 23,
-      "earlier": 39,
-      "earlier_daily": 2.294,
-      "ratio": 3.34,
+      "earlier": 40,
+      "earlier_daily": 2.353,
+      "ratio": 3.26,
       "status": "surge",
       "codes": [
         "2330",
@@ -644,77 +590,88 @@
       ],
       "titles": [
         "聯發科搶先高通 發表台積電2奈米製程新晶片",
-        "北海道矽谷／不只拚2奈米晶片量產 日本在地先進封裝到AI資料中心全布局一次看",
-        "Rapidus 2奈米量產傳變數 日本經產大臣：不可能一夕獲大單"
+        "Rapidus 2奈米量產傳變數 日本經產大臣：不可能一夕獲大單",
+        "「沒有魏哲家活不下去！」AWS副總裁將赴台積電美廠 曝2奈米進度"
       ]
     },
     {
-      "term": "PTFE",
+      "term": "DSP",
       "us": false,
-      "returned": 35,
+      "returned": 25,
       "truncated": false,
-      "recent": 8,
-      "earlier": 14,
-      "earlier_daily": 0.824,
-      "ratio": 3.24,
+      "recent": 5,
+      "earlier": 9,
+      "earlier_daily": 0.529,
+      "ratio": 3.15,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "Wattson Audio 推出 Madison Phono 唱放解碼器：採用 DSP 處理等化曲線與三種輸入級架構",
+        "$谷歌-A (GOOGL.US)$向英偉達學習，併爲他人制造瓶頸。 渠道覈查顯示，谷歌已鎖定約2000萬的光DSP容量...",
+        "DSP Agrsv Hybrid Fund Dir Gr (0P0000XW1H.BO) 季節性回報圖表"
+      ]
+    },
+    {
+      "term": "光收發模組",
+      "us": false,
+      "returned": 69,
+      "truncated": false,
+      "recent": 5,
+      "earlier": 9,
+      "earlier_daily": 0.529,
+      "ratio": 3.15,
       "status": "surge",
       "codes": [
-        "8039",
-        "6269",
-        "4939",
-        "8069"
+        "4906"
       ],
       "titles": [
-        "討論牆 | 元太攜台虹搶AI材料商機，PTFE拚明年貢獻",
-        "igus 新型 iglidur A181PF 襯套材料不含 PTFE 或雙酚，適用於食品加工機械業 | 熱門亮點 | 商情",
-        "4939 亞電- 【12/03 產業即時新聞】PTFE 族群放量強彈9.68%，AI 高速傳輸材料需求點火、指標廠亮燈- 股市爆料同學會"
+        "TWA00 加權指數- 400G光收發模組看增，聯發科偕台廠擴展版圖- 股市爆料同學會",
+        "正文看好高速光收發模組市場越南新廠明年投產| 個股情報| 股市",
+        "正文看好高速光收發模組市場 越南新廠明年投產"
       ]
     },
     {
-      "term": "記憶體漲價",
+      "term": "反無人機",
       "us": false,
-      "returned": 100,
-      "truncated": true,
-      "recent": 11,
-      "earlier": 20,
-      "earlier_daily": 1.176,
-      "ratio": 3.12,
+      "returned": 74,
+      "truncated": false,
+      "recent": 10,
+      "earlier": 19,
+      "earlier_daily": 1.118,
+      "ratio": 2.98,
       "status": "surge",
       "codes": [
-        "6189",
-        "5474"
+        "1615"
       ],
       "titles": [
-        "iPhone 18 延期傳因記憶體漲價 John Ternus 決策影響標準版",
-        "記憶體漲價衝擊手機市況 2027全球出貨恐跌破10億支",
-        "討論牆 | 記憶體漲價前急出清 台灣2月手機降價排行榜：iPhone Air月降3千、OPPO大砍33%奪冠"
+        "伊朗攻擊拉警報！駐歐美軍副司令要求審視基地防禦 強化反無人機能力",
+        "泰國拍板成立國家反無人機防禦中心 三軍整合防護重要設施與空域安全",
+        "美動援烏武器赴中東 35套「吸血鬼」及數百枚火箭彈反無人機"
       ]
     },
     {
-      "term": "CoPoS",
+      "term": "功率元件",
       "us": false,
-      "returned": 13,
+      "returned": 22,
       "truncated": false,
-      "recent": 4,
-      "earlier": 8,
-      "earlier_daily": 0.471,
+      "recent": 2,
+      "earlier": 4,
+      "earlier_daily": 0.235,
       "ratio": 2.83,
       "status": "surge",
       "codes": [
-        "2330",
-        "2409",
-        "1802"
+        "4923"
       ],
       "titles": [
-        "台積電 CoPoS 封裝趨勢，材料布局面板級聚醯亞胺挺台系設備與檢測商機",
-        "2330 台積電 - 台積電 CoPoS 封裝趨勢，材料布局面板級聚醯亞胺挺台系設備與檢測商機- 股市爆料同學會",
-        "整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看"
+        "Silvaco推出PowerVeris EDA工具，專為功率元件設計而生 作者 Investing.com - Investing.com 香港",
+        "意法半導體擴充高效率整合式功率元件系列並推出MasterGaN7",
+        "討論牆 | 焦點股：強茂AI功率元件營收拚翻倍，漲價效益Q3發酵，股價橫盤整理挑戰突破"
       ]
     },
     {
       "term": "客製化晶片",
       "us": false,
-      "returned": 45,
+      "returned": 49,
       "truncated": false,
       "recent": 2,
       "earlier": 4,
@@ -731,82 +688,50 @@
       ]
     },
     {
-      "term": "Chiplet",
-      "us": false,
-      "returned": 29,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 4,
-      "earlier_daily": 0.235,
-      "ratio": 2.83,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "Chiplet概念走弱 易天股份跌超10%",
-        "AMD Zen6傳導入獨立Chiplet電壓曲線設計，有望改善多CCD處理器能源效率",
-        "QuickLogic獲追單！FPGA chiplet 計畫擴大至約265萬美元，營收將於2026年Q4起陸續認列"
-      ]
-    },
-    {
-      "term": "反無人機",
-      "us": false,
-      "returned": 75,
-      "truncated": false,
-      "recent": 10,
-      "earlier": 21,
-      "earlier_daily": 1.235,
-      "ratio": 2.7,
-      "status": "surge",
-      "codes": [
-        "1615"
-      ],
-      "titles": [
-        "「科技新知」貝宜推「Sea Tridon」防空系統 提升反無人機火力",
-        "美動援烏武器赴中東 35套「吸血鬼」及數百枚火箭彈反無人機",
-        "泰國拍板成立國家反無人機防禦中心 三軍整合防護重要設施與空域安全"
-      ]
-    },
-    {
-      "term": "DSP",
-      "us": false,
-      "returned": 27,
-      "truncated": false,
-      "recent": 4,
-      "earlier": 9,
-      "earlier_daily": 0.529,
-      "ratio": 2.52,
-      "status": "surge",
-      "codes": [],
-      "titles": [
-        "Marvell驚天購併審查一路到2028 美系DSP搶拔樁、台系拚卡位",
-        "DSP Agrsv Hybrid Fund Dir Gr (0P0000XW1H.BO) 季節性回報圖表",
-        "DSP Mutual Fund (MIDBANKADD.BO) 分析師評級、估計和預測"
-      ]
-    },
-    {
       "term": "N2",
       "us": true,
       "returned": 138,
       "truncated": true,
-      "recent": 31,
-      "earlier": 71,
-      "earlier_daily": 4.176,
-      "ratio": 2.47,
+      "recent": 32,
+      "earlier": 68,
+      "earlier_daily": 4.0,
+      "ratio": 2.67,
       "status": "surge",
       "codes": [
         "2330",
         "3265"
       ],
       "titles": [
-        "Gov Abiodun presents N2.086tn 2027 proposed budget – FRCN HQ",
+        "ABC BRASIL PN N2 (ABCB4F.SA) Seasonal returns chart",
         "Abiodun Presents N2.086trn 2027 Budget, Earmarks 60% for Capital Projects",
         "美國史上最大外國直接投資！台積電第五廠啟動　導入N2與A14製程"
       ]
     },
     {
+      "term": "CoPoS",
+      "us": false,
+      "returned": 18,
+      "truncated": false,
+      "recent": 3,
+      "earlier": 7,
+      "earlier_daily": 0.412,
+      "ratio": 2.43,
+      "status": "surge",
+      "codes": [
+        "2330",
+        "2409",
+        "1802"
+      ],
+      "titles": [
+        "台積電 CoPoS 封裝趨勢，材料布局面板級聚醯亞胺挺台系設備與檢測商機",
+        "2330 台積電 - 台積電 CoPoS 封裝趨勢，材料布局面板級聚醯亞胺挺台系設備與檢測商機- 股市爆料同學會",
+        "先進封裝賽道切換圓形CoWoS→方形CoPoS 群翊、志聖等台設備廠磨刀霍霍- 日報"
+      ]
+    },
+    {
       "term": "PUF",
       "us": false,
-      "returned": 12,
+      "returned": 13,
       "truncated": false,
       "recent": 2,
       "earlier": 5,
@@ -825,42 +750,76 @@
     {
       "term": "產能滿載",
       "us": false,
-      "returned": 44,
+      "returned": 43,
       "truncated": false,
-      "recent": 5,
-      "earlier": 15,
-      "earlier_daily": 0.882,
-      "ratio": 1.89,
+      "recent": 6,
+      "earlier": 16,
+      "earlier_daily": 0.941,
+      "ratio": 2.12,
       "status": "surge",
       "codes": [
         "5013",
         "6782",
-        "2330",
         "1409",
+        "1303",
         "3532",
-        "1303"
+        "2330"
       ],
       "titles": [
+        "討論牆 | 強新(5013)半導體潔淨管產能滿載 增購設備拚明年上半年驗收",
         "強新(5013)半導體潔淨管產能滿載增購設備拚明年上半年驗收",
-        "《鋼鐵股》AI帶動半導體建廠需求 強新EP產能滿載將擴產",
-        "【強新FY2026 Q3 法說會】前三季EPS 2.76元超越去年全年，EP產能滿載、訂單能見度直達2027年底"
+        "《鋼鐵股》AI帶動半導體建廠需求 強新EP產能滿載將擴產"
+      ]
+    },
+    {
+      "term": "WoW",
+      "us": false,
+      "returned": 99,
+      "truncated": false,
+      "recent": 7,
+      "earlier": 24,
+      "earlier_daily": 1.412,
+      "ratio": 1.65,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "【AAA／他獲獎後「台上無預警求婚」告白女友「嫁給我好嗎」5萬人嗨翻】 wow！！！ （#嘴邊肉）",
+        "WoW Forever PvP 攻略：榮譽與軍階點數機制詳解，快速晉升軍階 1 至 14 完全指南",
+        "Blizzard 成立專責經典遊戲團隊，由 WoW 高主管 Holly Longdale 領軍"
       ]
     },
     {
       "term": "RISC-V",
       "us": true,
-      "returned": 89,
+      "returned": 87,
       "truncated": false,
       "recent": 12,
-      "earlier": 42,
-      "earlier_daily": 2.471,
-      "ratio": 1.62,
+      "earlier": 43,
+      "earlier_daily": 2.529,
+      "ratio": 1.58,
       "status": "surge",
       "codes": [],
       "titles": [
-        "Qualcomm to Launch Dedicated Mobile AI Coprocessor at MWC 2027 Alongside RISC-V Data Center Chips",
-        "ICYMI Ep84: CELUS, Logic Fruit, RISC-V",
-        "Mini PCs, E Ink tablets, and Purism's next Linux phone will have a RISC-V RVA23 chip : Liliputing News Roundup"
+        "Qwen4-35B-A3B：藏在其自身權重中的 RISC-V CPU",
+        "Qwen4-35B-A3B: A RISC-V CPU Inside Its Own Weights",
+        "Qualcomm to Launch Dedicated Mobile AI Coprocessor at MWC 2027 Alongside RISC-V Data Center Chips"
+      ]
+    },
+    {
+      "term": "智慧眼鏡",
+      "us": false,
+      "returned": 100,
+      "truncated": true,
+      "recent": 15,
+      "earlier": 54,
+      "earlier_daily": 3.176,
+      "ratio": 1.57,
+      "status": "surge",
+      "codes": [],
+      "titles": [
+        "不讓乘客聽見你的電話　賓士讓智慧眼鏡幫你搞定很多事",
+        "賓士攜手 Meta，Ray-Ban 智慧眼鏡變身車內私人音訊裝置 導航、通話都能直接傳進耳中",
+        "討論牆 | 三星Google智慧眼鏡開放預購 攜時尚品牌主打AI助理應用"
       ]
     },
     {
@@ -877,9 +836,9 @@
         "4923"
       ],
       "titles": [
+        "討論牆 | Sandisk於FMS 2026秀出次世代NAND與HBF技術 全力驅動AI推論新時代",
         "HBF不只是NAND版HBM 延遲、耐用度與系統整合成商用關卡",
-        "韓國SK海力士搶HBF標準1.0，攜手韓國AI晶片設計業者實測…目標2029年量產",
-        "後 HBM 時代來臨！SK 海力士攜本土 IC 廠啟動 HBF 概念驗證"
+        "韓國SK海力士搶HBF標準1.0，攜手韓國AI晶片設計業者實測…目標2029年量產"
       ]
     },
     {
@@ -905,7 +864,7 @@
     {
       "term": "共同封裝光學",
       "us": false,
-      "returned": 36,
+      "returned": 39,
       "truncated": false,
       "recent": 2,
       "earlier": 0,
@@ -919,25 +878,9 @@
       ]
     },
     {
-      "term": "NOR Flash",
-      "us": false,
-      "returned": 5,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 0,
-      "earlier_daily": 0.01,
-      "ratio": 66.67,
-      "status": "new",
-      "codes": [],
-      "titles": [
-        "君正股份(300223.SZ)：目前公司NOR Flash產品仍保持旺盛的需求趨勢，尤其在AI服務器、光模塊等領域",
-        "君正股份：四季度公司部分NOR Flash產品仍有一定升價"
-      ]
-    },
-    {
       "term": "軍工商機",
       "us": false,
-      "returned": 5,
+      "returned": 4,
       "truncated": false,
       "recent": 2,
       "earlier": 0,
@@ -953,25 +896,9 @@
       ]
     },
     {
-      "term": "BlueField-4",
-      "us": true,
-      "returned": 50,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 0,
-      "earlier_daily": 0.01,
-      "ratio": 66.67,
-      "status": "new",
-      "codes": [],
-      "titles": [
-        "輝達重大調整，BlueField-4不再是首選！",
-        "Nvidia abandons BlueField-4 for agentic AI storage workloads"
-      ]
-    },
-    {
       "term": "HJT",
       "us": false,
-      "returned": 3,
+      "returned": 2,
       "truncated": false,
       "recent": 2,
       "earlier": 0,
@@ -987,12 +914,12 @@
     {
       "term": "PCIe 6.0",
       "us": true,
-      "returned": 27,
+      "returned": 23,
       "truncated": false,
       "recent": 2,
-      "earlier": 8,
-      "earlier_daily": 0.471,
-      "ratio": 1.42,
+      "earlier": 9,
+      "earlier_daily": 0.529,
+      "ratio": 1.26,
       "status": "watch",
       "codes": [],
       "titles": [
@@ -1002,45 +929,9 @@
       ]
     },
     {
-      "term": "WoW",
-      "us": false,
-      "returned": 100,
-      "truncated": true,
-      "recent": 6,
-      "earlier": 26,
-      "earlier_daily": 1.529,
-      "ratio": 1.31,
-      "status": "watch",
-      "codes": [],
-      "titles": [
-        "WoW Forever PvP 攻略：榮譽與軍階點數機制詳解，快速晉升軍階 1 至 14 完全指南",
-        "Blizzard 成立專責經典遊戲團隊，由 WoW 高主管 Holly Longdale 領軍",
-        "WoW fans flock to Taichung for final photo with Arthas｜Formosa English News"
-      ]
-    },
-    {
-      "term": "智慧眼鏡",
-      "us": false,
-      "returned": 99,
-      "truncated": false,
-      "recent": 12,
-      "earlier": 53,
-      "earlier_daily": 3.118,
-      "ratio": 1.28,
-      "status": "watch",
-      "codes": [
-        "2498"
-      ],
-      "titles": [
-        "不讓乘客聽見你的電話 賓士讓智慧眼鏡幫你搞定很多事",
-        "賓士攜手 Meta，Ray-Ban 智慧眼鏡變身車內私人音訊裝置 導航、通話都能直接傳進耳中",
-        "《帕金森氏症》 美國生物科技公司Exicure 策略結盟韓國醫療科技公司Laonz 與 NeuroQ，導入 AR 智慧眼鏡佈局輔助帕金森氏症醫療- 生技投資第一站"
-      ]
-    },
-    {
       "term": "CUBE",
       "us": false,
-      "returned": 44,
+      "returned": 47,
       "truncated": false,
       "recent": 2,
       "earlier": 12,
@@ -1051,13 +942,13 @@
       "titles": [
         "Nissan小型Minivan預測CG曝光！承襲Cube方盒造型、以Note為基礎，設定7人座| 一手企劃",
         "CLC Sorn與CUBE解除專屬合約+退出組合...「經過相互圓滿地協商後的決定」",
-        "Scotiabank维持CubeSmart“与行业同步”评级，目标价从43美元上调至45美元"
+        "日本刷卡攻略》國泰世華CUBE信用卡「秋日遊」怎麼刷？機票/訂房/交通/購物/美食最高回饋8%小樹點(信用卡)，領券再加碼！"
       ]
     },
     {
       "term": "EMIB-T",
       "us": true,
-      "returned": 45,
+      "returned": 47,
       "truncated": false,
       "recent": 10,
       "earlier": 1,
@@ -1089,21 +980,6 @@
       ]
     },
     {
-      "term": "3D封裝",
-      "us": false,
-      "returned": 9,
-      "truncated": false,
-      "recent": 1,
-      "earlier": 0,
-      "earlier_daily": 0.01,
-      "ratio": 33.33,
-      "status": "quiet",
-      "codes": [],
-      "titles": [
-        "南亞科11月營收473億元年增365% 連13月攻頂、屏東3D封裝基地動土"
-      ]
-    },
-    {
       "term": "VRM",
       "us": false,
       "returned": 3,
@@ -1131,6 +1007,21 @@
       "codes": [],
       "titles": [
         "AI電力｜2027年才開始大成長的產業：超級電容首批出貨、客戶要求加量 台廠商機一覽"
+      ]
+    },
+    {
+      "term": "Jericho",
+      "us": false,
+      "returned": 7,
+      "truncated": false,
+      "recent": 1,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 33.33,
+      "status": "quiet",
+      "codes": [],
+      "titles": [
+        "Jericho Energy Ventures Inc. R (JLM.DU) 股價、新聞、報價和記錄"
       ]
     },
     {
@@ -1166,9 +1057,24 @@
       ]
     },
     {
+      "term": "NOR Flash",
+      "us": false,
+      "returned": 11,
+      "truncated": false,
+      "recent": 1,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 33.33,
+      "status": "quiet",
+      "codes": [],
+      "titles": [
+        "君正股份(300223.SZ)：目前公司NOR Flash產品仍保持旺盛的需求趨勢，尤其在AI服務器、光模塊等領域"
+      ]
+    },
+    {
       "term": "微影設備",
       "us": false,
-      "returned": 27,
+      "returned": 25,
       "truncated": false,
       "recent": 1,
       "earlier": 0,
@@ -1196,43 +1102,56 @@
       ]
     },
     {
+      "term": "XPO",
+      "us": false,
+      "returned": 7,
+      "truncated": false,
+      "recent": 1,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 33.33,
+      "status": "quiet",
+      "codes": [],
+      "titles": [
+        "Xpo - Reports Preliminary Ltl Tonnage Per Day Up 8.6% In November 2026"
+      ]
+    },
+    {
+      "term": "BlueField-4",
+      "us": true,
+      "returned": 42,
+      "truncated": false,
+      "recent": 1,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 33.33,
+      "status": "quiet",
+      "codes": [],
+      "titles": [
+        "Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads"
+      ]
+    },
+    {
       "term": "UEC",
       "us": false,
-      "returned": 8,
+      "returned": 9,
       "truncated": false,
-      "recent": 3,
+      "recent": 4,
       "earlier": 1,
       "earlier_daily": 0.059,
-      "ratio": 17.0,
+      "ratio": 22.67,
       "status": "quiet",
       "codes": [],
       "titles": [
         "Earnings Preview: UEC to Report Financial Results Pre-market on December 10",
-        "BATS:UEC 圖表圖片 由 PF_Analysis 提供",
-        "歐洲俱樂部協會回擊特瓦斯：他關於UEC的秘密已被揭開"
-      ]
-    },
-    {
-      "term": "800V HVDC",
-      "us": true,
-      "returned": 13,
-      "truncated": false,
-      "recent": 2,
-      "earlier": 1,
-      "earlier_daily": 0.059,
-      "ratio": 11.33,
-      "status": "quiet",
-      "codes": [],
-      "titles": [
-        "Tech Forum 2027: 800V HVDC rises as SiC and GaN target 92% data center efficiency",
-        "800V HVDC崛起 SiC、GaN兵分二路卡位供電效率92%",
-        "AI耗電劇增800V HVDC方案提前？產業鏈預計Q3小批量出貨"
+        "Leverage Shares 2X Long UEC Daily ETF (UECG) 最新新聞稿和企業新聞",
+        "BATS:UEC 圖表圖片 由 PF_Analysis 提供"
       ]
     },
     {
       "term": "Singulus",
       "us": false,
-      "returned": 7,
+      "returned": 10,
       "truncated": false,
       "recent": 2,
       "earlier": 1,
@@ -1263,9 +1182,25 @@
       ]
     },
     {
+      "term": "Tomahawk",
+      "us": false,
+      "returned": 10,
+      "truncated": false,
+      "recent": 1,
+      "earlier": 1,
+      "earlier_daily": 0.059,
+      "ratio": 5.67,
+      "status": "quiet",
+      "codes": [],
+      "titles": [
+        "Dell PowerSwitch Z9864F-ON 實驗室評測：2U 機架式，配備 5 個 Broadcom Tomahawk 網路卡和 64 個 800GbE 連接埠。",
+        "微星預告MAG Z990 Tomahawk WIFI7主機板，搭載英特爾雙槓桿LGA1954腳位"
+      ]
+    },
+    {
       "term": "SLC NAND",
       "us": false,
-      "returned": 4,
+      "returned": 8,
       "truncated": false,
       "recent": 1,
       "earlier": 1,
@@ -1281,7 +1216,7 @@
     {
       "term": "eMMC",
       "us": false,
-      "returned": 8,
+      "returned": 6,
       "truncated": false,
       "recent": 1,
       "earlier": 1,
@@ -1297,7 +1232,7 @@
     {
       "term": "Q布",
       "us": false,
-      "returned": 8,
+      "returned": 7,
       "truncated": false,
       "recent": 1,
       "earlier": 1,
@@ -1311,26 +1246,27 @@
       ]
     },
     {
-      "term": "面板級封裝",
+      "term": "快接頭",
       "us": false,
-      "returned": 20,
+      "returned": 8,
       "truncated": false,
       "recent": 1,
-      "earlier": 2,
-      "earlier_daily": 0.118,
-      "ratio": 2.83,
+      "earlier": 1,
+      "earlier_daily": 0.059,
+      "ratio": 5.67,
       "status": "quiet",
-      "codes": [],
+      "codes": [
+        "6805"
+      ],
       "titles": [
-        "Von Ardenne搶進面板級封裝 大面積鍍膜優勢迎戰尺寸標準化挑戰",
-        "討論牆 | 台積電加速布局CoPoS面板級封裝 研調：下階段轉向玻璃基板",
-        "攻面板級封裝商機！Resonac 開發感光絕緣薄膜，鎖定 2027 年量產"
+        "輝達Rubin Ultra快接頭用量倍增，富世達、奇鋐液冷供應鏈受惠｜產業熱話｜豐雲學堂2026 年 12 月",
+        "【11:33 即時新聞】富世達(6805)股價走強，AI液冷快接頭動能受關注"
       ]
     },
     {
-      "term": "Tomahawk",
+      "term": "NRE",
       "us": false,
-      "returned": 10,
+      "returned": 17,
       "truncated": false,
       "recent": 1,
       "earlier": 2,
@@ -1339,9 +1275,26 @@
       "status": "quiet",
       "codes": [],
       "titles": [
-        "Dell PowerSwitch Z9864F-ON 實驗室評測：2U 機架式，配備 5 個 Broadcom Tomahawk 網路卡和 64 個 800GbE 連接埠。",
-        "微星預告MAG Z990 Tomahawk WIFI7主機板，搭載英特爾雙槓桿LGA1954腳位",
-        "MSI MAG Z990 TOMAHAWK WIFI7正式曝光，採用LGA1954 2L-ILM雙拉桿扣具設計"
+        "神盾繼延伸至IP授權、NRE及ASIC後擬收購收購創星電路設計，投入智慧記憶體開發",
+        "National Real Estate Co. S.A.K.預估值 – KSE:NRE",
+        "NRE設計服務、高殖利率股 搶鏡"
+      ]
+    },
+    {
+      "term": "800V HVDC",
+      "us": true,
+      "returned": 12,
+      "truncated": false,
+      "recent": 1,
+      "earlier": 2,
+      "earlier_daily": 0.118,
+      "ratio": 2.83,
+      "status": "quiet",
+      "codes": [],
+      "titles": [
+        "Tech Forum 2027: 800V HVDC rises as SiC and GaN target 92% data center efficiency",
+        "研報掘金丨國盛證券：首予富特科技“買入”評級，800V HVDC打開第二成長曲線",
+        "AI耗電劇增800V HVDC方案提前？產業鏈預計Q3小批量出貨"
       ]
     },
     {
@@ -1364,45 +1317,9 @@
       ]
     },
     {
-      "term": "XPO",
-      "us": false,
-      "returned": 9,
-      "truncated": false,
-      "recent": 1,
-      "earlier": 2,
-      "earlier_daily": 0.118,
-      "ratio": 2.83,
-      "status": "quiet",
-      "codes": [],
-      "titles": [
-        "Xpo - Reports Preliminary Ltl Tonnage Per Day Up 8.6% In November 2026",
-        "XPO May 2027 140.000 call (XPO270521C00140000) 互動股市圖表",
-        "期權大單追蹤：一筆價值29萬美元的XPO認沽期權空頭建倉"
-      ]
-    },
-    {
-      "term": "快接頭",
-      "us": false,
-      "returned": 9,
-      "truncated": false,
-      "recent": 1,
-      "earlier": 2,
-      "earlier_daily": 0.118,
-      "ratio": 2.83,
-      "status": "quiet",
-      "codes": [
-        "6805"
-      ],
-      "titles": [
-        "輝達Rubin Ultra快接頭用量倍增，富世達、奇鋐液冷供應鏈受惠｜產業熱話｜豐雲學堂2026 年 12 月",
-        "討論牆 | 匯鑽科越南廠切AI水冷快接頭，下半年啟動擴產",
-        "【11:33 即時新聞】富世達(6805)股價走強，AI液冷快接頭動能受關注"
-      ]
-    },
-    {
       "term": "高壓直流",
       "us": false,
-      "returned": 43,
+      "returned": 40,
       "truncated": false,
       "recent": 1,
       "earlier": 3,
@@ -1436,28 +1353,9 @@
       ]
     },
     {
-      "term": "半導體廠務",
-      "us": false,
-      "returned": 20,
-      "truncated": false,
-      "recent": 1,
-      "earlier": 3,
-      "earlier_daily": 0.176,
-      "ratio": 1.89,
-      "status": "quiet",
-      "codes": [
-        "2221"
-      ],
-      "titles": [
-        "《敲鐘之前》系列Podcast EP2｜從半導體廠務服務走向海外市場，上市如何加速下一階段成長？ ft. 聚賢研發總經理鄭惠芸",
-        "【12:01 即時新聞】大甲(2221)亮燈漲停，買盤聚焦半導體廠務題材",
-        "【11/24 產業即時新聞】半導體廠務族群強勢亮燈！AI擴廠商機點火、個股齊聲飆漲"
-      ]
-    },
-    {
       "term": "半導體建廠",
       "us": false,
-      "returned": 11,
+      "returned": 10,
       "truncated": false,
       "recent": 1,
       "earlier": 3,
@@ -1465,8 +1363,8 @@
       "ratio": 1.89,
       "status": "quiet",
       "codes": [
-        "6139",
-        "5013"
+        "5013",
+        "6139"
       ],
       "titles": [
         "《鋼鐵股》AI帶動半導體建廠需求 強新EP產能滿載將擴產",
@@ -1477,7 +1375,7 @@
     {
       "term": "矽光子與CPO",
       "us": false,
-      "returned": 21,
+      "returned": 20,
       "truncated": false,
       "recent": 1,
       "earlier": 3,
@@ -1485,8 +1383,8 @@
       "ratio": 1.89,
       "status": "quiet",
       "codes": [
-        "4979",
-        "3163"
+        "3163",
+        "4979"
       ],
       "titles": [
         "討論牆 | 矽光子與CPO狂潮再起 華星光(4979)擴產押寶800G 目標上看480元",
@@ -1497,48 +1395,46 @@
     {
       "term": "混合鍵合",
       "us": false,
-      "returned": 22,
+      "returned": 20,
       "truncated": false,
       "recent": 1,
-      "earlier": 4,
-      "earlier_daily": 0.235,
-      "ratio": 1.42,
+      "earlier": 3,
+      "earlier_daily": 0.176,
+      "ratio": 1.89,
       "status": "quiet",
       "codes": [],
       "titles": [
         "CPO先進封裝技術新進展：EIC/PIC、Fan-Out、3D TSV與混合鍵合；56GHz模擬插損低至0.006dB，封裝翹曲最高降低45%！",
-        "韓美半導體 HBM 混合鍵合機新廠投資加碼 56%，完工延後 7 個月",
-        "混合鍵合為何是 3D IC 關鍵？高成本下還有哪些無凸塊選項"
+        "混合鍵合為何是 3D IC 關鍵？高成本下還有哪些無凸塊選項",
+        "蘋果M5 Ultra採台積電混合鍵合串接兩顆晶粒，互連密度提升逾6倍"
       ]
     },
     {
-      "term": "DRAM合約價",
-      "us": false,
-      "returned": 39,
+      "term": "LPDDR6",
+      "us": true,
+      "returned": 64,
       "truncated": false,
-      "recent": 1,
-      "earlier": 7,
-      "earlier_daily": 0.412,
-      "ratio": 0.81,
+      "recent": 5,
+      "earlier": 41,
+      "earlier_daily": 2.412,
+      "ratio": 0.69,
       "status": "quiet",
-      "codes": [
-        "4923"
-      ],
+      "codes": [],
       "titles": [
-        "DRAM合約價漲最高20%！「這記憶體大廠」明年EPS估衝120元　目標價曝光",
-        "2026年11月DRAM合約價格",
-        "集邦：DRAM合約價漲勢將收斂(經濟日報，無內文)"
+        "Qualcomm SM8A75 Tipped to Skip LPDDR6; 84.8GB/s Cap",
+        "Micron exits mobile NAND storage business for smartphones after dropping its Crucial retail sales — CEO shifts 3D NAND output to high-margin data center SSDs, keeps LPDDR5X and LPDDR6",
+        "CXMT LPDDR6 Memory Is Coming First to Xiaomi 18 Fold Ahead of Fall Launch"
       ]
     },
     {
       "term": "電源管理",
       "us": false,
-      "returned": 44,
+      "returned": 45,
       "truncated": false,
       "recent": 1,
-      "earlier": 12,
-      "earlier_daily": 0.706,
-      "ratio": 0.47,
+      "earlier": 10,
+      "earlier_daily": 0.588,
+      "ratio": 0.57,
       "status": "quiet",
       "codes": [
         "6548"
@@ -1550,31 +1446,14 @@
       ]
     },
     {
-      "term": "LPDDR6",
-      "us": true,
-      "returned": 61,
-      "truncated": false,
-      "recent": 3,
-      "earlier": 39,
-      "earlier_daily": 2.294,
-      "ratio": 0.44,
-      "status": "quiet",
-      "codes": [],
-      "titles": [
-        "高通下一代旗艦晶片傳取消LPDDR6支援 記憶體頻寬恐降25%",
-        "Memory Shortage Forces Qualcomm to Drop New Specs: Next-Gen SM8A75 Flagship Chip Reportedly Ditches LPDDR6 for LPDDR5X",
-        "高通下代旗艦晶片 SM8A75 傳取消 LPDDR6 支援，記憶體頻寬恐比前代少 25%"
-      ]
-    },
-    {
       "term": "均熱片",
       "us": false,
-      "returned": 41,
+      "returned": 34,
       "truncated": false,
       "recent": 1,
-      "earlier": 18,
-      "earlier_daily": 1.059,
-      "ratio": 0.31,
+      "earlier": 15,
+      "earlier_daily": 0.882,
+      "ratio": 0.38,
       "status": "quiet",
       "codes": [
         "3653"
@@ -1614,7 +1493,7 @@
     {
       "term": "矽光子晶片",
       "us": false,
-      "returned": 18,
+      "returned": 14,
       "truncated": false,
       "recent": 0,
       "earlier": 3,
@@ -1644,7 +1523,20 @@
     {
       "term": "薄膜鈮酸鋰",
       "us": false,
-      "returned": 7,
+      "returned": 8,
+      "truncated": false,
+      "recent": 0,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 0.0,
+      "status": "quiet",
+      "codes": [],
+      "titles": []
+    },
+    {
+      "term": "面板級封裝",
+      "us": false,
+      "returned": 22,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1657,7 +1549,7 @@
     {
       "term": "SoIC",
       "us": false,
-      "returned": 6,
+      "returned": 7,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1671,6 +1563,19 @@
       "term": "2.5D封裝",
       "us": false,
       "returned": 6,
+      "truncated": false,
+      "recent": 0,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 0.0,
+      "status": "quiet",
+      "codes": [],
+      "titles": []
+    },
+    {
+      "term": "3D封裝",
+      "us": false,
+      "returned": 8,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1722,7 +1627,7 @@
     {
       "term": "電池備援",
       "us": false,
-      "returned": 16,
+      "returned": 13,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1733,26 +1638,41 @@
       "titles": []
     },
     {
-      "term": "利基型記憶體",
+      "term": "DRAM合約價",
       "us": false,
-      "returned": 20,
+      "returned": 40,
       "truncated": false,
       "recent": 0,
-      "earlier": 1,
-      "earlier_daily": 0.059,
+      "earlier": 8,
+      "earlier_daily": 0.471,
       "ratio": 0.0,
       "status": "quiet",
       "codes": [
-        "5351"
+        "4923"
       ],
       "titles": [
-        "【11:15 即時新聞】鈺創(5351)盤中續揚 聚焦利基型記憶體需求與營收高檔"
+        "2026年11月DRAM合約價格",
+        "集邦：DRAM合約價漲勢將收斂(經濟日報，無內文)",
+        "DRAM合約價 後年恐反轉下跌"
       ]
+    },
+    {
+      "term": "利基型記憶體",
+      "us": false,
+      "returned": 13,
+      "truncated": false,
+      "recent": 0,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 0.0,
+      "status": "quiet",
+      "codes": [],
+      "titles": []
     },
     {
       "term": "記憶體模組",
       "us": false,
-      "returned": 99,
+      "returned": 96,
       "truncated": false,
       "recent": 0,
       "earlier": 3,
@@ -1784,7 +1704,7 @@
     {
       "term": "開源指令集",
       "us": false,
-      "returned": 3,
+      "returned": 2,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1849,7 +1769,7 @@
     {
       "term": "晶片指紋",
       "us": false,
-      "returned": 7,
+      "returned": 6,
       "truncated": false,
       "recent": 0,
       "earlier": 2,
@@ -1865,23 +1785,25 @@
     {
       "term": "信任根",
       "us": false,
-      "returned": 21,
+      "returned": 22,
       "truncated": false,
       "recent": 0,
       "earlier": 2,
       "earlier_daily": 0.118,
       "ratio": 0.0,
       "status": "quiet",
-      "codes": [],
+      "codes": [
+        "3529"
+      ],
       "titles": [
-        "3529 力旺- 力旺大啖硬體信任根商機- 股市爆料同學會",
-        "3051 力特- 硬體信任根與動態PUF 技術，為聯網設備注入資安DNA - 股市爆料同學會"
+        "3051 力特- 硬體信任根與動態PUF 技術，為聯網設備注入資安DNA - 股市爆料同學會",
+        "力旺（3529）硬體信任根拓展伺服器－熱門話題｜股市爆料同學會"
       ]
     },
     {
       "term": "Turnkey",
       "us": false,
-      "returned": 13,
+      "returned": 10,
       "truncated": false,
       "recent": 0,
       "earlier": 1,
@@ -1896,7 +1818,7 @@
     {
       "term": "交換器晶片",
       "us": false,
-      "returned": 14,
+      "returned": 12,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1907,24 +1829,9 @@
       "titles": []
     },
     {
-      "term": "Jericho",
-      "us": false,
-      "returned": 6,
-      "truncated": false,
-      "recent": 0,
-      "earlier": 1,
-      "earlier_daily": 0.059,
-      "ratio": 0.0,
-      "status": "quiet",
-      "codes": [],
-      "titles": [
-        "Jericho Energy Ventures Inc的每股營運資本 – LS:A3DQHZ"
-      ]
-    },
-    {
       "term": "特殊應用晶片",
       "us": false,
-      "returned": 22,
+      "returned": 16,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1937,7 +1844,7 @@
     {
       "term": "邊緣運算AI",
       "us": false,
-      "returned": 7,
+      "returned": 9,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -1950,7 +1857,7 @@
     {
       "term": "伺服馬達",
       "us": false,
-      "returned": 6,
+      "returned": 7,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2015,7 +1922,7 @@
     {
       "term": "Spectrum-X",
       "us": true,
-      "returned": 48,
+      "returned": 39,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2028,7 +1935,7 @@
     {
       "term": "power rack",
       "us": false,
-      "returned": 8,
+      "returned": 10,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2054,7 +1961,7 @@
     {
       "term": "電池備援單元",
       "us": false,
-      "returned": 5,
+      "returned": 6,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2067,7 +1974,7 @@
     {
       "term": "UFS",
       "us": false,
-      "returned": 15,
+      "returned": 16,
       "truncated": false,
       "recent": 0,
       "earlier": 3,
@@ -2084,7 +1991,7 @@
     {
       "term": "Wafer-on-Wafer",
       "us": true,
-      "returned": 15,
+      "returned": 11,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2123,17 +2030,15 @@
     {
       "term": "High-NA EUV",
       "us": true,
-      "returned": 31,
+      "returned": 26,
       "truncated": false,
       "recent": 0,
-      "earlier": 1,
-      "earlier_daily": 0.059,
+      "earlier": 0,
+      "earlier_daily": 0.01,
       "ratio": 0.0,
       "status": "quiet",
       "codes": [],
-      "titles": [
-        "日本千歲科技前沿2029開園 串連Rapidus、High-NA EUV與先進封裝"
-      ]
+      "titles": []
     },
     {
       "term": "大光罩",
@@ -2192,17 +2097,15 @@
     {
       "term": "端側模型",
       "us": false,
-      "returned": 10,
+      "returned": 9,
       "truncated": false,
       "recent": 0,
-      "earlier": 1,
-      "earlier_daily": 0.059,
+      "earlier": 0,
+      "earlier_daily": 0.01,
       "ratio": 0.0,
       "status": "quiet",
       "codes": [],
-      "titles": [
-        "Apple Health AI 研究計畫啟動：招募 20 萬人實測醫療級 AI 並結合端側模型"
-      ]
+      "titles": []
     },
     {
       "term": "潔淨管件",
@@ -2235,19 +2138,36 @@
       ]
     },
     {
+      "term": "半導體廠務",
+      "us": false,
+      "returned": 19,
+      "truncated": false,
+      "recent": 0,
+      "earlier": 3,
+      "earlier_daily": 0.176,
+      "ratio": 0.0,
+      "status": "quiet",
+      "codes": [
+        "2221"
+      ],
+      "titles": [
+        "【12:01 即時新聞】大甲(2221)亮燈漲停，買盤聚焦半導體廠務題材",
+        "【11/24 產業即時新聞】半導體廠務族群強勢亮燈！AI擴廠商機點火、個股齊聲飆漲",
+        "台塑大樓220億都更案，信紘科拿下49億機電統包！毛利率不一定高，為何半導體廠務要跨足民間工程？"
+      ]
+    },
+    {
       "term": "前驅物",
       "us": false,
       "returned": 10,
       "truncated": false,
       "recent": 0,
-      "earlier": 1,
-      "earlier_daily": 0.059,
+      "earlier": 0,
+      "earlier_daily": 0.01,
       "ratio": 0.0,
       "status": "quiet",
       "codes": [],
-      "titles": [
-        "討論牆 | 健檢紅字三餐怎麼吃？營養師推3日苗食譜，蘿蔔硫素前驅物有助抗氧化、調節發炎"
-      ]
+      "titles": []
     },
     {
       "term": "電解拋光",
@@ -2278,7 +2198,7 @@
     {
       "term": "氣體供應系統",
       "us": false,
-      "returned": 6,
+      "returned": 7,
       "truncated": false,
       "recent": 0,
       "earlier": 1,
@@ -2293,15 +2213,17 @@
     {
       "term": "光交換",
       "us": false,
-      "returned": 7,
+      "returned": 9,
       "truncated": false,
       "recent": 0,
-      "earlier": 0,
-      "earlier_daily": 0.01,
+      "earlier": 1,
+      "earlier_daily": 0.059,
       "ratio": 0.0,
       "status": "quiet",
       "codes": [],
-      "titles": []
+      "titles": [
+        "CPO產業｜Lambda部署輝達光交換器逾萬顆GPU上線、叢集網路延遲降一成| 優分析"
+      ]
     },
     {
       "term": "空芯光纖",
@@ -2345,7 +2267,7 @@
     {
       "term": "Spectrum-6",
       "us": true,
-      "returned": 17,
+      "returned": 14,
       "truncated": false,
       "recent": 0,
       "earlier": 1,
@@ -2360,7 +2282,7 @@
     {
       "term": "Hybrid Bonding",
       "us": false,
-      "returned": 8,
+      "returned": 9,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2373,7 +2295,7 @@
     {
       "term": "玻璃通孔",
       "us": false,
-      "returned": 4,
+      "returned": 8,
       "truncated": false,
       "recent": 0,
       "earlier": 1,
@@ -2388,7 +2310,7 @@
     {
       "term": "CoWoS-L",
       "us": true,
-      "returned": 21,
+      "returned": 20,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2414,7 +2336,7 @@
     {
       "term": "UCIe",
       "us": false,
-      "returned": 1,
+      "returned": 0,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2427,7 +2349,7 @@
     {
       "term": "小晶片",
       "us": false,
-      "returned": 12,
+      "returned": 11,
       "truncated": false,
       "recent": 0,
       "earlier": 3,
@@ -2444,17 +2366,16 @@
     {
       "term": "冷板",
       "us": false,
-      "returned": 13,
+      "returned": 11,
       "truncated": false,
       "recent": 0,
-      "earlier": 3,
-      "earlier_daily": 0.176,
+      "earlier": 2,
+      "earlier_daily": 0.118,
       "ratio": 0.0,
       "status": "quiet",
       "codes": [],
       "titles": [
         "運算可靠性取決散熱設計 晶片發熱密度攀升考驗冷板與維運",
-        "江順科技：公司未有國內外數據中心液冷板產品銷售 無相關營業收入",
         "「中國美斯」王鈺棟傳450萬歐登陸加拉塔沙雷？20歲小將若真去土超，是鍍金還是坐冷板？"
       ]
     },
@@ -2513,7 +2434,7 @@
     {
       "term": "高頻寬快閃",
       "us": false,
-      "returned": 9,
+      "returned": 10,
       "truncated": false,
       "recent": 0,
       "earlier": 0,
@@ -2539,7 +2460,7 @@
     {
       "term": "Kessel",
       "us": false,
-      "returned": 8,
+      "returned": 9,
       "truncated": false,
       "recent": 0,
       "earlier": 1,
@@ -2552,9 +2473,22 @@
       ]
     },
     {
+      "term": "PTFE",
+      "us": false,
+      "returned": 0,
+      "truncated": false,
+      "recent": 0,
+      "earlier": 0,
+      "earlier_daily": 0.01,
+      "ratio": 0.0,
+      "status": "quiet",
+      "codes": [],
+      "titles": []
+    },
+    {
       "term": "Suncatcher",
       "us": false,
-      "returned": 6,
+      "returned": 5,
       "truncated": false,
       "recent": 0,
       "earlier": 1,
