@@ -1,6 +1,6 @@
 {
  "version": "v2026-11-25-mood-lev-etf",
- "today": "2026-12-05",
+ "today": "2026-12-08",
  "US_FINRA": {
   "market": "US",
   "ok": true,
@@ -138,7 +138,7 @@
   "ok": true,
   "stale": false,
   "vote": null,
-  "note": "資料暫缺(本次抓取失敗:HTTPSConnectionPool(host='freesis.kofia.or.kr', port=443): Max retries exceeded with url: /meta/getMetaDataList.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='freesis.kofia.or.kr', port=443);最新 2026-11-25)",
+  "note": "來源中斷(2026-11-27 起連續抓取失敗;最新 2026-11-25)",
   "metric": "yoy",
   "label": "韓國 信用融資年增率",
   "unit": "%",
@@ -273,7 +273,8 @@
    -3.3,
    -4.71
   ],
-  "fetch_failed": true
+  "fetch_failed": true,
+  "outage_since": "2026-11-27"
  },
  "US_ETF": {
   "market": "ETF",
@@ -295,22 +296,21 @@
     "SPXU"
    ]
   },
-  "historyDays": 3250,
+  "historyDays": 3251,
   "methodNote": "看多 AUM ÷(看多 + 看空);ProShares TQQQ/UPRO vs SQQQ/SPXU",
-  "bull_aum_b": 37.35,
-  "bear_aum_b": 1.78,
-  "flow20Bull": 3.225,
-  "flow20Bear": -0.585,
+  "bull_aum_b": 34.58,
+  "bear_aum_b": 1.76,
+  "flow20Bull": 2.279,
+  "flow20Bear": -0.728,
   "flowDays": 20,
   "suspect": [],
-  "asOf": "2026-12-03",
-  "value": 95.445,
-  "pctl": 99.9,
+  "asOf": "2026-12-04",
+  "value": 95.169,
+  "pctl": 99.7,
   "zone": "hot",
-  "n_hist": 2512,
-  "first_seen": "2026-12-05",
+  "n_hist": 2513,
+  "first_seen": "2026-12-08",
   "spark": [
-   95.107,
    94.951,
    94.621,
    94.943,
@@ -429,7 +429,8 @@
    95.481,
    95.647,
    95.521,
-   95.445
+   95.445,
+   95.169
   ]
  },
  "US_SOX": {
@@ -481,23 +482,29 @@
     "rows": 358,
     "added": 0,
     "last": "2026-10"
-   }
+   },
+   "fail_since": null,
+   "outage": false
   },
   "ETF": {
    "err": null,
    "info": {
-    "rows": 13000,
-    "added": 0,
-    "last": "2026-12-03"
-   }
+    "rows": 13004,
+    "added": 4,
+    "last": "2026-12-04"
+   },
+   "fail_since": null,
+   "outage": false
   },
   "SOX": {
    "err": null,
    "info": {
-    "rows": 11,
-    "added": 0,
-    "last": "2026-12-04"
-   }
+    "rows": 12,
+    "added": 1,
+    "last": "2026-12-07"
+   },
+   "fail_since": null,
+   "outage": false
   },
   "JP": {
    "err": null,
@@ -506,7 +513,9 @@
     "added": 0,
     "last": "2026-11-27",
     "files": []
-   }
+   },
+   "fail_since": null,
+   "outage": false
   },
   "JP_MCAP": {
    "err": null,
@@ -514,14 +523,18 @@
     "rows": 931,
     "added": 0,
     "last": "2026-11-30"
-   }
+   },
+   "fail_since": null,
+   "outage": false
   },
   "KR": {
    "err": "HTTPSConnectionPool(host='freesis.kofia.or.kr', port=443): Max retries exceeded with url: /meta/getMetaDataList.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='freesis.kofia.or.kr', port=443)",
-   "info": null
+   "info": null,
+   "fail_since": "2026-11-27",
+   "outage": true
   }
  },
  "warnings": [
-  "SOX SOXS 2026-12-04 流通股數 17168272.0 → 33418272.0 變動 > 30%,不採用"
+  "SOX SOXS 2026-12-07 流通股數 17168272.0 → 27168272.0 變動 > 30%,先不採用(待下一天確認)"
  ]
 }
