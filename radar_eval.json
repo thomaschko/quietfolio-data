@@ -4,18 +4,22 @@
  "metric": "配對標記日的平均超額報酬差(規則 − 只有關鍵字暴增,百分點),以標記日 bootstrap 95% 信賴區間",
  "rules": {
   "theme_cluster": {
-   "paired_dates": 29,
+   "paired_dates": 30,
    "min_dates": 30,
-   "mean_diff_pp": 1.98,
-   "status": "樣本不足"
+   "mean_diff_pp": 2.24,
+   "ci95_pp": [
+    0.06,
+    4.64
+   ],
+   "status": "較好"
   },
   "source_diversity": {
-   "paired_dates": 38,
+   "paired_dates": 39,
    "min_dates": 30,
-   "mean_diff_pp": -1.4,
+   "mean_diff_pp": -1.46,
    "ci95_pp": [
-    -3.64,
-    0.54
+    -3.61,
+    0.47
    ],
    "status": "沒有差別的證據"
   }
