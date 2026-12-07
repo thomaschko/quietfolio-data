@@ -1,10 +1,87 @@
 {
-  "generated_at": "2026-11-30 10:58:12.812191",
+  "generated_at": "2026-12-07 10:55:41.294927",
   "quarters_queried": [
     "2026Q3",
     "2026Q2"
   ],
   "companies": {
+    "SNDK": {
+      "role": "早期SSD先驅(現為WDC)(AI反查-SSD)",
+      "sentiments": {
+        "2026Q3": 0.231
+      },
+      "keyword_counts": {
+        "2026Q3": {
+          "DRAM": 4,
+          "NAND": 12,
+          "memory": 1,
+          "supply chain": 2,
+          "capacity": 3,
+          "capex": 7,
+          "data center": 15,
+          "inference": 7
+        }
+      }
+    },
+    "PSTG": {
+      "role": "全快閃企業級儲存方案(AI反查-SSD)",
+      "sentiments": {
+        "2026Q3": 0.219
+      },
+      "keyword_counts": {
+        "2026Q3": {
+          "DRAM": 1,
+          "NAND": 3,
+          "memory": 5,
+          "supply chain": 5,
+          "capacity": 2,
+          "capex": 1,
+          "data center": 3
+        }
+      }
+    },
+    "MU": {
+      "role": "NAND快閃記憶體供應(AI反查-SSD)",
+      "sentiments": {
+        "2026Q3": 0.255
+      },
+      "keyword_counts": {
+        "2026Q3": {
+          "advanced packaging": 2,
+          "HBM": 16,
+          "HBM4": 6,
+          "DRAM": 25,
+          "NAND": 20,
+          "memory": 34,
+          "capacity": 9,
+          "lead time": 1,
+          "Taiwan": 2,
+          "capex": 6,
+          "data center": 16,
+          "accelerator": 1,
+          "inference": 1,
+          "cluster": 1
+        }
+      }
+    },
+    "WDC": {
+      "role": "NAND快閃記憶體製造(AI反查-SSD)",
+      "sentiments": {
+        "2026Q3": 0.217
+      },
+      "keyword_counts": {
+        "2026Q3": {
+          "NAND": 1,
+          "memory": 1,
+          "supply chain": 2,
+          "capacity": 29,
+          "yield": 1,
+          "capex": 2,
+          "training": 9,
+          "inference": 5
+        }
+      }
+    },
     "NVDA": {
       "role": "本尊-需求指引",
       "sentiments": {
@@ -549,80 +626,30 @@
     },
     "ADI": {
       "role": "IC設計-亞德諾(類比/訊號鏈)",
-      "sentiments": {
-        "2026Q3": 0.246
-      },
+      "sentiments": {},
       "keyword_counts": {
-        "2026Q3": {
-          "CPO": 1,
-          "co-packaged": 1,
-          "memory": 2,
-          "power delivery": 2,
-          "supply chain": 3,
-          "capacity": 6,
-          "bottleneck": 1,
-          "optical": 7,
-          "coherent": 1,
-          "capex": 5,
-          "data center": 31,
-          "AI infrastructure": 5,
-          "inference": 1,
-          "ATE": 8,
-          "analog": 17,
-          "power density": 2
-        }
+        "2026Q3": {}
       }
     },
     "VRT": {
       "role": "資料中心電源-Vertiv(HVDC)",
-      "sentiments": {
-        "2026Q3": 0.22
-      },
+      "sentiments": {},
       "keyword_counts": {
-        "2026Q3": {
-          "liquid cooling": 5,
-          "supply chain": 3,
-          "capacity": 26,
-          "capex": 5,
-          "data center": 11,
-          "thermal management": 2,
-          "UPS": 2
-        }
+        "2026Q3": {}
       }
     },
     "SPCX": {
       "role": "太空算力-SpaceX(Starmind/Kessel 第一手說法)",
-      "sentiments": {
-        "2026Q3": 0.489
-      },
+      "sentiments": {},
       "keyword_counts": {
-        "2026Q3": {
-          "Vera Rubin": 2,
-          "Rubin": 3,
-          "supply chain": 2,
-          "capacity": 13,
-          "bottleneck": 1,
-          "TSMC": 1,
-          "training": 4,
-          "inference": 5,
-          "cluster": 2,
-          "Starmind": 3
-        }
+        "2026Q3": {}
       }
     },
     "APH": {
       "role": "連接器-Amphenol(Paladin,Kessel 中板)",
-      "sentiments": {
-        "2026Q3": 0.371
-      },
+      "sentiments": {},
       "keyword_counts": {
-        "2026Q3": {
-          "capacity": 3,
-          "optical": 7,
-          "datacom": 17,
-          "capex": 1,
-          "data center": 3
-        }
+        "2026Q3": {}
       }
     }
   },
@@ -708,6 +735,16 @@
       "prev_q": ""
     },
     {
+      "symbol": "MU",
+      "keyword": "memory",
+      "category": "記憶體",
+      "this_count": 34,
+      "prev_count": 0,
+      "delta": 34,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
       "symbol": "AXTI",
       "keyword": "indium phosphide",
       "category": "功率化合物半導體",
@@ -758,12 +795,12 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
-      "keyword": "data center",
-      "category": "客戶capex/需求",
-      "this_count": 31,
+      "symbol": "WDC",
+      "keyword": "capacity",
+      "category": "平台/網通/供應鏈",
+      "this_count": 29,
       "prev_count": 0,
-      "delta": 31,
+      "delta": 29,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -798,12 +835,12 @@
       "prev_q": ""
     },
     {
-      "symbol": "VRT",
-      "keyword": "capacity",
-      "category": "平台/網通/供應鏈",
-      "this_count": 26,
+      "symbol": "MU",
+      "keyword": "DRAM",
+      "category": "記憶體",
+      "this_count": 25,
       "prev_count": 0,
-      "delta": 26,
+      "delta": 25,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -898,6 +935,16 @@
       "prev_q": ""
     },
     {
+      "symbol": "MU",
+      "keyword": "NAND",
+      "category": "記憶體",
+      "this_count": 20,
+      "prev_count": 0,
+      "delta": 20,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
       "symbol": "COHR",
       "keyword": "coherent",
       "category": "光通訊/CPO",
@@ -978,22 +1025,22 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
-      "keyword": "analog",
-      "category": "IC設計架構",
-      "this_count": 17,
+      "symbol": "MU",
+      "keyword": "HBM",
+      "category": "記憶體",
+      "this_count": 16,
       "prev_count": 0,
-      "delta": 17,
+      "delta": 16,
       "this_q": "2026Q3",
       "prev_q": ""
     },
     {
-      "symbol": "APH",
-      "keyword": "datacom",
-      "category": "光通訊/CPO",
-      "this_count": 17,
+      "symbol": "MU",
+      "keyword": "data center",
+      "category": "客戶capex/需求",
+      "this_count": 16,
       "prev_count": 0,
-      "delta": 17,
+      "delta": 16,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1044,6 +1091,16 @@
       "this_count": 16,
       "prev_count": 0,
       "delta": 16,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SNDK",
+      "keyword": "data center",
+      "category": "客戶capex/需求",
+      "this_count": 15,
+      "prev_count": 0,
+      "delta": 15,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1198,12 +1255,12 @@
       "prev_q": ""
     },
     {
-      "symbol": "SPCX",
-      "keyword": "capacity",
-      "category": "平台/網通/供應鏈",
-      "this_count": 13,
+      "symbol": "SNDK",
+      "keyword": "NAND",
+      "category": "記憶體",
+      "this_count": 12,
       "prev_count": 0,
-      "delta": 13,
+      "delta": 12,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1308,16 +1365,6 @@
       "prev_q": ""
     },
     {
-      "symbol": "VRT",
-      "keyword": "data center",
-      "category": "客戶capex/需求",
-      "this_count": 11,
-      "prev_count": 0,
-      "delta": 11,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
       "symbol": "NVDA",
       "keyword": "GPU",
       "category": "客戶capex/需求",
@@ -1384,6 +1431,26 @@
       "this_count": 10,
       "prev_count": 0,
       "delta": 10,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "MU",
+      "keyword": "capacity",
+      "category": "平台/網通/供應鏈",
+      "this_count": 9,
+      "prev_count": 0,
+      "delta": 9,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "WDC",
+      "keyword": "training",
+      "category": "客戶capex/需求",
+      "this_count": 9,
+      "prev_count": 0,
+      "delta": 9,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1588,12 +1655,22 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
-      "keyword": "ATE",
-      "category": "測試設備",
-      "this_count": 8,
+      "symbol": "SNDK",
+      "keyword": "capex",
+      "category": "客戶capex/需求",
+      "this_count": 7,
       "prev_count": 0,
-      "delta": 8,
+      "delta": 7,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "SNDK",
+      "keyword": "inference",
+      "category": "客戶capex/需求",
+      "this_count": 7,
+      "prev_count": 0,
+      "delta": 7,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1678,22 +1755,22 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
-      "keyword": "optical",
-      "category": "光通訊/CPO",
-      "this_count": 7,
+      "symbol": "MU",
+      "keyword": "HBM4",
+      "category": "記憶體",
+      "this_count": 6,
       "prev_count": 0,
-      "delta": 7,
+      "delta": 6,
       "this_q": "2026Q3",
       "prev_q": ""
     },
     {
-      "symbol": "APH",
-      "keyword": "optical",
-      "category": "光通訊/CPO",
-      "this_count": 7,
+      "symbol": "MU",
+      "keyword": "capex",
+      "category": "客戶capex/需求",
+      "this_count": 6,
       "prev_count": 0,
-      "delta": 7,
+      "delta": 6,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1888,12 +1965,32 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
-      "keyword": "capacity",
-      "category": "平台/網通/供應鏈",
-      "this_count": 6,
+      "symbol": "PSTG",
+      "keyword": "memory",
+      "category": "記憶體",
+      "this_count": 5,
       "prev_count": 0,
-      "delta": 6,
+      "delta": 5,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "PSTG",
+      "keyword": "supply chain",
+      "category": "平台/網通/供應鏈",
+      "this_count": 5,
+      "prev_count": 0,
+      "delta": 5,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "WDC",
+      "keyword": "inference",
+      "category": "客戶capex/需求",
+      "this_count": 5,
+      "prev_count": 0,
+      "delta": 5,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -1988,52 +2085,12 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
-      "keyword": "capex",
-      "category": "客戶capex/需求",
-      "this_count": 5,
+      "symbol": "SNDK",
+      "keyword": "DRAM",
+      "category": "記憶體",
+      "this_count": 4,
       "prev_count": 0,
-      "delta": 5,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "ADI",
-      "keyword": "AI infrastructure",
-      "category": "客戶capex/需求",
-      "this_count": 5,
-      "prev_count": 0,
-      "delta": 5,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "VRT",
-      "keyword": "liquid cooling",
-      "category": "資料中心電源",
-      "this_count": 5,
-      "prev_count": 0,
-      "delta": 5,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "VRT",
-      "keyword": "capex",
-      "category": "客戶capex/需求",
-      "this_count": 5,
-      "prev_count": 0,
-      "delta": 5,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "SPCX",
-      "keyword": "inference",
-      "category": "客戶capex/需求",
-      "this_count": 5,
-      "prev_count": 0,
-      "delta": 5,
+      "delta": 4,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -2198,12 +2255,32 @@
       "prev_q": ""
     },
     {
-      "symbol": "SPCX",
-      "keyword": "training",
-      "category": "客戶capex/需求",
-      "this_count": 4,
+      "symbol": "SNDK",
+      "keyword": "capacity",
+      "category": "平台/網通/供應鏈",
+      "this_count": 3,
       "prev_count": 0,
-      "delta": 4,
+      "delta": 3,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "PSTG",
+      "keyword": "NAND",
+      "category": "記憶體",
+      "this_count": 3,
+      "prev_count": 0,
+      "delta": 3,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "PSTG",
+      "keyword": "data center",
+      "category": "客戶capex/需求",
+      "this_count": 3,
+      "prev_count": 0,
+      "delta": 3,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -2488,62 +2565,62 @@
       "prev_q": ""
     },
     {
-      "symbol": "ADI",
+      "symbol": "SNDK",
       "keyword": "supply chain",
       "category": "平台/網通/供應鏈",
-      "this_count": 3,
+      "this_count": 2,
       "prev_count": 0,
-      "delta": 3,
+      "delta": 2,
       "this_q": "2026Q3",
       "prev_q": ""
     },
     {
-      "symbol": "VRT",
-      "keyword": "supply chain",
-      "category": "平台/網通/供應鏈",
-      "this_count": 3,
-      "prev_count": 0,
-      "delta": 3,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "SPCX",
-      "keyword": "Rubin",
-      "category": "平台/網通/供應鏈",
-      "this_count": 3,
-      "prev_count": 0,
-      "delta": 3,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "SPCX",
-      "keyword": "Starmind",
-      "category": "太空算力",
-      "this_count": 3,
-      "prev_count": 0,
-      "delta": 3,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "APH",
+      "symbol": "PSTG",
       "keyword": "capacity",
       "category": "平台/網通/供應鏈",
-      "this_count": 3,
+      "this_count": 2,
       "prev_count": 0,
-      "delta": 3,
+      "delta": 2,
       "this_q": "2026Q3",
       "prev_q": ""
     },
     {
-      "symbol": "APH",
-      "keyword": "data center",
-      "category": "客戶capex/需求",
-      "this_count": 3,
+      "symbol": "MU",
+      "keyword": "advanced packaging",
+      "category": "先進封裝/光互連",
+      "this_count": 2,
       "prev_count": 0,
-      "delta": 3,
+      "delta": 2,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "MU",
+      "keyword": "Taiwan",
+      "category": "台廠點名",
+      "this_count": 2,
+      "prev_count": 0,
+      "delta": 2,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "WDC",
+      "keyword": "supply chain",
+      "category": "平台/網通/供應鏈",
+      "this_count": 2,
+      "prev_count": 0,
+      "delta": 2,
+      "this_q": "2026Q3",
+      "prev_q": ""
+    },
+    {
+      "symbol": "WDC",
+      "keyword": "capex",
+      "category": "客戶capex/需求",
+      "this_count": 2,
+      "prev_count": 0,
+      "delta": 2,
       "this_q": "2026Q3",
       "prev_q": ""
     },
@@ -3126,102 +3203,22 @@
       "delta": 2,
       "this_q": "2026Q3",
       "prev_q": ""
-    },
-    {
-      "symbol": "ADI",
-      "keyword": "memory",
-      "category": "記憶體",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "ADI",
-      "keyword": "power delivery",
-      "category": "AI電源/散熱",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "ADI",
-      "keyword": "power density",
-      "category": "資料中心電源",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "VRT",
-      "keyword": "thermal management",
-      "category": "資料中心電源",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "VRT",
-      "keyword": "UPS",
-      "category": "資料中心電源",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "SPCX",
-      "keyword": "Vera Rubin",
-      "category": "平台/網通/供應鏈",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "SPCX",
-      "keyword": "supply chain",
-      "category": "平台/網通/供應鏈",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
-    },
-    {
-      "symbol": "SPCX",
-      "keyword": "cluster",
-      "category": "客戶capex/需求",
-      "this_count": 2,
-      "prev_count": 0,
-      "delta": 2,
-      "this_q": "2026Q3",
-      "prev_q": ""
     }
   ],
   "intl_news_heat": [
     {
-      "keyword": "data center",
-      "category": "客戶capex/需求",
-      "count": 2
-    },
-    {
-      "keyword": "800V",
-      "category": "AI電源/散熱",
+      "keyword": "Vera Rubin",
+      "category": "平台/網通/供應鏈",
       "count": 1
     },
     {
-      "keyword": "yield",
+      "keyword": "Rubin",
       "category": "平台/網通/供應鏈",
+      "count": 1
+    },
+    {
+      "keyword": "TSMC",
+      "category": "台廠點名",
       "count": 1
     },
     {
@@ -3230,18 +3227,23 @@
       "count": 1
     },
     {
-      "keyword": "yield",
-      "category": "測試設備",
+      "keyword": "MediaTek",
+      "category": "台廠點名",
       "count": 1
     },
     {
-      "keyword": "800V",
-      "category": "資料中心電源",
+      "keyword": "coherent",
+      "category": "光通訊/CPO",
       "count": 1
     },
     {
-      "keyword": "orbital data center",
-      "category": "太空算力",
+      "keyword": "data center",
+      "category": "客戶capex/需求",
+      "count": 1
+    },
+    {
+      "keyword": "AI infrastructure",
+      "category": "客戶capex/需求",
       "count": 1
     }
   ]
