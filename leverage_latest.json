@@ -1,6 +1,6 @@
 {
  "version": "v2026-11-25-mood-lev-etf",
- "today": "2026-12-08",
+ "today": "2026-12-09",
  "US_FINRA": {
   "market": "US",
   "ok": true,
@@ -69,17 +69,16 @@
   "label": "日本 信用買残/市值",
   "unit": "%",
   "freq": "週",
-  "creditRatio": 9.28,
-  "buy_tyen": 5.32,
-  "mcap_month": "2026-10-30",
-  "asOf": "2026-11-27",
-  "value": 0.3954,
-  "pctl": 24.4,
+  "creditRatio": 8.55,
+  "buy_tyen": 5.34,
+  "mcap_month": "2026-11-30",
+  "asOf": "2026-12-04",
+  "value": 0.4066,
+  "pctl": 33.3,
   "zone": null,
   "n_hist": 507,
-  "first_seen": "2026-12-02",
+  "first_seen": "2026-12-09",
   "spark": [
-   0.4049,
    0.3975,
    0.4044,
    0.4027,
@@ -130,7 +129,8 @@
    0.4369,
    0.4285,
    0.4185,
-   0.3954
+   0.3954,
+   0.4066
   ]
  },
  "KR": {
@@ -439,23 +439,24 @@
   "label": "美國 費半槓桿 ETF 多空比(SOXL / SOXS)",
   "unit": "%",
   "freq": "日",
-  "historyDays": 4,
+  "historyDays": 5,
   "needDays": 250,
   "vote": null,
   "stale": false,
-  "note": "累積中(4/250 日)",
+  "note": "累積中(5/250 日)",
   "methodNote": "Direxion 官網只有當日快照,自 2026-11-25 起每日累積;只顯示、不投票",
-  "asOf": "2026-12-01",
-  "value": 94.958,
+  "asOf": "2026-12-08",
+  "value": 90.498,
   "pctl": null,
   "zone": null,
-  "bull_aum_b": 15.78,
-  "bear_aum_b": 0.84,
+  "bull_aum_b": 13.02,
+  "bear_aum_b": 1.37,
   "spark": [
    90.054,
    92.23,
    94.533,
-   94.958
+   94.958,
+   90.498
   ]
  },
  "US_composite": {
@@ -490,7 +491,7 @@
    "err": null,
    "info": {
     "rows": 13008,
-    "added": 4,
+    "added": 0,
     "last": "2026-12-07"
    },
    "fail_since": null,
@@ -499,9 +500,9 @@
   "SOX": {
    "err": null,
    "info": {
-    "rows": 12,
-    "added": 0,
-    "last": "2026-12-07"
+    "rows": 14,
+    "added": 2,
+    "last": "2026-12-08"
    },
    "fail_since": null,
    "outage": false
@@ -509,10 +510,12 @@
   "JP": {
    "err": null,
    "info": {
-    "rows": 1237,
-    "added": 0,
-    "last": "2026-11-27",
-    "files": []
+    "rows": 1238,
+    "added": 1,
+    "last": "2026-12-04",
+    "files": [
+     "20261204_mtcurrent.xlsx"
+    ]
    },
    "fail_since": null,
    "outage": false
@@ -535,6 +538,6 @@
   }
  },
  "warnings": [
-  "SOX SOXS 2026-12-07 流通股數 17168272.0 → 27168272.0 變動 > 30%,先不採用(待下一天確認)"
+  "SOX SOXS 2026-12-08 流通股數 17168272.0 → 26068272.0:與 2026-12-07 的待確認值一致,確認為新水位、採用"
  ]
 }
