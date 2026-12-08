@@ -392,6 +392,8 @@ def select_themes(base=".", asof=None):
     # 連續天數(有雷達或美股訊號的日子)
     for c in cands:
         s = st.setdefault(c["id"], {"first": None, "days": []})
+        s.setdefault("days", [])                            # 2026-12-08:社群訊號先建的紀錄只有 social(KeyError: 'days')
+        s.setdefault("first", None)
         on = any(k in c["auto"]["signals"] for k in ("preferment", "surge", "dual", "new", "discovery", "intl_flow", "us",
                                                      "sellside", "social"))
         if on and day not in s["days"]:

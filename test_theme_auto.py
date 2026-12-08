@@ -65,6 +65,14 @@ class TestAuto(unittest.TestCase):
         self.assertIn("金管會", meta["unmatched"])                              # 對不到的詞列出,不發明題材
         self.assertEqual(t["cpo"]["auto"]["streak_days"], 1)
 
+    def test_state_with_only_social_has_no_days(self):
+        """2026-12-08:auto_state 裡只有 social 的題材紀錄(社群訊號先寫入)→ 不可 KeyError: 'days'"""
+        os.makedirs(os.path.join(self.d, A.AUTO_DIR), exist_ok=True)
+        self.w(os.path.join(A.AUTO_DIR, "auto_state.json"),
+               {"memory": {"social": {"2026-11-08": 1}}, "cpo": {"social": {"2026-11-08": 2}}})
+        th, _ = A.select_themes(self.d, dt.date(2026, 11, 9))
+        self.assertIn("memory", [t["id"] for t in th])
+
     def test_streak(self):
         A.select_themes(self.d, dt.date(2026, 11, 6))
         dg = json.load(open(os.path.join(self.d, "daily_digest.json"), encoding="utf-8"))
