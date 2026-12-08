@@ -221,7 +221,7 @@ def theme_margin_crowd(codes_by_theme, base=".", min_days=120):
     for tid, codes in codes_by_theme.items():
         for c in codes:
             want.setdefault(c, []).append(tid)
-    total, ev, lots, per = {}, {}, {}, {}
+    total, ev, lots, per, mk = {}, {}, {}, {}, {}
     for fn in files:
         with gzip.open(fn, "rt", encoding="utf-8") as f:
             for r in csv.DictReader(f):
@@ -232,6 +232,7 @@ def theme_margin_crowd(codes_by_theme, base=".", min_days=120):
                 if not p:
                     continue
                 d = r["date"]
+                mk.setdefault(d, set()).add(r.get("market"))
                 v = l * 1000 * p
                 total[d] = total.get(d, 0) + v
                 if r["code"] in want:
@@ -246,9 +247,13 @@ def theme_margin_crowd(codes_by_theme, base=".", min_days=120):
         vals = sorted(vals)
         lo, hi = bisect.bisect_left(vals, x), bisect.bisect_right(vals, x)
         return round((lo + hi) / 2 / len(vals) * 100, 1)
+    # 2026-12-08:晚上上櫃融資還沒公布時,最新一天只有上市 → 題材只算到上市股(資安 12/08 從 10 檔變 3 檔、張數「一天少 48%」)。
+    # 只用上市、上櫃都到齊的日期(資料裡出現過的市場都有資料)
+    allm = set().union(*mk.values()) if mk else set()
+    complete = {d for d, ms in mk.items() if ms >= allm}
     out = {}
     for tid in codes_by_theme:
-        days = sorted(d for d in (ev.get(tid) or {}) if total.get(d))
+        days = sorted(d for d in (ev.get(tid) or {}) if total.get(d) and d in complete)
         if not days:
             continue
         share = [ev[tid][d] / total[d] for d in days]
@@ -262,9 +267,9 @@ def theme_margin_crowd(codes_by_theme, base=".", min_days=120):
         ps = []
         for c in codes_by_theme[tid]:
             h = per.get(c) or {}
-            ds = sorted(h)
-            if len(ds) - 1 >= min_days and ds[-1] == days[-1] and max(h[x] for x in ds[:-1]) > 0:
-                ps.append(pct([h[x] for x in ds[:-1]], h[ds[-1]]))
+            prev = [h[x] for x in h if x < days[-1] and x in complete]
+            if days[-1] in h and len(prev) >= min_days and max(prev) > 0:
+                ps.append(pct(prev, h[days[-1]]))
         if ps:
             ps.sort()
             o["stock_lots_pctile_median"] = ps[len(ps) // 2] if len(ps) % 2 else round((ps[len(ps) // 2 - 1] + ps[len(ps) // 2]) / 2, 1)
