@@ -209,6 +209,24 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(out["stock_lots_hi_n"], 1)                 # A 在自己歷史高檔、B 在低檔
         self.assertEqual(out["stock_lots_pctile_median"], round((100 - 0.4 + 0.4) / 2, 1))
 
+    def test_margin_crowd_skips_day_without_tpex(self):
+        """2026-12-08:最新一天只有上市(上櫃還沒公布)→ 用兩市場都到齊的前一天,不漏掉上櫃股"""
+        import gzip
+        os.makedirs(os.path.join(self.d, "margin_hist"))
+        rows = ["date,market,code,margin_lots,close"]
+        for i in range(131):
+            day = (dt.date(2026, 1, 1) + dt.timedelta(days=i)).isoformat()
+            rows += ["%s,twse,A,%d,10" % (day, 1000)]
+            if i < 130:                                           # 最後一天上櫃還沒進來
+                rows += ["%s,tpex,B,%d,10" % (day, 5000 if i == 129 else 1000)]
+        with gzip.open(os.path.join(self.d, "margin_hist", "2026.csv.gz"), "wt", encoding="utf-8") as f:
+            f.write("\n".join(rows) + "\n")
+        out = B.theme_margin_crowd({"t": ["A", "B"]}, self.d)["t"]
+        self.assertEqual(out["asof"], (dt.date(2026, 1, 1) + dt.timedelta(days=129)).isoformat())
+        self.assertEqual(out["stock_n"], 2)
+        self.assertEqual(out["lots"], 6000)                         # 上櫃 B 有算進來
+        self.assertEqual(out["stock_lots_hi_n"], 1)
+
     def test_adjust_px(self):
         d = [dt.date(2026, 7, i) for i in range(1, 6)]
         rows = list(zip(d, [110.0, 110.0, 100.0, 100.0, 101.0]))
