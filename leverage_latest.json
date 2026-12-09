@@ -1,6 +1,6 @@
 {
  "version": "v2026-11-25-mood-lev-etf",
- "today": "2026-12-09",
+ "today": "2026-12-10",
  "US_FINRA": {
   "market": "US",
   "ok": true,
@@ -296,22 +296,21 @@
     "SPXU"
    ]
   },
-  "historyDays": 3252,
+  "historyDays": 3253,
   "methodNote": "看多 AUM ÷(看多 + 看空);ProShares TQQQ/UPRO vs SQQQ/SPXU",
-  "bull_aum_b": 33.04,
-  "bear_aum_b": 1.89,
-  "flow20Bull": 2.322,
-  "flow20Bear": -0.566,
+  "bull_aum_b": 33.97,
+  "bear_aum_b": 1.85,
+  "flow20Bull": 2.044,
+  "flow20Bear": -0.465,
   "flowDays": 20,
   "suspect": [],
-  "asOf": "2026-12-07",
-  "value": 94.591,
-  "pctl": 98.0,
+  "asOf": "2026-12-08",
+  "value": 94.823,
+  "pctl": 98.9,
   "zone": "hot",
   "n_hist": 2511,
-  "first_seen": "2026-12-08",
+  "first_seen": "2026-12-10",
   "spark": [
-   94.621,
    94.943,
    94.854,
    94.359,
@@ -430,7 +429,8 @@
    95.521,
    95.445,
    95.169,
-   94.591
+   94.591,
+   94.823
   ]
  },
  "US_SOX": {
@@ -439,24 +439,25 @@
   "label": "美國 費半槓桿 ETF 多空比(SOXL / SOXS)",
   "unit": "%",
   "freq": "日",
-  "historyDays": 5,
+  "historyDays": 6,
   "needDays": 250,
   "vote": null,
   "stale": false,
-  "note": "累積中(5/250 日)",
+  "note": "累積中(6/250 日)",
   "methodNote": "Direxion 官網只有當日快照,自 2026-11-25 起每日累積;只顯示、不投票",
-  "asOf": "2026-12-08",
-  "value": 90.498,
+  "asOf": "2026-12-09",
+  "value": 90.965,
   "pctl": null,
   "zone": null,
-  "bull_aum_b": 13.02,
-  "bear_aum_b": 1.37,
+  "bull_aum_b": 13.24,
+  "bear_aum_b": 1.32,
   "spark": [
    90.054,
    92.23,
    94.533,
    94.958,
-   90.498
+   90.498,
+   90.965
   ]
  },
  "US_composite": {
@@ -490,9 +491,9 @@
   "ETF": {
    "err": null,
    "info": {
-    "rows": 13008,
-    "added": 0,
-    "last": "2026-12-07"
+    "rows": 13012,
+    "added": 4,
+    "last": "2026-12-08"
    },
    "fail_since": null,
    "outage": false
@@ -500,9 +501,9 @@
   "SOX": {
    "err": null,
    "info": {
-    "rows": 14,
-    "added": 0,
-    "last": "2026-12-08"
+    "rows": 16,
+    "added": 2,
+    "last": "2026-12-09"
    },
    "fail_since": null,
    "outage": false
@@ -535,7 +536,5 @@
    "outage": true
   }
  },
- "warnings": [
-  "SOX SOXS 2026-12-08 流通股數 17168272.0 → 26068272.0 變動 > 30%,先不採用(待下一天確認)"
- ]
+ "warnings": []
 }
