@@ -1,14 +1,14 @@
 {
  "version": "v2026-12-03-runhist",
- "generated": "2026-12-10T22:31:01+08:00",
- "freshness_checked_at": "2026-12-10 22:30",
+ "generated": "2026-12-11T22:31:14+08:00",
+ "freshness_checked_at": "2026-12-11 22:31",
  "triggers": 16,
  "stale": [
   {
    "key": "mainforce",
    "label": "最大分點排行",
-   "have": "2026-12-09",
-   "expected": "2026-12-10",
+   "have": "2026-12-10",
+   "expected": "2026-12-11",
    "note": null
   }
  ],
@@ -18,8 +18,8 @@
    "key": "bias",
    "label": "乖離追蹤",
    "view": "bias",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1530,
    "fix": "updateQuietfolio",
@@ -32,8 +32,8 @@
    "key": "rank",
    "label": "排行榜(台股)",
    "view": "rank",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": "retryRunRankings",
@@ -46,8 +46,8 @@
    "key": "vix",
    "label": "市場氛圍 VIX",
    "view": "bias",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": null,
@@ -60,8 +60,8 @@
    "key": "screen",
    "label": "融資選股",
    "view": "screen",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": "runScreener",
@@ -74,8 +74,8 @@
    "key": "disloc",
    "label": "錯殺回檔",
    "view": "disloc",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": "runDislocation",
@@ -88,8 +88,8 @@
    "key": "newhigh",
    "label": "創新高",
    "view": "newhigh",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": "runNewHighLow",
@@ -102,8 +102,8 @@
    "key": "flowstrength",
    "label": "量價強度",
    "view": "flowstrength",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": "runFlowStrength",
@@ -116,8 +116,8 @@
    "key": "mainforce",
    "label": "最大分點排行",
    "view": "mainforce",
-   "have": "2026-12-09",
-   "expected": "2026-12-10",
+   "have": "2026-12-10",
+   "expected": "2026-12-11",
    "status": "stale",
    "ready": 1800,
    "fix": "runMainForceRankingStart",
@@ -130,8 +130,8 @@
    "key": "flowradar",
    "label": "金流雷達",
    "view": "flowradar",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1800,
    "fix": "dailyInstitutionalFlowPipeline",
@@ -144,8 +144,8 @@
    "key": "branchflow",
    "label": "券商分點",
    "view": "branchflow",
-   "have": "2026-12-10",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 1700,
    "fix": "runBranchFlow",
@@ -158,8 +158,8 @@
    "key": "activeetf",
    "label": "主動ETF",
    "view": "activeetf",
-   "have": "2026-12-10",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 900,
    "fix": "runActiveETFFlow",
@@ -172,8 +172,8 @@
    "key": "squeeze",
    "label": "糾結突破",
    "view": "squeeze",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 2000,
    "fix": "runSqueezeDaily",
@@ -186,8 +186,8 @@
    "key": "margindrop",
    "label": "融資增減",
    "view": "margindrop",
-   "have": "2026-12-10",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 2300,
    "fix": "runMarginDrop",
@@ -200,8 +200,8 @@
    "key": "pullback",
    "label": "急跌反轉",
    "view": "pullback",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1700,
    "fix": null,
@@ -217,8 +217,8 @@
    "key": "themeradar",
    "label": "題材雷達",
    "view": "themeradar",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1930,
    "fix": null,
@@ -234,8 +234,8 @@
    "key": "digest",
    "label": "發酵雷達",
    "view": "digest",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1930,
    "fix": null,
@@ -251,8 +251,8 @@
    "key": "trend",
    "label": "趨勢題材",
    "view": "trend",
-   "have": "2026-12-10",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 2300,
    "fix": null,
@@ -265,8 +265,8 @@
    "key": "marginshare",
    "label": "融資占比",
    "view": "marginshare",
-   "have": "2026-12-09",
-   "expected": "2026-12-09",
+   "have": "2026-12-10",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 2400,
    "fix": null,
@@ -279,8 +279,8 @@
    "key": "consensus",
    "label": "共識",
    "view": "consensus",
-   "have": "2026-12-09",
-   "expected": "2026-12-08",
+   "have": "2026-12-10",
+   "expected": "2026-12-09",
    "status": "ok",
    "ready": 2400,
    "fix": null,
@@ -293,8 +293,8 @@
    "key": "consensus_fut",
    "label": "共識・期貨/選擇權",
    "view": "consensus",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1800,
    "fix": null,
@@ -310,8 +310,8 @@
    "key": "foreign_pos",
    "label": "外資期權判讀",
    "view": "consensus",
-   "have": "2026-12-09",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 2300,
    "fix": null,
@@ -327,8 +327,8 @@
    "key": "usearn",
    "label": "美股法說",
    "view": "usearn",
-   "have": "2026-12-10",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 2400,
    "fix": null,
@@ -341,8 +341,8 @@
    "key": "antifragile",
    "label": "反脆弱",
    "view": "antifragile",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 1800,
    "fix": null,
@@ -355,8 +355,8 @@
    "key": "industrynews",
    "label": "產業新聞",
    "view": "industrynews",
-   "have": "2026-12-10 18:02",
-   "expected": "2026-12-10 晚報",
+   "have": "2026-12-11 18:01",
+   "expected": "2026-12-11 晚報",
    "status": "ok",
    "ready": 1900,
    "workflow": [
@@ -370,8 +370,8 @@
    "key": "claudereport",
    "label": "Claude報告",
    "view": "claudereport",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "ready": 500,
    "note": "外部來源,不自動補跑"
@@ -380,8 +380,8 @@
    "key": "intl_us",
    "label": "國際排行 美股",
    "view": "rank",
-   "have": "2026-12-09",
-   "expected": "2026-12-09",
+   "have": "2026-12-10",
+   "expected": "2026-12-10",
    "status": "ok",
    "note": "不認得當地假日,只提醒",
    "workflow": [
@@ -395,8 +395,8 @@
    "key": "intl_jp",
    "label": "國際排行 日股",
    "view": "rank",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "note": "不認得當地假日,只提醒",
    "workflow": [
@@ -410,8 +410,8 @@
    "key": "intl_kr",
    "label": "國際排行 韓股",
    "view": "rank",
-   "have": "2026-12-10",
-   "expected": "2026-12-10",
+   "have": "2026-12-11",
+   "expected": "2026-12-11",
    "status": "ok",
    "note": "不認得當地假日,只提醒",
    "workflow": [
@@ -425,7 +425,7 @@
    "key": "groupflow",
    "label": "族群金流",
    "view": "rank",
-   "have": "2026-12-10 19:24",
+   "have": "2026-12-11 20:11",
    "expected": "",
    "status": "ok",
    "note": "",
@@ -440,8 +440,8 @@
    "key": "dailyjson",
    "label": "GitHub daily.json",
    "view": "",
-   "have": "2026-12-10",
-   "expected": "2026-12-09",
+   "have": "2026-12-11",
+   "expected": "2026-12-10",
    "status": "ok",
    "ready": 2330,
    "fix": "pushDailyToGitHub",
@@ -453,157 +453,545 @@
   {
    "key": "mainforce",
    "label": "最大分點排行",
-   "action": "1 分鐘後執行 runMainForceRankingStart(今天第 2 次)"
+   "action": "1 分鐘後執行 runMainForceRankingStart(這個資料日第 1 次)"
   }
  ],
  "runs": {
   "runRankings": {
-   "at": "2026-12-10 20:00",
+   "at": "2026-12-11 18:59",
    "ok": true,
-   "ms": 53410,
+   "ms": 79186,
    "err": null,
    "warn": null,
    "stage": null
   },
   "updateQuietfolio": {
-   "at": "2026-12-10 14:35",
+   "at": "2026-12-11 14:35",
    "ok": true,
-   "ms": 14503,
+   "ms": 7911,
    "err": null,
    "warn": null,
    "stage": null
   },
   "runScreener": {
-   "at": "2026-12-10 20:01",
+   "at": "2026-12-11 19:01",
    "ok": true,
-   "ms": 17932,
+   "ms": 24789,
    "err": null,
    "warn": null,
    "stage": null
   },
   "runFlowStrength": {
-   "at": "2026-12-10 21:59",
+   "at": "2026-12-11 21:59",
    "ok": true,
-   "ms": 157020,
+   "ms": 117679,
    "err": null,
    "warn": null,
    "stage": "4 寫結果"
   },
   "runMainForceRankingStart": {
-   "at": "2026-12-10 15:31",
+   "at": "2026-12-11 15:32",
    "ok": true,
-   "ms": 45454,
+   "ms": 14599,
    "err": null,
-   "warn": "Thu Dec 10 15:32:42 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:32:42 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
+   "warn": "Fri Dec 11 15:32:26 CST 2026 INFO:   報價資料日:上市 20261211、上櫃 20261210 ⚠ 上櫃還沒更新 / Fri Dec 11 15:32:26 CST 2026 INFO:   ⚠ 上櫃報價還是 20261210、上市已是 20261211 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
    "stage": "1 抓全市場報價"
   },
   "runNewHighLow": {
-   "at": "2026-12-10 20:59",
+   "at": "2026-12-11 20:00",
    "ok": true,
-   "ms": 64083,
+   "ms": 133016,
    "err": null,
-   "warn": "Thu Dec 10 21:00:24 CST 2026 INFO:   推送 price_high_state.json 失敗: Exception: 無法開啟網址：https://api.github.com/repos/thomaschko/quietfolio-data/contents/price_high_",
+   "warn": null,
    "stage": "4 推 price_high_state 到 GitHub"
   },
   "runDislocation": {
-   "at": "2026-12-10 15:46",
+   "at": "2026-12-11 15:46",
    "ok": true,
-   "ms": 86913,
+   "ms": 107556,
    "err": null,
-   "warn": "Thu Dec 10 15:47:19 CST 2026 INFO:   ⚠ 未精算 423 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Thu Dec 10 15:48:01 CST 2026 INFO:   處理錯誤         ：0",
+   "warn": "Fri Dec 11 15:47:47 CST 2026 INFO:   ⚠ 未精算 445 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Fri Dec 11 15:48:22 CST 2026 INFO:   處理錯誤         ：0",
    "stage": "5 寫結果(精算 120 檔)"
   },
   "runAntifragile": {
-   "at": "2026-12-10 16:57",
+   "at": "2026-12-11 16:57",
    "ok": true,
-   "ms": 101498,
+   "ms": 37129,
    "err": null,
-   "warn": "Thu Dec 10 16:57:42 CST 2026 INFO:   TWSE 報價失敗（嘗試 1） / Thu Dec 10 16:57:43 CST 2026 INFO:   TWSE 報價失敗（嘗試 2）",
+   "warn": null,
    "stage": null
   },
   "dailyInstitutionalFlowPipeline": {
-   "at": "2026-12-10 17:00",
+   "at": "2026-12-11 17:00",
    "ok": true,
-   "ms": 37533,
+   "ms": 114700,
    "err": null,
-   "warn": "Thu Dec 10 17:01:19 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 143→74，上櫃 118→61",
+   "warn": "Fri Dec 11 17:02:36 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 306→81，上櫃 188→51",
    "stage": null
   },
   "pushChipDaily": {
-   "at": "2026-12-10 19:57",
+   "at": "2026-12-11 19:57",
    "ok": true,
-   "ms": 4098,
+   "ms": 8894,
    "err": null,
    "warn": null,
    "stage": null
   },
   "runActiveETFFlow": {
-   "at": "2026-12-10 21:32",
+   "at": "2026-12-11 21:32",
    "ok": true,
-   "ms": 14833,
+   "ms": 7654,
    "err": null,
    "warn": null,
    "stage": null
   },
   "runBranchFlow": {
-   "at": "2026-12-10 21:36",
+   "at": "2026-12-11 21:36",
    "ok": true,
-   "ms": 232803,
+   "ms": 226325,
    "err": null,
-   "warn": "Thu Dec 10 21:36:37 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Thu Dec 10 21:40:23 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1643 筆追蹤席位紀錄，累計進度 200/225",
+   "warn": "Fri Dec 11 21:40:16 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1775 筆追蹤席位紀錄，累計進度 200/806",
    "stage": null
   },
   "runMarginDrop": {
-   "at": "2026-12-10 22:05",
+   "at": "2026-12-11 22:05",
    "ok": true,
-   "ms": 94358,
+   "ms": 81768,
    "err": null,
    "warn": null,
    "stage": null
   },
   "pushDailyToGitHub": {
-   "at": "2026-12-10 22:30",
-   "t0": 1796913043579,
+   "at": "2026-12-11 22:30",
+   "t0": 1796999450803,
    "ok": null,
    "running": true,
    "stage": null,
    "note": "推送 status.json 時本身還在執行(正常)"
   },
   "runSqueezeDaily": {
-   "at": "2026-12-10 19:01",
+   "at": "2026-12-11 19:01",
    "ok": true,
-   "ms": 150970,
+   "ms": 161035,
    "err": null,
-   "warn": "Thu Dec 10 19:01:18 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
+   "warn": "Fri Dec 11 19:01:15 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
    "stage": null
   },
   "runMainForceRankingBatch": {
-   "at": "2026-12-10 01:31",
+   "at": "2026-12-10 23:25",
    "ok": true,
-   "ms": 32485,
+   "ms": 250111,
    "err": null,
-   "warn": "Thu Dec 10 01:31:57 CST 2026 INFO:   本批處理 11 檔（0 檔失敗），本批寫入 5 筆達門檻結果，累計進度 706/706",
-   "stage": "彙整排行(全部 706 檔完成)"
+   "warn": "Thu Dec 10 23:29:08 CST 2026 INFO:   本批處理 198 檔（0 檔失敗），本批寫入 192 筆達門檻結果，累計進度 729/729",
+   "stage": "彙整排行(全部 729 檔完成)"
   }
  },
  "run_history": {
+  "runActiveETFFlow": [
+   {
+    "at": "2026-12-04 21:32",
+    "ok": true,
+    "ms": 7411,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-05 21:32",
+    "ok": true,
+    "ms": 8794,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 21:32",
+    "ok": true,
+    "ms": 7191,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 21:32",
+    "ok": true,
+    "ms": 8826,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 21:32",
+    "ok": true,
+    "ms": 9948,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 21:32",
+    "ok": true,
+    "ms": 10363,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 21:32",
+    "ok": true,
+    "ms": 14833,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 21:32",
+    "ok": true,
+    "ms": 7654,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runScreener": [
+   {
+    "at": "2026-12-07 15:08",
+    "ok": true,
+    "ms": 25797,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 19:00",
+    "ok": true,
+    "ms": 60781,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 15:08",
+    "ok": true,
+    "ms": 28682,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 19:01",
+    "ok": true,
+    "ms": 26285,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 15:08",
+    "ok": true,
+    "ms": 41479,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 19:00",
+    "ok": true,
+    "ms": 30723,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 15:08",
+    "ok": true,
+    "ms": 29754,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 20:01",
+    "ok": true,
+    "ms": 17932,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 15:08",
+    "ok": true,
+    "ms": 20383,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 19:01",
+    "ok": true,
+    "ms": 24789,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runDislocation": [
+   {
+    "at": "2026-12-05 15:46",
+    "ok": true,
+    "ms": 114263,
+    "err": null,
+    "warn": "Sat Dec 05 15:47:04 CST 2026 INFO:   ⚠ 未精算 439 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Sat Dec 05 15:48:28 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   },
+   {
+    "at": "2026-12-06 15:46",
+    "ok": true,
+    "ms": 75103,
+    "err": null,
+    "warn": "Sun Dec 06 15:46:56 CST 2026 INFO:   ⚠ 未精算 439 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Sun Dec 06 15:47:49 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   },
+   {
+    "at": "2026-12-07 15:46",
+    "ok": true,
+    "ms": 113510,
+    "err": null,
+    "warn": "Mon Dec 07 15:47:46 CST 2026 INFO:   ⚠ 未精算 442 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Mon Dec 07 15:48:34 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   },
+   {
+    "at": "2026-12-08 15:46",
+    "ok": true,
+    "ms": 151555,
+    "err": null,
+    "warn": "Tue Dec 08 15:48:20 CST 2026 INFO:   ⚠ 未精算 422 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Tue Dec 08 15:49:06 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   },
+   {
+    "at": "2026-12-09 15:46",
+    "ok": true,
+    "ms": 102890,
+    "err": null,
+    "warn": "Wed Dec 09 15:47:23 CST 2026 INFO:   ⚠ 未精算 402 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Wed Dec 09 15:48:18 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   },
+   {
+    "at": "2026-12-10 15:46",
+    "ok": true,
+    "ms": 86913,
+    "err": null,
+    "warn": "Thu Dec 10 15:47:19 CST 2026 INFO:   ⚠ 未精算 423 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Thu Dec 10 15:48:01 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   },
+   {
+    "at": "2026-12-11 15:46",
+    "ok": true,
+    "ms": 107556,
+    "err": null,
+    "warn": "Fri Dec 11 15:47:47 CST 2026 INFO:   ⚠ 未精算 445 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Fri Dec 11 15:48:22 CST 2026 INFO:   處理錯誤         ：0",
+    "stage": "5 寫結果(精算 120 檔)"
+   }
+  ],
+  "runAntifragile": [
+   {
+    "at": "2026-12-07 15:46",
+    "ok": true,
+    "ms": 12690,
+    "err": null,
+    "warn": "Mon Dec 07 15:47:09 CST 2026 INFO:   報價資料日:上市 20261207、上櫃 20261204 ⚠ 上櫃還沒更新 / Mon Dec 07 15:47:09 CST 2026 INFO:   ⚠ 上櫃報價還是 20261204、上市已是 20261207 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 16:57",
+    "ok": true,
+    "ms": 27186,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 15:47",
+    "ok": true,
+    "ms": 15024,
+    "err": null,
+    "warn": "Tue Dec 08 15:47:25 CST 2026 INFO:   報價資料日:上市 20261208、上櫃 20261207 ⚠ 上櫃還沒更新 / Tue Dec 08 15:47:26 CST 2026 INFO:   ⚠ 上櫃報價還是 20261207、上市已是 20261208 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 16:58",
+    "ok": true,
+    "ms": 47766,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 15:46",
+    "ok": true,
+    "ms": 32461,
+    "err": null,
+    "warn": "Wed Dec 09 15:47:16 CST 2026 INFO:   報價資料日:上市 20261209、上櫃 20261208 ⚠ 上櫃還沒更新 / Wed Dec 09 15:47:16 CST 2026 INFO:   ⚠ 上櫃報價還是 20261208、上市已是 20261209 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 16:57",
+    "ok": true,
+    "ms": 53531,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 15:46",
+    "ok": true,
+    "ms": 15120,
+    "err": null,
+    "warn": "Thu Dec 10 15:47:05 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:47:05 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 16:57",
+    "ok": true,
+    "ms": 101498,
+    "err": null,
+    "warn": "Thu Dec 10 16:57:42 CST 2026 INFO:   TWSE 報價失敗（嘗試 1） / Thu Dec 10 16:57:43 CST 2026 INFO:   TWSE 報價失敗（嘗試 2）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 15:47",
+    "ok": true,
+    "ms": 12138,
+    "err": null,
+    "warn": "Fri Dec 11 15:47:26 CST 2026 INFO:   報價資料日:上市 20261211、上櫃 20261210 ⚠ 上櫃還沒更新 / Fri Dec 11 15:47:26 CST 2026 INFO:   ⚠ 上櫃報價還是 20261210、上市已是 20261211 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 16:57",
+    "ok": true,
+    "ms": 37129,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "updateQuietfolio": [
+   {
+    "at": "2026-12-05 14:35",
+    "ok": true,
+    "ms": 8324,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 14:35",
+    "ok": true,
+    "ms": 9670,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 14:35",
+    "ok": true,
+    "ms": 8680,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 14:35",
+    "ok": true,
+    "ms": 10742,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 14:35",
+    "ok": true,
+    "ms": 14936,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 14:35",
+    "ok": true,
+    "ms": 14503,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 14:35",
+    "ok": true,
+    "ms": 7911,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "dailyInstitutionalFlowPipeline": [
+   {
+    "at": "2026-12-05 17:00",
+    "ok": true,
+    "ms": 276,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 17:00",
+    "ok": true,
+    "ms": 569,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 17:00",
+    "ok": true,
+    "ms": 22779,
+    "err": null,
+    "warn": "Mon Dec 07 17:01:05 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 203→84，上櫃 129→55",
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 17:00",
+    "ok": true,
+    "ms": 18254,
+    "err": null,
+    "warn": "Tue Dec 08 17:01:00 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 221→114，上櫃 93→48",
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 17:00",
+    "ok": true,
+    "ms": 53215,
+    "err": null,
+    "warn": "Wed Dec 09 17:01:34 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 285→95，上櫃 188→63",
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 17:00",
+    "ok": true,
+    "ms": 37533,
+    "err": null,
+    "warn": "Thu Dec 10 17:01:19 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 143→74，上櫃 118→61",
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 17:00",
+    "ok": true,
+    "ms": 114700,
+    "err": null,
+    "warn": "Fri Dec 11 17:02:36 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 306→81，上櫃 188→51",
+    "stage": null
+   }
+  ],
   "runNewHighLow": [
-   {
-    "at": "2026-12-05 15:40",
-    "ok": true,
-    "ms": 27295,
-    "err": null,
-    "warn": null,
-    "stage": "4 推 price_high_state 到 GitHub"
-   },
-   {
-    "at": "2026-12-06 15:39",
-    "ok": true,
-    "ms": 19700,
-    "err": null,
-    "warn": null,
-    "stage": "4 推 price_high_state 到 GitHub"
-   },
    {
     "at": "2026-12-07 15:39",
     "ok": true,
@@ -667,6 +1055,598 @@
     "err": null,
     "warn": "Thu Dec 10 21:00:24 CST 2026 INFO:   推送 price_high_state.json 失敗: Exception: 無法開啟網址：https://api.github.com/repos/thomaschko/quietfolio-data/contents/price_high_",
     "stage": "4 推 price_high_state 到 GitHub"
+   },
+   {
+    "at": "2026-12-11 15:39",
+    "ok": true,
+    "ms": 14909,
+    "err": null,
+    "warn": "Fri Dec 11 15:40:04 CST 2026 INFO:   報價資料日:上市 20261211、上櫃 20261210 ⚠ 上櫃還沒更新 / Fri Dec 11 15:40:04 CST 2026 INFO:   ⚠ 上櫃報價還是 20261210、上市已是 20261211 → 不寫入混日資料;runNewHighLow 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-11 20:00",
+    "ok": true,
+    "ms": 133016,
+    "err": null,
+    "warn": null,
+    "stage": "4 推 price_high_state 到 GitHub"
+   }
+  ],
+  "runSqueezeDaily": [
+   {
+    "at": "2026-12-05 19:01",
+    "ok": true,
+    "ms": 145888,
+    "err": null,
+    "warn": "Sat Dec 05 19:01:14 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 19:01",
+    "ok": true,
+    "ms": 189843,
+    "err": null,
+    "warn": "Sun Dec 06 19:01:15 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 19:01",
+    "ok": true,
+    "ms": 173997,
+    "err": null,
+    "warn": "Mon Dec 07 19:01:15 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者） / Mon Dec 07 19:04:07 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 19:01",
+    "ok": true,
+    "ms": 174240,
+    "err": null,
+    "warn": "Tue Dec 08 19:04:10 CST 2026 INFO:   2348 失敗：FinMind 用量超上限（600/hr） / Tue Dec 08 19:04:10 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 19:01",
+    "ok": true,
+    "ms": 263233,
+    "err": null,
+    "warn": "Wed Dec 09 19:05:43 CST 2026 INFO:   2348 失敗：FinMind 用量超上限（600/hr） / Wed Dec 09 19:05:43 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 19:01",
+    "ok": true,
+    "ms": 150970,
+    "err": null,
+    "warn": "Thu Dec 10 19:01:18 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 19:01",
+    "ok": true,
+    "ms": 161035,
+    "err": null,
+    "warn": "Fri Dec 11 19:01:15 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
+    "stage": null
+   }
+  ],
+  "runFlowStrength": [
+   {
+    "at": "2026-12-08 15:24",
+    "ok": true,
+    "ms": 14257,
+    "err": null,
+    "warn": "Tue Dec 08 15:25:02 CST 2026 INFO:   報價資料日:上市 20261208、上櫃 20261207 ⚠ 上櫃還沒更新 / Tue Dec 08 15:25:03 CST 2026 INFO:   ⚠ 上櫃報價還是 20261207、上市已是 20261208 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-08 20:59",
+    "ok": true,
+    "ms": 115747,
+    "err": null,
+    "warn": null,
+    "stage": "4 寫結果"
+   },
+   {
+    "at": "2026-12-09 15:24",
+    "ok": true,
+    "ms": 40239,
+    "err": null,
+    "warn": "Wed Dec 09 15:25:32 CST 2026 INFO:   報價資料日:上市 20261209、上櫃 20261208 ⚠ 上櫃還沒更新 / Wed Dec 09 15:25:33 CST 2026 INFO:   ⚠ 上櫃報價還是 20261208、上市已是 20261209 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-09 20:59",
+    "ok": true,
+    "ms": 17285,
+    "err": null,
+    "warn": "Wed Dec 09 20:59:25 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Wed Dec 09 20:59:35 CST 2026 INFO:   ⚠ 上市報價沒有抓到 → 不寫入只含單一市場的結果;runFlowStrength 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-09 21:59",
+    "ok": true,
+    "ms": 136036,
+    "err": null,
+    "warn": null,
+    "stage": "4 寫結果"
+   },
+   {
+    "at": "2026-12-10 15:24",
+    "ok": true,
+    "ms": 12485,
+    "err": null,
+    "warn": "Thu Dec 10 15:25:01 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:25:01 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-10 21:59",
+    "ok": true,
+    "ms": 157020,
+    "err": null,
+    "warn": null,
+    "stage": "4 寫結果"
+   },
+   {
+    "at": "2026-12-11 15:24",
+    "ok": true,
+    "ms": 15510,
+    "err": null,
+    "warn": "Fri Dec 11 15:25:05 CST 2026 INFO:   報價資料日:上市 20261211、上櫃 20261210 ⚠ 上櫃還沒更新 / Fri Dec 11 15:25:05 CST 2026 INFO:   ⚠ 上櫃報價還是 20261210、上市已是 20261211 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-11 21:00",
+    "ok": true,
+    "ms": 22174,
+    "err": null,
+    "warn": "Fri Dec 11 21:00:55 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Fri Dec 11 21:01:08 CST 2026 INFO:   ⚠ 上市報價沒有抓到 → 不寫入只含單一市場的結果;runFlowStrength 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-11 21:59",
+    "ok": true,
+    "ms": 117679,
+    "err": null,
+    "warn": null,
+    "stage": "4 寫結果"
+   }
+  ],
+  "pushDailyToGitHub": [
+   {
+    "at": "2026-12-04 22:30",
+    "ok": true,
+    "ms": 37369,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-05 22:30",
+    "ok": true,
+    "ms": 20422,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 22:30",
+    "ok": true,
+    "ms": 29113,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 22:30",
+    "ok": true,
+    "ms": 20947,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 22:31",
+    "ok": true,
+    "ms": 29512,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 22:30",
+    "ok": true,
+    "ms": 27079,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 22:30",
+    "ok": true,
+    "ms": 19804,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runRankings": [
+   {
+    "at": "2026-12-07 18:59",
+    "ok": true,
+    "ms": 73587,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 14:15",
+    "ok": true,
+    "ms": 13381,
+    "err": null,
+    "warn": "Tue Dec 08 14:15:54 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261208 / 上櫃 20261207 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 18:59",
+    "ok": true,
+    "ms": 70901,
+    "err": null,
+    "warn": "Tue Dec 08 18:59:55 CST 2026 INFO: TWSE 抓取失敗（第 1 次）：MI_INDEX 新舊網址都沒有回資料",
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 14:15",
+    "ok": true,
+    "ms": 12581,
+    "err": null,
+    "warn": "Wed Dec 09 14:15:58 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261209 / 上櫃 20261208 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 19:00",
+    "ok": true,
+    "ms": 39818,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 14:15",
+    "ok": true,
+    "ms": 12327,
+    "err": null,
+    "warn": "Thu Dec 10 14:15:54 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261210 / 上櫃 20261209 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 19:00",
+    "ok": true,
+    "ms": 31658,
+    "err": null,
+    "warn": "Thu Dec 10 19:00:14 CST 2026 INFO: TWSE 抓取失敗（第 3 次）：MI_INDEX 新舊網址都沒有回資料 / Thu Dec 10 19:00:38 CST 2026 INFO: ⚠ 排行榜不寫入(上市沒有抓到),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 20:00",
+    "ok": true,
+    "ms": 53410,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 14:15",
+    "ok": true,
+    "ms": 150529,
+    "err": null,
+    "warn": "Fri Dec 11 14:18:13 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261211 / 上櫃 20261210 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 18:59",
+    "ok": true,
+    "ms": 79186,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runMainForceRankingStart": [
+   {
+    "at": "2026-12-08 21:59",
+    "ok": true,
+    "ms": 263220,
+    "err": null,
+    "warn": "Tue Dec 08 22:04:01 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 200 筆達門檻結果，累計進度 200/702",
+    "stage": "3 第一批(已耗時 30 秒)"
+   },
+   {
+    "at": "2026-12-09 15:32",
+    "ok": true,
+    "ms": 32663,
+    "err": null,
+    "warn": "Wed Dec 09 15:32:41 CST 2026 INFO:   報價資料日:上市 20261209、上櫃 20261208 ⚠ 上櫃還沒更新 / Wed Dec 09 15:32:41 CST 2026 INFO:   ⚠ 上櫃報價還是 20261208、上市已是 20261209 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-09 22:32",
+    "ok": true,
+    "ms": 76456,
+    "err": null,
+    "warn": "Wed Dec 09 22:33:18 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Wed Dec 09 22:33:33 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，已重試3次仍失敗，中止本次執行（不動舊資料）。",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-09 23:00",
+    "ok": true,
+    "ms": 74870,
+    "err": null,
+    "warn": "Wed Dec 09 23:01:17 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Wed Dec 09 23:01:28 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，已重試3次仍失敗，中止本次執行（不動舊資料）。",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-09 23:59",
+    "ok": true,
+    "ms": 92813,
+    "err": null,
+    "warn": "Thu Dec 10 00:01:12 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Thu Dec 10 00:01:27 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，已重試3次仍失敗，中止本次執行（不動舊資料）。",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-10 00:59",
+    "ok": true,
+    "ms": 289595,
+    "err": null,
+    "warn": "Thu Dec 10 01:04:14 CST 2026 INFO:   本批處理 176 檔（0 檔失敗），本批寫入 174 筆達門檻結果，累計進度 176/706　※時間到，提前結束本批",
+    "stage": "3 第一批(已耗時 17 秒)"
+   },
+   {
+    "at": "2026-12-10 15:31",
+    "ok": true,
+    "ms": 45454,
+    "err": null,
+    "warn": "Thu Dec 10 15:32:42 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:32:42 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   },
+   {
+    "at": "2026-12-10 22:32",
+    "ok": true,
+    "ms": 242966,
+    "err": null,
+    "warn": "Thu Dec 10 22:36:34 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 199 筆達門檻結果，累計進度 200/729",
+    "stage": "3 第一批(已耗時 13 秒)"
+   },
+   {
+    "at": "2026-12-10 23:00",
+    "ok": true,
+    "ms": 286136,
+    "err": null,
+    "warn": "Thu Dec 10 23:01:35 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，10秒後重試… / Thu Dec 10 23:05:26 CST 2026 INFO:   本批處理 145 檔（0 檔失敗），本批寫入 145 筆達門檻結果，累計進度 145/729　※時間到，提前結束本批",
+    "stage": "3 第一批(已耗時 98 秒)"
+   },
+   {
+    "at": "2026-12-11 15:32",
+    "ok": true,
+    "ms": 14599,
+    "err": null,
+    "warn": "Fri Dec 11 15:32:26 CST 2026 INFO:   報價資料日:上市 20261211、上櫃 20261210 ⚠ 上櫃還沒更新 / Fri Dec 11 15:32:26 CST 2026 INFO:   ⚠ 上櫃報價還是 20261210、上市已是 20261211 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
+    "stage": "1 抓全市場報價"
+   }
+  ],
+  "pushChipDaily": [
+   {
+    "at": "2026-12-04 19:57",
+    "ok": true,
+    "ms": 15708,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-05 19:57",
+    "ok": true,
+    "ms": 417,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 19:57",
+    "ok": true,
+    "ms": 323,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 19:57",
+    "ok": true,
+    "ms": 25897,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 19:57",
+    "ok": true,
+    "ms": 10254,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 19:57",
+    "ok": true,
+    "ms": 20041,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 19:57",
+    "ok": true,
+    "ms": 4098,
+    "err": null,
+    "warn": null,
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 19:57",
+    "ok": true,
+    "ms": 8894,
+    "err": null,
+    "warn": null,
+    "stage": null
+   }
+  ],
+  "runBranchFlow": [
+   {
+    "at": "2026-12-04 21:36",
+    "ok": true,
+    "ms": 307764,
+    "err": null,
+    "warn": "Fri Dec 04 21:41:47 CST 2026 INFO:   本批處理 189 檔（0 檔失敗），本批命中 1805 筆追蹤席位紀錄，累計進度 189/779　※時間到，提前結束本批",
+    "stage": null
+   },
+   {
+    "at": "2026-12-05 21:36",
+    "ok": true,
+    "ms": 268193,
+    "err": null,
+    "warn": "Sat Dec 05 21:40:58 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1830 筆追蹤席位紀錄，累計進度 200/779",
+    "stage": null
+   },
+   {
+    "at": "2026-12-06 21:36",
+    "ok": true,
+    "ms": 295460,
+    "err": null,
+    "warn": "Sun Dec 06 21:41:25 CST 2026 INFO:   本批處理 173 檔（0 檔失敗），本批命中 1606 筆追蹤席位紀錄，累計進度 173/779　※時間到，提前結束本批",
+    "stage": null
+   },
+   {
+    "at": "2026-12-07 21:36",
+    "ok": true,
+    "ms": 270874,
+    "err": null,
+    "warn": "Mon Dec 07 21:41:00 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1818 筆追蹤席位紀錄，累計進度 200/765",
+    "stage": null
+   },
+   {
+    "at": "2026-12-08 21:36",
+    "ok": true,
+    "ms": 300066,
+    "err": null,
+    "warn": "Tue Dec 08 21:41:30 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1863 筆追蹤席位紀錄，累計進度 200/702",
+    "stage": null
+   },
+   {
+    "at": "2026-12-09 21:36",
+    "ok": true,
+    "ms": 279771,
+    "err": null,
+    "warn": "Wed Dec 09 21:41:11 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1917 筆追蹤席位紀錄，累計進度 200/706",
+    "stage": null
+   },
+   {
+    "at": "2026-12-10 21:36",
+    "ok": true,
+    "ms": 232803,
+    "err": null,
+    "warn": "Thu Dec 10 21:36:37 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Thu Dec 10 21:40:23 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1643 筆追蹤席位紀錄，累計進度 200/225",
+    "stage": null
+   },
+   {
+    "at": "2026-12-11 21:36",
+    "ok": true,
+    "ms": 226325,
+    "err": null,
+    "warn": "Fri Dec 11 21:40:16 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1775 筆追蹤席位紀錄，累計進度 200/806",
+    "stage": null
+   }
+  ],
+  "runMainForceRankingBatch": [
+   {
+    "at": "2026-12-10 01:23",
+    "ok": true,
+    "ms": 282490,
+    "err": null,
+    "warn": "Thu Dec 10 01:27:47 CST 2026 INFO:   本批處理 163 檔（0 檔失敗），本批寫入 164 筆達門檻結果，累計進度 695/706　※時間到，提前結束本批",
+    "stage": "抓分點 695/706(本批起點 532,已耗時 281 秒)"
+   },
+   {
+    "at": "2026-12-10 01:31",
+    "ok": true,
+    "ms": 32485,
+    "err": null,
+    "warn": "Thu Dec 10 01:31:57 CST 2026 INFO:   本批處理 11 檔（0 檔失敗），本批寫入 5 筆達門檻結果，累計進度 706/706",
+    "stage": "彙整排行(全部 706 檔完成)"
+   },
+   {
+    "at": "2026-12-10 22:32",
+    "ok": true,
+    "ms": 226733,
+    "err": null,
+    "warn": "Thu Dec 10 22:36:34 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 199 筆達門檻結果，累計進度 200/729",
+    "stage": "抓分點 200/729(本批起點 0,已耗時 238 秒)"
+   },
+   {
+    "at": "2026-12-10 22:39",
+    "ok": true,
+    "ms": 263541,
+    "err": null,
+    "warn": "Thu Dec 10 22:44:03 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 197 筆達門檻結果，累計進度 400/729",
+    "stage": "抓分點 400/729(本批起點 200,已耗時 261 秒)"
+   },
+   {
+    "at": "2026-12-10 22:47",
+    "ok": true,
+    "ms": 258494,
+    "err": null,
+    "warn": "Thu Dec 10 22:51:53 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 200 筆達門檻結果，累計進度 600/729",
+    "stage": "抓分點 600/729(本批起點 400,已耗時 248 秒)"
+   },
+   {
+    "at": "2026-12-10 22:55",
+    "ok": true,
+    "ms": 167152,
+    "err": null,
+    "warn": "Thu Dec 10 22:57:51 CST 2026 INFO:   本批處理 129 檔（0 檔失敗），本批寫入 123 筆達門檻結果，累計進度 729/729",
+    "stage": "彙整排行(全部 729 檔完成)"
+   },
+   {
+    "at": "2026-12-10 23:02",
+    "ok": true,
+    "ms": 185846,
+    "err": null,
+    "warn": "Thu Dec 10 23:05:26 CST 2026 INFO:   本批處理 145 檔（0 檔失敗），本批寫入 145 筆達門檻結果，累計進度 145/729　※時間到，提前結束本批",
+    "stage": "抓分點 145/729(本批起點 0,已耗時 282 秒)"
+   },
+   {
+    "at": "2026-12-10 23:08",
+    "ok": true,
+    "ms": 260225,
+    "err": null,
+    "warn": "Thu Dec 10 23:13:02 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 199 筆達門檻結果，累計進度 345/729",
+    "stage": "抓分點 345/729(本批起點 145,已耗時 259 秒)"
+   },
+   {
+    "at": "2026-12-10 23:16",
+    "ok": true,
+    "ms": 285950,
+    "err": null,
+    "warn": "Thu Dec 10 23:21:16 CST 2026 INFO:   本批處理 186 檔（0 檔失敗），本批寫入 185 筆達門檻結果，累計進度 531/729　※時間到，提前結束本批",
+    "stage": "抓分點 531/729(本批起點 345,已耗時 283 秒)"
+   },
+   {
+    "at": "2026-12-10 23:25",
+    "ok": true,
+    "ms": 250111,
+    "err": null,
+    "warn": "Thu Dec 10 23:29:08 CST 2026 INFO:   本批處理 198 檔（0 檔失敗），本批寫入 192 筆達門檻結果，累計進度 729/729",
+    "stage": "彙整排行(全部 729 檔完成)"
    }
   ],
   "runMarginDrop": [
@@ -733,938 +1713,475 @@
     "err": null,
     "warn": null,
     "stage": null
-   }
-  ],
-  "runAntifragile": [
+   },
    {
-    "at": "2026-12-05 15:48",
+    "at": "2026-12-11 22:05",
     "ok": true,
-    "ms": 37280,
+    "ms": 81768,
     "err": null,
     "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 15:47",
-    "ok": true,
-    "ms": 31551,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 15:46",
-    "ok": true,
-    "ms": 12690,
-    "err": null,
-    "warn": "Mon Dec 07 15:47:09 CST 2026 INFO:   報價資料日:上市 20261207、上櫃 20261204 ⚠ 上櫃還沒更新 / Mon Dec 07 15:47:09 CST 2026 INFO:   ⚠ 上櫃報價還是 20261204、上市已是 20261207 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 16:57",
-    "ok": true,
-    "ms": 27186,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 15:47",
-    "ok": true,
-    "ms": 15024,
-    "err": null,
-    "warn": "Tue Dec 08 15:47:25 CST 2026 INFO:   報價資料日:上市 20261208、上櫃 20261207 ⚠ 上櫃還沒更新 / Tue Dec 08 15:47:26 CST 2026 INFO:   ⚠ 上櫃報價還是 20261207、上市已是 20261208 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 16:58",
-    "ok": true,
-    "ms": 47766,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 15:46",
-    "ok": true,
-    "ms": 32461,
-    "err": null,
-    "warn": "Wed Dec 09 15:47:16 CST 2026 INFO:   報價資料日:上市 20261209、上櫃 20261208 ⚠ 上櫃還沒更新 / Wed Dec 09 15:47:16 CST 2026 INFO:   ⚠ 上櫃報價還是 20261208、上市已是 20261209 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 16:57",
-    "ok": true,
-    "ms": 53531,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 15:46",
-    "ok": true,
-    "ms": 15120,
-    "err": null,
-    "warn": "Thu Dec 10 15:47:05 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:47:05 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runAntifragile 由每小時資料新鮮度檢查補跑",
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 16:57",
-    "ok": true,
-    "ms": 101498,
-    "err": null,
-    "warn": "Thu Dec 10 16:57:42 CST 2026 INFO:   TWSE 報價失敗（嘗試 1） / Thu Dec 10 16:57:43 CST 2026 INFO:   TWSE 報價失敗（嘗試 2）",
-    "stage": null
-   }
-  ],
-  "runBranchFlow": [
-   {
-    "at": "2026-12-04 21:36",
-    "ok": true,
-    "ms": 307764,
-    "err": null,
-    "warn": "Fri Dec 04 21:41:47 CST 2026 INFO:   本批處理 189 檔（0 檔失敗），本批命中 1805 筆追蹤席位紀錄，累計進度 189/779　※時間到，提前結束本批",
-    "stage": null
-   },
-   {
-    "at": "2026-12-05 21:36",
-    "ok": true,
-    "ms": 268193,
-    "err": null,
-    "warn": "Sat Dec 05 21:40:58 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1830 筆追蹤席位紀錄，累計進度 200/779",
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 21:36",
-    "ok": true,
-    "ms": 295460,
-    "err": null,
-    "warn": "Sun Dec 06 21:41:25 CST 2026 INFO:   本批處理 173 檔（0 檔失敗），本批命中 1606 筆追蹤席位紀錄，累計進度 173/779　※時間到，提前結束本批",
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 21:36",
-    "ok": true,
-    "ms": 270874,
-    "err": null,
-    "warn": "Mon Dec 07 21:41:00 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1818 筆追蹤席位紀錄，累計進度 200/765",
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 21:36",
-    "ok": true,
-    "ms": 300066,
-    "err": null,
-    "warn": "Tue Dec 08 21:41:30 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1863 筆追蹤席位紀錄，累計進度 200/702",
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 21:36",
-    "ok": true,
-    "ms": 279771,
-    "err": null,
-    "warn": "Wed Dec 09 21:41:11 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1917 筆追蹤席位紀錄，累計進度 200/706",
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 21:36",
-    "ok": true,
-    "ms": 232803,
-    "err": null,
-    "warn": "Thu Dec 10 21:36:37 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Thu Dec 10 21:40:23 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批命中 1643 筆追蹤席位紀錄，累計進度 200/225",
-    "stage": null
-   }
-  ],
-  "runSqueezeDaily": [
-   {
-    "at": "2026-12-05 19:01",
-    "ok": true,
-    "ms": 145888,
-    "err": null,
-    "warn": "Sat Dec 05 19:01:14 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 19:01",
-    "ok": true,
-    "ms": 189843,
-    "err": null,
-    "warn": "Sun Dec 06 19:01:15 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 19:01",
-    "ok": true,
-    "ms": 173997,
-    "err": null,
-    "warn": "Mon Dec 07 19:01:15 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者） / Mon Dec 07 19:04:07 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）",
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 19:01",
-    "ok": true,
-    "ms": 174240,
-    "err": null,
-    "warn": "Tue Dec 08 19:04:10 CST 2026 INFO:   2348 失敗：FinMind 用量超上限（600/hr） / Tue Dec 08 19:04:10 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）",
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 19:01",
-    "ok": true,
-    "ms": 263233,
-    "err": null,
-    "warn": "Wed Dec 09 19:05:43 CST 2026 INFO:   2348 失敗：FinMind 用量超上限（600/hr） / Wed Dec 09 19:05:43 CST 2026 INFO:   2736 失敗：FinMind 用量超上限（600/hr）",
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 19:01",
-    "ok": true,
-    "ms": 150970,
-    "err": null,
-    "warn": "Thu Dec 10 19:01:18 CST 2026 INFO:   ⚠ 未精算 9 檔（受 MAX_CANDIDATES 限制，已依本月YoY排序優先精算較強者）",
-    "stage": null
-   }
-  ],
-  "pushChipDaily": [
-   {
-    "at": "2026-12-04 19:57",
-    "ok": true,
-    "ms": 15708,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-05 19:57",
-    "ok": true,
-    "ms": 417,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 19:57",
-    "ok": true,
-    "ms": 323,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 19:57",
-    "ok": true,
-    "ms": 25897,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 19:57",
-    "ok": true,
-    "ms": 10254,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 19:57",
-    "ok": true,
-    "ms": 20041,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 19:57",
-    "ok": true,
-    "ms": 4098,
-    "err": null,
-    "warn": null,
-    "stage": null
-   }
-  ],
-  "runActiveETFFlow": [
-   {
-    "at": "2026-12-04 21:32",
-    "ok": true,
-    "ms": 7411,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-05 21:32",
-    "ok": true,
-    "ms": 8794,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 21:32",
-    "ok": true,
-    "ms": 7191,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 21:32",
-    "ok": true,
-    "ms": 8826,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 21:32",
-    "ok": true,
-    "ms": 9948,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 21:32",
-    "ok": true,
-    "ms": 10363,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 21:32",
-    "ok": true,
-    "ms": 14833,
-    "err": null,
-    "warn": null,
-    "stage": null
-   }
-  ],
-  "runScreener": [
-   {
-    "at": "2026-12-05 15:08",
-    "ok": true,
-    "ms": 35569,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 15:08",
-    "ok": true,
-    "ms": 30471,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 15:08",
-    "ok": true,
-    "ms": 25797,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 19:00",
-    "ok": true,
-    "ms": 60781,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 15:08",
-    "ok": true,
-    "ms": 28682,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 19:01",
-    "ok": true,
-    "ms": 26285,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 15:08",
-    "ok": true,
-    "ms": 41479,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 19:00",
-    "ok": true,
-    "ms": 30723,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 15:08",
-    "ok": true,
-    "ms": 29754,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 20:01",
-    "ok": true,
-    "ms": 17932,
-    "err": null,
-    "warn": null,
-    "stage": null
-   }
-  ],
-  "runDislocation": [
-   {
-    "at": "2026-12-05 15:46",
-    "ok": true,
-    "ms": 114263,
-    "err": null,
-    "warn": "Sat Dec 05 15:47:04 CST 2026 INFO:   ⚠ 未精算 439 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Sat Dec 05 15:48:28 CST 2026 INFO:   處理錯誤         ：0",
-    "stage": "5 寫結果(精算 120 檔)"
-   },
-   {
-    "at": "2026-12-06 15:46",
-    "ok": true,
-    "ms": 75103,
-    "err": null,
-    "warn": "Sun Dec 06 15:46:56 CST 2026 INFO:   ⚠ 未精算 439 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Sun Dec 06 15:47:49 CST 2026 INFO:   處理錯誤         ：0",
-    "stage": "5 寫結果(精算 120 檔)"
-   },
-   {
-    "at": "2026-12-07 15:46",
-    "ok": true,
-    "ms": 113510,
-    "err": null,
-    "warn": "Mon Dec 07 15:47:46 CST 2026 INFO:   ⚠ 未精算 442 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Mon Dec 07 15:48:34 CST 2026 INFO:   處理錯誤         ：0",
-    "stage": "5 寫結果(精算 120 檔)"
-   },
-   {
-    "at": "2026-12-08 15:46",
-    "ok": true,
-    "ms": 151555,
-    "err": null,
-    "warn": "Tue Dec 08 15:48:20 CST 2026 INFO:   ⚠ 未精算 422 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Tue Dec 08 15:49:06 CST 2026 INFO:   處理錯誤         ：0",
-    "stage": "5 寫結果(精算 120 檔)"
-   },
-   {
-    "at": "2026-12-09 15:46",
-    "ok": true,
-    "ms": 102890,
-    "err": null,
-    "warn": "Wed Dec 09 15:47:23 CST 2026 INFO:   ⚠ 未精算 402 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Wed Dec 09 15:48:18 CST 2026 INFO:   處理錯誤         ：0",
-    "stage": "5 寫結果(精算 120 檔)"
-   },
-   {
-    "at": "2026-12-10 15:46",
-    "ok": true,
-    "ms": 86913,
-    "err": null,
-    "warn": "Thu Dec 10 15:47:19 CST 2026 INFO:   ⚠ 未精算 423 檔（受 MAX_CANDIDATES／FinMind 額度限制，可能遺漏符合標的） / Thu Dec 10 15:48:01 CST 2026 INFO:   處理錯誤         ：0",
-    "stage": "5 寫結果(精算 120 檔)"
-   }
-  ],
-  "runMainForceRankingStart": [
-   {
-    "at": "2026-12-07 15:32",
-    "ok": true,
-    "ms": 20689,
-    "err": null,
-    "warn": "Mon Dec 07 15:32:50 CST 2026 INFO:   報價資料日:上市 20261207、上櫃 20261204 ⚠ 上櫃還沒更新 / Mon Dec 07 15:32:50 CST 2026 INFO:   ⚠ 上櫃報價還是 20261204、上市已是 20261207 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-07 21:59",
-    "ok": true,
-    "ms": 260187,
-    "err": null,
-    "warn": "Mon Dec 07 22:03:37 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 200 筆達門檻結果，累計進度 200/765",
-    "stage": "3 第一批(已耗時 20 秒)"
-   },
-   {
-    "at": "2026-12-08 15:32",
-    "ok": true,
-    "ms": 172007,
-    "err": null,
-    "warn": "Tue Dec 08 15:35:29 CST 2026 INFO:   報價資料日:上市 20261208、上櫃 20261207 ⚠ 上櫃還沒更新 / Tue Dec 08 15:35:29 CST 2026 INFO:   ⚠ 上櫃報價還是 20261207、上市已是 20261208 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-08 21:59",
-    "ok": true,
-    "ms": 263220,
-    "err": null,
-    "warn": "Tue Dec 08 22:04:01 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 200 筆達門檻結果，累計進度 200/702",
-    "stage": "3 第一批(已耗時 30 秒)"
-   },
-   {
-    "at": "2026-12-09 15:32",
-    "ok": true,
-    "ms": 32663,
-    "err": null,
-    "warn": "Wed Dec 09 15:32:41 CST 2026 INFO:   報價資料日:上市 20261209、上櫃 20261208 ⚠ 上櫃還沒更新 / Wed Dec 09 15:32:41 CST 2026 INFO:   ⚠ 上櫃報價還是 20261208、上市已是 20261209 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-09 22:32",
-    "ok": true,
-    "ms": 76456,
-    "err": null,
-    "warn": "Wed Dec 09 22:33:18 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Wed Dec 09 22:33:33 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，已重試3次仍失敗，中止本次執行（不動舊資料）。",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-09 23:00",
-    "ok": true,
-    "ms": 74870,
-    "err": null,
-    "warn": "Wed Dec 09 23:01:17 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Wed Dec 09 23:01:28 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，已重試3次仍失敗，中止本次執行（不動舊資料）。",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-09 23:59",
-    "ok": true,
-    "ms": 92813,
-    "err": null,
-    "warn": "Thu Dec 10 00:01:12 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Thu Dec 10 00:01:27 CST 2026 INFO:   ⚠ 報價檔數明顯偏少（預期≥1500），研判TWSE或TPEx其中一邊抓取失敗，已重試3次仍失敗，中止本次執行（不動舊資料）。",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-10 00:59",
-    "ok": true,
-    "ms": 289595,
-    "err": null,
-    "warn": "Thu Dec 10 01:04:14 CST 2026 INFO:   本批處理 176 檔（0 檔失敗），本批寫入 174 筆達門檻結果，累計進度 176/706　※時間到，提前結束本批",
-    "stage": "3 第一批(已耗時 17 秒)"
-   },
-   {
-    "at": "2026-12-10 15:31",
-    "ok": true,
-    "ms": 45454,
-    "err": null,
-    "warn": "Thu Dec 10 15:32:42 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:32:42 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runMainForceRankingStart 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   }
-  ],
-  "updateQuietfolio": [
-   {
-    "at": "2026-12-05 14:35",
-    "ok": true,
-    "ms": 8324,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 14:35",
-    "ok": true,
-    "ms": 9670,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 14:35",
-    "ok": true,
-    "ms": 8680,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 14:35",
-    "ok": true,
-    "ms": 10742,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 14:35",
-    "ok": true,
-    "ms": 14936,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 14:35",
-    "ok": true,
-    "ms": 14503,
-    "err": null,
-    "warn": null,
-    "stage": null
-   }
-  ],
-  "pushDailyToGitHub": [
-   {
-    "at": "2026-12-04 22:30",
-    "ok": true,
-    "ms": 37369,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-05 22:30",
-    "ok": true,
-    "ms": 20422,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 22:30",
-    "ok": true,
-    "ms": 29113,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 22:30",
-    "ok": true,
-    "ms": 20947,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 22:31",
-    "ok": true,
-    "ms": 29512,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 22:30",
-    "ok": true,
-    "ms": 27079,
-    "err": null,
-    "warn": null,
-    "stage": null
-   }
-  ],
-  "runRankings": [
-   {
-    "at": "2026-12-06 14:15",
-    "ok": true,
-    "ms": 41644,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 14:15",
-    "ok": true,
-    "ms": 30132,
-    "err": null,
-    "warn": "Mon Dec 07 14:16:12 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261207 / 上櫃 20261204 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 18:59",
-    "ok": true,
-    "ms": 73587,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 14:15",
-    "ok": true,
-    "ms": 13381,
-    "err": null,
-    "warn": "Tue Dec 08 14:15:54 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261208 / 上櫃 20261207 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 18:59",
-    "ok": true,
-    "ms": 70901,
-    "err": null,
-    "warn": "Tue Dec 08 18:59:55 CST 2026 INFO: TWSE 抓取失敗（第 1 次）：MI_INDEX 新舊網址都沒有回資料",
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 14:15",
-    "ok": true,
-    "ms": 12581,
-    "err": null,
-    "warn": "Wed Dec 09 14:15:58 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261209 / 上櫃 20261208 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 19:00",
-    "ok": true,
-    "ms": 39818,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 14:15",
-    "ok": true,
-    "ms": 12327,
-    "err": null,
-    "warn": "Thu Dec 10 14:15:54 CST 2026 INFO: ⚠ 排行榜不寫入(上市 20261210 / 上櫃 20261209 日期不同),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 19:00",
-    "ok": true,
-    "ms": 31658,
-    "err": null,
-    "warn": "Thu Dec 10 19:00:14 CST 2026 INFO: TWSE 抓取失敗（第 3 次）：MI_INDEX 新舊網址都沒有回資料 / Thu Dec 10 19:00:38 CST 2026 INFO: ⚠ 排行榜不寫入(上市沒有抓到),由每小時資料新鮮度檢查補跑;沿用上一份排行榜",
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 20:00",
-    "ok": true,
-    "ms": 53410,
-    "err": null,
-    "warn": null,
-    "stage": null
-   }
-  ],
-  "runMainForceRankingBatch": [
-   {
-    "at": "2026-12-07 22:21",
-    "ok": true,
-    "ms": 209885,
-    "err": null,
-    "warn": "Mon Dec 07 22:25:01 CST 2026 INFO:   本批處理 189 檔（0 檔失敗），本批寫入 185 筆達門檻結果，累計進度 765/765",
-    "stage": "彙整排行(全部 765 檔完成)"
-   },
-   {
-    "at": "2026-12-08 22:00",
-    "ok": true,
-    "ms": 232823,
-    "err": null,
-    "warn": "Tue Dec 08 22:04:01 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 200 筆達門檻結果，累計進度 200/702",
-    "stage": "抓分點 200/702(本批起點 0,已耗時 262 秒)"
-   },
-   {
-    "at": "2026-12-08 22:07",
-    "ok": true,
-    "ms": 255798,
-    "err": null,
-    "warn": "Tue Dec 08 22:11:51 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 200 筆達門檻結果，累計進度 400/702",
-    "stage": "抓分點 400/702(本批起點 200,已耗時 253 秒)"
-   },
-   {
-    "at": "2026-12-08 22:15",
-    "ok": true,
-    "ms": 272744,
-    "err": null,
-    "warn": "Tue Dec 08 22:20:11 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 199 筆達門檻結果，累計進度 600/702",
-    "stage": "抓分點 600/702(本批起點 400,已耗時 269 秒)"
-   },
-   {
-    "at": "2026-12-08 22:23",
-    "ok": true,
-    "ms": 109533,
-    "err": null,
-    "warn": "Tue Dec 08 22:25:44 CST 2026 INFO:   本批處理 102 檔（0 檔失敗），本批寫入 97 筆達門檻結果，累計進度 702/702",
-    "stage": "彙整排行(全部 702 檔完成)"
-   },
-   {
-    "at": "2026-12-10 00:59",
-    "ok": true,
-    "ms": 270470,
-    "err": null,
-    "warn": "Thu Dec 10 01:04:14 CST 2026 INFO:   本批處理 176 檔（0 檔失敗），本批寫入 174 筆達門檻結果，累計進度 176/706　※時間到，提前結束本批",
-    "stage": "抓分點 176/706(本批起點 0,已耗時 284 秒)"
-   },
-   {
-    "at": "2026-12-10 01:08",
-    "ok": true,
-    "ms": 210552,
-    "err": null,
-    "warn": "Thu Dec 10 01:11:32 CST 2026 INFO:   本批處理 200 檔（0 檔失敗），本批寫入 199 筆達門檻結果，累計進度 376/706",
-    "stage": "抓分點 376/706(本批起點 176,已耗時 209 秒)"
-   },
-   {
-    "at": "2026-12-10 01:14",
-    "ok": true,
-    "ms": 282314,
-    "err": null,
-    "warn": "Thu Dec 10 01:19:19 CST 2026 INFO:   本批處理 156 檔（0 檔失敗），本批寫入 157 筆達門檻結果，累計進度 532/706　※時間到，提前結束本批",
-    "stage": "抓分點 532/706(本批起點 376,已耗時 281 秒)"
-   },
-   {
-    "at": "2026-12-10 01:23",
-    "ok": true,
-    "ms": 282490,
-    "err": null,
-    "warn": "Thu Dec 10 01:27:47 CST 2026 INFO:   本批處理 163 檔（0 檔失敗），本批寫入 164 筆達門檻結果，累計進度 695/706　※時間到，提前結束本批",
-    "stage": "抓分點 695/706(本批起點 532,已耗時 281 秒)"
-   },
-   {
-    "at": "2026-12-10 01:31",
-    "ok": true,
-    "ms": 32485,
-    "err": null,
-    "warn": "Thu Dec 10 01:31:57 CST 2026 INFO:   本批處理 11 檔（0 檔失敗），本批寫入 5 筆達門檻結果，累計進度 706/706",
-    "stage": "彙整排行(全部 706 檔完成)"
-   }
-  ],
-  "runFlowStrength": [
-   {
-    "at": "2026-12-06 15:24",
-    "ok": true,
-    "ms": 349,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 15:24",
-    "ok": true,
-    "ms": 25296,
-    "err": null,
-    "warn": "Mon Dec 07 15:25:02 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Mon Dec 07 15:25:14 CST 2026 INFO:   ⚠ 上市報價沒有抓到 → 不寫入只含單一市場的結果;runFlowStrength 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-07 21:00",
-    "ok": true,
-    "ms": 190856,
-    "err": null,
-    "warn": null,
-    "stage": "4 寫結果"
-   },
-   {
-    "at": "2026-12-08 15:24",
-    "ok": true,
-    "ms": 14257,
-    "err": null,
-    "warn": "Tue Dec 08 15:25:02 CST 2026 INFO:   報價資料日:上市 20261208、上櫃 20261207 ⚠ 上櫃還沒更新 / Tue Dec 08 15:25:03 CST 2026 INFO:   ⚠ 上櫃報價還是 20261207、上市已是 20261208 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-08 20:59",
-    "ok": true,
-    "ms": 115747,
-    "err": null,
-    "warn": null,
-    "stage": "4 寫結果"
-   },
-   {
-    "at": "2026-12-09 15:24",
-    "ok": true,
-    "ms": 40239,
-    "err": null,
-    "warn": "Wed Dec 09 15:25:32 CST 2026 INFO:   報價資料日:上市 20261209、上櫃 20261208 ⚠ 上櫃還沒更新 / Wed Dec 09 15:25:33 CST 2026 INFO:   ⚠ 上櫃報價還是 20261208、上市已是 20261209 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-09 20:59",
-    "ok": true,
-    "ms": 17285,
-    "err": null,
-    "warn": "Wed Dec 09 20:59:25 CST 2026 INFO:   ⚠ TWSE 三次嘗試皆失敗 → 本次結果不含上市股票（宇宙將大幅縮小） / Wed Dec 09 20:59:35 CST 2026 INFO:   ⚠ 上市報價沒有抓到 → 不寫入只含單一市場的結果;runFlowStrength 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-09 21:59",
-    "ok": true,
-    "ms": 136036,
-    "err": null,
-    "warn": null,
-    "stage": "4 寫結果"
-   },
-   {
-    "at": "2026-12-10 15:24",
-    "ok": true,
-    "ms": 12485,
-    "err": null,
-    "warn": "Thu Dec 10 15:25:01 CST 2026 INFO:   報價資料日:上市 20261210、上櫃 20261209 ⚠ 上櫃還沒更新 / Thu Dec 10 15:25:01 CST 2026 INFO:   ⚠ 上櫃報價還是 20261209、上市已是 20261210 → 不寫入混日資料;runFlowStrength 由每小時資料新鮮度檢查補跑",
-    "stage": "1 抓全市場報價"
-   },
-   {
-    "at": "2026-12-10 21:59",
-    "ok": true,
-    "ms": 157020,
-    "err": null,
-    "warn": null,
-    "stage": "4 寫結果"
-   }
-  ],
-  "dailyInstitutionalFlowPipeline": [
-   {
-    "at": "2026-12-05 17:00",
-    "ok": true,
-    "ms": 276,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-06 17:00",
-    "ok": true,
-    "ms": 569,
-    "err": null,
-    "warn": null,
-    "stage": null
-   },
-   {
-    "at": "2026-12-07 17:00",
-    "ok": true,
-    "ms": 22779,
-    "err": null,
-    "warn": "Mon Dec 07 17:01:05 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 203→84，上櫃 129→55",
-    "stage": null
-   },
-   {
-    "at": "2026-12-08 17:00",
-    "ok": true,
-    "ms": 18254,
-    "err": null,
-    "warn": "Tue Dec 08 17:01:00 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 221→114，上櫃 93→48",
-    "stage": null
-   },
-   {
-    "at": "2026-12-09 17:00",
-    "ok": true,
-    "ms": 53215,
-    "err": null,
-    "warn": "Wed Dec 09 17:01:34 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 285→95，上櫃 188→63",
-    "stage": null
-   },
-   {
-    "at": "2026-12-10 17:00",
-    "ok": true,
-    "ms": 37533,
-    "err": null,
-    "warn": "Thu Dec 10 17:01:19 CST 2026 INFO:   ⚠ JSON過大，剛布局候選名單已裁減：上市 143→74，上櫃 118→61",
     "stage": null
    }
   ]
  },
+ "fresh_check_history": [
+  {
+   "at": "12-10 23:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [
+    [
+     "marginshare",
+     "",
+     "2026-12-09",
+     null
+    ],
+    [
+     "consensus",
+     "",
+     "2026-12-08",
+     null
+    ],
+    [
+     "consensus_fut",
+     "",
+     "2026-12-10",
+     null
+    ],
+    [
+     "foreign_pos",
+     "",
+     "2026-12-10",
+     "還在預定時間 + 60 分鐘的寬限內"
+    ],
+    [
+     "usearn",
+     "",
+     "2026-12-09",
+     null
+    ]
+   ],
+   "fixes": [
+    [
+     "consensus_fut",
+     "觸發 taifex-hist.yml"
+    ]
+   ]
+  },
+  {
+   "at": "12-11 00:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 01:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 02:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 03:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 04:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 05:59",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 06:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 07:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 08:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 09:58",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 10:58",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 11:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 12:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 13:58",
+   "triggers": 15,
+   "queued": null,
+   "stale": [],
+   "fixes": []
+  },
+  {
+   "at": "12-11 14:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [
+    [
+     "marginshare",
+     "",
+     "2026-12-10",
+     null
+    ],
+    [
+     "consensus",
+     "",
+     "2026-12-09",
+     null
+    ],
+    [
+     "consensus_fut",
+     "",
+     "2026-12-10",
+     null
+    ],
+    [
+     "foreign_pos",
+     "",
+     "2026-12-10",
+     null
+    ],
+    [
+     "usearn",
+     "",
+     "2026-12-10",
+     null
+    ]
+   ],
+   "fixes": [
+    [
+     "consensus_fut",
+     "觸發 taifex-hist.yml"
+    ],
+    [
+     "foreign_pos",
+     "觸發 margin-share.yml"
+    ]
+   ]
+  },
+  {
+   "at": "12-11 15:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [
+    [
+     "marginshare",
+     "",
+     "2026-12-10",
+     null
+    ],
+    [
+     "consensus",
+     "",
+     "2026-12-09",
+     null
+    ],
+    [
+     "consensus_fut",
+     "",
+     "2026-12-10",
+     "這個資料日已補跑過 3 次,等結果"
+    ],
+    [
+     "foreign_pos",
+     "",
+     "2026-12-10",
+     "這個資料日已補跑過 2 次,等結果"
+    ],
+    [
+     "usearn",
+     "",
+     "2026-12-10",
+     null
+    ]
+   ],
+   "fixes": []
+  },
+  {
+   "at": "12-11 16:58",
+   "triggers": 15,
+   "queued": null,
+   "stale": [
+    [
+     "marginshare",
+     "",
+     "2026-12-10",
+     null
+    ],
+    [
+     "consensus",
+     "",
+     "2026-12-09",
+     null
+    ],
+    [
+     "consensus_fut",
+     "",
+     "2026-12-10",
+     "這個資料日已補跑過 3 次,等結果"
+    ],
+    [
+     "foreign_pos",
+     "",
+     "2026-12-10",
+     "這個資料日已補跑過 2 次,等結果"
+    ],
+    [
+     "usearn",
+     "",
+     "2026-12-10",
+     null
+    ]
+   ],
+   "fixes": []
+  },
+  {
+   "at": "12-11 17:57",
+   "triggers": 15,
+   "queued": null,
+   "stale": [
+    [
+     "rank",
+     "2026-12-10",
+     "2026-12-11",
+     "還在預定時間 + 60 分鐘的寬限內"
+    ],
+    [
+     "newhigh",
+     "2026-12-10",
+     "2026-12-11",
+     "還在預定時間 + 60 分鐘的寬限內"
+    ],
+    [
+     "flowstrength",
+     "2026-12-10",
+     "2026-12-11",
+     "還在預定時間 + 60 分鐘的寬限內"
+    ],
+    [
+     "pullback",
+     "2026-12-10",
+     "2026-12-11",
+     "還在預定時間 + 60 分鐘的寬限內"
+    ]
+   ],
+   "fixes": []
+  },
+  {
+   "at": "12-11 18:57",
+   "triggers": 16,
+   "queued": "retryRunRankings",
+   "stale": [
+    [
+     "rank",
+     "2026-12-10",
+     "2026-12-11",
+     null
+    ],
+    [
+     "newhigh",
+     "2026-12-10",
+     "2026-12-11",
+     "排隊中(前一個補跑還沒做完),下一小時再試"
+    ],
+    [
+     "flowstrength",
+     "2026-12-10",
+     "2026-12-11",
+     "排隊中(前一個補跑還沒做完),下一小時再試"
+    ],
+    [
+     "mainforce",
+     "2026-12-10",
+     "2026-12-11",
+     "還在預定時間 + 60 分鐘的寬限內"
+    ],
+    [
+     "pullback",
+     "2026-12-10",
+     "2026-12-11",
+     null
+    ]
+   ],
+   "fixes": [
+    [
+     "rank",
+     "1 分鐘後執行 retryRunRankings(這個資料日第 1 次)"
+    ],
+    [
+     "pullback",
+     "觸發 pullback-scan.yml"
+    ]
+   ]
+  },
+  {
+   "at": "12-11 19:57",
+   "triggers": 16,
+   "queued": "runNewHighLow",
+   "stale": [
+    [
+     "newhigh",
+     "2026-12-10",
+     "2026-12-11",
+     null
+    ],
+    [
+     "flowstrength",
+     "2026-12-10",
+     "2026-12-11",
+     "排隊中(前一個補跑還沒做完),下一小時再試"
+    ],
+    [
+     "mainforce",
+     "2026-12-10",
+     "2026-12-11",
+     "排隊中(前一個補跑還沒做完),下一小時再試"
+    ]
+   ],
+   "fixes": [
+    [
+     "newhigh",
+     "1 分鐘後執行 runNewHighLow(這個資料日第 1 次)"
+    ]
+   ]
+  },
+  {
+   "at": "12-11 20:57",
+   "triggers": 16,
+   "queued": "runFlowStrength",
+   "stale": [
+    [
+     "flowstrength",
+     "2026-12-10",
+     "2026-12-11",
+     null
+    ],
+    [
+     "mainforce",
+     "2026-12-10",
+     "2026-12-11",
+     "排隊中(前一個補跑還沒做完),下一小時再試"
+    ]
+   ],
+   "fixes": [
+    [
+     "flowstrength",
+     "1 分鐘後執行 runFlowStrength(這個資料日第 1 次)"
+    ]
+   ]
+  },
+  {
+   "at": "12-11 21:57",
+   "triggers": 17,
+   "queued": "runFlowStrength",
+   "stale": [
+    [
+     "flowstrength",
+     "2026-12-10",
+     "2026-12-11",
+     null
+    ],
+    [
+     "mainforce",
+     "2026-12-10",
+     "2026-12-11",
+     "排隊中(前一個補跑還沒做完),下一小時再試"
+    ]
+   ],
+   "fixes": [
+    [
+     "flowstrength",
+     "1 分鐘後執行 runFlowStrength(這個資料日第 2 次)"
+    ]
+   ]
+  },
+  {
+   "at": "12-11 22:31",
+   "triggers": 16,
+   "queued": "runMainForceRankingStart",
+   "stale": [
+    [
+     "mainforce",
+     "2026-12-10",
+     "2026-12-11",
+     null
+    ]
+   ],
+   "fixes": [
+    [
+     "mainforce",
+     "1 分鐘後執行 runMainForceRankingStart(這個資料日第 1 次)"
+    ]
+   ]
+  }
+ ],
  "presumed_timeouts": {},
  "af_last_run": {
-  "at": "2026-12-10 16:57",
-  "day": "2026-12-10",
+  "at": "2026-12-11 16:57",
+  "day": "2026-12-11",
   "source": "catchup",
   "stage": "done",
   "ok": true,
   "err": null,
   "tries": 2,
-  "data_date": "2026-12-10",
+  "data_date": "2026-12-11",
   "summary": {
-   "green": 189,
-   "yellow": 73,
+   "green": 188,
+   "yellow": 74,
    "neutral": 384,
    "fragile": 1279,
    "insufficient": 170,
@@ -1672,99 +2189,99 @@
   },
   "stored_kb": 364,
   "counts": {
-   "valuation": 1984,
+   "valuation": 1982,
    "highs": 1988,
-   "margin_date": "20261209",
+   "margin_date": "20261210",
    "kb": 2005
   }
  },
  "hourly": {
-  "at": "2026-12-10 21:57",
-  "total_ms": 21790,
+  "at": "2026-12-11 21:57",
+  "total_ms": 20605,
   "steps": [
    {
     "fn": "runHourlyDailyJobs",
-    "ms": 100,
+    "ms": 187,
     "err": null
    },
    {
     "fn": "updatePullback",
-    "ms": 3304,
+    "ms": 594,
     "err": null
    },
    {
     "fn": "importClaudeReports",
-    "ms": 2392,
+    "ms": 6719,
     "err": null
    },
    {
     "fn": "updateIndustryNews",
-    "ms": 640,
+    "ms": 895,
     "err": null
    },
    {
     "fn": "updateIntlRank",
-    "ms": 614,
+    "ms": 680,
     "err": null
    },
    {
     "fn": "updateDigest",
-    "ms": 539,
+    "ms": 477,
     "err": null
    },
    {
     "fn": "updateEventThemeRadar",
-    "ms": 260,
+    "ms": 392,
     "err": null
    },
    {
     "fn": "chipRepushIfPartial",
-    "ms": 0,
-    "err": null
-   },
-   {
-    "fn": "intlRankEveningDispatch",
     "ms": 3,
     "err": null
    },
    {
+    "fn": "intlRankEveningDispatch",
+    "ms": 16,
+    "err": null
+   },
+   {
     "fn": "updateChipStructure",
-    "ms": 2364,
+    "ms": 1063,
     "err": null
    },
    {
     "fn": "updateMarginShare",
-    "ms": 1178,
+    "ms": 1101,
     "err": null
    },
    {
     "fn": "exportThemeNotes",
-    "ms": 635,
+    "ms": 545,
     "err": null
    },
    {
     "fn": "updateThemePage",
-    "ms": 338,
+    "ms": 340,
     "err": null
    },
    {
     "fn": "resumeStuckJobChains",
-    "ms": 281,
+    "ms": 596,
     "err": null
    },
    {
     "fn": "antifragileCatchUp",
-    "ms": 38,
+    "ms": 67,
     "err": null
    },
    {
     "fn": "vixMoodCatchUp",
-    "ms": 305,
+    "ms": 163,
     "err": null
    },
    {
     "fn": "checkPageFreshness",
-    "ms": 8721,
+    "ms": 6598,
     "err": null
    }
   ]
