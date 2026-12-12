@@ -4,15 +4,15 @@
   "2026-12-06",
   "2026-12-12"
  ],
- "generated_at": "2026-12-12 11:09:56",
+ "generated_at": "2026-12-12 17:59:23",
  "n_daily": 14,
  "n_items": 300,
- "provider": "gemini",
- "overview": "本週台灣科技產業聚焦於AI伺服器供應鏈動態與記憶體市場的價格波動。輝達傳出重查出貨並進行合規審查，引發組裝廠與相關供應鏈高度關注；同時，三星與SK海力士等記憶體大廠持續調整價格與產線配置，牽動全球伺服器與消費電子市場的成本壓力。此外，先進封裝、矽光子與CPO技術持續成為台廠布局AI基礎設施的核心焦點。",
+ "provider": "groq:qwen3.8-27b",
+ "overview": "本週產業焦點集中在輝達收緊AI伺服器出口審查，引發組裝廠澄清與供應鏈應變。記憶體市場出現分化，NAND現貨價急跌引發漲價反轉疑慮，但DRAM與企業級SSD需求仍強。矽光子與CPO技術成為新熱點，蘋果與輝達的動作帶動相關台廠營收與股價表現。此外，台積電持續擴大美國產能，並與先進封裝技術趨勢緊密結合。",
  "themes": [
   {
-   "topic": "AI伺服器與出貨審查",
-   "summary": "輝達傳出重查出貨並收緊出口合規審查，相關組裝廠與供應鏈紛紛發布重訊澄清，法人評估伺服器組裝與ASIC影響有限，但仍使台灣AI供應鏈面臨壓力。",
+   "topic": "輝達AI伺服器出口審查與供應鏈衝擊",
+   "summary": "輝達傳出重查出貨並延後財報，仁寶、華碩等廠發重訊澄清，專家評估對台積電影響小但組裝廠需防庫存。",
    "items": [
     {
      "date": "2026-12-06",
@@ -78,6 +78,19 @@
     },
     {
      "date": "2026-12-06",
+     "headline": "輝達重查出貨，專家指台積電影響小、組裝廠防庫存",
+     "titles": [
+      {
+       "title": "輝達重查出貨　專家：台積電影響小、組裝廠防庫存",
+       "sources": [
+        "cna",
+        "iek_news"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
      "headline": "輝達收緊 AI 伺服器出口審查，傳仁寶、華碩部分出貨喊停",
      "titles": [
       {
@@ -101,19 +114,6 @@
        ]
       }
      ]
-    },
-    {
-     "date": "2026-12-08",
-     "headline": "輝達出口合規審查升級，台灣AI供應鏈面臨壓力衝擊台股",
-     "titles": [
-      {
-       "title": "輝達出口合規審查升級，台灣 AI 供應鏈面臨壓力衝擊台股",
-       "sources": [
-        "technews",
-        "google_news"
-       ]
-      }
-     ]
     }
    ],
    "codes": [
@@ -128,8 +128,8 @@
    ]
   },
   {
-   "topic": "記憶體價格與市場變動",
-   "summary": "三星等記憶體大廠第四季DRAM合約價傳出再漲20%，同時NAND型記憶體現貨價與手機合約價卻面臨漲勢降溫與庫存調整，引發市場對超級循環的關注。",
+   "topic": "記憶體市場價格分化與供需變化",
+   "summary": "NAND現貨價一週急跌20%引發漲價神話鬆動疑慮，但三星第四季記憶體價格仍調漲，且企業級SSD供不應求。",
    "items": [
     {
      "date": "2026-12-11",
@@ -163,6 +163,42 @@
        "title": "Multiple Megaspeed employees at heart of Nvidia chip smuggling scandal report to Chinese intelligence, report claims",
        "sources": [
         "tomshardware"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "headline": "記憶體漲價神話鬆動！南亞科、華邦電營收創高 NAND卻先吹寒風",
+     "titles": [
+      {
+       "title": "記憶體漲價神話鬆動！南亞科、華邦電營收創高 NAND卻先吹寒風",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "記憶體漲價潮鬆動！DDR4連跌8周、DDR5回落6.6% 零售價格仍近歷史高檔",
+       "sources": [
+        "cnyes_intl"
+       ]
+      },
+      {
+       "title": "記憶體漲價紅利退潮？南亞科、華邦電營收續創高4檔卻已月減、最慘近15％ 法人僅1檔喊「買進」 - 上市櫃",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "記憶體超級循環現裂痕！NAND價格轉跌　市場關注AI需求能否續撐",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Memory Chip Boom Frays as NAND Prices Fall 8% in November",
+       "sources": [
+        "google_news_us"
        ]
       }
      ]
@@ -230,18 +266,144 @@
      ]
     },
     {
-     "date": "2026-12-08",
-     "headline": "三星DRAM第四季價格再漲20%，HBM與伺服器記憶體領漲",
+     "date": "2026-12-09",
+     "headline": "全球半導體市場2027年上看2.6兆美元，專家示警記憶體漲價恐反轉",
      "titles": [
       {
-       "title": "記憶體熱潮持續 三星DRAM第四季價格再漲20%",
+       "title": "全球半導體市場2027年上看2.6兆美元！專家示警記憶體漲價恐反轉：市場規模恐暴跌20%",
        "sources": [
         "cnyes_intl",
+        "google_news",
+        "gnews_d2"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-11",
+     "headline": "全球半導體市場2027年上看2.6兆美元！專家示警記憶體漲價恐反轉",
+     "titles": [
+      {
+       "title": "全球半導體市場2027年上看2.6兆美元！專家示警記憶體漲價恐反轉：市場規模恐暴跌20%",
+       "sources": [
         "google_news"
        ]
       },
       {
-       "title": "傳三星第四季DRAM合約價再漲20% HBM與伺服器記憶體領漲",
+       "title": "DRAM合約價 後年恐反轉下跌",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "585.【台股美股提款機】DRAM 產業：2027 年仍供不應求，2028 年風險上升",
+       "sources": [
+        "statementdog_pod"
+       ]
+      }
+     ]
+    }
+   ],
+   "codes": [
+    {
+     "code": "2408",
+     "name": "南亞科"
+    },
+    {
+     "code": "2344",
+     "name": "華邦電"
+    }
+   ]
+  },
+  {
+   "topic": "矽光子與CPO技術商業化加速",
+   "summary": "蘋果招募人才組建光通訊團隊，輝達GTC揭露CPO實戰成果，帶動閎康、立碁等台廠營收成長與市場關注。",
+   "items": [
+    {
+     "date": "2026-12-07",
+     "headline": "蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO大贏家",
+     "titles": [
+      {
+       "title": "#每日導讀 #20261207 #經濟日報蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO商機大贏家鴻海、廣達、緯創表示「沒有暫停出貨」，華",
+       "sources": [
+        "telegram"
+       ]
+      },
+      {
+       "title": "蘋果攻光通訊有望帶動 CPO 快速崛起 鴻海將成大贏家",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "蘋果攻光通訊 鴻海大贏家",
+       "sources": [
+        "iek_news"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "headline": "蘋果徵才點火矽光子族群，光通訊大廠營收年增202%猛衝漲停",
+     "titles": [
+      {
+       "title": "蘋果徵才點火矽光子族群！「光通訊大廠」營收年增202%猛衝漲停 波若威、前鼎強噴半根",
+       "sources": [
+        "google_news",
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "#每日導讀 #20261207 #經濟日報蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO商機大贏家鴻海、廣達、緯創表示「沒有暫停出貨」，華",
+       "sources": [
+        "telegram"
+       ]
+      },
+      {
+       "title": "蘋果攻光通訊有望帶動 CPO 快速崛起 鴻海將成大贏家",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "蘋果攻光通訊 有望帶動CPO崛起 鴻海大贏家",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "AI傳輸拚速 蘋果加入CPO戰局急徵20年老將",
+       "sources": [
+        "gnews_d2"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-12",
+     "headline": "矽光子CPO是什麼，蘋果帶動2026概念股與光通訊產業鏈",
+     "titles": [
+      {
+       "title": "矽光子CPO是什麼？蘋果帶動題材再起？2026矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "光速革命 2026：矽光子與 CPO 領航 AI 下半場",
+       "sources": [
+        "technews"
+       ]
+      },
+      {
+       "title": "2026 AI 基建必看！光通訊與 CPO 產業鏈全圖 (附最新概念股名單) - Simple Tech Trend",
+       "sources": [
+        "simpletechtrend"
+       ]
+      },
+      {
+       "title": "光通訊逆勢走強！蘋果招兵買馬引爆矽光子行情，14檔概念股、2檔個股解析",
        "sources": [
         "google_news"
        ]
@@ -249,25 +411,229 @@
      ]
     },
     {
-     "date": "2026-12-10",
-     "headline": "手機NAND合約價近2年來首度下跌，記憶體超級週期或提前結束",
+     "date": "2026-12-07",
+     "headline": "輝達CPO邁向商業化，台鏈積極卡位",
      "titles": [
       {
-       "title": "記憶體超級週期將提前結束？手機NAND合約價近2年來首度下跌",
+       "title": "輝達CPO邁向商業化 台鏈卡位",
+       "sources": [
+        "ctee",
+        "iek_news"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "headline": "輝達GTC揭CPO實戰成果，台廠分工曝光",
+     "titles": [
+      {
+       "title": "輝達GTC揭CPO實戰成果！萬顆GPU實測降溫15度 鴻海、波若威、日月光等4台廠分工曝光",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "NVIDIA's CPO Field Test Results Are In: 10,000-Plus GPUs Verify 15-Degree Temperature Drop and 10% Lower Latency, as Four Taiwanese Suppliers' Roles Take Shape",
+       "sources": [
+        "google_news_us"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "headline": "閎康11月營收3.7億年增逾23%，矽光子與CPO需求帶動營運成長",
+     "titles": [
+      {
+       "title": "【即時新聞】閎康11月營收3.7億年增逾23%，矽光子與CPO需求帶動營運成長",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "閎康11月營收3.7億元、年增23.4% 混合鍵合與矽光子檢測訂單成雙引擎",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "【即時新聞】閎康11月營收達3.7億元年增23.4%，受惠矽光子與3D NAND專案發酵推升動能！",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "閎康11月業績再攻高、月增10.1%，手握逾30件矽光子專案同步推進",
+       "sources": [
+        "investor"
+       ]
+      },
+      {
+       "title": "個股：閎康(3587)11月業績再攻高、月增10.1%，手握逾30件矽光子專案同步推進",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "閎康11月營收增23%！矽光子專案逾30件 美日實驗室明年接力啟用",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Taiwan's MA-tek Posts NT$370 Million November Revenue, Up 23.4% Year-on-Year, as Hybrid Bonding and Silicon Photonics Inspection Orders Form Twin Engines",
+       "sources": [
+        "google_news_us"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "headline": "立碁矽光子光模組明年下半年貢獻營收，太平島微電網正式商轉",
+     "titles": [
+      {
+       "title": "立碁矽光子光模組明年下半年貢獻營收 太平島微電網正式商轉",
        "sources": [
         "cnyes_intl",
         "google_news"
+       ]
+      },
+      {
+       "title": "立碁矽光子光模組明年下半年貢獻營收太平島微電網正式商轉- 股市爆料同學會",
+       "sources": [
+        "google_news",
+        "gnews_d2"
        ]
       }
      ]
     }
    ],
-   "codes": []
+   "codes": [
+    {
+     "code": "2317",
+     "name": "鴻海"
+    },
+    {
+     "code": "2382",
+     "name": "廣達"
+    },
+    {
+     "code": "3231",
+     "name": "緯創"
+    },
+    {
+     "code": "3163",
+     "name": "波若威"
+    },
+    {
+     "code": "4908",
+     "name": "前鼎"
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控"
+    },
+    {
+     "code": "3587",
+     "name": "閎康"
+    },
+    {
+     "code": "8111",
+     "name": "立碁"
+    }
+   ]
   },
   {
-   "topic": "先進封裝與混合鍵合",
-   "summary": "台積電CoWoS與CoPoS先進封裝持續帶動設備與檢測商機，同時英特爾與聯發科在先進封裝與混合封裝技術上的布局也備受業界矚目。",
+   "topic": "台積電全球擴產與先進封裝佈局",
+   "summary": "台積電亞利桑那州廠擴建動土，累計在美投資達2,650億美元，同時CoWoS與CoPoS封裝趨勢帶動材料與檢測商機。",
    "items": [
+    {
+     "date": "2026-12-06",
+     "headline": "台積電亞利桑那州廠擴建，台灣研發與美國擴產互補模式成形",
+     "titles": [
+      {
+       "title": "台積電亞利桑那州廠擴建　專家：台灣研發、美國擴產互補模式成形",
+       "sources": [
+        "cna",
+        "iek_news"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "台積電在美投資累計2,650億美元，魏哲家幽默回應",
+     "titles": [
+      {
+       "title": "台積電在美投資累計 2,650 億美元！魏哲家幽默回：每見一次面，就得追加 1,000 億美元",
+       "sources": [
+        "technews"
+       ]
+      },
+      {
+       "title": "川普稱追加1000億美元 台積電：對美投資仍為2650億美元",
+       "sources": [
+        "iek_news"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "台積電美國亞利桑那州新廠舉行擴建動土典禮，獲科技巨頭爭取產能",
+     "titles": [
+      {
+       "title": "台積電亞利桑那州新廠動土，川普對魏哲家稱讚指全球權力與資源重返美國",
+       "sources": [
+        "technews"
+       ]
+      },
+      {
+       "title": "庫克現身台積電美國廠動土典禮，重申台積電合作布局",
+       "sources": [
+        "technews"
+       ]
+      },
+      {
+       "title": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
+       "sources": [
+        "iek_news"
+       ]
+      },
+      {
+       "title": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
+       "sources": [
+        "iek_news"
+       ]
+      },
+      {
+       "title": "台積美國廠擴建 科技巨頭搶產能",
+       "sources": [
+        "iek_news"
+       ]
+      },
+      {
+       "title": "台積美國新廠動土 建完整生態系",
+       "sources": [
+        "iek_news"
+       ]
+      },
+      {
+       "title": "獨缺輝達 美科技4巨頭喊搶台積產能",
+       "sources": [
+        "iek_news"
+       ]
+      },
+      {
+       "title": "亞利桑那廠擴建 台積投資累計2650億美元",
+       "sources": [
+        "iek_news"
+       ]
+      }
+     ]
+    },
     {
      "date": "2026-12-06",
      "headline": "台積電先進封裝 CoWoS 與 CoPoS 封裝趨勢帶動材料與檢測商機",
@@ -324,6 +690,157 @@
      ]
     },
     {
+     "date": "2026-12-10",
+     "headline": "張忠謀哈佛商業評論專訪：台積電營運核心當然在台灣",
+     "titles": [
+      {
+       "title": "張忠謀哈佛商業評論專訪：台積電營運核心當然在台灣",
+       "sources": [
+        "cna",
+        "iek_news"
+       ]
+      },
+      {
+       "title": "2026.12.09 張忠謀：不認為台積電的「矽盾」可以保護台灣 台積電創辦人張忠謀接受《哈佛商業評論》旗下的Podcast節目HBR IdeaCast訪談首次指出，不認為台積電的價值（矽盾的說法）高到可以保護台灣。",
+       "sources": [
+        "jov"
+       ]
+      },
+      {
+       "title": "台積電當台灣矽盾 張忠謀不認同",
+       "sources": [
+        "iek_news"
+       ]
+      }
+     ]
+    }
+   ],
+   "codes": [
+    {
+     "code": "2330",
+     "name": "台積電"
+    }
+   ]
+  },
+  {
+   "topic": "AI晶片與客製化ASIC動能",
+   "summary": "博通上修AI晶片展望，Marvell上修生長預期，聯發科在ASIC與矽智財領域表現亮眼，帶動相關族群股價波動。",
+   "items": [
+    {
+     "date": "2026-12-11",
+     "headline": "博通上修AI晶片展望！聯發科大漲190元 ASIC、矽智財族群多空交鋒",
+     "titles": [
+      {
+       "title": "博通上修AI晶片展望！聯發科大漲190元 ASIC、矽智財族群多空交鋒",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "AI營收狂飆245%！博通上調2027財年指引至1250億美元　陳福陽：XPU正快速搶佔輝達GPU市佔",
+       "sources": [
+        "cnyes_intl"
+       ]
+      },
+      {
+       "title": "博通看旺ASIC商機！明年AI營收拚翻倍至1,250億美元 台廠股價漲跌互見",
+       "sources": [
+        "newtalk_finance"
+       ]
+      },
+      {
+       "title": "輝達小心！博通搶吃AI大餅　執行長放話客製化晶片市占提升",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "明年EPS估160元！「這大廠」AI客製化晶片成長 法人目標價升至8000元",
+       "sources": [
+        "gnews_d2"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "Marvell 上修未來兩年生長預期，AI 動能自光通訊擴大至交換器與客製化晶片",
+     "titles": [
+      {
+       "title": "Marvell 對未來兩年的成長預期再度明顯上修，而且 AI 成長動能已經從光通訊 DSP，擴大到交換器、scale-up optics、CXL 與客製化晶片。",
+       "sources": [
+        "telegram"
+       ]
+      },
+      {
+       "title": "Earnings Call Highlights: Marvell (MRVL) | Q3 FY2027 — A Second Raise in Three Months Puts FY2028 Above $22B; Dedicated UALink Switches Have \"No Market,\" and the Lumentum Deal Targets ~$115B by FY2031",
+       "sources": [
+        "simpletechtrend"
+       ]
+      },
+      {
+       "title": "法說精華：Marvell（MRVL）｜Q3 FY2027 — 三個月第二次上修，FY2028 喊到 $220 億；UALink 交換器被宣告「沒有市場」，Lumentum 合併後 FY2031 劍指 $1,150 億",
+       "sources": [
+        "simpletechtrend"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "聯發科攜手 Ayar Labs 採用台積電 COUPE 平台，多款光引擎完成設計定案",
+     "titles": [
+      {
+       "title": "MediaTek and Ayar Labs Advance Optical Engine Tape-outs for CPO/NPO: Enhancing AI ASIC High-Speed Communication with TSMC's COUPE Technology｜Semiconductor Geek",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "聯發科矽光子布局迎關鍵進展！攜Ayar Labs採台積電COUPE平台 多款光引擎完成設計定案",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "聯發科矽光子迎進展攜Ayar Labs攻光引擎| 科技",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "聯發科矽光子迎進展 攜Ayar Labs攻光引擎",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "聯發科搶攻 AI 矽光子商機！攜 Ayar Labs 完成多款光學引擎設計",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "【即時新聞】台積電COUPE平台獲聯發科採用完成設計定案，助攻矽光子布局！",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "台灣聯發科攜Ayar完成矽光子設計定案",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "台積電COUPE傳捷報　Ayar Labs、聯發科多款設計定案",
+       "sources": [
+        "wapeople"
+       ]
+      }
+     ]
+    },
+    {
      "date": "2026-12-07",
      "headline": "聯發科專利揭露台積電CoWoS與英特爾EMIB合體趨勢",
      "titles": [
@@ -338,21 +855,8 @@
      ]
     },
     {
-     "date": "2026-12-08",
-     "headline": "東京威力參戰先進封裝EUV之後最強變革，混合鍵合是什麼？台廠做不到？",
-     "titles": [
-      {
-       "title": "東京威力參戰先進封裝 EUV之後最強變革，混合鍵合是什麼？台廠做不到？",
-       "sources": [
-        "google_news",
-        "gnews_d2"
-       ]
-      }
-     ]
-    },
-    {
-     "date": "2026-12-09",
-     "headline": "聯發科傳開發混合封裝技術，結合台積電CoWoS與英特爾EMIB",
+     "date": "2026-12-10",
+     "headline": "聯發科傳開發混合封裝技術 結合台積電CoWoS與英特爾EMIB",
      "titles": [
       {
        "title": "聯發科傳開發混合封裝技術 結合台積電CoWoS與英特爾EMIB",
@@ -362,9 +866,9 @@
        ]
       },
       {
-       "title": "先進封裝布局風向變了！聯發科黑科技通吃台積CoWoS、英特爾EMIB",
+       "title": "[News] MediaTek Patent Combines TSMC CoWoS-L, Intel EMIB; Google Reportedly Eyes EMIB-Like Tech for 2028–29",
        "sources": [
-        "google_news"
+        "google_news_us"
        ]
       },
       {
@@ -372,18 +876,11 @@
        "sources": [
         "google_news"
        ]
-      }
-     ]
-    },
-    {
-     "date": "2026-12-10",
-     "headline": "緊跟AI、HPC和HBM需求趨勢 長電科技揭五大先進封裝技術布局",
-     "titles": [
+      },
       {
-       "title": "緊跟AI、HPC和HBM需求趨勢 長電科技揭五大先進封裝技術布局",
+       "title": "MediaTek Patent Combines TSMC CoWoS L and Intel Co EMIB Packaging",
        "sources": [
-        "google_news",
-        "gnews_d2"
+        "google_news_us"
        ]
       }
      ]
@@ -391,153 +888,145 @@
    ],
    "codes": [
     {
-     "code": "2330",
-     "name": "台積電"
-    },
-    {
      "code": "2454",
      "name": "聯發科"
+    },
+    {
+     "code": "2330",
+     "name": "台積電"
     }
    ]
   },
   {
-   "topic": "矽光子與CPO光通訊",
-   "summary": "在蘋果與輝達等科技巨頭推動下，矽光子與CPO共同封裝光學技術加速商業化，台系光通訊供應鏈與相關概念股成為市場焦點。",
+   "topic": "被動元件與設備材料賣方市場",
+   "summary": "三星電機調整高容值MLCC產線，被動元件營收創新高，富士軟片與大日本印刷亦加大對台投資與產線擴建。",
    "items": [
     {
-     "date": "2026-12-07",
-     "headline": "蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO大贏家",
+     "date": "2026-12-06",
+     "headline": "三星電機傳出吹響被動元件賣方市場號角，大舉調整高容值 MLCC 產線",
      "titles": [
       {
-       "title": "#每日導讀 #20261207 #經濟日報蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO商機大贏家鴻海、廣達、緯創表示「沒有暫停出貨」，華",
+       "title": "最近SEMCO大幅調漲消費性規格MLCC的報價，Murata直接公佈消費性、部份車用規格MLCC停產，強迫客戶轉單，順勢將產線轉作AI伺服器高容值MLCC，而這",
        "sources": [
         "telegram"
        ]
       },
       {
-       "title": "蘋果攻光通訊有望帶動 CPO 快速崛起 鴻海將成大贏家",
+       "title": "Samsung Electro-Mechanics Lands KRW 450B 1-Year MLCC Contract as AI Spurs Long-Term Agreements",
        "sources": [
-        "google_news"
+        "trendforce"
        ]
       },
       {
-       "title": "蘋果攻光通訊 鴻海大贏家",
+       "title": "三星電機吹響被動元件賣方市場 通路商身價水漲船高",
        "sources": [
-        "iek_news"
+        "gnews_d2"
        ]
       }
      ]
     },
     {
-     "date": "2026-12-12",
-     "headline": "矽光子CPO是什麼，蘋果帶動2026概念股與光通訊產業鏈",
+     "date": "2026-12-09",
+     "headline": "被動元件11月營收不淡，國巨再寫新高，華新科、凱美、金山電同步月增",
      "titles": [
       {
-       "title": "矽光子CPO是什麼？蘋果帶動題材再起？2026矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月",
+       "title": "討論牆 | MLCC 漲價潮擴大！國巨、華新科受惠轉單效應 法人看旺",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "被動元件11月營收不淡，國巨再寫新高，華新科、凱美、金山電同步月增",
+       "sources": [
+        "investor"
+       ]
+      },
+      {
+       "title": "淡季不淡！MLCC家族營收火- 產業特刊- 工商時報",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "淡季不淡！MLCC家族營收火- 日報",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "被動元件二哥11月營收後 新目標價",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "TWA00 加權指數- AI帶動被動元件，國巨11月營收再創新高- 股市爆料同學會",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "AI 打破傳統淡季魔咒！國巨 11 月營收衝破 180 億元改寫新高紀錄",
+       "sources": [
+        "technews"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "被動元件賣方市場態勢確立，華新科、禾伸堂、信昌電漲停",
+     "titles": [
+      {
+       "title": "【09:07 即時新聞】禾伸堂(3026)亮燈漲停，AI高階MLCC題材受關注",
        "sources": [
         "google_news"
        ]
       },
       {
-       "title": "光速革命 2026：矽光子與 CPO 領航 AI 下半場",
+       "title": "被動元件賣方市場態勢確立 華新科、禾伸堂、信昌電漲停 國巨戰400元",
+       "sources": [
+        "gnews_d2"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "富士軟片砸 50 億重押台灣，擴大半導體材料在地生產佈局",
+     "titles": [
+      {
+       "title": "從「底片霸主」變身台積電關鍵盟友！富士軟片砸 50 億重押台灣，劍指全球半導體材料龍頭",
        "sources": [
         "technews"
        ]
       },
       {
-       "title": "2026 AI 基建必看！光通訊與 CPO 產業鏈全圖 (附最新概念股名單) - Simple Tech Trend",
+       "title": "先進半導體推升材料需求　FUJIFILM擴大台灣佈局",
        "sources": [
-        "simpletechtrend"
-       ]
-      },
-      {
-       "title": "光通訊逆勢走強！蘋果招兵買馬引爆矽光子行情，14檔概念股、2檔個股解析",
-       "sources": [
-        "google_news"
+        "eetimes"
        ]
       }
      ]
     },
     {
      "date": "2026-12-07",
-     "headline": "輝達CPO邁向商業化，台鏈積極卡位",
+     "headline": "大日本印刷砸430億日圓建玻璃基板新線",
      "titles": [
       {
-       "title": "輝達CPO邁向商業化 台鏈卡位",
+       "title": "大日本印刷砸430億日圓建玻璃基板新線2028年啟用、2030財年量產",
        "sources": [
-        "ctee",
-        "iek_news"
+        "cnyes_intl"
+       ]
+      },
+      {
+       "title": "DNP、TGVガラスコア基板量産ライン新設 売上300億円目指す",
+       "sources": [
+        "eetimes_jp"
        ]
       }
      ]
     },
-    {
-     "date": "2026-12-08",
-     "headline": "蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO商機大贏家",
-     "titles": [
-      {
-       "title": "#每日導讀 #20261207 #經濟日報蘋果公開招募矽光子與光學封裝人才組建自有光通訊團隊，鴻海被視為CPO商機大贏家鴻海、廣達、緯創表示「沒有暫停出貨」，華",
-       "sources": [
-        "telegram"
-       ]
-      },
-      {
-       "title": "蘋果攻光通訊有望帶動 CPO 快速崛起 鴻海將成大贏家",
-       "sources": [
-        "google_news"
-       ]
-      },
-      {
-       "title": "蘋果攻光通訊 有望帶動CPO崛起 鴻海大贏家",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ]
-    },
-    {
-     "date": "2026-12-08",
-     "headline": "蘋果帶動矽光子題材，聯亞領軍光通訊股集體發光",
-     "titles": [
-      {
-       "title": "〈焦點股〉蘋果帶動矽光子題材再起 聯亞領軍光通訊集體發光",
-       "sources": [
-        "cnyes_intl",
-        "google_news"
-       ]
-      },
-      {
-       "title": "3081 聯亞- 〈焦點股〉蘋果帶動矽光子題材再起聯亞領軍光通訊集體發光- 股市爆料同學會",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ]
-    }
-   ],
-   "codes": [
-    {
-     "code": "2317",
-     "name": "鴻海"
-    },
-    {
-     "code": "2382",
-     "name": "廣達"
-    },
-    {
-     "code": "3231",
-     "name": "緯創"
-    },
-    {
-     "code": "3081",
-     "name": "聯亞"
-    }
-   ]
-  },
-  {
-   "topic": "半導體製程與擴產",
-   "summary": "台積電亞利桑那州廠持續推進擴建與美國投資計畫，而崇越與創浦等設備材料供應商也積極前進海外與擴建廠房，搶攻晶圓廠擴產商機。",
-   "items": [
     {
      "date": "2026-12-10",
      "headline": "崇越攜12家台美供應商，前進日本半導體展搶攻晶圓廠擴產商機",
@@ -612,10 +1101,395 @@
     },
     {
      "date": "2026-12-06",
-     "headline": "台積電亞利桑那州廠擴建，台灣研發與美國擴產互補模式成形",
+     "headline": "強新半導體潔淨管產能滿載，增購設備拼明年上半年驗收",
      "titles": [
       {
-       "title": "台積電亞利桑那州廠擴建　專家：台灣研發、美國擴產互補模式成形",
+       "title": "強新(5013)半導體潔淨管產能滿載增購設備拚明年上半年驗收",
+       "sources": [
+        "google_news",
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "《鋼鐵股》AI帶動半導體建廠需求 強新EP產能滿載將擴產",
+       "sources": [
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "【強新FY2026 Q3 法說會】前三季EPS 2.76元超越去年全年，EP產能滿載、訂單能見度直達2027年底",
+       "sources": [
+        "gnews_d2"
+       ]
+      }
+     ]
+    }
+   ],
+   "codes": [
+    {
+     "code": "2327",
+     "name": "國巨*"
+    },
+    {
+     "code": "2492",
+     "name": "華新科"
+    },
+    {
+     "code": "2375",
+     "name": "凱美"
+    },
+    {
+     "code": "8042",
+     "name": "金山電"
+    },
+    {
+     "code": "3026",
+     "name": "禾伸堂"
+    },
+    {
+     "code": "6173",
+     "name": "信昌電"
+    },
+    {
+     "code": "5434",
+     "name": "崇越"
+    },
+    {
+     "code": "5013",
+     "name": "強新"
+    }
+   ]
+  },
+  {
+   "topic": "國際巨頭晶片與資料中心佈局",
+   "summary": "SpaceX獲批打造Terafab晶片廠與AI資料中心，亞馬遜Trainium4敲定HBM4路線，英特爾完成HBM認證並推進18A製程。",
+   "items": [
+    {
+     "date": "2026-12-06",
+     "headline": "SpaceX 傳出在德州打造大規模晶片工廠「Terafab」計畫，並獲得前英特爾資深老將加入",
+     "titles": [
+      {
+       "title": "Musk’s TeraFab Lands First Major Hire as 18-Year Intel Veteran With 18A Experience Joins as Director",
+       "sources": [
+        "trendforce"
+       ]
+      },
+      {
+       "title": "SpaceX may spend up to $119B on ‘Terafab’ chip factory in Texas",
+       "sources": [
+        "techcrunch_semi"
+       ]
+      },
+      {
+       "title": "Intel signs on to Elon Musk’s Terafab chips project",
+       "sources": [
+        "techcrunch_semi"
+       ]
+      },
+      {
+       "title": "老馬證實真的有跟台積電在聊德州Terafab",
+       "sources": [
+        "telegram"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-12",
+     "headline": "SpaceX獲得美方批准66兆元AI資料中心與Terafab晶片廠計畫",
+     "titles": [
+      {
+       "title": "SpaceX may spend up to $119B on ‘Terafab’ chip factory in Texas",
+       "sources": [
+        "techcrunch_semi"
+       ]
+      },
+      {
+       "title": "Intel signs on to Elon Musk’s Terafab chips project",
+       "sources": [
+        "techcrunch_semi"
+       ]
+      },
+      {
+       "title": "老馬證實真的有跟台積電在聊德州Terafab",
+       "sources": [
+        "telegram"
+       ]
+      },
+      {
+       "title": "美國 FCC 日前核准 SpaceX 部署最多 100 萬顆太空運算衛星的 Starmind 計畫。作為對照，目前全球在軌衛星總數也不過約 1.5 萬顆。即使最",
+       "sources": [
+        "telegram"
+       ]
+      },
+      {
+       "title": "스페이스X, 66조원 AI 데이터센터 첫 승인…'콜로서스3' 시동",
+       "sources": [
+        "digitaltoday_kr"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "亞馬遜Trainium4敲定HBM4路線，正與記憶體大廠談供貨",
+     "titles": [
+      {
+       "title": "晶片主管高喊「離不開台積電」！亞馬遜Trainium4敲定HBM4路線 正與三星、SK海力士談供貨",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Amazon teams up with Samsung, SK Hynix on HBM4, HBM4E for next AI chip",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Amazon's Trainium4 to Use HBM4; Company Said in Talks With Samsung, SK Hynix for Supply",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Even Amazon is in line to buy Samsung's HBM4 chips",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Amazon in Talks With Samsung, SK Hynix on HBM4 for Trainium4 Chip",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Amazon's next AI chip is set to use Samsung and SK Hynix HBM memory - GSMArena.com news",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Samsung Could Soon Be Supplying HBM Chips to Amazon, Too!",
+       "sources": [
+        "google_news_us"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "亞馬遜傳與三星及海力士洽談採購 HBM4，供次世代 AI 晶片 Trainium4 使用",
+     "titles": [
+      {
+       "title": "國際產經：亞馬遜傳與三星/海力士洽談採購HBM4，供次世代AI晶片Trainium4使用",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Amazon taps Samsung and SK Hynix for HBM4 memory in Trainium4 AI chip",
+       "sources": [
+        "google_news_us"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-09",
+     "headline": "英特爾完成三星、SK海力士、美光HBM認證，9倍光罩封裝啟動生產",
+     "titles": [
+      {
+       "title": "英特爾EMIB叫陣台積電CoWoS！亮出三大優勢 3家HBM大廠完成認證",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "美股動向 | 英特爾盤前升逾1%，HBM獲三大記憶體廠認證",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾完成三星、SK海力士、美光HBM認證，9倍光罩封裝投產",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾稱已完成三大HBM廠商認證，9倍光罩封裝啟動生產| 科技",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Intel Completes HBM Certification for Samsung, SK Hynix and Micron; 9x-Reticle Packaging Enters Production",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "美股異動｜英特爾盤前升超3%，完成三大HBM廠商認證+預告新一代酷睿Ultra處理器",
+       "sources": [
+        "gnews_d2"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "英特爾完成三大記憶體廠 HBM 認證並投入 9 倍光罩先進封裝量產",
+     "titles": [
+      {
+       "title": "英特爾三大HBM廠完成認證 砸27億美元擴產 挑戰台積先進封裝霸主地位",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾三大HBM廠完成認證 砸27億美元擴產 挑戰台積先進封裝霸主地位 | 產業熱點 | 產業",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾EMIB叫陣台積電CoWoS！亮出三大優勢 3家HBM大廠完成認證",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾EMIB如何與台積電CoWoS競爭？Mark Gardner：組裝省一道工序、客戶有三家HBM可選擇",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "搶先進封裝大餅！英特爾EMIB突破8倍光罩叫陣台積電CoWoS",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "討論牆 | 搶先進封裝大餅！英特爾EMIB突破8倍光罩叫陣台積電CoWoS",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾9倍光罩封裝啟動首批生產 三家記憶體廠HBM通過驗證",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Intel完成三大HBM廠驗證，9倍光罩AI封裝進入量產，搶攻超大型封裝商機",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾啟動9倍光罩封裝量產 三大記憶廠HBM認證均已到位",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾秀肌肉！9倍光罩先進封裝已投產 砸27億美元馬國擴產",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "Intel VP Lee Seok-hee says HBM validation completed with all three memory makers, challenges TSMC",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Intel certifies 3 HBM suppliers and starts advanced package production",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Intel Foundry's Lee: All Three HBM Makers' Chips Validated for Giant AI Packaging",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "Intel Completes HBM Certification With All 3 Memory Makers, Mass-Produces 9-Reticle AI Package in Bid to Lead 'Ultra-Large Packaging'",
+       "sources": [
+        "google_news_us"
+       ]
+      },
+      {
+       "title": "英特爾嗆超大封裝業界唯一 EMIB挑戰台積電CoWoS",
+       "sources": [
+        "google_news"
+       ]
+      },
+      {
+       "title": "英特爾祭出先進封裝版摩爾定律 從9倍光罩挑戰40倍",
+       "sources": [
+        "google_news"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-06",
+     "headline": "英特爾財務長透露晶圓代工客戶有意入股，持續推進 18A 與 14A",
+     "titles": [
+      {
+       "title": "英特爾財務長透露晶圓代工客戶有意入股，持續推進 Intel 18A、14A",
+       "sources": [
+        "technews"
+       ]
+      },
+      {
+       "title": "Intel Foundry customers mulling equity investments, CFO reveals",
+       "sources": [
+        "tomshardware"
+       ]
+      }
+     ]
+    }
+   ],
+   "codes": []
+  },
+  {
+   "topic": "後量子密碼與資安技術升級",
+   "summary": "加密貨幣產業與Anthropic、OpenAI加速布局後量子密碼技術，PQC硬體換機潮預計2027年啟動，台廠供應鏈受惠。",
+   "items": [
+    {
+     "date": "2026-12-09",
+     "headline": "安全威脅浮現，加密貨幣產業加速布局「後量子密碼」技術",
+     "titles": [
+      {
+       "title": "安全威脅浮現 加密貨幣產業加速布局「後量子密碼」技術",
+       "sources": [
+        "cnyes_intl",
+        "gnews_d2"
+       ]
+      },
+      {
+       "title": "因應 AI 與量子威脅，幣安、Coinbase 與 OKX 加速推動後量子密碼轉型",
+       "sources": [
+        "technews"
+       ]
+      }
+     ]
+    },
+    {
+     "date": "2026-12-07",
+     "headline": "密碼安全受威脅，Anthropic、OpenAI加速升級防護",
+     "titles": [
+      {
+       "title": "密碼安全受威脅　Anthropic、OpenAI加速升級防護",
        "sources": [
         "cna",
         "iek_news"
@@ -624,82 +1498,43 @@
      ]
     },
     {
-     "date": "2026-12-06",
-     "headline": "台積電美國亞利桑那州新廠舉行擴建動土典禮，獲科技巨頭爭取產能",
+     "date": "2026-12-12",
+     "headline": "PQC量子防禦商機2027年啟動硬體換機潮，台廠半導體與網通供應鏈受惠",
      "titles": [
       {
-       "title": "台積電亞利桑那州新廠動土，川普對魏哲家稱讚指全球權力與資源重返美國",
+       "title": "【DIGITIMES每日新聞】20261210-E：PQC遷移政策踩油門　台系IP、安全晶片業者搶攻「四層商機」 / 沙國成神祕新興市場　 台系無人機布局中東鎖定「十倍高價」",
+       "sources": [
+        "ic975"
+       ]
+      },
+      {
+       "title": "AI 加速後量子密碼學導入，全球資通訊產業迎架構升級挑戰",
        "sources": [
         "technews"
        ]
       },
       {
-       "title": "庫克現身台積電美國廠動土典禮，重申台積電合作布局",
+       "title": "PQC 量子防禦商機 2027 年啟動硬體換機潮，台灣半導體與網通供應鏈受惠股",
        "sources": [
         "technews"
        ]
       },
       {
-       "title": "台積電美廠擴建動土典禮 科技巨頭同台向魏哲家爭取產能",
+       "title": "NSA 加速推動後量子密碼導入，帶動半導體與網通設備規格升級商機",
        "sources": [
-        "iek_news"
+        "technews"
        ]
       },
       {
-       "title": "川普出席台積電亞利桑那州擴廠動土 美晶片製造回流關鍵計畫",
+       "title": "後量子密碼加速商用化 台廠供應鏈搶攻換機商機",
        "sources": [
-        "iek_news"
-       ]
-      },
-      {
-       "title": "台積美國廠擴建 科技巨頭搶產能",
-       "sources": [
-        "iek_news"
-       ]
-      },
-      {
-       "title": "台積美國新廠動土 建完整生態系",
-       "sources": [
-        "iek_news"
-       ]
-      },
-      {
-       "title": "獨缺輝達 美科技4巨頭喊搶台積產能",
-       "sources": [
-        "iek_news"
-       ]
-      },
-      {
-       "title": "亞利桑那廠擴建 台積投資累計2650億美元",
-       "sources": [
-        "iek_news"
-       ]
-      }
-     ]
-    },
-    {
-     "date": "2026-12-06",
-     "headline": "台積電加碼1000億美元推進亞利桑那州廠建置",
-     "titles": [
-      {
-       "title": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
-       "sources": [
-        "cnbc_yahoo"
+        "newtalk_finance"
        ]
       }
      ]
     }
    ],
-   "codes": [
-    {
-     "code": "5434",
-     "name": "崇越"
-    },
-    {
-     "code": "2330",
-     "name": "台積電"
-    }
-   ]
+   "codes": []
   }
  ],
  "fallback": false,
@@ -717,7 +1552,7 @@
     "items": [
      {
       "ja": "スズキ 4～9月期、20％の販売台数増に、印好調で通期上方修正",
-      "zh": "鈴木4～9月期銷售量增20%，印度市場強勁帶動全年業績上修"
+      "zh": "鈴木4～9月期銷售量增20%，印度市場強勁帶動全年度上修"
      },
      {
       "ja": "SUBARU 4～9月期、販売6％減の44万台、8月に混流生産開始",
@@ -738,7 +1573,7 @@
      },
      {
       "ja": "マクニカ 26年度、売上1.7兆円へ上ぶれ、半導体の商流移管も寄与",
-      "zh": "Machina 26財年營收上修至1.7兆日圓，半導體商流轉移亦有助益"
+      "zh": "Macnica 26財年營收上修至1.7兆日圓，半導體商流轉移亦有助益"
      },
      {
       "ja": "インフィニオン 27年9月期、売上200億ユーロ予想、AIDCやSDVが牽引",
@@ -755,7 +1590,7 @@
     "items": [
      {
       "ja": "京セラ、30年度に売上2.6兆円へ、AIや装置部品牽引",
-      "zh": "京瓷30財年營收目標2.6兆日圓，AI與設備零組件領軍"
+      "zh": "京瓷30財年營收目標2.6兆日圓，AI與設備零組件為主要驅動力"
      },
      {
       "ja": "アルプスアルパイン、光レンズなどセンサー系、35年度に売上3000億円",
@@ -776,11 +1611,11 @@
      },
      {
       "ja": "三井金属、マレーシアに新拠点、銅箔に1900億円を投入",
-      "zh": "三井金屬在馬來西亞設立新據點，投入1900億日圓於銅箔"
+      "zh": "三井金屬在馬來西亞設立新據點，投入1900億日圓於銅箔業務"
      },
      {
       "ja": "サムスン電機 7～9月期、過去最高の業績更新、パッケージは58％増収",
-      "zh": "三星電機7～9月期創下歷史最佳業績，封裝業務營收增58%"
+      "zh": "三星電機7～9月期業績創歷史新高，封裝業務營收增58%"
      }
     ]
    },
@@ -810,11 +1645,11 @@
      },
      {
       "ja": "関東電化工業、半導体特殊ガス強化、30年まで年13％成長想定",
-      "zh": "關東電化工業強化半導體特殊氣體，預估至30年每年成長13%"
+      "zh": "關東電化工業強化半導體特殊氣體業務，預估至30年每年成長13%"
      },
      {
       "ja": "三菱電機、DC冷却機器を紹介、海外製品を国内展開へ",
-      "zh": "三菱電機介紹DC冷卻設備，海外產品將導入國內市場"
+      "zh": "三菱電機介紹DC冷卻設備，將海外產品導入國內市場"
      },
      {
       "ja": "立命館大学、ロボと半導体で講演、社会実装の課題探る",
