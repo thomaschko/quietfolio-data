@@ -2,280 +2,21 @@
  "date": "2026-12-13",
  "edition": "pm",
  "label": "晚報",
- "n_excluded": 136,
- "generated_at": "2026-12-13 09:55:25",
- "n_sources": 49,
+ "n_excluded": 120,
+ "generated_at": "2026-12-13 18:00:58",
+ "n_sources": 47,
  "n_sources_total": 53,
- "n_titles": 2248,
- "n_relevant": 750,
- "provider": "gemini",
+ "n_titles": 2111,
+ "n_relevant": 746,
+ "provider": "groq:qwen3.8-27b",
  "fallback": false,
- "overview": "今日產業重點聚焦於記憶體市場的價格波動與產能擴張，AI帶動的先進封裝、光通訊及ASIC晶片需求持續增長，同時美日等國在半導體與出口管制政策上亦有新動向。整體科技產業在AI基礎設施建置與供應鏈調整中持續前進。",
+ "overview": "記憶體市場出現裂痕，NAND現貨價單周暴跌20%，但DRAM與HBM仍維持強勁需求，三星與SK海力士市佔差距縮小。AI伺服器供應鏈持續擴產，矽光子、CPO及先進封裝成為焦點，台積電CoWoS產能供不應求。美國擴大出口管制納入量子運算，國際地緣政治與技術競爭影響產業布局。",
  "sections": [
   {
-   "topic": "記憶體",
+   "topic": "AI伺服器",
    "items": [
     {
-     "headline": "記憶體超級周期顯現裂痕，NAND現貨價單周暴跌20%",
-     "titles": [
-      {
-       "title": "記憶體超級周期顯裂痕：NAND現貨價單周暴跌20% 疲態蔓延至DRAM",
-       "sources": [
-        "google_news"
-       ]
-      },
-      {
-       "title": "記憶體見頂？NAND 現貨價一週暴跌 20%，一文看懂為何 DRAM 更抗跌？",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "三星4Q26 DRAM價格季漲約20%，AI記憶體供應仍吃緊",
-     "titles": [
-      {
-       "title": "三星4Q26 DRAM價格季漲約20% AI記憶體供應仍吃緊",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "南亞科技股價重挫，法人喊目標價652元",
-     "titles": [
-      {
-       "title": "南亞科技股價重挫8%！盤中失守300元 法人喊目標價652元",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "2408",
-       "name": "南亞科"
-      }
-     ]
-    },
-    {
-     "headline": "華邦電跨足矽電容，法人速報目標價",
-     "titles": [
-      {
-       "title": "華邦電跨足矽電容　法人速報目標價",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "2344",
-       "name": "華邦電"
-      }
-     ]
-    },
-    {
-     "headline": "美而快切入記憶體模組出貨規模擴大，11月營收創高",
-     "titles": [
-      {
-       "title": "美而快切入記憶體模組 出貨規模擴大11月營收創高",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "5321",
-       "name": "美而快"
-      }
-     ]
-    },
-    {
-     "headline": "前11月進帳316.8億寫新高，記憶體模組廠看好DRAM價明年續居高檔",
-     "titles": [
-      {
-       "title": "前11月進帳316.8億寫新高！「記憶體模組廠」今盤中直指230元 看好DRAM價明年續居高檔",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "SK海力士布局PCIe 6.0企業級SSD，預計2H27量產",
-     "titles": [
-      {
-       "title": "SK海力士布局PCIe 6.0企業級SSD 預計2H27量產",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "三星HBM研發組織3年3變，新設邏輯團隊投入客製化記憶體",
-     "titles": [
-      {
-       "title": "三星HBM研發組織3年3變 新設邏輯團隊投入客製化記憶體",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    }
-   ]
-  },
-  {
-   "topic": "光通訊",
-   "items": [
-    {
-     "headline": "鑫永洋啟動策略轉型跨足AI光通訊，800G光收發模組年底量產",
-     "titles": [
-      {
-       "title": "個股：鑫永洋(6241)啟動策略轉型跨足AI光通訊，800G光收發模組年底量產",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "〈熱門股〉鑫永洋轉型AI光通訊題材發酵 連二紅本周漲近15%",
-       "sources": [
-        "cnyes_intl"
-       ]
-      }
-     ],
-     "n_sources": 2,
-     "codes": [
-      {
-       "code": "6241",
-       "name": "鑫永洋"
-      }
-     ]
-    },
-    {
-     "headline": "光通大廠衝刺12.13元，CSP主流800G光收發模組動能大噴發",
-     "titles": [
-      {
-       "title": "目標價490→545元！「光通大廠」EPS衝刺12.13元 CSP主流800G光收發模組動能＋200GPD商機大噴發",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "矽光子大廠豪砸33.3億，逾5家客戶送樣、明年主攻6.4T",
-     "titles": [
-      {
-       "title": "豪砸33.3億搶攻CPO！這「矽光子大廠」逾5家客戶送樣、明年主攻6.4T 新產能一路開到2029年",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "聚積雙軌卡位Scale-up AI光通訊，LED顯示、玻璃基板助攻2027",
-     "titles": [
-      {
-       "title": "聚積雙軌卡位Scale-up AI光通訊 LED顯示、玻璃基板助攻2027",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "3527",
-       "name": "聚積"
-      }
-     ]
-    },
-    {
-     "headline": "羅姆推適用於AI伺服器光通訊的超小型矽電容",
-     "titles": [
-      {
-       "title": "ROHM推適用於AI伺服器光通訊的超小型矽電容",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "羅姆AI光收發器用0.25mm矽電容進入量產，主要製造商確定採用",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "ローム、光トランシーバー向け超小型シリコンキャパシター開発",
-       "sources": [
-        "edn_jp"
-       ]
-      }
-     ],
-     "n_sources": 2,
-     "codes": []
-    },
-    {
-     "headline": "頎邦矽光子訂單旺到2028年，股價強攻漲停140元",
-     "titles": [
-      {
-       "title": "【即時新聞】頎邦矽光子訂單旺到2028年，10日股價強攻漲停140元！",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "6147",
-       "name": "頎邦"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "topic": "先進封裝",
-   "items": [
-    {
-     "headline": "先進封裝擴產助攻，設備廠法人喊目標價1400元",
-     "titles": [
-      {
-       "title": "明年EPS拚39.55元！「這設備廠」先進封裝擴產助攻　法人喊目標價1400元",
-       "sources": [
-        "google_news"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "台積電AI訂單沒煞車，3奈米、CoWoS產能供不應求",
+     "headline": "台積電AI訂單未減，3奈米與CoWoS產能供不應求",
      "titles": [
       {
        "title": "台積電AI訂單沒煞車！3奈米、CoWoS產能供不應求 投顧喊目標價3300元",
@@ -294,12 +35,12 @@
      ]
     },
     {
-     "headline": "CoPoS封裝商機雜音少，台廠13強曝光",
+     "headline": "Marvell上修成長預期，AI動能擴至交換器與客製晶片",
      "titles": [
       {
-       "title": "CoPoS封裝商機雜音少 台廠13強曝",
+       "title": "Marvell 對未來兩年的成長預期再度明顯上修，而且 AI 成長動能已經從光通訊 DSP，擴大到交換器、scale-up optics、CXL 與客製化晶片。",
        "sources": [
-        "gnews_d2"
+        "telegram"
        ]
       }
      ],
@@ -307,62 +48,7 @@
      "codes": []
     },
     {
-     "headline": "CoPoS碰壁？Google點名台積電做類EMIB解方，景碩先吃香",
-     "titles": [
-      {
-       "title": "CoPoS 碰壁？Google 點名台積電做「類 EMIB」解方，景碩先吃香",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "2330",
-       "name": "台積電"
-      },
-      {
-       "code": "3189",
-       "name": "景碩"
-      }
-     ]
-    },
-    {
-     "headline": "鑫科FOPLP金屬載板出貨，產能倍增新合金材料切入國際大廠",
-     "titles": [
-      {
-       "title": "鑫科FOPLP金屬載板 出貨",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "2002 中鋼- 〈鑫科法說〉FOPLP載板明年放量、產能倍增新合金材料切入國際大廠- 股市爆料同學會",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "2002",
-       "name": "中鋼"
-      },
-      {
-       "code": "3663",
-       "name": "鑫科"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "topic": "AI伺服器",
-   "items": [
-    {
-     "headline": "博通上修AI晶片展望，聯發科大漲190元，ASIC、矽智財族群多空交鋒",
+     "headline": "博通上修AI晶片展望，聯發科大漲",
      "titles": [
       {
        "title": "博通上修AI晶片展望！聯發科大漲190元 ASIC、矽智財族群多空交鋒",
@@ -380,274 +66,7 @@
      ]
     },
     {
-     "headline": "資料中心客製化晶片放量，聯發科11月營收達715億元創單月歷史新高",
-     "titles": [
-      {
-       "title": "討論牆 | 資料中心客製化晶片放量 聯發科11月營收達715億元創單月歷史新高",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "資料中心客製化晶片放量 聯發科11月營收達715億元創單月歷史新高",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "2454",
-       "name": "聯發科"
-      }
-     ]
-    },
-    {
-     "headline": "台化、南亞攜手富邦斥資300億元，宜蘭龍德廠打造80MW AI運算中心",
-     "titles": [
-      {
-       "title": "台化、南亞攜手富邦斥資 300 億元！宜蘭龍德廠打造 80MW AI 運算中心",
-       "sources": [
-        "technews"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "1303",
-       "name": "南亞"
-      },
-      {
-       "code": "1326",
-       "name": "台化"
-      }
-     ]
-    },
-    {
-     "headline": "半導體建廠潮延燒，聖暉11月營收創新高年增134%",
-     "titles": [
-      {
-       "title": "討論牆 | 半導體建廠潮延燒！聖暉11月營收創新高、年增134% 客戶提前卡位2030年工程資源",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "半導體建廠潮延燒！聖暉11月營收創新高、年增134% 客戶提前卡位2030年工程資源",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "5536",
-       "name": "聖暉*"
-      }
-     ]
-    },
-    {
-     "headline": "微晶片分拆數據中心業務，MLCC延續分化漲價格局",
-     "titles": [
-      {
-       "title": "【芯资讯】Microchip分拆数据中心业务，MLCC延续分化涨价格局",
-       "sources": [
-        "etime_cn"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    }
-   ]
-  },
-  {
-   "topic": "半導體製程",
-   "items": [
-    {
-     "headline": "美國擴大出口管制項目，納入量子運算相關科技",
-     "titles": [
-      {
-       "title": "美國擴大出口管制項目　納入量子運算相關科技",
-       "sources": [
-        "cna",
-        "iek_news"
-       ]
-      }
-     ],
-     "n_sources": 2,
-     "codes": []
-    },
-    {
-     "headline": "香港微電子研發院啟動兩條8吋中試線，碳化矽氮化鎵試產",
-     "titles": [
-      {
-       "title": "香港微電子研發院啟動兩條 8 吋中試線 碳化矽氮化鎵試產",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "香港微電子研發院中試線啟動 聚焦第三代半導體",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "微電子研發院以第三代半導體研究為啟動點",
-       "sources": [
-        "gnews_d2"
-       ]
-      },
-      {
-       "title": "李家超主持揭牌儀式 助力第三代半導體由研發轉量產",
-       "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "旺宏董事長吳敏求獲頒中央大學名譽博士",
-     "titles": [
-      {
-       "title": "旺宏董事長吳敏求獲頒中央大學名譽博士",
-       "sources": [
-        "wapeople"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "2337",
-       "name": "旺宏"
-      }
-     ]
-    },
-    {
-     "headline": "台積電公告光明取得本公司普通股股票達實收資本額百分之二十",
-     "titles": [
-      {
-       "title": "重訊 光明(4420):本公司取得台灣積體電路製造(股)公司普通股股票達實收資本額百分之二十",
-       "sources": [
-        "mops"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "4420",
-       "name": "光明"
-      }
-     ]
-    },
-    {
-     "headline": "晶焱公告一年內累積取得同一有價證券達實收資本額20%",
-     "titles": [
-      {
-       "title": "重訊 晶焱(6411):公告本公司一年內累積取得同一有價證券達實收資本額20%",
-       "sources": [
-        "mops"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "6411",
-       "name": "晶焱"
-      }
-     ]
-    },
-    {
-     "headline": "旺矽公告董事會通過取消資金貸與子公司額度",
-     "titles": [
-      {
-       "title": "重訊 旺矽(6223):公告本公司董事會通過取消資金貸與子公司額度",
-       "sources": [
-        "mops"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "6223",
-       "name": "旺矽"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "topic": "日韓產業",
-   "items": [
-    {
-     "headline": "Rapidus與輝達攜手挑戰台積電，日本新創將聚焦速度而非產量",
-     "titles": [
-      {
-       "title": "Rapidus teams up with Nvidia to challenge TSMC — Japan-backed startup to focus on speed instead of volume",
-       "sources": [
-        "tomshardware"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "キオクシア、GPU近傍で商機狙う、エヌビディアとの連携強化",
-     "titles": [
-      {
-       "title": "キオクシア、GPU近傍で商機狙う、エヌビディアとの連携強化",
-       "sources": [
-        "sangyo_times"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "米国NAND工場建設を断念　対中輸出規制で揺れるSK hynix",
-     "titles": [
-      {
-       "title": "米国NAND工場建設を断念　対中輸出規制で揺れるSK hynix",
-       "sources": [
-        "eetimes_jp"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "サムスン電機 7～9月期、過去最高の業績更新、パッケージは58％増収",
-     "titles": [
-      {
-       "title": "サムスン電機 7～9月期、過去最高の業績更新、パッケージは58％増収",
-       "sources": [
-        "sangyo_times"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    }
-   ]
-  },
-  {
-   "topic": "美股與國際",
-   "items": [
-    {
-     "headline": "Amazon上修2026資本支出至2200億，AWS營收成長加速",
+     "headline": "亞馬遜上修2026資本支出至2200億美元，主因記憶體漲價",
      "titles": [
       {
        "title": "Amazon也上修了2026資本支出從2000億上修到2200億，主要也是記憶體漲價因素。Q2的自由現金流也轉負。AWS的營收成長加速至年增37%，營業利潤年增",
@@ -660,10 +79,10 @@
      "codes": []
     },
     {
-     "headline": "亞馬遜下訂28次火箭發射，力拚低軌衛星通訊版圖",
+     "headline": "評估台廠供應鏈在NVIDIA次世代架構中的競爭力",
      "titles": [
       {
-       "title": "【即時新聞】亞馬遜(AMZN)下訂28次火箭發射！力拚SpaceX星鏈擴張低軌衛星通訊版圖",
+       "title": "評估台廠供應鏈在NVIDIA 次世代架構（Vera Rubin、Kyber 機架至2028 年 Feynman）中的競爭力",
        "sources": [
         "gnews_d2"
        ]
@@ -673,12 +92,12 @@
      "codes": []
     },
     {
-     "headline": "Marvell對未來兩年成長預期上修，AI動能擴大到交換器與客製化晶片",
+     "headline": "AI如何加速矽光子技術與新世代光學製造發展",
      "titles": [
       {
-       "title": "Marvell 對未來兩年的成長預期再度明顯上修，而且 AI 成長動能已經從光通訊 DSP，擴大到交換器、scale-up optics、CXL 與客製化晶片。",
+       "title": "AI如何加速矽光子技術與新世代光學製造的發展",
        "sources": [
-        "telegram"
+        "eetimes"
        ]
       }
      ],
@@ -686,38 +105,12 @@
      "codes": []
     },
     {
-     "headline": "摩根大通升博通目標價至600美元，料取xAI新XPU訂單",
+     "headline": "AI深入生活，邊緣運算開啟主動式智慧新時代",
      "titles": [
       {
-       "title": "《大行》摩通升博通(AVGO.US)目標價至600美元 業績及指引勝預期 料獲xAI新XPU訂單",
+       "title": "AI深入生活　邊緣運算開啟主動式智慧新時代",
        "sources": [
-        "gnews_d2"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "OpenAI發表首款客製化晶片，由博通建構",
-     "titles": [
-      {
-       "title": "OpenAI unveils its first custom chip, built by Broadcom",
-       "sources": [
-        "techcrunch_semi"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": []
-    },
-    {
-     "headline": "巴菲特旗下波克夏海瑟威傳奇投資人巴菲特逝世，享壽96歲",
-     "titles": [
-      {
-       "title": "Warren Buffett, the billionaire sage of investing, dies at age 96",
-       "sources": [
-        "cnbc_yahoo"
+        "eetimes"
        ]
       }
      ],
@@ -727,15 +120,15 @@
    ]
   },
   {
-   "topic": "總經政策",
+   "topic": "半導體製程",
    "items": [
     {
-     "headline": "美伊戰爭傷荷包，Fed續升息可能雪上加霜",
+     "headline": "比較台積電A16、Intel 18A-P與三星SF2P製程技術",
      "titles": [
       {
-       "title": "美伊戰爭傷荷包  Fed 續升息可能雪上加霜",
+       "title": "TSMC A16 vs. Intel 18A-P & Samsung SF2P, High-NA EUV Stitching, CFETs, 1000L NAND, 3D & Z-Angle DRAM, and More",
        "sources": [
-        "technews"
+        "semianalysis"
        ]
       }
      ],
@@ -743,12 +136,12 @@
      "codes": []
     },
     {
-     "headline": "美國電力需求升溫，三菱電力擴建維修中心人力將翻倍",
+     "headline": "中國AI晶片自主化瓶頸在製造，先進封裝與HBM為關鍵",
      "titles": [
       {
-       "title": "美國電力需求升溫，三菱電力擴建維修中心、人力將翻倍",
+       "title": "中國 AI 晶片自主化瓶頸不是設計，而是製造！先進封裝與 HBM 成追趕關鍵障礙 | 科技新報",
        "sources": [
-        "technews"
+        "google_news"
        ]
       }
      ],
@@ -756,12 +149,25 @@
      "codes": []
     },
     {
-     "headline": "美銀認為美國半導體關稅法案在國會面臨阻礙",
+     "headline": "Musk的TeraFab聘請Intel 18A經驗資深人員",
      "titles": [
       {
-       "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
+       "title": "Musk’s TeraFab Lands First Major Hire as 18-Year Intel Veteran With 18A Experience Joins as Director",
        "sources": [
-        "cnbc_yahoo"
+        "trendforce"
+       ]
+      }
+     ],
+     "n_sources": 1,
+     "codes": []
+    },
+    {
+     "headline": "半導體漲價潮擴大，電源管理晶片也淪陷",
+     "titles": [
+      {
+       "title": "半導體漲價潮擴大 電源管理晶片也淪陷 業界看2027年價格維持高檔",
+       "sources": [
+        "gnews_d2"
        ]
       }
      ],
@@ -771,51 +177,34 @@
    ]
   },
   {
-   "topic": "其他",
+   "topic": "先進封裝",
    "items": [
     {
-     "headline": "元太公告董事會通過擬投資reMarkable Holding AS特別股案",
+     "headline": "台積電供應鏈全解析，先進製程CoWoS、CoPoS十大產業鏈",
      "titles": [
       {
-       "title": "重訊 元太(8069):公告本公司董事會通過擬投資reMarkableHoldingAS特別股案",
+       "title": "整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看",
        "sources": [
-        "mops"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "8069",
-       "name": "元太"
-      }
-     ]
-    },
-    {
-     "headline": "綠茵公告決議暫停115年現金增資發行新股認股基準日等相關事宜",
-     "titles": [
-      {
-       "title": "重訊 綠茵(6846):公告本公司決議暫停115年現金增資發行新股認股基準日等相關事宜(暫停原定作業日程)",
-       "sources": [
-        "mops"
-       ]
-      }
-     ],
-     "n_sources": 1,
-     "codes": [
-      {
-       "code": "6846",
-       "name": "綠茵"
-      }
-     ]
-    },
-    {
-     "headline": "全球智慧眼鏡出貨飆增212%，Meta獨佔八成市場成最大贏家",
-     "titles": [
-      {
-       "title": "全球智慧眼鏡出貨飆增212% Meta獨占八成市場成最大贏家",
-       "sources": [
+        "google_news",
         "gnews_d2"
+       ]
+      }
+     ],
+     "n_sources": 2,
+     "codes": [
+      {
+       "code": "2330",
+       "name": "台積電"
+      }
+     ]
+    },
+    {
+     "headline": "晶片戰場隱形冠軍：先進封裝需求背後的設備軍備競賽",
+     "titles": [
+      {
+       "title": "晶片戰場的隱形冠軍：先進封裝需求背後，一場決定全球 AI 命脈的設備軍備競賽",
+       "sources": [
+        "technews"
        ]
       }
      ],
@@ -823,31 +212,30 @@
      "codes": []
     },
     {
-     "headline": "Google的Gemini智慧眼鏡在美韓開賣，可聽逾70種語言即時翻譯",
+     "headline": "特化廠晶呈擴大應用，以氣體蝕刻搶攻先進封裝商機",
      "titles": [
       {
-       "title": "Google 的 Gemini 智慧眼鏡在美韓開賣 可聽逾 70 種語言即時翻譯",
+       "title": "特化廠晶呈擴大應用  以氣體蝕刻搶攻先進封裝商機",
        "sources": [
-        "gnews_d2"
+        "cna"
        ]
       }
      ],
      "n_sources": 1,
-     "codes": []
+     "codes": [
+      {
+       "code": "4768",
+       "name": "晶呈科技"
+      }
+     ]
     },
     {
-     "headline": "資安危機頻傳，美企加緊招募資安人才並升級後量子密碼防禦",
+     "headline": "TechInsights分析NVIDIA HGX B200揭示HBM3E供應商與封裝創新",
      "titles": [
       {
-       "title": "Cyberattack onslaught has companies shuffling staff and racing to hire",
+       "title": "TechInsights’ NVIDIA HGX B200 Analysis Reveals HBM3E Supplier and Advanced Packaging Innovation",
        "sources": [
-        "cnbc_yahoo"
-       ]
-      },
-      {
-       "title": "Palo Alto CEO calls post-quantum cryptography shift a 'Y2K event' as AI strains cyber teams",
-       "sources": [
-        "cnbc_yahoo"
+        "google_news_us"
        ]
       }
      ],
@@ -858,16 +246,16 @@
   }
  ],
  "stats": {
-  "items_kept": 48,
+  "items_kept": 15,
   "items_dropped": 0,
-  "titles_used": 59,
-  "titles_sent": 750
+  "titles_used": 15,
+  "titles_sent": 60
  },
  "coverage": [
   {
    "source": "cna",
    "fetched": 40,
-   "sent": 1,
+   "sent": 2,
    "cited": 1
   },
   {
@@ -885,43 +273,43 @@
   {
    "source": "wapeople",
    "fetched": 27,
-   "sent": 20,
-   "cited": 1
+   "sent": 1,
+   "cited": 0
   },
   {
    "source": "technews",
-   "fetched": 52,
-   "sent": 33,
-   "cited": 3
+   "fetched": 55,
+   "sent": 3,
+   "cited": 1
   },
   {
    "source": "eetimes",
    "fetched": 12,
-   "sent": 9,
-   "cited": 0
+   "sent": 3,
+   "cited": 2
   },
   {
    "source": "trendforce",
    "fetched": 20,
-   "sent": 17,
-   "cited": 0
+   "sent": 3,
+   "cited": 1
   },
   {
    "source": "cnyes_intl",
-   "fetched": 116,
-   "sent": 2,
-   "cited": 1
+   "fetched": 30,
+   "sent": 1,
+   "cited": 0
   },
   {
    "source": "ctee",
    "fetched": 15,
-   "sent": 1,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "edn",
    "fetched": 20,
-   "sent": 18,
+   "sent": 0,
    "cited": 0
   },
   {
@@ -933,8 +321,8 @@
   {
    "source": "semianalysis",
    "fetched": 2,
-   "sent": 2,
-   "cited": 0
+   "sent": 1,
+   "cited": 1
   },
   {
    "source": "aminext",
@@ -945,19 +333,19 @@
   {
    "source": "ic975",
    "fetched": 16,
-   "sent": 2,
+   "sent": 1,
    "cited": 0
   },
   {
    "source": "statementdog_pod",
    "fetched": 2,
-   "sent": 1,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "techorange",
    "fetched": 6,
-   "sent": 1,
+   "sent": 0,
    "cited": 0
   },
   {
@@ -969,7 +357,7 @@
   {
    "source": "wapeople_pod",
    "fetched": 1,
-   "sent": 1,
+   "sent": 0,
    "cited": 0
   },
   {
@@ -981,14 +369,14 @@
   {
    "source": "jov",
    "fetched": 7,
-   "sent": 4,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "etime_cn",
    "fetched": 16,
-   "sent": 1,
-   "cited": 1
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "cyclesinvest",
@@ -999,8 +387,8 @@
   {
    "source": "iek_news",
    "fetched": 10,
-   "sent": 6,
-   "cited": 1
+   "sent": 1,
+   "cited": 0
   },
   {
    "source": "investor",
@@ -1010,50 +398,50 @@
   },
   {
    "source": "technice",
-   "fetched": 10,
-   "sent": 7,
+   "fetched": 0,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "newtalk_finance",
-   "fetched": 24,
+   "fetched": 8,
    "sent": 0,
    "cited": 0
   },
   {
    "source": "wallstreetcn",
-   "fetched": 60,
+   "fetched": 58,
    "sent": 0,
    "cited": 0
   },
   {
    "source": "eetimes_jp",
    "fetched": 20,
-   "sent": 15,
-   "cited": 1
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "edn_jp",
    "fetched": 20,
-   "sent": 18,
-   "cited": 1
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "sangyo_times",
-   "fetched": 28,
-   "sent": 28,
-   "cited": 2
+   "fetched": 0,
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "etnews_kr",
-   "fetched": 12,
-   "sent": 12,
+   "fetched": 30,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "the_circuit_podcast",
    "fetched": 196,
-   "sent": 195,
+   "sent": 0,
    "cited": 0
   },
   {
@@ -1065,26 +453,26 @@
   {
    "source": "digitaltoday_kr",
    "fetched": 50,
-   "sent": 47,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "simpletechtrend",
    "fetched": 20,
-   "sent": 11,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "tomshardware",
    "fetched": 50,
-   "sent": 49,
-   "cited": 1
+   "sent": 1,
+   "cited": 0
   },
   {
    "source": "techcrunch_semi",
    "fetched": 20,
-   "sent": 19,
-   "cited": 1
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "invest_like_the_best",
@@ -1118,57 +506,57 @@
   },
   {
    "source": "google_news",
-   "fetched": 280,
-   "sent": 41,
-   "cited": 9
+   "fetched": 258,
+   "sent": 13,
+   "cited": 3
   },
   {
    "source": "google_news_us",
-   "fetched": 165,
-   "sent": 10,
-   "cited": 0
+   "fetched": 142,
+   "sent": 6,
+   "cited": 1
   },
   {
    "source": "google_news_jp",
-   "fetched": 52,
+   "fetched": 55,
    "sent": 0,
    "cited": 0
   },
   {
    "source": "telegram",
-   "fetched": 82,
-   "sent": 8,
+   "fetched": 81,
+   "sent": 3,
    "cited": 2
   },
   {
    "source": "cnbc_yahoo",
-   "fetched": 97,
-   "sent": 93,
-   "cited": 4
+   "fetched": 96,
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "mops",
    "fetched": 7,
-   "sent": 5,
-   "cited": 5
+   "sent": 0,
+   "cited": 0
   },
   {
    "source": "us_8k",
    "fetched": 11,
-   "sent": 5,
+   "sent": 2,
    "cited": 0
   },
   {
    "source": "investor_events",
    "fetched": 1,
-   "sent": 1,
+   "sent": 0,
    "cited": 0
   },
   {
    "source": "gnews_d2",
    "fetched": 101,
-   "sent": 72,
-   "cited": 27
+   "sent": 22,
+   "cited": 5
   },
   {
    "source": "fsemi",
