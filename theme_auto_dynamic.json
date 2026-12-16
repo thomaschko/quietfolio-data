@@ -1771,6 +1771,18 @@
      "關鍵字暴增"
     ]
    },
+   "XPU": {
+    "families": [
+     "radar"
+    ],
+    "sources": [
+     "cnyes"
+    ],
+    "codes": [],
+    "signals": [
+     "關鍵字暴增"
+    ]
+   },
    "DDR4": {
     "families": [
      "radar"
@@ -1792,27 +1804,11 @@
     ],
     "codes": [
      "3055",
-     "3189",
      "3037",
+     "3189",
      "3673",
-     "3149",
-     "8027"
-    ],
-    "signals": [
-     "Google News 術語熱度"
-    ]
-   },
-   "TGV": {
-    "families": [
-     "radar"
-    ],
-    "sources": [
-     "google_news"
-    ],
-    "codes": [
-     "3583",
-     "2464",
-     "3673"
+     "1595",
+     "3149"
     ],
     "signals": [
      "Google News 術語熱度"
@@ -1830,6 +1826,38 @@
      "Google News 術語熱度"
     ]
    },
+   "TGV": {
+    "families": [
+     "radar"
+    ],
+    "sources": [
+     "google_news"
+    ],
+    "codes": [
+     "1595",
+     "3583",
+     "3673",
+     "2464"
+    ],
+    "signals": [
+     "Google News 術語熱度"
+    ]
+   },
+   "FOPLP": {
+    "families": [
+     "radar"
+    ],
+    "sources": [
+     "google_news"
+    ],
+    "codes": [
+     "3663",
+     "2303"
+    ],
+    "signals": [
+     "Google News 術語熱度"
+    ]
+   },
    "3奈米": {
     "families": [
      "radar"
@@ -1840,9 +1868,7 @@
     "codes": [
      "2330",
      "3443",
-     "3661",
-     "1459",
-     "2454"
+     "3661"
     ],
     "signals": [
      "Google News 術語熱度"
@@ -1884,6 +1910,7 @@
     ],
     "sources": [
      "cnyes",
+     "ctee",
      "edn",
      "google_news"
     ],
@@ -1895,56 +1922,6 @@
      "題材追蹤 10 天"
     ]
    },
-   "G20": {
-    "families": [
-     "discovery",
-     "radar"
-    ],
-    "sources": [
-     "cnyes",
-     "cnyes_intl",
-     "ctee",
-     "etnews_kr",
-     "google_news",
-     "google_news_jp",
-     "ic975",
-     "iek_news",
-     "investor",
-     "newtalk_finance",
-     "technews",
-     "wallstreetcn"
-    ],
-    "codes": [
-     "2330"
-    ],
-    "signals": [
-     "新題材候選",
-     "題材追蹤 6 天"
-    ]
-   },
-   "甲骨文": {
-    "families": [
-     "discovery",
-     "radar"
-    ],
-    "sources": [
-     "cnyes",
-     "cnyes_intl",
-     "edn",
-     "google_news",
-     "newtalk_finance",
-     "technews",
-     "techorange"
-    ],
-    "codes": [
-     "2376",
-     "2330"
-    ],
-    "signals": [
-     "新題材候選",
-     "題材追蹤 5 天"
-    ]
-   },
    "NVIDIA": {
     "families": [
      "discovery",
@@ -1954,6 +1931,7 @@
      "cnyes",
      "eetimes_jp",
      "google_news",
+     "google_news_jp",
      "ic975",
      "jov",
      "technews",
@@ -1971,6 +1949,51 @@
      "題材追蹤 10 天"
     ]
    },
+   "甲骨文": {
+    "families": [
+     "discovery",
+     "radar"
+    ],
+    "sources": [
+     "cnyes",
+     "google_news",
+     "newtalk_finance",
+     "technews",
+     "techorange"
+    ],
+    "codes": [
+     "2376",
+     "2330"
+    ],
+    "signals": [
+     "新題材候選",
+     "題材追蹤 5 天"
+    ]
+   },
+   "G20": {
+    "families": [
+     "discovery",
+     "radar"
+    ],
+    "sources": [
+     "cnyes",
+     "cnyes_intl",
+     "ctee",
+     "google_news",
+     "google_news_jp",
+     "ic975",
+     "iek_news",
+     "newtalk_finance",
+     "technews"
+    ],
+    "codes": [
+     "2330"
+    ],
+    "signals": [
+     "新題材候選",
+     "題材追蹤 6 天"
+    ]
+   },
    "Google": {
     "families": [
      "discovery",
@@ -1979,10 +2002,10 @@
     "sources": [
      "cna",
      "cnyes",
-     "cnyes_intl",
+     "eetimes_jp",
      "google_news",
      "google_news_jp",
-     "technice",
+     "newtalk_finance",
      "techorange",
      "telegram"
     ],
@@ -1990,6 +2013,25 @@
     "signals": [
      "新題材候選",
      "題材追蹤 10 天"
+    ]
+   },
+   "概念股": {
+    "families": [
+     "discovery",
+     "radar"
+    ],
+    "sources": [
+     "cnyes",
+     "google_news",
+     "simpletechtrend",
+     "telegram"
+    ],
+    "codes": [
+     "2303"
+    ],
+    "signals": [
+     "新題材候選",
+     "題材追蹤 15 天"
     ]
    },
    "DIGITIMES": {
@@ -2004,24 +2046,6 @@
     ],
     "signals": [
      "新題材候選"
-    ]
-   },
-   "概念股": {
-    "families": [
-     "discovery",
-     "radar"
-    ],
-    "sources": [
-     "google_news",
-     "simpletechtrend",
-     "telegram"
-    ],
-    "codes": [
-     "2303"
-    ],
-    "signals": [
-     "新題材候選",
-     "題材追蹤 15 天"
     ]
    },
    "毛利率": {
@@ -2047,6 +2071,7 @@
      "radar"
     ],
     "sources": [
+     "cnbc_yahoo",
      "google_news_us",
      "invest_like_the_best",
      "the_circuit_podcast",
@@ -2058,48 +2083,13 @@
      "題材追蹤 15 天"
     ]
    },
-   "半導体": {
-    "families": [
-     "discovery",
-     "radar"
-    ],
-    "sources": [
-     "edn_jp",
-     "eetimes_jp",
-     "google_news_jp"
-    ],
-    "codes": [],
-    "signals": [
-     "新題材候選",
-     "題材追蹤 15 天"
-    ]
-   },
-   "逾千點": {
-    "families": [
-     "discovery",
-     "radar"
-    ],
-    "sources": [
-     "cna",
-     "cnyes_intl",
-     "edn",
-     "google_news"
-    ],
-    "codes": [
-     "2330"
-    ],
-    "signals": [
-     "新題材候選",
-     "題材追蹤 2 天"
-    ]
-   },
    "IC": {
     "families": [
      "discovery",
      "radar"
     ],
     "sources": [
-     "edn",
+     "cnyes_intl",
      "edn_jp",
      "etime_cn",
      "ic975",
@@ -2111,6 +2101,24 @@
      "題材追蹤 15 天"
     ]
    },
+   "成分股": {
+    "families": [
+     "discovery",
+     "radar"
+    ],
+    "sources": [
+     "cnyes",
+     "google_news",
+     "telegram"
+    ],
+    "codes": [
+     "5289"
+    ],
+    "signals": [
+     "新題材候選",
+     "題材追蹤 13 天"
+    ]
+   },
    "次世代": {
     "families": [
      "discovery",
@@ -2120,12 +2128,28 @@
      "eetimes",
      "eetimes_jp",
      "google_news",
+     "investor",
      "technews"
     ],
     "codes": [],
     "signals": [
      "新題材候選",
      "題材追蹤 9 天"
+    ]
+   },
+   "AWS": {
+    "families": [
+     "discovery"
+    ],
+    "sources": [
+     "cnyes",
+     "google_news",
+     "technews",
+     "telegram"
+    ],
+    "codes": [],
+    "signals": [
+     "題材追蹤 15 天"
     ]
    },
    "實驗室": {
@@ -2143,12 +2167,28 @@
      "題材追蹤 15 天"
     ]
    },
-   "CEO": {
+   "半導体": {
     "families": [
      "discovery"
     ],
     "sources": [
-     "google_news_jp",
+     "edn_jp",
+     "eetimes_jp",
+     "google_news_jp"
+    ],
+    "codes": [
+     "5347"
+    ],
+    "signals": [
+     "題材追蹤 15 天"
+    ]
+   },
+   "一次性": {
+    "families": [
+     "discovery"
+    ],
+    "sources": [
+     "cyclesinvest",
      "telegram",
      "wallstreetcn"
     ],
@@ -2157,13 +2197,13 @@
      "題材追蹤 15 天"
     ]
    },
-   "AWS": {
+   "CEO": {
     "families": [
      "discovery"
     ],
     "sources": [
-     "google_news",
-     "technews",
+     "digitaltoday_kr",
+     "google_news_jp",
      "telegram"
     ],
     "codes": [],
@@ -2171,14 +2211,14 @@
      "題材追蹤 15 天"
     ]
    },
-   "成分股": {
+   "ST": {
     "families": [
      "discovery"
     ],
     "sources": [
-     "cnyes",
-     "google_news",
-     "telegram"
+     "edn_jp",
+     "eetimes_jp",
+     "etime_cn"
     ],
     "codes": [],
     "signals": [
@@ -2193,22 +2233,8 @@
      "cnyes",
      "cnyes_intl",
      "google_news",
-     "jov",
-     "newtalk_finance"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 8 天"
-    ]
-   },
-   "加拿大": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "cnyes_intl",
-     "telegram",
-     "wallstreetcn"
+     "newtalk_finance",
+     "technews"
     ],
     "codes": [],
     "signals": [
@@ -2224,6 +2250,20 @@
      "ic975",
      "moneydj",
      "techorange"
+    ],
+    "codes": [],
+    "signals": [
+     "題材追蹤 7 天"
+    ]
+   },
+   "Muse": {
+    "families": [
+     "discovery"
+    ],
+    "sources": [
+     "google_news",
+     "google_news_jp",
+     "wallstreetcn"
     ],
     "codes": [],
     "signals": [
@@ -2251,7 +2291,6 @@
     ],
     "sources": [
      "cnyes",
-     "edn",
      "google_news",
      "newtalk_finance"
     ],
@@ -2260,32 +2299,20 @@
      "題材追蹤 4 天"
     ]
    },
-   "吳誠文": {
+   "TPU": {
     "families": [
      "discovery"
     ],
     "sources": [
      "cnyes",
-     "ic975",
-     "telegram"
+     "google_news",
+     "ic975"
     ],
     "codes": [
-     "2330"
+     "2330",
+     "2454",
+     "1459"
     ],
-    "signals": [
-     "題材追蹤 3 天"
-    ]
-   },
-   "Cloudflare": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "cnyes",
-     "cnyes_intl",
-     "google_news"
-    ],
-    "codes": [],
     "signals": [
      "題材追蹤 3 天"
     ]
@@ -2297,7 +2324,7 @@
     "sources": [
      "cnyes",
      "cnyes_intl",
-     "investor"
+     "google_news"
     ],
     "codes": [],
     "signals": [
@@ -2318,26 +2345,11 @@
      "題材追蹤 3 天"
     ]
    },
-   "Apple": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "google_news",
-     "google_news_jp",
-     "wallstreetcn"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 3 天"
-    ]
-   },
    "ADR": {
     "families": [
      "discovery"
     ],
     "sources": [
-     "cna",
      "google_news",
      "moneydj",
      "newtalk_finance"
@@ -2345,21 +2357,6 @@
     "codes": [
      "2330"
     ],
-    "signals": [
-     "題材追蹤 2 天"
-    ]
-   },
-   "龔明鑫": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "cnyes",
-     "cnyes_intl",
-     "edn",
-     "google_news"
-    ],
-    "codes": [],
     "signals": [
      "題材追蹤 2 天"
     ]
@@ -2398,6 +2395,22 @@
      "題材追蹤 2 天"
     ]
    },
+   "3D": {
+    "families": [
+     "discovery"
+    ],
+    "sources": [
+     "google_news",
+     "google_news_jp",
+     "technice"
+    ],
+    "codes": [
+     "3481"
+    ],
+    "signals": [
+     "題材追蹤 2 天"
+    ]
+   },
    "費半跌": {
     "families": [
      "discovery"
@@ -2414,91 +2427,18 @@
      "題材追蹤 2 天"
     ]
    },
-   "iPhone": {
+   "Pro": {
     "families": [
      "discovery"
     ],
     "sources": [
      "cnyes_intl",
      "google_news",
-     "google_news_jp"
+     "telegram"
     ],
     "codes": [],
     "signals": [
      "題材追蹤 2 天"
-    ]
-   },
-   "新一代": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "google_news",
-     "investor",
-     "wallstreetcn"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 2 天"
-    ]
-   },
-   "3D": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "google_news",
-     "google_news_jp",
-     "investor"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 2 天"
-    ]
-   },
-   "Siri": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "cna",
-     "google_news",
-     "wallstreetcn"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 2 天"
-    ]
-   },
-   "問黃仁勳": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "cnyes_intl",
-     "google_news",
-     "newtalk_finance"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 2 天"
-    ]
-   },
-   "被動元件漲價與擴產": {
-    "families": [
-     "discovery"
-    ],
-    "sources": [
-     "cnyes",
-     "edn_jp",
-     "google_news",
-     "technews",
-     "telegram",
-     "trendforce"
-    ],
-    "codes": [],
-    "signals": [
-     "題材追蹤 1 天"
     ]
    }
   }
@@ -2565,7 +2505,7 @@
    "光交換": "2026-12-16"
   },
   "adv_pkg": {
-   "Terafab": "2026-12-11",
+   "Terafab": "2026-12-16",
    "混合鍵合": "2026-12-16",
    "矽中介層": "2026-12-11",
    "advanced packaging": "2026-12-16",
@@ -2580,7 +2520,8 @@
    "TGV": "2026-12-16",
    "3D": "2026-12-16",
    "FOPLP面板級封裝": "2026-12-16",
-   "晶背供電": "2026-12-16"
+   "晶背供電": "2026-12-16",
+   "鑽針": "2026-12-16"
   },
   "cpo": {
    "光收發模組": "2026-12-08",
@@ -2590,10 +2531,11 @@
    "軍工商機": "2026-12-09"
   },
   "asic": {
-   "TPU": "2026-12-08",
+   "TPU": "2026-12-16",
    "Groq": "2026-12-08",
    "XPU": "2026-12-12",
-   "IP": "2026-12-12"
+   "IP": "2026-12-12",
+   "Turnkey": "2026-12-16"
   },
   "cyber": {
    "資安股": "2026-12-08"
@@ -2791,6 +2733,21 @@
     "optical(既有題材加詞)",
     "semi_equip(既有題材加詞)",
     "memory(既有題材加詞)"
+   ],
+   "rejected": []
+  },
+  {
+   "date": "2026-12-16",
+   "method": "llm",
+   "n_terms": 94,
+   "created": [],
+   "updated": [
+    "adv_pkg(既有題材加詞)",
+    "optical(既有題材加詞)",
+    "memory(既有題材加詞)",
+    "semi_equip(既有題材加詞)",
+    "asic(既有題材加詞)",
+    "robot(既有題材加詞)"
    ],
    "rejected": []
   }
