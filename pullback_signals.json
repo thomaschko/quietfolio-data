@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-17 01:54:17",
- "data_date": "2026-12-16",
+ "generated_at": "2026-12-17 19:00:18",
+ "data_date": "2026-12-17",
  "universe": "前200大(前60日平均成交值)",
  "universe_size": 200,
  "market_scan": {
   "上市": {
-   "scan_date": "2026-12-16",
+   "scan_date": "2026-12-17",
    "members": 147,
    "scanned": 147
   },
   "上櫃": {
-   "scan_date": "2026-12-16",
+   "scan_date": "2026-12-17",
    "members": 53,
    "scanned": 53
   }
@@ -28,67 +28,28 @@
   "COOLDOWN": 5
  },
  "market": {
-  "index_date": "2026-12-15",
-  "drawdown_from_20d_high": 0.1413,
+  "index_date": "2026-12-17",
+  "drawdown_from_20d_high": 0.0898,
   "market_stress": true
  },
  "backtest_note": "回測(2019–2026,前200大成交值股票池):扣成本後平均報酬為正,但與同一天在池內隨機買股、持有相同天數相比沒有顯著差異(樣本外 −0.42%,95% 信賴區間 −1.48%~+0.74%),報酬主要來自大盤急殺後的反彈。",
  "counts": {
-  "confirm": 0,
-  "noconfirm": 3,
-  "watch": 1
+  "confirm": 1,
+  "noconfirm": 1,
+  "watch": 2
  },
- "confirm": [],
- "noconfirm": [
-  {
-   "code": "2891",
-   "name": "中信金",
-   "market": "上市",
-   "signal_date": "2026-12-16",
-   "turnover_rank": 60,
-   "close": 54.6,
-   "chg_today": -0.0127,
-   "drawdown_3d_max": 0.2619,
-   "drawdown_today": 0.2531,
-   "vol_mult_max_3d": 2.98,
-   "cap_dates": [
-    "2026-12-16"
-   ],
-   "ref_high": 73.1,
-   "trough_3d": 54.6,
-   "target": 65.7,
-   "stop": 51.17
-  },
-  {
-   "code": "3441",
-   "name": "聯一光",
-   "market": "上櫃",
-   "signal_date": "2026-12-16",
-   "turnover_rank": 128,
-   "close": 145.0,
-   "chg_today": -0.0301,
-   "drawdown_3d_max": 0.2082,
-   "drawdown_today": 0.2055,
-   "vol_mult_max_3d": 3.32,
-   "cap_dates": [
-    "2026-12-16"
-   ],
-   "ref_high": 182.5,
-   "trough_3d": 144.5,
-   "target": 167.3,
-   "stop": 127.75
-  },
+ "confirm": [
   {
    "code": "2883",
    "name": "凱基金",
    "market": "上市",
-   "signal_date": "2026-12-16",
-   "turnover_rank": 116,
-   "close": 26.9,
-   "chg_today": -0.0019,
+   "signal_date": "2026-12-17",
+   "turnover_rank": 115,
+   "close": 27.25,
+   "chg_today": 0.013,
    "drawdown_3d_max": 0.2015,
-   "drawdown_today": 0.1659,
-   "vol_mult_max_3d": 2.89,
+   "drawdown_today": 0.155,
+   "vol_mult_max_3d": 2.84,
    "cap_dates": [
     "2026-12-16"
    ],
@@ -98,33 +59,73 @@
    "stop": 22.57
   }
  ],
+ "noconfirm": [
+  {
+   "code": "5483",
+   "name": "中美晶",
+   "market": "上櫃",
+   "signal_date": "2026-12-17",
+   "turnover_rank": 88,
+   "close": 142.0,
+   "chg_today": -0.0139,
+   "drawdown_3d_max": 0.1521,
+   "drawdown_today": 0.0809,
+   "vol_mult_max_3d": 2.04,
+   "cap_dates": [
+    "2026-12-17"
+   ],
+   "ref_high": 154.5,
+   "trough_3d": 131.0,
+   "target": 145.1,
+   "stop": 108.15
+  }
+ ],
  "watch": [
   {
-   "code": "5475",
-   "name": "德宏",
-   "market": "上櫃",
-   "signal_date": "2026-12-16",
-   "turnover_rank": 142,
-   "close": 154.0,
-   "chg_today": 0.0132,
-   "drawdown_3d_max": 0.1412,
-   "drawdown_today": 0.1299,
-   "vol_mult_max_3d": 2.0,
+   "code": "2891",
+   "name": "中信金",
+   "market": "上市",
+   "signal_date": "2026-12-17",
+   "turnover_rank": 59,
+   "close": 54.6,
+   "chg_today": 0.0,
+   "drawdown_3d_max": 0.2531,
+   "drawdown_today": 0.2189,
+   "vol_mult_max_3d": 2.94,
    "cap_dates": [
-    "2026-12-14"
+    "2026-12-16"
    ],
-   "ref_high": 177.0,
-   "trough_3d": 152.0,
-   "target": 167.0,
-   "stop": 123.9
+   "ref_high": 69.9,
+   "trough_3d": 54.6,
+   "target": 63.78,
+   "stop": 48.93
+  },
+  {
+   "code": "3441",
+   "name": "聯一光",
+   "market": "上櫃",
+   "signal_date": "2026-12-17",
+   "turnover_rank": 138,
+   "close": 159.5,
+   "chg_today": 0.1,
+   "drawdown_3d_max": 0.2055,
+   "drawdown_today": 0.126,
+   "vol_mult_max_3d": 3.29,
+   "cap_dates": [
+    "2026-12-16"
+   ],
+   "ref_high": 182.5,
+   "trough_3d": 145.0,
+   "target": 167.5,
+   "stop": 127.75
   }
  ],
  "data_quality": {
-  "usable": 1983,
+  "usable": 1982,
   "failed": 5,
   "official_dates": {
-   "上市": "2026-12-16",
-   "上櫃": "2026-12-16"
+   "上市": "2026-12-17",
+   "上櫃": "2026-12-17"
   },
   "official_source": {
    "上市": "證交所MI_INDEX(指定日期)",
@@ -132,15 +133,16 @@
   },
   "yahoo_last_dates": {
    "上市": {
-    "2026-12-15": 1087
+    "2026-12-17": 1082,
+    "2026-12-16": 5
    },
    "上櫃": {
-    "2026-12-15": 889,
-    "2026-12-16": 7
+    "2026-12-17": 874,
+    "2026-12-16": 21
    }
   },
-  "official_replaced": 8,
-  "official_appended": 1951,
+  "official_replaced": 1961,
+  "official_appended": 0,
   "official_inserted": 0
  }
 }
