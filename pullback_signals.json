@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-17 22:14:18",
- "data_date": "2026-12-17",
+ "generated_at": "2026-12-18 18:58:26",
+ "data_date": "2026-12-18",
  "universe": "前200大(前60日平均成交值)",
  "universe_size": 200,
  "market_scan": {
   "上市": {
-   "scan_date": "2026-12-17",
-   "members": 147,
-   "scanned": 147
+   "scan_date": "2026-12-18",
+   "members": 146,
+   "scanned": 146
   },
   "上櫃": {
-   "scan_date": "2026-12-17",
-   "members": 53,
-   "scanned": 53
+   "scan_date": "2026-12-18",
+   "members": 54,
+   "scanned": 54
   }
  },
  "params": {
@@ -28,27 +28,27 @@
   "COOLDOWN": 5
  },
  "market": {
-  "index_date": "2026-12-17",
-  "drawdown_from_20d_high": 0.0898,
+  "index_date": "2026-12-18",
+  "drawdown_from_20d_high": 0.0858,
   "market_stress": true
  },
  "backtest_note": "回測(2019–2026,前200大成交值股票池):扣成本後平均報酬為正,但與同一天在池內隨機買股、持有相同天數相比沒有顯著差異(樣本外 −0.42%,95% 信賴區間 −1.48%~+0.74%),報酬主要來自大盤急殺後的反彈。",
  "counts": {
   "confirm": 1,
-  "noconfirm": 1,
-  "watch": 2
+  "noconfirm": 11,
+  "watch": 0
  },
  "confirm": [
   {
    "code": "2883",
    "name": "凱基金",
    "market": "上市",
-   "signal_date": "2026-12-17",
+   "signal_date": "2026-12-18",
    "turnover_rank": 115,
-   "close": 27.25,
-   "chg_today": 0.013,
-   "drawdown_3d_max": 0.2015,
-   "drawdown_today": 0.155,
+   "close": 28.05,
+   "chg_today": 0.0294,
+   "drawdown_3d_max": 0.1659,
+   "drawdown_today": 0.1302,
    "vol_mult_max_3d": 2.84,
    "cap_dates": [
     "2026-12-16"
@@ -61,71 +61,224 @@
  ],
  "noconfirm": [
   {
-   "code": "5483",
-   "name": "中美晶",
-   "market": "上櫃",
-   "signal_date": "2026-12-17",
-   "turnover_rank": 88,
-   "close": 142.0,
-   "chg_today": -0.0139,
-   "drawdown_3d_max": 0.1521,
-   "drawdown_today": 0.0809,
-   "vol_mult_max_3d": 2.04,
-   "cap_dates": [
-    "2026-12-17"
-   ],
-   "ref_high": 154.5,
-   "trough_3d": 131.0,
-   "target": 145.1,
-   "stop": 108.15
-  }
- ],
- "watch": [
-  {
    "code": "2891",
    "name": "中信金",
    "market": "上市",
-   "signal_date": "2026-12-17",
+   "signal_date": "2026-12-18",
    "turnover_rank": 59,
-   "close": 54.6,
-   "chg_today": 0.0,
+   "close": 52.8,
+   "chg_today": -0.033,
    "drawdown_3d_max": 0.2531,
-   "drawdown_today": 0.2189,
-   "vol_mult_max_3d": 2.94,
+   "drawdown_today": 0.2446,
+   "vol_mult_max_3d": 4.53,
    "cap_dates": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-18"
    ],
    "ref_high": 69.9,
-   "trough_3d": 54.6,
-   "target": 63.78,
+   "trough_3d": 52.8,
+   "target": 63.06,
    "stop": 48.93
+  },
+  {
+   "code": "2449",
+   "name": "京元電子",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 35,
+   "close": 171.0,
+   "chg_today": -0.0058,
+   "drawdown_3d_max": 0.2512,
+   "drawdown_today": 0.1818,
+   "vol_mult_max_3d": 2.73,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 209.0,
+   "trough_3d": 156.5,
+   "target": 188.0,
+   "stop": 146.3
+  },
+  {
+   "code": "3081",
+   "name": "聯亞",
+   "market": "上櫃",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 33,
+   "close": 1495.0,
+   "chg_today": -0.0417,
+   "drawdown_3d_max": 0.224,
+   "drawdown_today": 0.1831,
+   "vol_mult_max_3d": 2.38,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 1830.0,
+   "trough_3d": 1420.0,
+   "target": 1666.0,
+   "stop": 1281.0
+  },
+  {
+   "code": "6505",
+   "name": "台塑化",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 72,
+   "close": 72.3,
+   "chg_today": -0.0269,
+   "drawdown_3d_max": 0.2231,
+   "drawdown_today": 0.1976,
+   "vol_mult_max_3d": 2.08,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 90.1,
+   "trough_3d": 70.0,
+   "target": 82.06,
+   "stop": 63.07
+  },
+  {
+   "code": "2880",
+   "name": "華南金",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 169,
+   "close": 37.0,
+   "chg_today": -0.0339,
+   "drawdown_3d_max": 0.2211,
+   "drawdown_today": 0.2211,
+   "vol_mult_max_3d": 7.66,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 47.5,
+   "trough_3d": 37.0,
+   "target": 43.3,
+   "stop": 33.25
   },
   {
    "code": "3441",
    "name": "聯一光",
    "market": "上櫃",
-   "signal_date": "2026-12-17",
-   "turnover_rank": 138,
-   "close": 159.5,
-   "chg_today": 0.1,
-   "drawdown_3d_max": 0.2055,
-   "drawdown_today": 0.126,
+   "signal_date": "2026-12-18",
+   "turnover_rank": 139,
+   "close": 144.0,
+   "chg_today": -0.0972,
+   "drawdown_3d_max": 0.211,
+   "drawdown_today": 0.211,
    "vol_mult_max_3d": 3.29,
    "cap_dates": [
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-18"
    ],
    "ref_high": 182.5,
-   "trough_3d": 145.0,
-   "target": 167.5,
+   "trough_3d": 144.0,
+   "target": 167.1,
    "stop": 127.75
+  },
+  {
+   "code": "7610",
+   "name": "聯友金屬-創",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 176,
+   "close": 760.0,
+   "chg_today": -0.0331,
+   "drawdown_3d_max": 0.2091,
+   "drawdown_today": 0.1593,
+   "vol_mult_max_3d": 2.49,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 904.0,
+   "trough_3d": 715.0,
+   "target": 828.4,
+   "stop": 632.8
+  },
+  {
+   "code": "2376",
+   "name": "技嘉",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 92,
+   "close": 238.0,
+   "chg_today": -0.0042,
+   "drawdown_3d_max": 0.2032,
+   "drawdown_today": 0.1439,
+   "vol_mult_max_3d": 2.33,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 278.0,
+   "trough_3d": 221.5,
+   "target": 255.4,
+   "stop": 194.6
+  },
+  {
+   "code": "6213",
+   "name": "聯茂",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 22,
+   "close": 471.0,
+   "chg_today": -0.089,
+   "drawdown_3d_max": 0.1971,
+   "drawdown_today": 0.1962,
+   "vol_mult_max_3d": 2.28,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 586.0,
+   "trough_3d": 470.5,
+   "target": 539.8,
+   "stop": 410.2
+  },
+  {
+   "code": "2886",
+   "name": "兆豐金",
+   "market": "上市",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 111,
+   "close": 44.75,
+   "chg_today": -0.0314,
+   "drawdown_3d_max": 0.1864,
+   "drawdown_today": 0.1864,
+   "vol_mult_max_3d": 2.7,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 55.0,
+   "trough_3d": 44.75,
+   "target": 50.9,
+   "stop": 38.5
+  },
+  {
+   "code": "5475",
+   "name": "德宏",
+   "market": "上櫃",
+   "signal_date": "2026-12-18",
+   "turnover_rank": 145,
+   "close": 152.5,
+   "chg_today": -0.0976,
+   "drawdown_3d_max": 0.1384,
+   "drawdown_today": 0.1384,
+   "vol_mult_max_3d": 2.32,
+   "cap_dates": [
+    "2026-12-18"
+   ],
+   "ref_high": 177.0,
+   "trough_3d": 152.5,
+   "target": 167.2,
+   "stop": 123.9
   }
  ],
+ "watch": [],
  "data_quality": {
-  "usable": 1981,
-  "failed": 6,
+  "usable": 1986,
+  "failed": 5,
   "official_dates": {
-   "上市": "2026-12-17",
-   "上櫃": "2026-12-17"
+   "上市": "2026-12-18",
+   "上櫃": "2026-12-18"
   },
   "official_source": {
    "上市": "證交所MI_INDEX(指定日期)",
@@ -133,15 +286,15 @@
   },
   "yahoo_last_dates": {
    "上市": {
-    "2026-12-17": 1081,
-    "2026-12-16": 5
+    "2026-12-18": 1086,
+    "2026-12-17": 2
    },
    "上櫃": {
-    "2026-12-17": 874,
-    "2026-12-16": 21
+    "2026-12-18": 875,
+    "2026-12-17": 23
    }
   },
-  "official_replaced": 1960,
+  "official_replaced": 1963,
   "official_appended": 0,
   "official_inserted": 0
  }
