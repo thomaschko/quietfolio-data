@@ -101,10 +101,11 @@ def test_store_load_and_run_end_to_end(tmp_path):
     lead, down = _series(days, "leader"), _series(days, "down")
     by = {r[0]: r for r in lead}
     bd = {r[0]: r for r in down}
-    tw = lambda d: {"1111": list(by[d][1:])}
+    tw = lambda d: {"1111": list(by[d][1:])} if d in by else OF.HOLIDAY      # 合成資料以外的平日當休市
     tp = lambda d: {"2222": list(bd[d][1:])}
     fi = lambda d: ({"1111": [1000.0, 500.0, 0.0, 1500.0]}, {})
-    now = dt.datetime(2026, 12, 31, 18, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+    last = dt.datetime.strptime(days[-1], "%Y%m%d")
+    now = dt.datetime(last.year, last.month, last.day, 18, tzinfo=dt.timezone(dt.timedelta(hours=8)))
     r = OF.run(base, now=now, sleep=lambda s: None, ftw=tw, ftp=tp, fin=fi, max_days=400)
     assert r["done"] == 320
     got = OF.load_ohlc(base)
@@ -146,3 +147,10 @@ def test_backtest_insufficient_data(tmp_path):
     import sepa_backtest as BT
     r = BT.run(str(tmp_path))
     assert r["status"] == "資料不足"
+
+
+def test_tpex_insti_csv_and_fmt():
+    row = ["6488", "環球晶"] + ["0"] * 2 + ["1,000"] + ["0"] * 8 + ["-200"] + ["0"] * 8 + ["50", "850"]
+    txt = "\n".join([",".join('"%s"' % x for x in ["代號", "名稱"] + ["x"] * 22), ",".join('"%s"' % x for x in row)])
+    assert OF.parse_tpex_insti_csv(txt) == {"6488": [1000.0, -200.0, 50.0, 850.0]}
+    assert OF._fmt(31795123.0) == "31795123" and OF._fmt(23.35) == "23.35" and OF._fmt(1234.56789) == "1234.5679"

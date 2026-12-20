@@ -28,7 +28,7 @@ import time
 VERSION = "v2026-12-20-sepa"
 OUT = "ohlc_full"
 STATE = os.path.join(OUT, "_state.json")
-BACK_DAYS = 520              # 約兩年交易日(SMA200 + 52 週 + 回測期間)
+BACK_DAYS = 560              # 約兩年多的平日(假日由證交所回應判定;SMA200 + 52 週 + 回測期間)
 INSTI_DAYS = 60
 MAX_DAYS = 260
 TIME_BUDGET = 50 * 60
@@ -182,15 +182,21 @@ def _roc(d):
     return f"{int(d[:4]) - 1911}/{d[4:6]}/{d[6:]}"
 
 
+HOLIDAY = "holiday"
+
+
 def fetch_twse(d, get=_get_json):
+    """→ {code: [...]};休市日(證交所回「沒有符合條件的資料」)→ HOLIDAY"""
     for u in (f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&type=ALL&date={d}",
               f"https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&type=ALL&date={d}"):
         try:
             j = get(u)
+            if "沒有符合" in str(j.get("stat", "")):
+                return HOLIDAY
             if j.get("stat", "OK") in ("OK", "ok") or j.get("tables"):
                 return parse_twse(j)
-        except Exception as e:          # noqa: BLE001
-            last = e
+        except Exception:               # noqa: BLE001
+            continue
     raise RuntimeError(f"MI_INDEX {d} 失敗")
 
 
@@ -208,17 +214,42 @@ def fetch_tpex(d, get=_get_json):
     raise RuntimeError(f"TPEx {d} 失敗:{errs}")
 
 
-def fetch_insti(d, get=_get_json):
+def parse_tpex_insti_csv(text):
+    """櫃買三大法人 CSV(GAS InstitutionalConsensus.js 核對過的欄位,24 欄):
+    0 代號 | 4 外資及陸資(不含外資自營商)買賣超 | 13 投信買賣超 | 22 自營商(合計)買賣超 | 23 三大法人合計"""
+    out = {}
+    for r in csv.reader(io.StringIO(text)):
+        if len(r) < 24:
+            continue
+        code = r[0].strip()
+        if re.fullmatch(r"[1-9]\d{3}", code):
+            out[code] = [_num(r[4]) or 0, _num(r[13]) or 0, _num(r[22]) or 0, _num(r[23]) or 0]
+    return out
+
+
+def _get_text(url, verify=True):
+    import requests
+    if BROKEN.get(_ep(url), 0) >= 3:
+        raise RuntimeError("端點這次執行已連續失敗 3 次,略過")
+    try:
+        r = requests.get(url, headers=UA, timeout=20, verify=verify)
+        r.raise_for_status()
+        BROKEN[_ep(url)] = 0
+        return r.content.decode("cp950", errors="replace")
+    except Exception:
+        BROKEN[_ep(url)] = BROKEN.get(_ep(url), 0) + 1
+        raise
+
+
+def fetch_insti(d, get=_get_json, get_text=_get_text):
     tw = parse_insti(get(f"https://www.twse.com.tw/rwd/zh/fund/T86?date={d}&selectType=ALLBUT0999&response=json"))
     tp = {}
-    for u in (f"https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date={d[:4]}/{d[4:6]}/{d[6:]}&response=json",
-              f"https://www.tpex.org.tw/web/stock/3insti/daily_trade/3itrade_hedge_result.php?l=zh-tw&se=EW&t=D&d={_roc(d)}"):
-        try:
-            tp = parse_insti(get(u, verify=False))
-            if tp:
-                break
-        except Exception:               # noqa: BLE001
-            continue
+    try:
+        tp = parse_tpex_insti_csv(get_text(
+            f"https://www.tpex.org.tw/web/stock/3insti/daily_trade/3itrade_hedge_result.php?l=zh-tw&se=AL&t=D&d={_roc(d)}&o=csv",
+            verify=False))
+    except Exception as e:              # noqa: BLE001
+        print(f"  ⚠ 上櫃法人 {d}: {str(e)[:80]}")
     return tw, tp
 
 
@@ -245,7 +276,10 @@ def _write_csv(p, header, rows):
 
 
 def _fmt(x):
-    return ("%g" % x) if isinstance(x, float) else str(x)
+    """整數(成交量、金額、股數)不用科學記號;價格最多 4 位小數"""
+    if isinstance(x, float):
+        return str(int(x)) if x.is_integer() else ("%.4f" % x).rstrip("0").rstrip(".")
+    return str(x)
 
 
 def store_day(base, d, rows_by_mkt):
@@ -300,9 +334,15 @@ def load_insti(base=".", since=None):
 
 
 # ------------------------------------------------------------------ 主流程
-def trading_days(base="."):
-    px = _load(os.path.join(base, "theme_page", "cache", "_TAIEX.json"), {}).get("px") or []
-    return [d.replace("-", "") for d, _ in px]
+def trading_days(base=".", now=None):
+    """候選日 = 近 BACK_DAYS 個平日(國定假日由證交所回應判定為 holiday,記在 state)"""
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
+    out, d = [], now.date()
+    while len(out) < BACK_DAYS:
+        if d.weekday() < 5:
+            out.append(d.strftime("%Y%m%d"))
+        d -= dt.timedelta(days=1)
+    return out[::-1]
 
 
 def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fin=fetch_insti, max_days=MAX_DAYS, budget=TIME_BUDGET):
@@ -310,12 +350,13 @@ def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fi
     t0 = time.time()
     now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
     st = _load(os.path.join(base, STATE), {"days": {}, "insti": {}})
-    days = [d for d in trading_days(base) if d <= now.strftime("%Y%m%d")]
+    days = [d for d in trading_days(base, now) if d <= now.strftime("%Y%m%d")]
     # 今天收盤資料約 14:30~16:00 才齊 → 16:00 前不抓今天
     if days and days[-1] == now.strftime("%Y%m%d") and now.hour < 16:
         days = days[:-1]
     want = days[-BACK_DAYS:][::-1]                       # 由新到舊
-    todo = [d for d in want if not (st["days"].get(d, {}).get("twse") and st["days"].get(d, {}).get("tpex"))]
+    todo = [d for d in want if not st["days"].get(d, {}).get(HOLIDAY)
+            and not (st["days"].get(d, {}).get("twse") and st["days"].get(d, {}).get("tpex"))]
     print(f"  交易日 {len(want)} 天,已完成 {len(want) - len(todo)},這次最多 {max_days}")
     dead = {"twse": 0, "tpex": 0}
     n = 0
@@ -329,6 +370,9 @@ def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fi
                 continue
             try:
                 rows = fn(d)
+                if rows == HOLIDAY:
+                    rec = {HOLIDAY: True}
+                    break
                 if rows:
                     got[mkt.upper() if mkt == "twse" else "TPEx"] = rows
                     rec[mkt] = len(rows)
@@ -339,14 +383,17 @@ def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fi
                 dead[mkt] += 1
                 print(f"  ⚠ {d} {mkt}: {str(e)[:100]}")
             sleep(gap)
-        if got:
+        if rec.get(HOLIDAY):
+            st["days"][d] = rec
+        elif got:
             have = read_day(base, d)          # 已存的另一市場保留
             have.update(got)
             store_day(base, d, have)
             st["days"][d] = rec
         n += 1
     # 法人:最近 INSTI_DAYS 天
-    itodo = [d for d in days[-int(os.environ.get("OHLC_INSTI_DAYS", INSTI_DAYS)):][::-1] if not st["insti"].get(d, {}).get("twse")]
+    tdays = [d for d in days if not st["days"].get(d, {}).get(HOLIDAY)]
+    itodo = [d for d in tdays[-int(os.environ.get("OHLC_INSTI_DAYS", INSTI_DAYS)):][::-1] if not st["insti"].get(d, {}).get("twse")]
     idead = 0
     for d in itodo:
         if time.time() - t0 > budget or idead >= DEAD:
@@ -372,9 +419,10 @@ def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fi
     with open(os.path.join(base, STATE), "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     done = [d for d in want if st["days"].get(d, {}).get("twse") and st["days"].get(d, {}).get("tpex")]
-    print(f"  這次處理 {n} 天;兩市場都齊 {len(done)}/{len(want)} 天(最早 {min(done) if done else '-'});"
+    hol = sum(1 for d in want if st["days"].get(d, {}).get(HOLIDAY))
+    print(f"  這次處理 {n} 天;兩市場都齊 {len(done)}/{len(want) - hol} 個交易日(休市 {hol} 天,最早 {min(done) if done else '-'});"
           f"法人 {len(st['insti'])} 天;連續失敗 {dead};耗時 {int(time.time() - t0)} 秒")
-    return {"done": len(done), "want": len(want), "dead": dead}
+    return {"done": len(done), "want": len(want) - hol, "dead": dead}
 
 
 if __name__ == "__main__":
