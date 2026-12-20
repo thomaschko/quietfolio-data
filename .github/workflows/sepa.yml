@@ -1,0 +1,75 @@
+name: New-high momentum (創新高動能 SEPA)
+
+# 2026-12-20 v2026-12-20-sepa:全市場日 K(ohlc_full.py)→ 創新高篩選(sepa_newhigh.py)→ newhigh_sepa.json
+# 每天台北 18:40(GitHub 排程常延遲;GAS 每小時讀取另外觸發);第一次回補約兩年(由新到舊,每次最多 260 天)。
+# PR 上只跑測試 + 實抓 2 天確認端點格式,只印結果不 commit。只描述,不構成買賣建議。
+on:
+  schedule:
+    - cron: '40 10 * * 1-5'
+  pull_request:
+    paths:
+      - ohlc_full.py
+      - sepa_newhigh.py
+      - sepa_backtest.py
+      - test_sepa.py
+      - .github/workflows/sepa.yml
+  workflow_dispatch:
+    inputs:
+      max_days:
+        description: '這次最多補幾天'
+        default: '260'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sepa
+
+jobs:
+  sepa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pytest
+      - name: Unit tests
+        run: python -m pytest -q test_sepa.py
+      - name: Probe (PR)
+        if: github.event_name == 'pull_request'
+        env:
+          OHLC_MAX_DAYS: '2'
+        run: |
+          python ohlc_full.py
+          python - <<'PY'
+          import json, glob, gzip, os
+          s = json.load(open("ohlc_full/_state.json")); print("state", s)
+          for p in sorted(glob.glob("ohlc_full/*/*.csv.gz"))[-3:]:
+              rows = gzip.open(p, "rt").read().splitlines(); print(p, len(rows) - 1, rows[:3])
+          print("names", len(json.load(open("ohlc_full/names.json"))) if os.path.exists("ohlc_full/names.json") else 0)
+          PY
+          python sepa_newhigh.py
+      - name: Fetch
+        if: github.event_name != 'pull_request'
+        env:
+          OHLC_MAX_DAYS: ${{ github.event.inputs.max_days || '260' }}
+        run: python ohlc_full.py
+      - name: Compute
+        if: github.event_name != 'pull_request'
+        run: python sepa_newhigh.py
+      - name: Commit
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ohlc_full newhigh_sepa.json
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -q -m "New-high momentum (SEPA) update"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((2**i))
+          done
+          exit 1
