@@ -58,24 +58,35 @@ def _load(p, d):
         return d
 
 
-def _get_json(url, verify=True, tries=3, sleep=time.sleep):
+BROKEN = {}                  # 端點(網址去掉日期參數)連續失敗次數;≥ 3 → 這次執行不再試
+
+def _ep(url):
+    return re.sub(r"(date|d)=[^&]*", "", url)
+
+
+def _get_json(url, verify=True, tries=2, sleep=time.sleep):
     import requests
+    if BROKEN.get(_ep(url), 0) >= 3:
+        raise RuntimeError("端點這次執行已連續失敗 3 次,略過")
     last = None
     for i in range(tries):
         try:
             h = dict(UA)
             if i:
                 h["Accept-Encoding"] = "identity"
-            r = requests.get(url, headers=h, timeout=30, verify=verify)
+            r = requests.get(url, headers=h, timeout=20, verify=verify)
             if r.status_code in (403, 429):
                 raise RuntimeError(f"受限 HTTP {r.status_code}")
             r.raise_for_status()
-            return r.json()
+            j = r.json()
+            BROKEN[_ep(url)] = 0
+            return j
         except Exception as e:          # noqa: BLE001
             last = e
             if "受限" in str(e):
                 break
             sleep(3 * (i + 1))
+    BROKEN[_ep(url)] = BROKEN.get(_ep(url), 0) + 1
     raise last
 
 
@@ -335,7 +346,7 @@ def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fi
             st["days"][d] = rec
         n += 1
     # 法人:最近 INSTI_DAYS 天
-    itodo = [d for d in days[-INSTI_DAYS:][::-1] if not st["insti"].get(d, {}).get("twse")]
+    itodo = [d for d in days[-int(os.environ.get("OHLC_INSTI_DAYS", INSTI_DAYS)):][::-1] if not st["insti"].get(d, {}).get("twse")]
     idead = 0
     for d in itodo:
         if time.time() - t0 > budget or idead >= DEAD:

@@ -115,3 +115,34 @@ def test_store_load_and_run_end_to_end(tmp_path):
     assert codes == ["1111"] and res["stocks"][0]["checks"]["breakout"]
     assert res["stocks"][0]["insti_5d_yi"] is not None
     assert res["counts"]["new_high_52w"] == 1
+
+
+def test_backtest_simulate_rules():
+    import sepa_backtest as BT
+    rows = [("d0", 100, 101, 99, 100, 1, 1)] + [("d%d" % i, 100, 101, 99, 100, 1, 1) for i in range(1, 5)]
+    sma = [None] * len(rows)
+    # 第 2 天盤中跌破 −7% → 停損 93,扣成本
+    r = rows[:]
+    r[2] = ("d2", 98, 98, 90, 91, 1, 1)
+    ret, hold = BT.simulate(r, 1, sma)
+    assert round(ret, 3) == round(-7 - 0.585, 3) and hold == 2
+    # 跳空低開在停損之下 → 以開盤價
+    r = rows[:]
+    r[2] = ("d2", 90, 91, 89, 90, 1, 1)
+    assert round(BT.simulate(r, 1, sma)[0], 3) == round(-10 - 0.585, 3)
+    # 先漲過 +2R(+14%)→ 停損移到進場價,之後回落 → 0 − 成本
+    r = rows[:]
+    r[2] = ("d2", 101, 115, 100.5, 114, 1, 1)
+    r[3] = ("d3", 110, 111, 99, 100, 1, 1)
+    assert round(BT.simulate(r, 1, sma)[0], 3) == round(-0.585, 3)
+    # 分段停損:−4% 出一半、−8% 出一半
+    r = rows[:]
+    r[2] = ("d2", 99, 99, 95.5, 96, 1, 1)
+    r[3] = ("d3", 95, 95, 91, 92, 1, 1)
+    assert round(BT.simulate(r, 1, sma, [[4.0, 0.5], [8.0, 0.5]])[0], 3) == round(-6 - 0.585, 3)
+
+
+def test_backtest_insufficient_data(tmp_path):
+    import sepa_backtest as BT
+    r = BT.run(str(tmp_path))
+    assert r["status"] == "資料不足"

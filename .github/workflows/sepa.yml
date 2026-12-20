@@ -42,8 +42,9 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           OHLC_MAX_DAYS: '2'
+          OHLC_INSTI_DAYS: '2'
         run: |
-          python ohlc_full.py
+          python -u ohlc_full.py
           python - <<'PY'
           import json, glob, gzip, os
           s = json.load(open("ohlc_full/_state.json")); print("state", s)
@@ -51,21 +52,26 @@ jobs:
               rows = gzip.open(p, "rt").read().splitlines(); print(p, len(rows) - 1, rows[:3])
           print("names", len(json.load(open("ohlc_full/names.json"))) if os.path.exists("ohlc_full/names.json") else 0)
           PY
-          python sepa_newhigh.py
+          python -u sepa_newhigh.py
       - name: Fetch
         if: github.event_name != 'pull_request'
         env:
           OHLC_MAX_DAYS: ${{ github.event.inputs.max_days || '260' }}
-        run: python ohlc_full.py
+        run: python -u ohlc_full.py
+      # 回測(docs/prereg_sepa.md):資料不足 300 天時只寫「資料不足」
+      - name: Backtest
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: python -u sepa_backtest.py
       - name: Compute
         if: github.event_name != 'pull_request'
-        run: python sepa_newhigh.py
+        run: python -u sepa_newhigh.py
       - name: Commit
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ohlc_full newhigh_sepa.json
+          git add ohlc_full newhigh_sepa.json; [ -f backtest_out/sepa_bt.json ] && git add backtest_out/sepa_bt.json
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -q -m "New-high momentum (SEPA) update"
           for i in 1 2 3 4; do

@@ -288,6 +288,14 @@ def market_regime(taiex):
             "note": "規格 §5:空頭 / 震盪時縮減部位或試單;「上漲加速日」未自動判定"}
 
 
+def _bt_summary(base):
+    b = _read(os.path.join(base, "backtest_out", "sepa_bt.json"), None)
+    if not b:
+        return None
+    return {k: b.get(k) for k in ("version", "generated_at", "status", "period", "n_signals", "main", "all", "oos",
+                                   "baseline_all", "staggered", "avg_hold", "groups", "prereg")}
+
+
 # ------------------------------------------------------------------ 主流程
 def run(base=".", now=None):
     print(f"[sepa] {VERSION}")
@@ -388,6 +396,7 @@ def run(base=".", now=None):
            "cfg": CFG, "stocks": [{k: e.get(k) for k in keep} for e in cand[:CFG["max_stocks_out"]]],
            "groups": gout, "flow": [{k: e.get(k) for k in ("code", "name", "industry", "value_share_pct", "value_share_vs20",
                                                           "insti_5d_yi", "from_hi_pct", "rs", "checks")} for e in flow],
+           "backtest": _bt_summary(base),
            "data_limitation": limits,
            "notes": ["規則依使用者 2026-12-20 規格參數化;VCP、底部為近似規則判斷,需人工看圖確認",
                      "「歷史新高」只能看到已回補的資料期間(約兩年),標為「資料期間新高」",
