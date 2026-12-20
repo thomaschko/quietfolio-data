@@ -35,10 +35,35 @@ def _sma_series(vals, n):
     return out
 
 
+def _locked(r):
+    return r[1] == r[2] == r[3] == r[4]
+
+
+def _limit(rows, i, up):
+    """一字漲停 / 跌停鎖死(開高低收相同,且相對前一天收盤 ±9% 以上)"""
+    if i <= 0 or not _locked(rows[i]) or not rows[i - 1][4]:
+        return False
+    ch = rows[i][4] / rows[i - 1][4] - 1
+    return ch >= 0.09 if up else ch <= -0.09
+
+
+def _exit_open(rows, i, last):
+    """要在第 i 天開盤出場;一字跌停鎖死賣不掉 → 順延到下一個沒有鎖死的交易日開盤(審查 F5)"""
+    while i < len(rows) - 1 and _limit(rows, i, up=False):
+        i += 1
+    return rows[min(i, len(rows) - 1)][1], i
+
+
+UNFILLED = "unfilled"
+
+
 def simulate(rows, i_entry, sma50, staggered=None, cfg=BT):
-    """rows 還原日 K;i_entry = 進場那天(開盤進場)。→ 報酬 %(含成本)、持有天數"""
+    """rows 還原日 K;i_entry = 進場那天(開盤進場)。→ (報酬 % 含成本, 持有天數);
+    進場日一字漲停買不到 → (None, UNFILLED)(審查 F5)"""
     if i_entry >= len(rows):
         return None
+    if _limit(rows, i_entry, up=True):
+        return None, UNFILLED
     entry = rows[i_entry][1]
     if not entry:
         return None
@@ -50,14 +75,27 @@ def simulate(rows, i_entry, sma50, staggered=None, cfg=BT):
     last = min(len(rows) - 1, i_entry + cfg["max_hold"] - 1)
     for i in range(i_entry, last + 1):
         o, h, l, c = rows[i][1], rows[i][2], rows[i][3], rows[i][4]
+        locked_dn = _limit(rows, i, up=False)
         if be:
             if l <= entry:
+                if locked_dn:                                   # 跌停鎖死 → 順延
+                    px, k = _exit_open(rows, i + 1, last)
+                    return pnl + left * (px / entry - 1) * 100 - cfg["cost"], k - i_entry + 1
                 px = min(o, entry) if i > i_entry else entry
                 return pnl + left * (px / entry - 1) * 100 - cfg["cost"], i - i_entry + 1
         else:
-            for leg in list(legs):
-                sp = entry * (1 - leg[0] / 100)
-                if l <= sp:
+            hit = [leg for leg in legs if l <= entry * (1 - leg[0] / 100)]
+            if hit and locked_dn:
+                px, k = _exit_open(rows, i + 1, last)
+                for leg in hit:
+                    pnl += leg[1] * (px / entry - 1) * 100
+                    left -= leg[1]
+                    legs.remove(leg)
+                if left <= 1e-9:
+                    return pnl - cfg["cost"], k - i_entry + 1
+            else:
+                for leg in hit:
+                    sp = entry * (1 - leg[0] / 100)
                     px = min(o, sp) if i > i_entry else sp
                     pnl += leg[1] * (px / entry - 1) * 100
                     left -= leg[1]
@@ -67,8 +105,8 @@ def simulate(rows, i_entry, sma50, staggered=None, cfg=BT):
         if not be and h >= entry + cfg["breakeven_r"] * risk:
             be = True
         if sma50[i] is not None and c < sma50[i] and i < last:
-            nxt = rows[i + 1][1]
-            return pnl + left * (nxt / entry - 1) * 100 - cfg["cost"], i - i_entry + 2
+            px, k = _exit_open(rows, i + 1, last)
+            return pnl + left * (px / entry - 1) * 100 - cfg["cost"], k - i_entry + 1
     return pnl + left * (rows[last][4] / entry - 1) * 100 - cfg["cost"], last - i_entry + 1
 
 
@@ -131,6 +169,8 @@ def run(base=".", now=None):
         val20 = _sma_series(val, 20)
         pre[code] = (s50, s200, va, val20)
         for i in range(252, len(rows)):
+            if val20[i] is None or val20[i] < cfg["min_value_20d"]:      # 審查 F3:RS 母體同頁面(只放通過流動性門檻的股票)
+                continue
             x, ws = 0.0, 0.0
             for n, wt in cfg["rs_weights"]:
                 x += wt * (c[i] / c[i - n] - 1)
@@ -138,7 +178,7 @@ def run(base=".", now=None):
             rsraw.setdefault(rows[i][0], []).append(x / ws)
     for d in rsraw:
         rsraw[d].sort()
-    signals, universe_by_day = [], {}
+    signals, universe_by_day, unfilled = [], {}, []
     for code, rows in series.items():
         s50, s200, va, val20 = pre[code]
         c = [r[4] for r in rows]
@@ -154,7 +194,7 @@ def run(base=".", now=None):
             hi52 = max(r[2] for r in rows[i - 251:i + 1])
             if c[i] < hi52 * (1 - cfg["near_high_pct"] / 100):
                 continue
-            if not va[i] or rows[i][5] < cfg["breakout_vol_mult"] * va[i]:
+            if not va[i - 1] or rows[i][5] < cfg["breakout_vol_mult"] * va[i - 1]:     # 審查 F13:均量不含當天
                 continue
             b = SN.base_vcp(rows[:i + 1], cfg)
             if not b or not b.get("in_base"):
@@ -179,6 +219,10 @@ def run(base=".", now=None):
             r_stag = simulate(rows, i + 1, s50, BT["staggered"])
             if r_main is None:
                 continue
+            if r_main[1] == UNFILLED:                                 # 審查 F5:進場日一字漲停買不到 → 不算,另記筆數
+                unfilled.append({"date": d, "code": code})
+                last_sig = i
+                continue
             signals.append({"date": d, "code": code, "i": i, "ret": round(r_main[0], 3), "hold": r_main[1],
                             "ret_staggered": round(r_stag[0], 3) if r_stag else None,
                             "eps20": bool(f and f["eps_yoy"] is not None and f["eps_yoy"] >= cfg["eps_yoy_min"]),
@@ -197,10 +241,11 @@ def run(base=".", now=None):
             if j is None:
                 continue
             r = simulate(series[c], j + 1, pre[c][0])
-            if r:
+            if r and r[0] is not None:
                 rs_.append(r[0])
         sg["base"] = round(S.mean(rs_), 3) if rs_ else None
         sg["excess"] = round(sg["ret"] - sg["base"], 3) if sg["base"] is not None else None
+    signals.sort(key=lambda s: (s["date"], s["code"]))               # 審查 F1:回撤依進場日累積
     dates = sorted({s["date"] for s in signals})
     cut = dates[int(len(dates) * (1 - BT["oos_frac"]))] if dates else None
     oos = [s for s in signals if cut and s["date"] >= cut and s["excess"] is not None]
@@ -219,16 +264,17 @@ def run(base=".", now=None):
         return out
     res = {"version": VERSION, "prereg": "docs/prereg_sepa.md", "generated_at": now.isoformat(timespec="seconds"),
            "period": [alldays[252] if len(alldays) > 252 else None, alldays[-1]], "bt": BT,
-           "n_signals": len(signals), "n_dates": len(dates), "oos_from": cut,
+           "n_signals": len(signals), "n_unfilled_limit_up": len(unfilled), "n_dates": len(dates), "oos_from": cut,
            "main": {"n": len(oos), "dates": len(groups),
                     "mean_excess": round(S.mean([s["excess"] for s in oos]), 2) if oos else None,
                     "ci95": ci, "verdict": verdict},
            "all": describe([s["ret"] for s in signals]), "oos": describe([s["ret"] for s in oos]),
            "baseline_all": describe([s["base"] for s in signals if s["base"] is not None]),
            "staggered": describe([s["ret_staggered"] for s in signals if s["ret_staggered"] is not None]),
+           "drawdown_note": "最大回撤 = 依進場日把每筆報酬(百分點)逐筆相加的回撤,交易時間會重疊,不是投資組合回撤",
            "avg_hold": round(S.mean([s["hold"] for s in signals]), 1) if signals else None,
            "groups": {"EPS 年增 ≥ 20%": grp("eps20"), "波動收縮": grp("vcp"), "量縮": grp("vol_dry"), "大盤在 200 日均線上": grp("mkt_above200")},
-           "recent_signals": sorted(signals, key=lambda s: s["date"])[-30:],
+           "recent_signals": signals[-30:],
            "notes": ["方法見預先登記文件;不因結果修改", "部位大小、加碼、汰弱留強未回測", "只描述歷史統計,不構成買賣建議"]}
     for s in res["recent_signals"]:
         s.pop("i", None)

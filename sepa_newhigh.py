@@ -40,6 +40,7 @@ CFG = {
     "insti_days": 5, "value_avg_days": 20,
     "max_stocks_out": 150,
 }
+GROUP_MIN = 5
 INDUSTRY = {"01": "水泥", "02": "食品", "03": "塑膠", "04": "紡織纖維", "05": "電機機械", "06": "電器電纜", "08": "玻璃陶瓷",
             "09": "造紙", "10": "鋼鐵", "11": "橡膠", "12": "汽車", "14": "建材營造", "15": "航運", "16": "觀光餐旅",
             "17": "金融保險", "18": "貿易百貨", "19": "綜合", "20": "其他", "21": "化學", "22": "生技醫療", "23": "油電燃氣",
@@ -83,8 +84,11 @@ def adjust(rows, seg):
 
 
 def load_taiex(base):
+    """加權指數收盤:ohlc_full/taiex.csv(MI_INDEX 同一份回應,審查 F4)為主,缺的用 theme_page 快取補"""
     px = (_read(os.path.join(base, "theme_page", "cache", "_TAIEX.json"), {}) or {}).get("px") or []
-    return {d.replace("-", ""): v for d, v in px if v}
+    out = {d.replace("-", ""): v for d, v in px if v}
+    out.update(OF.load_taiex(base))
+    return out
 
 
 def load_fund(base):
@@ -113,6 +117,15 @@ def load_industry(base):
     out = {}
     for r in _gz_csv(os.path.join(base, "af_data", "company.csv.gz")):
         out[r["code"]] = INDUSTRY.get(r.get("industry_code") or "", "其他")
+    return out
+
+
+def load_listed(base):
+    """上市(櫃)日 → {code: YYYYMMDD}(company.csv 的 listed)"""
+    out = {}
+    for r in _gz_csv(os.path.join(base, "af_data", "company.csv.gz")):
+        if r.get("listed"):
+            out[r["code"]] = r["listed"].replace("-", "")[:8]
     return out
 
 
@@ -202,8 +215,8 @@ def base_vcp(rows, cfg=CFG):
             "vol_dry": dry, "vol_ratio": round(v_last / v_base, 2) if v_base else None, "in_base": True}
 
 
-def stock_eval(code, rows, taiex, fund, cfg=CFG):
-    """rows = 還原後日 K(依日期)。→ dict(最新一天)或 None(資料不足 / 流動性不足)"""
+def stock_eval(code, rows, taiex, fund, cfg=CFG, listed=None):
+    """rows = 還原後日 K(依日期)。listed = 上市日 YYYYMMDD(company.csv)。→ dict(最新一天)或 None(資料不足 / 流動性不足)"""
     if len(rows) < cfg["min_days_ipo"]:
         return None
     c = [r[4] for r in rows]
@@ -219,7 +232,9 @@ def stock_eval(code, rows, taiex, fund, cfg=CFG):
     hi52 = max(r[2] for r in w)
     hi_all = max(r[2] for r in rows)
     lo52 = min(r[3] for r in w)
-    ipo = len(rows) < cfg["hi_window"]
+    # 2026-12-20 審查 F2:新上市 = 上市日在一年內(company.csv),不是「資料天數不足」(回補期間每檔資料都不足一年)
+    ipo = bool(listed and (dt.datetime.strptime(d, "%Y%m%d") - dt.datetime.strptime(listed, "%Y%m%d")).days < 365)
+    win_days = min(cfg["hi_window"], len(rows))
     above = close > s50 if s50 else None
     above200 = close > s200 if s200 else None
     rising = s200 > s200_prev if s200 and s200_prev else None
@@ -246,7 +261,7 @@ def stock_eval(code, rows, taiex, fund, cfg=CFG):
     rs_raw = rs_raw / wsum if wsum else None
     rsl = [(r[0], r[4] / taiex[r[0]]) for r in rows[-cfg["hi_window"]:] if taiex.get(r[0])]
     rsl_hi = bool(rsl) and rsl[-1][1] >= max(x for _, x in rsl) - 1e-12
-    va = sma(v, cfg["vol_avg_days"]) if len(v) >= 2 else None
+    va = sma(v[:-1], min(cfg["vol_avg_days"], len(v) - 1)) if len(v) >= 2 else None   # 審查 F13:均量不含當天
     vol_mult = round(v[-1] / va, 2) if va else None
     b = base_vcp(rows, cfg)
     piv = b["pivot"] if b else None
@@ -265,6 +280,7 @@ def stock_eval(code, rows, taiex, fund, cfg=CFG):
     stops = [round(close * (1 - p / 100), 2) for p in cfg["stop_pct"]]
     return {"code": code, "date": d, "close": round(close, 2), "sma50": round(s50, 2) if s50 else None,
             "sma200": round(s200, 2) if s200 else None, "sma200_rising": rising, "stage": stage, "ipo": ipo,
+            "hi_window_days": win_days,
             "hi52": round(hi52, 2), "from_hi_pct": from_hi, "range_pos": rng_pos, "new_high_52w": bool(new_hi),
             "high_all_avail": rows[-1][2] >= hi_all - 1e-9, "rs_raw": rs_raw, "rs_line_high": rsl_hi,
             "vol_mult": vol_mult, "value": rows[-1][6], "value20": val20, "base": b, "pivot": piv,
@@ -288,6 +304,21 @@ def market_regime(taiex):
             "note": "規格 §5:空頭 / 震盪時縮減部位或試單;「上漲加速日」未自動判定"}
 
 
+def _adj_check(data, adj, asof):
+    """審查 F12(只描述):沒有還原係數、但出現疑似除權息缺口(單日收盤跌 > 9% 且隔天沒回升 5%)的股票"""
+    sus = []
+    for code, s in data.items():
+        if code in adj:
+            continue
+        r = s["rows"]
+        for i in range(1, len(r) - 1):
+            if r[i - 1][4] and r[i][4] / r[i - 1][4] < 0.91 and r[i + 1][4] < r[i - 1][4] * 0.95:
+                sus.append([code, r[i][0]])
+                break
+    return {"no_factor": sum(1 for c in data if c not in adj), "suspect_gap": len(sus), "examples": sus[:20],
+            "note": "沒有還原係數的股票若有除權息,價格會出現缺口(可能造成假跌破 / 假突破);只描述,不插補"}
+
+
 def _bt_summary(base):
     b = _read(os.path.join(base, "backtest_out", "sepa_bt.json"), None)
     if not b:
@@ -309,7 +340,7 @@ def run(base=".", now=None):
         limits.append(f"全市場日 K 只有 {len(full_days)} 天(需 ≥ 252 天):200 日均線、52 週新高、RS 可能不完整,回補中")
     asof = full_days[-1] if full_days else None
     adj, taiex, fund = load_adj(base), load_taiex(base), load_fund(base)
-    ind, themes, names = load_industry(base), load_themes(base), load_names(base)
+    ind, themes, names, listed = load_industry(base), load_themes(base), load_names(base), load_listed(base)
     insti = OF.load_insti(base, ((dt.datetime.strptime(asof, "%Y%m%d") if asof else now) - dt.timedelta(days=40)).strftime("%Y%m%d"))
     rows_all, out = {}, []
     mkt_value = {}
@@ -320,11 +351,12 @@ def run(base=".", now=None):
         for r in rows[-CFG["value_avg_days"] - 1:]:
             mkt_value[r[0]] = mkt_value.get(r[0], 0) + r[6]
         rows = adjust(rows, adj.get(code))
-        e = stock_eval(code, rows, taiex, fund.get(code))
+        e = stock_eval(code, rows, taiex, fund.get(code), listed=listed.get(code))
         if e:
             e["mkt"] = s["mkt"]
             rows_all[code] = rows
             out.append(e)
+    adj_check = _adj_check(data, adj, asof)
     rk = rank_pct([e["rs_raw"] for e in out])
     for e in out:
         e["rs"] = rk(e["rs_raw"])
@@ -345,7 +377,8 @@ def run(base=".", now=None):
         e.pop("rs_raw", None)
     # 個股:創新高或接近新高 + 第二階段(或 IPO);排序:突破 > 條件數 > RS
     cand = [e for e in out if e["checks"]["near_high"] and (e["checks"]["stage2"] or e["ipo"])]
-    cand.sort(key=lambda e: (-int(e["checks"]["breakout"]), -e["score"], -(e["rs"] or 0)))
+    # 審查 F8:中性排序(只依 RS);條件數只顯示、不排序
+    cand.sort(key=lambda e: (-(e["rs"] or 0), e["code"]))
     # 族群
     groups = {"industry": {}, "theme": {}}
     for e in out:
@@ -373,7 +406,7 @@ def run(base=".", now=None):
     for kind, gs in groups.items():
         rows = []
         for g in gs.values():
-            if g["n"] < 3:
+            if g["n"] < GROUP_MIN:
                 continue
             rows.append({"name": g["name"], "n": g["n"], "n_new_high": g["n_new_high"], "n_near": g["n_near"],
                          "n_stage2": g["n_stage2"], "pct_near": round(g["n_near"] / g["n"] * 100, 1),
@@ -382,9 +415,9 @@ def run(base=".", now=None):
                          "value_share_pct": round(g["value"] / tot * 100, 2) if tot else None,
                          "value_vs20_median": round(S.median(g["value_share"]), 2) if g["value_share"] else None,
                          "insti_5d_yi": round(g["insti"], 1), "new_high": g["codes_new_high"][:12]})
-        rows.sort(key=lambda x: (-x["n_new_high"], -x["pct_near"]))
+        rows.sort(key=lambda x: (-x["pct_near"], -x["n_near"]))          # 審查 F9:依接近新高比例(避免大產業只因檔數多排前面)
         gout[kind] = rows[:40]
-    keep = ("code", "name", "mkt", "industry", "themes", "close", "from_hi_pct", "new_high_52w", "high_all_avail", "stage",
+    keep = ("code", "name", "mkt", "industry", "themes", "close", "from_hi_pct", "new_high_52w", "high_all_avail", "stage", "hi_window_days",
             "ipo", "rs", "rs_line_high", "sma50", "sma200", "vol_mult", "pivot", "extended_pct", "base", "fund", "checks",
             "score", "stop_ref", "ret20", "value_share_pct", "value_share_vs20", "insti_5d_yi", "range_pos")
     flow = sorted([e for e in cand if e["value_share_vs20"]], key=lambda e: -(e["value_share_vs20"] or 0))[:30]
@@ -396,7 +429,9 @@ def run(base=".", now=None):
            "cfg": CFG, "stocks": [{k: e.get(k) for k in keep} for e in cand[:CFG["max_stocks_out"]]],
            "groups": gout, "flow": [{k: e.get(k) for k in ("code", "name", "industry", "value_share_pct", "value_share_vs20",
                                                           "insti_5d_yi", "from_hi_pct", "rs", "checks")} for e in flow],
-           "backtest": _bt_summary(base),
+           "backtest": _bt_summary(base), "adj_check": adj_check,
+           "hi_window_days": min(CFG["hi_window"], len(full_days)),
+           "sort_note": "依 RS 由高到低;條件數只顯示,未經驗證,不代表排序先後的意義",
            "data_limitation": limits,
            "notes": ["規則依使用者 2026-12-20 規格參數化;VCP、底部為近似規則判斷,需人工看圖確認",
                      "「歷史新高」只能看到已回補的資料期間(約兩年),標為「資料期間新高」",

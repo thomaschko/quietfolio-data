@@ -37,6 +37,7 @@ DEAD = 6
 COLS = ["code", "mkt", "open", "high", "low", "close", "volume", "value"]
 ICOLS = ["code", "foreign", "trust", "dealer", "total"]
 NAMES = {}                   # 抓取時順便記下股票名稱 → ohlc_full/names.json
+TAIEX = {}                   # MI_INDEX 同一份回應裡的加權指數收盤 → ohlc_full/taiex.csv(審查 F4)
 UA = {"User-Agent": "quietfolio-research/1.0 (+https://github.com/thomaschko/quietfolio-data)"}
 
 
@@ -97,6 +98,19 @@ def _field_ix(fields, *names):
         for i, x in enumerate(f):
             if x == n or x.startswith(n):
                 return i
+    return None
+
+
+def parse_taiex(j):
+    """MI_INDEX 的價格指數表 →「發行量加權股價指數」收盤;找不到 → None"""
+    for t in j.get("tables") or []:
+        f = t.get("fields") or []
+        ic = _field_ix(f, "收盤指數")
+        if ic is None:
+            continue
+        for r in t.get("data") or []:
+            if str(r[0]).strip() == "發行量加權股價指數":
+                return _num(r[ic])
     return None
 
 
@@ -194,6 +208,9 @@ def fetch_twse(d, get=_get_json):
             if "沒有符合" in str(j.get("stat", "")):
                 return HOLIDAY
             if j.get("stat", "OK") in ("OK", "ok") or j.get("tables"):
+                tx = parse_taiex(j)
+                if tx:
+                    TAIEX[d] = tx
                 return parse_twse(j)
         except Exception:               # noqa: BLE001
             continue
@@ -320,6 +337,22 @@ def load_ohlc(base=".", since=None):
     return out
 
 
+def load_taiex(base="."):
+    p = os.path.join(base, OUT, "taiex.csv")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return {r[0]: float(r[1]) for r in list(csv.reader(f))[1:] if len(r) > 1}
+
+
+def save_taiex(base, new):
+    old = load_taiex(base)
+    old.update(new)
+    os.makedirs(os.path.join(base, OUT), exist_ok=True)
+    with open(os.path.join(base, OUT, "taiex.csv"), "w", encoding="utf-8") as f:
+        f.write("date,close\n" + "".join(f"{d},{_fmt(v)}\n" for d, v in sorted(old.items())))
+
+
 def load_insti(base=".", since=None):
     out = {}
     for p in _day_files(base, "insti"):
@@ -411,6 +444,8 @@ def run(base=".", now=None, sleep=time.sleep, ftw=fetch_twse, ftp=fetch_tpex, fi
             print(f"  ⚠ 法人 {d}: {str(e)[:100]}")
         sleep(TWSE_GAP)
     os.makedirs(os.path.join(base, OUT), exist_ok=True)
+    if TAIEX:
+        save_taiex(base, TAIEX)
     if NAMES:
         nm = _load(os.path.join(base, OUT, "names.json"), {})
         nm.update(NAMES)

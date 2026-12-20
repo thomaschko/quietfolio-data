@@ -154,3 +154,45 @@ def test_tpex_insti_csv_and_fmt():
     txt = "\n".join([",".join('"%s"' % x for x in ["代號", "名稱"] + ["x"] * 22), ",".join('"%s"' % x for x in row)])
     assert OF.parse_tpex_insti_csv(txt) == {"6488": [1000.0, -200.0, 50.0, 850.0]}
     assert OF._fmt(31795123.0) == "31795123" and OF._fmt(23.35) == "23.35" and OF._fmt(1234.56789) == "1234.5679"
+
+
+def test_audit_f5_limit_locks():
+    import sepa_backtest as BT
+    base = [("d0", 100, 101, 99, 100, 1, 1)]
+    sma = [None] * 6
+    # 進場日一字漲停 → 買不到
+    rows = base + [("d1", 110, 110, 110, 110, 1, 1)] + [("d%d" % i, 110, 111, 109, 110, 1, 1) for i in range(2, 6)]
+    assert BT.simulate(rows, 1, sma) == (None, BT.UNFILLED)
+    # 停損日一字跌停 → 順延到下一天開盤
+    rows = base + [("d1", 100, 101, 99, 100, 1, 1), ("d2", 90, 90, 90, 90, 1, 1), ("d3", 88, 92, 87, 91, 1, 1),
+                   ("d4", 91, 92, 90, 91, 1, 1), ("d5", 91, 92, 90, 91, 1, 1)]
+    ret, hold = BT.simulate(rows, 1, sma)
+    assert round(ret, 3) == round(-12 - 0.585, 3) and hold == 3
+
+
+def test_audit_f1_drawdown_order_independent():
+    import random
+    import sepa_backtest as BT
+    rets = [5, -3, -4, 8, -2, -6, 3]
+    a = BT.describe(rets)["max_drawdown_pp"]
+    assert a == -8.0                                           # 累積 5,2,-2,6,4,-2,1 → 高點 6 到 -2
+    # 依日期排序後才算:亂序輸入 + 排序 = 同一個結果
+    sig = [{"date": "2026%04d" % i, "code": "1", "ret": r} for i, r in enumerate(rets)]
+    random.Random(1).shuffle(sig)
+    sig.sort(key=lambda s: (s["date"], s["code"]))
+    assert BT.describe([s["ret"] for s in sig])["max_drawdown_pp"] == a
+
+
+def test_audit_f2_ipo_by_listing_and_window():
+    days = _days(120)
+    rows = _series(days, "leader")
+    e = SN.stock_eval("1111", rows, {d: 1.0 for d in days}, None, listed="20200101")
+    assert e["ipo"] is False and e["hi_window_days"] == 120
+    e = SN.stock_eval("1111", rows, {d: 1.0 for d in days}, None, listed=days[0])
+    assert e["ipo"] is True
+
+
+def test_audit_f4_parse_taiex():
+    j = {"tables": [{"fields": ["指數", "收盤指數", "漲跌(+/-)", "漲跌點數", "漲跌百分比(%)"],
+                     "data": [["寶島股價指數", "40,000.1", "+", "1", "0"], ["發行量加權股價指數", "38,437.38", "+", "1", "0"]]}]}
+    assert OF.parse_taiex(j) == 38437.38
