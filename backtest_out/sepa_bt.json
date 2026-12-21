@@ -1,7 +1,554 @@
 {
  "version": "v2026-12-20-sepa-bt",
- "generated_at": "2026-12-21T09:40:12+08:00",
- "status": "資料不足",
- "days": 286,
- "note": "全市場日 K 不足 300 天,等回補完成"
+ "prereg": "docs/prereg_sepa.md",
+ "generated_at": "2026-12-21T10:32:34+08:00",
+ "period": [
+  "20260601",
+  "20261218"
+ ],
+ "bt": {
+  "stop": 7.0,
+  "breakeven_r": 2.0,
+  "max_hold": 60,
+  "cost": 0.585,
+  "dedup_days": 20,
+  "baseline_n": 5,
+  "oos_frac": 0.3,
+  "min_dates": 30,
+  "boot": 2000,
+  "seed": 20261220,
+  "staggered": [
+   [
+    4.0,
+    0.5
+   ],
+   [
+    8.0,
+    0.5
+   ]
+  ],
+  "min_group": 10
+ },
+ "n_signals": 105,
+ "n_unfilled_limit_up": 0,
+ "n_dates": 69,
+ "oos_from": "20261006",
+ "main": {
+  "n": 31,
+  "dates": 21,
+  "mean_excess": -2.62,
+  "ci95": null,
+  "verdict": "樣本不足"
+ },
+ "all": {
+  "n": 105,
+  "win_pct": 11.4,
+  "avg_win": 31.99,
+  "avg_loss": -6.73,
+  "payoff": 4.76,
+  "expectancy": -2.3,
+  "max_drawdown_pp": -421.4
+ },
+ "oos": {
+  "n": 31,
+  "win_pct": 12.9,
+  "avg_win": 21.05,
+  "avg_loss": -7.42,
+  "payoff": 2.84,
+  "expectancy": -3.75,
+  "max_drawdown_pp": -182.6
+ },
+ "baseline_all": {
+  "n": 105,
+  "win_pct": 25.7,
+  "avg_win": 4.06,
+  "avg_loss": -4.04,
+  "payoff": 1.0,
+  "expectancy": -1.96,
+  "max_drawdown_pp": -215.6
+ },
+ "staggered": {
+  "n": 105,
+  "win_pct": 13.3,
+  "avg_win": 25.28,
+  "avg_loss": -5.95,
+  "payoff": 4.25,
+  "expectancy": -1.78,
+  "max_drawdown_pp": -349.8
+ },
+ "drawdown_note": "最大回撤 = 依進場日把每筆報酬(百分點)逐筆相加的回撤,交易時間會重疊,不是投資組合回撤",
+ "avg_hold": 9.7,
+ "groups": {
+  "EPS 年增 ≥ 20%": {
+   "是": {
+    "n": 84,
+    "win_pct": 11.9,
+    "avg_win": 33.84,
+    "avg_loss": -6.92,
+    "payoff": 4.89,
+    "expectancy": -2.07,
+    "max_drawdown_pp": -323.2
+   },
+   "否": {
+    "n": 21,
+    "win_pct": 9.5,
+    "avg_win": 22.73,
+    "avg_loss": -5.97,
+    "payoff": 3.81,
+    "expectancy": -3.24,
+    "max_drawdown_pp": -113.4
+   }
+  },
+  "波動收縮": {
+   "是": {
+    "n": 2
+   },
+   "否": {
+    "n": 103,
+    "win_pct": 9.7,
+    "avg_win": 37.23,
+    "avg_loss": -6.73,
+    "payoff": 5.54,
+    "expectancy": -2.46,
+    "max_drawdown_pp": -426.4
+   }
+  },
+  "量縮": {
+   "是": {
+    "n": 15,
+    "win_pct": 6.7,
+    "avg_win": 36.0,
+    "avg_loss": -7.52,
+    "payoff": 4.78,
+    "expectancy": -4.62,
+    "max_drawdown_pp": -105.3
+   },
+   "否": {
+    "n": 90,
+    "win_pct": 12.2,
+    "avg_win": 31.63,
+    "avg_loss": -6.58,
+    "payoff": 4.8,
+    "expectancy": -1.91,
+    "max_drawdown_pp": -331.2
+   }
+  },
+  "大盤在 200 日均線上": {
+   "是": {
+    "n": 92,
+    "win_pct": 8.7,
+    "avg_win": 37.46,
+    "avg_loss": -6.69,
+    "payoff": 5.6,
+    "expectancy": -2.85,
+    "max_drawdown_pp": -375.9
+   },
+   "否": {
+    "n": 13,
+    "win_pct": 30.8,
+    "avg_win": 21.05,
+    "avg_loss": -7.02,
+    "payoff": 3.0,
+    "expectancy": 1.62,
+    "max_drawdown_pp": -45.5
+   }
+  }
+ },
+ "recent_signals": [
+  {
+   "date": "20261006",
+   "code": "6716",
+   "ret": -27.056,
+   "hold": 4,
+   "ret_staggered": -15.82,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": true,
+   "mkt_above200": true,
+   "base": -6.647,
+   "excess": -20.409
+  },
+  {
+   "date": "20261007",
+   "code": "6278",
+   "ret": -1.191,
+   "hold": 15,
+   "ret_staggered": -1.191,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": 19.376,
+   "excess": -20.567
+  },
+  {
+   "date": "20261012",
+   "code": "6834",
+   "ret": -9.31,
+   "hold": 5,
+   "ret_staggered": -6.947,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -5.908,
+   "excess": -3.402
+  },
+  {
+   "date": "20261013",
+   "code": "2603",
+   "ret": -8.277,
+   "hold": 16,
+   "ret_staggered": -8.431,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -4.041,
+   "excess": -4.236
+  },
+  {
+   "date": "20261013",
+   "code": "3406",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -7.015,
+   "excess": -0.57
+  },
+  {
+   "date": "20261015",
+   "code": "2884",
+   "ret": -7.585,
+   "hold": 14,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": true,
+   "mkt_above200": true,
+   "base": -2.382,
+   "excess": -5.203
+  },
+  {
+   "date": "20261015",
+   "code": "2891",
+   "ret": -7.585,
+   "hold": 14,
+   "ret_staggered": -6.927,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -2.524,
+   "excess": -5.061
+  },
+  {
+   "date": "20261015",
+   "code": "3354",
+   "ret": -0.585,
+   "hold": 12,
+   "ret_staggered": -0.585,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -5.341,
+   "excess": 4.756
+  },
+  {
+   "date": "20261019",
+   "code": "6756",
+   "ret": -0.585,
+   "hold": 10,
+   "ret_staggered": -2.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": 0.427,
+   "excess": -1.012
+  },
+  {
+   "date": "20261021",
+   "code": "6894",
+   "ret": -7.585,
+   "hold": 2,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -1.877,
+   "excess": -5.708
+  },
+  {
+   "date": "20261022",
+   "code": "4720",
+   "ret": -11.873,
+   "hold": 4,
+   "ret_staggered": -8.229,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -4.563,
+   "excess": -7.31
+  },
+  {
+   "date": "20261027",
+   "code": "4526",
+   "ret": -0.585,
+   "hold": 16,
+   "ret_staggered": -0.585,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -2.013,
+   "excess": 1.428
+  },
+  {
+   "date": "20261027",
+   "code": "6221",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -5.699,
+   "excess": -1.886
+  },
+  {
+   "date": "20261105",
+   "code": "6708",
+   "ret": -9.383,
+   "hold": 11,
+   "ret_staggered": -9.383,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": 6.406,
+   "excess": -15.789
+  },
+  {
+   "date": "20261110",
+   "code": "3147",
+   "ret": -7.585,
+   "hold": 2,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": 1.629,
+   "excess": -9.214
+  },
+  {
+   "date": "20261110",
+   "code": "5230",
+   "ret": -7.585,
+   "hold": 6,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": 0.123,
+   "excess": -7.708
+  },
+  {
+   "date": "20261112",
+   "code": "1802",
+   "ret": -7.585,
+   "hold": 2,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": 0.067,
+   "excess": -7.652
+  },
+  {
+   "date": "20261116",
+   "code": "6148",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -6.921,
+   "excess": -0.664
+  },
+  {
+   "date": "20261117",
+   "code": "8415",
+   "ret": -7.585,
+   "hold": 4,
+   "ret_staggered": 10.611,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -2.135,
+   "excess": -5.45
+  },
+  {
+   "date": "20261201",
+   "code": "2355",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -5.649,
+   "excess": -1.936
+  },
+  {
+   "date": "20261201",
+   "code": "7765",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": 5.959,
+   "excess": -13.544
+  },
+  {
+   "date": "20261204",
+   "code": "2480",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -3.88,
+   "excess": -3.705
+  },
+  {
+   "date": "20261204",
+   "code": "6416",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -6.585,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -7.106,
+   "excess": -0.479
+  },
+  {
+   "date": "20261207",
+   "code": "6245",
+   "ret": 36.0,
+   "hold": 9,
+   "ret_staggered": 36.0,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": true,
+   "mkt_above200": false,
+   "base": 3.183,
+   "excess": 32.817
+  },
+  {
+   "date": "20261209",
+   "code": "6957",
+   "ret": -7.585,
+   "hold": 2,
+   "ret_staggered": -6.585,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": 0.578,
+   "excess": -8.163
+  },
+  {
+   "date": "20261210",
+   "code": "4105",
+   "ret": 6.541,
+   "hold": 6,
+   "ret_staggered": 6.541,
+   "eps20": false,
+   "vcp": true,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -2.153,
+   "excess": 8.694
+  },
+  {
+   "date": "20261210",
+   "code": "8272",
+   "ret": 38.911,
+   "hold": 6,
+   "ret_staggered": 17.163,
+   "eps20": false,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": 11.714,
+   "excess": 27.197
+  },
+  {
+   "date": "20261215",
+   "code": "7714",
+   "ret": -7.585,
+   "hold": 1,
+   "ret_staggered": -7.193,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": 0.294,
+   "excess": -7.879
+  },
+  {
+   "date": "20261217",
+   "code": "1232",
+   "ret": -2.529,
+   "hold": 1,
+   "ret_staggered": -2.529,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -2.509,
+   "excess": -0.02
+  },
+  {
+   "date": "20261217",
+   "code": "6922",
+   "ret": 2.762,
+   "hold": 1,
+   "ret_staggered": 2.762,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": false,
+   "base": -0.954,
+   "excess": 3.716
+  }
+ ],
+ "notes": [
+  "方法見預先登記文件;不因結果修改",
+  "部位大小、加碼、汰弱留強未回測",
+  "只描述歷史統計,不構成買賣建議"
+ ]
 }
