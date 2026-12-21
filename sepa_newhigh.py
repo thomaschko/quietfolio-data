@@ -70,6 +70,11 @@ def load_adj(base):
     return {c: [(a.replace("-", ""), f) for a, f in seg] for c, seg in d.items()}
 
 
+def load_adj_kept(base):
+    """adj_factors.json 的 kept:這次沒抓到、沿用上次成功係數的股票(代號 → 上次成功日)"""
+    return (_read(os.path.join(base, "adj_factors.json"), {}) or {}).get("kept") or {}
+
+
 def adjust(rows, seg):
     """rows: [(d, o, h, l, c, vol, val)] → 價格欄 × 係數(成交量不動)"""
     if not seg:
@@ -304,26 +309,48 @@ def market_regime(taiex):
             "note": "規格 §5:空頭 / 震盪時縮減部位或試單;「上漲加速日」未自動判定"}
 
 
-def _adj_check(data, adj, asof):
-    """審查 F12(只描述):沒有還原係數、但出現疑似除權息缺口(單日收盤跌 > 9% 且隔天沒回升 5%)的股票"""
-    sus = []
+def _adj_check(data, adj, asof, names=None, listed=None, kept=None):
+    """還原缺口檢查(只描述,不插補;2026-12-21 改版)
+    漲跌幅限制 ±10%,所以「還原後」單日收盤變動超過 ±10.5% 只可能是除權息 / 減資 / 面額變更沒還原到,或資料錯誤
+    (上市 / 上櫃頭 5 個交易日沒有漲跌幅限制,排除)。原本「跌 > 9% 且隔天沒回升」會把真的跌停(例如 2025-04 關稅急跌)也算進去。"""
+    names, listed, kept = names or {}, listed or {}, kept or {}
+    cal = sorted({r[0] for s in data.values() for r in s["rows"]})
+    pos = {d: i for i, d in enumerate(cal)}
+    beyond, ld_only = [], 0
     for code, s in data.items():
-        if code in adj:
-            continue
-        r = s["rows"]
-        for i in range(1, len(r) - 1):
-            if r[i - 1][4] and r[i][4] / r[i - 1][4] < 0.91 and r[i + 1][4] < r[i - 1][4] * 0.95:
-                sus.append([code, r[i][0]])
-                break
-    return {"no_factor": sum(1 for c in data if c not in adj), "suspect_gap": len(sus), "examples": sus[:20],
-            "note": "沒有還原係數的股票若有除權息,價格會出現缺口(可能造成假跌破 / 假突破);只描述,不插補"}
+        rows = adjust(s["rows"], adj.get(code))
+        ls = listed.get(code)
+        skip = 0
+        if ls and rows and rows[0][0] <= ls:
+            skip = sum(1 for r in rows if r[0] < ls) + 5
+        hit, ld = False, False
+        for i in range(max(1, skip), len(rows)):
+            p, x = rows[i - 1][4], rows[i][4]
+            if not p or not x:
+                continue
+            ch = x / p - 1
+            halt = pos.get(rows[i][0], 0) - pos.get(rows[i - 1][0], 0) - 1     # 中間沒交易的天數(停牌,常見於減資換發)
+            if abs(ch) > 0.105:
+                beyond.append([code, names.get(code, ""), rows[i][0], round(ch * 100, 1), code in adj, halt])
+                hit = True
+            elif ch < -0.09:
+                ld = True
+        if code not in adj and ld and not hit:
+            ld_only += 1
+    beyond.sort(key=lambda r: r[2], reverse=True)
+    return {"no_factor": sum(1 for c in data if c not in adj), "kept": len(kept),
+            "beyond_limit_stocks": len({r[0] for r in beyond}), "beyond_limit": beyond[:40],
+            "limit_down_only": ld_only,
+            "fields": ["代號", "名稱", "日期", "漲跌%", "有還原係數", "前面停牌天數"],
+            "note": "超過 ±10.5% 的單日跳動(已套用還原係數後)= 需要確認;前面有停牌的多半是減資或面額變更後恢復交易:可能是減資、面額變更或除權息沒還原到;"
+                    "沒有還原係數、只有 −9% ~ −10% 跌幅的多半是真的跌停。沒有係數的股票,一般現金股利(多半 < 9%)的缺口這裡抓不到。只描述,不插補"}
 
 
 def _bt_summary(base):
     b = _read(os.path.join(base, "backtest_out", "sepa_bt.json"), None)
     if not b:
         return None
-    return {k: b.get(k) for k in ("version", "generated_at", "status", "period", "n_signals", "main", "all", "oos",
+    return {k: b.get(k) for k in ("version", "generated_at", "status", "period", "n_signals", "n_unfilled_limit_up", "main", "all", "oos",
                                    "baseline_all", "staggered", "avg_hold", "groups", "prereg")}
 
 
@@ -356,7 +383,7 @@ def run(base=".", now=None):
             e["mkt"] = s["mkt"]
             rows_all[code] = rows
             out.append(e)
-    adj_check = _adj_check(data, adj, asof)
+    adj_check = _adj_check(data, adj, asof, names, listed, load_adj_kept(base))
     rk = rank_pct([e["rs_raw"] for e in out])
     for e in out:
         e["rs"] = rk(e["rs_raw"])

@@ -196,3 +196,23 @@ def test_audit_f4_parse_taiex():
     j = {"tables": [{"fields": ["指數", "收盤指數", "漲跌(+/-)", "漲跌點數", "漲跌百分比(%)"],
                      "data": [["寶島股價指數", "40,000.1", "+", "1", "0"], ["發行量加權股價指數", "38,437.38", "+", "1", "0"]]}]}
     assert OF.parse_taiex(j) == 38437.38
+
+
+def test_adj_check_beyond_limit_and_halt():
+    import sepa_newhigh as SN
+    days = ["20260601", "20260602", "20260603", "20260604", "20260605", "20260608"]
+    mk = lambda cl: [(d, c, c, c, c, 1000, 1e8) for d, c in zip(days, cl)]
+    data = {
+        "1111": {"mkt": "twse", "rows": mk([100, 90.5, 82, 82, 82, 82])},            # 連兩根跌停:真的跌停,不算超限
+        "2222": {"mkt": "twse", "rows": mk([100, 100, 100, 85, 85, 85])},             # 沒係數、−15% → 超限
+        "3333": {"mkt": "twse", "rows": mk([100, 100, 100, 85, 85, 85])},             # 有係數 0.85 → 還原後沒跳
+        "4444": {"mkt": "tpex", "rows": [r for r in mk([50, 50, 50, 50, 50, 80]) if r[0] not in ("20260603", "20260604", "20260605")]},
+    }
+    adj = {"3333": [("20260601", 0.85), ("20260604", 1.0)], "4444": [("20260601", 1.0)]}
+    r = SN._adj_check(data, adj, "20260608", {"2222": "乙"}, {}, {"3333": "2026-06-01"})
+    got = {x[0]: x for x in r["beyond_limit"]}
+    assert set(got) == {"2222", "4444"}
+    assert got["2222"][1:5] == ["乙", "20260604", -15.0, False] and got["2222"][5] == 0
+    assert got["4444"][5] == 3 and got["4444"][4] is True                            # 停牌 3 天後 +60%(減資恢復交易型)
+    assert r["limit_down_only"] == 1 and r["no_factor"] == 2 and r["kept"] == 1
+
