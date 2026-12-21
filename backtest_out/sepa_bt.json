@@ -1,7 +1,7 @@
 {
  "version": "v2026-12-20-sepa-bt",
  "prereg": "docs/prereg_sepa.md",
- "generated_at": "2026-12-21T11:23:54+08:00",
+ "generated_at": "2026-12-21T14:08:43+08:00",
  "period": [
   "20251111",
   "20261218"
@@ -29,128 +29,128 @@
   ],
   "min_group": 10
  },
- "n_signals": 333,
+ "n_signals": 336,
  "n_unfilled_limit_up": 3,
- "n_dates": 170,
- "oos_from": "20260721",
+ "n_dates": 171,
+ "oos_from": "20260723",
  "main": {
-  "n": 77,
+  "n": 78,
   "dates": 52,
-  "mean_excess": -1.25,
+  "mean_excess": 0.27,
   "ci95": [
-   -4.13,
-   1.59
+   -2.36,
+   3.39
   ],
   "verdict": "沒有證據"
  },
  "all": {
-  "n": 333,
-  "win_pct": 16.2,
-  "avg_win": 53.32,
-  "avg_loss": -6.64,
-  "payoff": 8.03,
-  "expectancy": 3.08,
-  "max_drawdown_pp": -421.4
+  "n": 336,
+  "win_pct": 17.3,
+  "avg_win": 51.23,
+  "avg_loss": -6.18,
+  "payoff": 8.29,
+  "expectancy": 3.73,
+  "max_drawdown_pp": -327.6
  },
  "oos": {
-  "n": 77,
-  "win_pct": 11.7,
-  "avg_win": 25.89,
-  "avg_loss": -6.91,
-  "payoff": 3.75,
-  "expectancy": -3.08,
-  "max_drawdown_pp": -303.6
+  "n": 78,
+  "win_pct": 12.8,
+  "avg_win": 28.61,
+  "avg_loss": -6.2,
+  "payoff": 4.61,
+  "expectancy": -1.74,
+  "max_drawdown_pp": -202.2
  },
  "baseline_all": {
-  "n": 333,
-  "win_pct": 36.3,
-  "avg_win": 13.37,
-  "avg_loss": -3.86,
-  "payoff": 3.46,
-  "expectancy": 2.4,
-  "max_drawdown_pp": -324.9
+  "n": 336,
+  "win_pct": 33.6,
+  "avg_win": 11.94,
+  "avg_loss": -3.93,
+  "payoff": 3.04,
+  "expectancy": 1.41,
+  "max_drawdown_pp": -341.1
  },
  "staggered": {
-  "n": 333,
-  "win_pct": 18.9,
-  "avg_win": 44.2,
-  "avg_loss": -5.9,
-  "payoff": 7.49,
-  "expectancy": 3.58,
-  "max_drawdown_pp": -349.8
+  "n": 336,
+  "win_pct": 19.9,
+  "avg_win": 42.37,
+  "avg_loss": -5.44,
+  "payoff": 7.79,
+  "expectancy": 4.09,
+  "max_drawdown_pp": -284.7
  },
  "drawdown_note": "最大回撤 = 依進場日把每筆報酬(百分點)逐筆相加的回撤,交易時間會重疊,不是投資組合回撤",
- "avg_hold": 13.1,
+ "avg_hold": 13.3,
  "groups": {
   "EPS 年增 ≥ 20%": {
    "是": {
-    "n": 225,
-    "win_pct": 17.8,
-    "avg_win": 57.76,
-    "avg_loss": -6.51,
-    "payoff": 8.87,
-    "expectancy": 4.92,
-    "max_drawdown_pp": -323.2
+    "n": 226,
+    "win_pct": 18.1,
+    "avg_win": 57.57,
+    "avg_loss": -6.25,
+    "payoff": 9.21,
+    "expectancy": 5.33,
+    "max_drawdown_pp": -221.8
    },
    "否": {
-    "n": 108,
-    "win_pct": 13.0,
-    "avg_win": 40.63,
-    "avg_loss": -6.9,
-    "payoff": 5.89,
-    "expectancy": -0.74,
-    "max_drawdown_pp": -345.7
+    "n": 110,
+    "win_pct": 15.5,
+    "avg_win": 35.93,
+    "avg_loss": -6.05,
+    "payoff": 5.94,
+    "expectancy": 0.44,
+    "max_drawdown_pp": -219.5
    }
   },
   "波動收縮": {
    "是": {
     "n": 10,
     "win_pct": 60.0,
-    "avg_win": 26.71,
+    "avg_win": 27.19,
     "avg_loss": -5.83,
-    "payoff": 4.58,
-    "expectancy": 13.69,
+    "payoff": 4.66,
+    "expectancy": 13.98,
     "max_drawdown_pp": -15.2
    },
    "否": {
-    "n": 323,
-    "win_pct": 14.9,
-    "avg_win": 56.64,
-    "avg_loss": -6.65,
-    "payoff": 8.51,
-    "expectancy": 2.75,
-    "max_drawdown_pp": -426.4
+    "n": 326,
+    "win_pct": 16.0,
+    "avg_win": 54.0,
+    "avg_loss": -6.19,
+    "payoff": 8.73,
+    "expectancy": 3.41,
+    "max_drawdown_pp": -332.6
    }
   },
   "量縮": {
    "是": {
-    "n": 68,
-    "win_pct": 16.2,
-    "avg_win": 44.78,
-    "avg_loss": -6.37,
-    "payoff": 7.03,
-    "expectancy": 1.9,
-    "max_drawdown_pp": -143.9
+    "n": 67,
+    "win_pct": 16.4,
+    "avg_win": 45.18,
+    "avg_loss": -6.35,
+    "payoff": 7.11,
+    "expectancy": 2.11,
+    "max_drawdown_pp": -136.3
    },
    "否": {
-    "n": 265,
-    "win_pct": 16.2,
-    "avg_win": 55.5,
-    "avg_loss": -6.71,
-    "payoff": 8.27,
-    "expectancy": 3.38,
-    "max_drawdown_pp": -331.2
+    "n": 269,
+    "win_pct": 17.5,
+    "avg_win": 52.65,
+    "avg_loss": -6.14,
+    "payoff": 8.58,
+    "expectancy": 4.13,
+    "max_drawdown_pp": -245.0
    }
   },
   "大盤在 200 日均線上": {
    "是": {
-    "n": 320,
-    "win_pct": 15.6,
-    "avg_win": 55.9,
-    "avg_loss": -6.63,
-    "payoff": 8.43,
-    "expectancy": 3.14,
-    "max_drawdown_pp": -375.9
+    "n": 323,
+    "win_pct": 16.7,
+    "avg_win": 53.47,
+    "avg_loss": -6.15,
+    "payoff": 8.69,
+    "expectancy": 3.81,
+    "max_drawdown_pp": -282.1
    },
    "否": {
     "n": 13,
@@ -164,19 +164,6 @@
   }
  },
  "recent_signals": [
-  {
-   "date": "20261006",
-   "code": "6716",
-   "ret": -27.056,
-   "hold": 4,
-   "ret_staggered": -15.82,
-   "eps20": true,
-   "vcp": false,
-   "vol_dry": true,
-   "mkt_above200": true,
-   "base": -6.387,
-   "excess": -20.669
-  },
   {
    "date": "20261007",
    "code": "6278",
@@ -200,8 +187,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": true,
-   "base": -3.751,
-   "excess": -5.559
+   "base": -5.149,
+   "excess": -4.161
   },
   {
    "date": "20261013",
@@ -252,8 +239,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": true,
-   "base": -5.628,
-   "excess": -1.957
+   "base": -3.818,
+   "excess": -3.767
   },
   {
    "date": "20261015",
@@ -278,8 +265,21 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": true,
-   "base": -4.492,
-   "excess": 3.907
+   "base": 0.376,
+   "excess": -0.961
+  },
+  {
+   "date": "20261020",
+   "code": "6870",
+   "ret": 53.105,
+   "hold": 39,
+   "ret_staggered": 24.26,
+   "eps20": true,
+   "vcp": false,
+   "vol_dry": false,
+   "mkt_above200": true,
+   "base": -3.44,
+   "excess": 56.545
   },
   {
    "date": "20261021",
@@ -291,8 +291,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": true,
-   "base": -4.327,
-   "excess": -3.258
+   "base": -2.598,
+   "excess": -4.987
   },
   {
    "date": "20261022",
@@ -343,8 +343,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": true,
-   "base": 5.516,
-   "excess": -14.899
+   "base": 5.82,
+   "excess": -15.203
   },
   {
    "date": "20261110",
@@ -408,8 +408,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": false,
-   "base": -4.556,
-   "excess": -3.029
+   "base": -2.727,
+   "excess": -4.858
   },
   {
    "date": "20261201",
@@ -434,8 +434,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": false,
-   "base": -2.93,
-   "excess": -4.655
+   "base": 3.534,
+   "excess": -11.119
   },
   {
    "date": "20261204",
@@ -486,8 +486,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": false,
-   "base": -0.713,
-   "excess": -6.872
+   "base": -2.449,
+   "excess": -5.136
   },
   {
    "date": "20261210",
@@ -512,8 +512,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": false,
-   "base": 3.755,
-   "excess": 35.156
+   "base": 4.42,
+   "excess": 34.491
   },
   {
    "date": "20261215",
@@ -525,8 +525,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": false,
-   "base": -2.096,
-   "excess": -5.489
+   "base": -0.487,
+   "excess": -7.098
   },
   {
    "date": "20261217",
@@ -551,8 +551,8 @@
    "vcp": false,
    "vol_dry": false,
    "mkt_above200": false,
-   "base": 0.607,
-   "excess": 2.155
+   "base": -3.068,
+   "excess": 5.83
   }
  ],
  "notes": [
