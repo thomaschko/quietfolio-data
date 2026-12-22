@@ -69,17 +69,16 @@
   "label": "日本 信用買残/市值",
   "unit": "%",
   "freq": "週",
-  "creditRatio": 9.33,
-  "buy_tyen": 5.51,
+  "creditRatio": 8.8,
+  "buy_tyen": 5.34,
   "mcap_month": "2026-11-30",
-  "asOf": "2026-12-11",
-  "value": 0.419,
-  "pctl": 43.2,
+  "asOf": "2026-12-18",
+  "value": 0.4066,
+  "pctl": 33.0,
   "zone": null,
   "n_hist": 507,
-  "first_seen": "2026-12-15",
+  "first_seen": "2026-12-22",
   "spark": [
-   0.4044,
    0.4027,
    0.4144,
    0.4056,
@@ -130,7 +129,8 @@
    0.4185,
    0.3954,
    0.4066,
-   0.419
+   0.419,
+   0.4066
   ]
  },
  "KR": {
@@ -296,22 +296,21 @@
     "SPXU"
    ]
   },
-  "historyDays": 3261,
+  "historyDays": 3262,
   "methodNote": "看多 AUM ÷(看多 + 看空);ProShares TQQQ/UPRO vs SQQQ/SPXU",
-  "bull_aum_b": 39.42,
-  "bear_aum_b": 1.69,
-  "flow20Bull": 2.91,
-  "flow20Bear": -0.204,
+  "bull_aum_b": 40.44,
+  "bear_aum_b": 1.7,
+  "flow20Bull": 2.677,
+  "flow20Bear": -0.018,
   "flowDays": 20,
   "suspect": [],
-  "asOf": "2026-12-18",
-  "value": 95.899,
+  "asOf": "2026-12-21",
+  "value": 95.959,
   "pctl": 100.0,
   "zone": "hot",
-  "n_hist": 2513,
+  "n_hist": 2511,
   "first_seen": "2026-12-22",
   "spark": [
-   94.567,
    94.372,
    94.434,
    94.007,
@@ -430,7 +429,8 @@
    93.567,
    94.326,
    95.277,
-   95.899
+   95.899,
+   95.959
   ]
  },
  "US_SOX": {
@@ -439,18 +439,18 @@
   "label": "美國 費半槓桿 ETF 多空比(SOXL / SOXS)",
   "unit": "%",
   "freq": "日",
-  "historyDays": 13,
+  "historyDays": 14,
   "needDays": 250,
   "vote": null,
   "stale": false,
-  "note": "累積中(13/250 日)",
+  "note": "累積中(14/250 日)",
   "methodNote": "Direxion 官網只有當日快照,自 2026-11-25 起每日累積;只顯示、不投票",
-  "asOf": "2026-12-21",
-  "value": 92.514,
+  "asOf": "2026-12-22",
+  "value": 92.631,
   "pctl": null,
   "zone": null,
-  "bull_aum_b": 17.44,
-  "bear_aum_b": 1.41,
+  "bull_aum_b": 17.02,
+  "bear_aum_b": 1.35,
   "spark": [
    90.054,
    92.23,
@@ -464,7 +464,8 @@
    90.292,
    90.591,
    92.057,
-   92.514
+   92.514,
+   92.631
   ]
  },
  "US_composite": {
@@ -498,9 +499,9 @@
   "ETF": {
    "err": null,
    "info": {
-    "rows": 13044,
-    "added": 0,
-    "last": "2026-12-18"
+    "rows": 13048,
+    "added": 4,
+    "last": "2026-12-21"
    },
    "fail_since": null,
    "outage": false
@@ -508,9 +509,9 @@
   "SOX": {
    "err": null,
    "info": {
-    "rows": 31,
-    "added": 0,
-    "last": "2026-12-21"
+    "rows": 33,
+    "added": 2,
+    "last": "2026-12-22"
    },
    "fail_since": null,
    "outage": false
@@ -518,10 +519,12 @@
   "JP": {
    "err": null,
    "info": {
-    "rows": 1239,
-    "added": 0,
-    "last": "2026-12-11",
-    "files": []
+    "rows": 1240,
+    "added": 1,
+    "last": "2026-12-18",
+    "files": [
+     "20261218_mtcurrent.xlsx"
+    ]
    },
    "fail_since": null,
    "outage": false
@@ -543,7 +546,5 @@
    "outage": true
   }
  },
- "warnings": [
-  "SOX SOXS 2026-12-21 流通股數 27468272.0 → 43418272.0 變動 > 30%,先不採用(待下一天確認)"
- ]
+ "warnings": []
 }
