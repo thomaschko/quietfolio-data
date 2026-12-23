@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""規格 §9 驗收句 + 代號驗證 + 整體流程(v2026-12-02-cyber)"""
+"""規格 §9 驗收句 + 代號驗證 + 整體流程(v2026-12-22-cyber)"""
 import datetime as dt
 import json
 import os
 import shutil
+
+import pytest
 
 import cyber_theme as C
 import theme_groups as TG
@@ -179,8 +181,9 @@ def test_6b_tier_order_and_multiplier(tmp_path):
     o = _run(tmp_path, ["普鴻 PQC 演算法", "華邦推出具 PQC 的 NOR Flash 安全快閃記憶體"])
     tiers = [b["purity_tier"] for b in o["beneficiaries"]]
     assert tiers == sorted(tiers, key=lambda t: C.TIER_ORDER[t])
-    b = {x["code"]: x for x in o["beneficiaries"]}
-    assert abs(b["2344"]["score"] - round(b["2344"]["raw_score"] * 0.3, 2)) < 0.02     # 華邦電 N 級 × 0.3
+    assert "2344" not in {x["code"] for x in o["beneficiaries"]}                        # 華邦電 benefit_level=spec → 規格受惠區
+    b = {x["code"]: x for x in o["spec_beneficiaries"]}
+    assert abs(b["2344"]["score"] - round(b["2344"]["raw_score"] * 0.3, 2)) < 0.02     # 華邦電 N 級 × 0.3(證據 call_or_pr 不打折)
     assert o["purity_stale"] and all(x["as_of"] is None for x in o["purity_stale"])   # 沒填 as_of 的列出提醒
 
 
@@ -350,9 +353,123 @@ def test_6b6_unlisted_entity_proxy():
 
 
 def test_6b6_observe_and_emerging_tags(tmp_path):
-    o = _run(tmp_path, ["凱鈿點點簽整合行動自然人憑證", "訊連 C2PA 內容憑證 簽章 上線"])
+    o = _run(tmp_path, ["凱鈿點點簽整合行動自然人憑證", "晶睿 C2PA 內容憑證 簽章 上線"])
     codes = [b["code"] for b in o["beneficiaries"]]
-    assert "5203" not in codes and "5203" in [b["code"] for b in o["observe"]]            # relation_verified=false → 觀察區
-    kd = next(b for b in o["beneficiaries"] if b["code"] == "7737")
+    assert "3454" not in codes and "3454" in [b["code"] for b in o["observe"]]            # relation_verified=false → 觀察區
+    kd = next(b for b in o["spec_beneficiaries"] if b["code"] == "7737")                  # 凱鈿 benefit_level=spec
     assert "興櫃" in kd["tags"] and kd["multipliers"]["purity"] == 0.4
     assert [x["stage"] for x in o["pqc_progress"]][:3] == ["service", "software", "ip_license"]
+
+
+# ------------------------------------------------------------------ §6b-7(2026-12-22 增量)
+def test_6b7_g01_artex():
+    assert "G01_ai_security" in _hits("駭客濫用 AI 滲透測試工具 ARTEX 竊取韓國金融業資料")["groups"]
+
+
+@pytest.mark.xfail(strict=True, reason="關鍵詞表缺口:G05 沒有能命中「駭客濫用…竊取…資料」的詞(駭客攻擊/遭駭/資料外洩都不在句中);待使用者決定是否加詞")
+def test_6b7_artex_g05_gap():
+    assert "G05_incident" in _hits("駭客濫用 AI 滲透測試工具 ARTEX 竊取韓國金融業資料")["groups"]
+
+
+def test_6b7_g24_en18031_gertec():
+    r = _hits("歐盟 EN 18031 強制上路，耕興資安檢測訂單排到年底")
+    assert "G24_iot_compliance" in r["groups"] and r["stock_hits"].get("6146", {}).get("G24_iot_compliance", 0) > 0
+
+
+def test_6b7_vendor_victim_airoha():
+    r = _hits("Airoha 藍牙晶片 RACE 協定漏洞 CVE-2025-20702")
+    v = next(x for x in r["victims"] if x["code"] == "6526")
+    assert v["kind"] == "vendor" and v["cve"] == ["CVE-2025-20702"] and v["penalty"] == -1.0
+    assert r["stock_hits"]["6526"] == {"_victim": -1.0}
+    r = _hits("達發 50G-PON 閘道器支援 PQC")                                            # 沒有 victim 詞 → 仍是規格受惠
+    assert r["victims"] == [] and r["stock_hits"]["6526"].get("G10_pqc_network_finance", 0) > 0
+
+
+def test_6b7_qnap_victim_and_g25():
+    r = _hits("QNAP NAS 遭勒索軟體攻擊")
+    assert [v["code"] for v in r["victims"]] == ["7805"]
+    assert r["stock_hits"]["7805"] == {"_victim": -1.0}                                # G05 / G25 都不加分給威聯通
+    r = _hits("企業導入不可變備份與 Airgap 防勒索")
+    assert "G25_cyber_resilience_backup" in r["groups"]
+    assert "7805" in r["stock_hits"] and "3022" in r["stock_hits"]                      # 威聯通、威強電
+    assert "G25_cyber_resilience_backup" not in _hits("冷氣機備份電源")["groups"]
+
+
+def test_6b7_macsec_requires_any():
+    assert "G07_security_chip" not in _hits("新晶片支援 MACsec")["groups"]
+    assert "G07_security_chip" in _hits("瑞昱車用乙太網路晶片支援 MACsec 加密")["groups"]
+
+
+@pytest.mark.xfail(strict=True, reason="規則衝突:G07 的 group_requires_any(安全/資安/加密…)擋下規格原句;待使用者決定 MACsec 是否豁免組條件")
+def test_6b7_macsec_spec_sentence_gap():
+    r = _hits("瑞昱車用乙太網路晶片支援 MACsec")
+    assert "G07_security_chip" in r["groups"] and r["stock_hits"].get("2379", {}).get("G07_security_chip", 0) > 0
+
+
+def test_6b7_genesys_proxy_and_zyxel():
+    r = _hits("安國與振生 PUF-based PQC 取得 FIPS 204 認證")
+    assert "G02_pqc" in r["groups"] and "G17_pqc_hw_spec" in r["groups"]
+    assert r["stock_hits"].get("8054", {}).get("G17_pqc_hw_spec", 0) > 0               # 安國(pqc_embedded,句中有 PQC)
+    assert [e["name"] for e in r["entities"]] == ["振生半導體"]
+    for c in ("6533", "3529"):                                                           # 8054 已有直接分,不重複 proxy
+        assert c in r["stock_hits"]
+
+
+def test_6b7_countdown_20271101():
+    cd, nxt = C.countdown_mults(CFG, dt.date(2027, 11, 1))
+    assert nxt["date"] == "2027-12-11" and nxt["days"] == 40
+    for g in ("G04_regulation", "G07_security_chip", "G17_pqc_hw_spec", "G24_iot_compliance"):
+        assert cd[g]["mult"] == 1.2 and cd[g]["date"] == "2027-12-11"
+    est = [n for n in CFG["regulatory_countdown"] if n.get("estimated")]
+    cd, nxt = C.countdown_mults(CFG, dt.date(2026, 12, 25))
+    assert est and nxt["date"] == "2027-01-01" and any(x["estimated"] for x in nxt["also"] + [nxt])   # 同日含標檢局預估節點
+    assert cd["G24_iot_compliance"]["estimated"] is True
+
+
+# ------------------------------------------------------------------ §6b-8(受惠程度與揭露證據)
+def test_6b8_removed_and_none_levels():
+    codes = {s["code"] for s in CFG["stocks"]}
+    assert "6870" not in codes and "6751" not in codes                                  # 騰雲、智聯服務移除
+    r = TG.score_article("海華遭駭，客戶資料外洩", CFG, TG.Matcher(), dict(CIDX, **{"3694": ["海華"]}))
+    assert any(v["code"] == "3694" for v in r["victims"])                               # 海華仍要標 victim(公司名索引)
+
+
+def test_6b8_planet_victim_and_techman_spec():
+    r = _hits("Planet 交換器 CVE 漏洞")
+    assert [v["code"] for v in r["victims"]] == ["6263"]
+    r = _hits("達明取得 IEC 62443-4-2")
+    assert "G24_iot_compliance" in r["groups"] and "4585" in r["stock_hits"]
+
+
+def test_6b8_sections_end_to_end(tmp_path):
+    o = _run(tmp_path, ["歐盟 EN 18031 強制上路，耕興、海華、正基、達明 資安檢測", "達明取得 IEC 62443-4-2",
+                        "Airoha 藍牙晶片 RACE 協定漏洞 CVE-2025-20702",
+                        "聯發科 晶片 支援 安全開機 與 PQC 信任根"])
+    lvl = {s["code"]: s.get("benefit_level") for s in CFG["stocks"]}
+    top = o["beneficiaries"][:10]
+    assert all(lvl[b["code"]] in ("direct", "material") for b in top)
+    every = [b["code"] for b in o["beneficiaries"] + o["spec_beneficiaries"] + o["observe"]]
+    assert "3694" not in every and "6546" not in every and "6870" not in every          # none / 已移除
+    assert "4585" in [b["code"] for b in o["spec_beneficiaries"]]                          # 達明 → 規格受惠區
+    assert "6526" not in every and [x["code"] for x in o["chip_vuln"]] == ["6526"]
+    assert o["chip_vuln"][0]["cve"] == ["CVE-2025-20702"]
+    mtk = next(b for b in o["spec_beneficiaries"] if b["code"] == "2454")                  # 聯發科 none_found → × 0.5
+    assert mtk["multipliers"]["evidence"] == 0.5 and mtk["benefit_level"] == "spec"
+    assert o["risk_notes"]                                                               # G07 / G24 今日有分數 → 附風險提醒
+
+
+def test_6b8_observe_only_zhitong(tmp_path):
+    o = _run(tmp_path, ["智通 AI 資安 防護 勒索軟體 攻擊 防禦 方案"])
+    assert "8932" not in [b["code"] for b in o["beneficiaries"]]
+
+
+def test_6b6_ec_windows_and_zyxel():
+    assert "G17_pqc_hw_spec" not in _hits("EC 電商平台 雙 11 業績")["groups"]
+    r = _hits("Windows 27H2 支援 PQC 安全開機，PC 廠升級嵌入式控制器")
+    assert "G17_pqc_hw_spec" in r["groups"] and "4919" in r["stock_hits"] and "3014" in r["stock_hits"]   # 新唐、聯陽(聯陽只進觀察區)
+
+
+@pytest.mark.xfail(strict=True, reason="關鍵詞表缺口:「PQC 需硬體重新設計」只命中 G02(PQC),G17 沒有對應詞,中磊不在 G02;待使用者決定")
+def test_6b7_zyxel_g17_gap():
+    r = _hits("中磊法說：PQC 需硬體重新設計")
+    assert "G17_pqc_hw_spec" in r["groups"] and "5388" in r["stock_hits"]

@@ -1,9 +1,9 @@
 {
-  "_schema": "通用題材分組關鍵詞格式 v2026-12-06-cyber(theme_groups.py 讀取;之後其他題材沿用同一格式)。groups[].keywords[]:term / aliases / w / requires_any(同句);groups[].group_requires_any;penalty_terms;victim_detection;stocks[]:purity_tier / cyber_rev_pct / ai_capability(加權,見 purity_multiplier / ai_capability_multiplier)、aliases(使用端加的文章簡稱);code_verified=false / code=null 由程式用官方名單驗證。;groups[].no_stock_map(不映射受惠股);unlisted_entities;pqc_stage_def;accelerator_rule;regulatory_countdown / countdown_rule",
-  "_source": "使用者 2026-12-05 提供的 cybersecurity_theme.json 版本 2026-12-06(原樣保留,只加:stocks[].aliases;G20 的 VC 拆成獨立詞並加 requires_any 憑證;G15 標 no_stock_map;本說明);2026-12-05 使用者同意加詞:G07 group_requires_any 加 PUF、G10 加「閘道器」、G18 加「發卡銀行」(須同句 PQC / HSM)",
+  "_schema": "通用題材分組關鍵詞格式 v2026-12-06-cyber(theme_groups.py 讀取;之後其他題材沿用同一格式)。groups[].keywords[]:term / aliases / w / requires_any(同句);groups[].group_requires_any;penalty_terms;victim_detection;stocks[]:purity_tier / cyber_rev_pct / ai_capability(加權,見 purity_multiplier / ai_capability_multiplier)、aliases(使用端加的文章簡稱);code_verified=false / code=null 由程式用官方名單驗證。;groups[].no_stock_map(不映射受惠股);unlisted_entities;pqc_stage_def;accelerator_rule;regulatory_countdown / countdown_rule;stocks[].benefit_level / mention_evidence / mention_source(§6b-8);stocks[].vendor_victim_terms + vendor_victim_rule(§6b-7);stocks[].observe_only(只列觀察區);risk_notes;regulatory_countdown[].estimated",
+  "_source": "使用者 2026-12-23 提供的 cybersecurity_theme.json 版本 2026-12-23(原樣保留,只加回既有本地修改:stocks[].aliases;G20 的 VC 拆成獨立詞並加 requires_any 憑證;G15 標 no_stock_map;2026-12-05 使用者同意的 G07 group_requires_any 加 PUF、G10「閘道器」、G18「發卡銀行」;8932 智通 note「觀察區」→ observe_only=true;本說明)",
   "theme_id": "cybersecurity",
   "theme_name": "資安",
-  "version": "2026-12-06",
+  "version": "2026-12-23",
   "notes": "股票代號 code_verified=false 者需由實作端對照 My-TW-Coverage / TWSE 清單驗證，不符則剔除並記 log。",
   "windows": {
     "short": {
@@ -84,6 +84,35 @@
         {
           "term": "漏洞管理",
           "w": 0.6
+        },
+        {
+          "term": "AI滲透測試",
+          "aliases": [
+            "AI輔助滲透測試",
+            "AI代理滲透測試"
+          ],
+          "w": 0.9
+        },
+        {
+          "term": "AI輔助攻擊",
+          "aliases": [
+            "AI驅動攻擊",
+            "AI加速攻擊"
+          ],
+          "w": 0.9
+        },
+        {
+          "term": "自動化滲透",
+          "w": 0.6,
+          "requires_any": [
+            "AI",
+            "攻擊",
+            "駭客"
+          ]
+        },
+        {
+          "term": "ARTEX",
+          "w": 1.0
         }
       ]
     },
@@ -241,8 +270,12 @@
           "term": "CRA",
           "w": 0.6,
           "requires_any": [
-            "網路韌性",
-            "Cyber Resilience"
+            "Cyber Resilience",
+            "Root of Trust",
+            "信任根",
+            "安全開機",
+            "歐盟",
+            "網路韌性"
           ]
         },
         {
@@ -262,6 +295,13 @@
           "requires_any": [
             "資安"
           ]
+        },
+        {
+          "term": "CRA全面適用",
+          "aliases": [
+            "CRA全面上路"
+          ],
+          "w": 0.8
         }
       ]
     },
@@ -301,6 +341,41 @@
         },
         {
           "term": "詐騙防制",
+          "w": 0.4
+        },
+        {
+          "term": "越權存取",
+          "w": 0.7
+        },
+        {
+          "term": "API外洩",
+          "aliases": [
+            "API遭濫用"
+          ],
+          "w": 0.7
+        },
+        {
+          "term": "身分證字號外洩",
+          "aliases": [
+            "住民登錄號"
+          ],
+          "w": 0.6,
+          "requires_any": [
+            "金融",
+            "銀行",
+            "證券",
+            "保險"
+          ]
+        },
+        {
+          "term": "FraudEyes",
+          "w": 0.6
+        },
+        {
+          "term": "東南亞防詐",
+          "aliases": [
+            "GLN防詐"
+          ],
           "w": 0.4
         }
       ],
@@ -508,6 +583,16 @@
             "車用HSM"
           ],
           "w": 0.6
+        },
+        {
+          "term": "MACsec",
+          "w": 0.6,
+          "requires_any": [
+            "車用",
+            "乙太網路",
+            "機器人",
+            "交換器"
+          ]
         }
       ],
       "note": "華邦、旺宏、信驊主要受記憶體/AI伺服器帶動；必須同句命中 group_requires_any 才計分"
@@ -751,6 +836,15 @@
         {
           "term": "前沿人工智慧資安風險",
           "w": 1.0
+        },
+        {
+          "term": "金管會",
+          "w": 0.6,
+          "requires_any": [
+            "資安檢查",
+            "滲透測試",
+            "資安演練"
+          ]
         }
       ]
     },
@@ -802,6 +896,21 @@
             "安全",
             "加密"
           ]
+        },
+        {
+          "term": "Passkey",
+          "aliases": [
+            "通行金鑰"
+          ],
+          "w": 0.7
+        },
+        {
+          "term": "代理商務",
+          "aliases": [
+            "Agentic Commerce",
+            "Agentic Payments"
+          ],
+          "w": 0.6
         }
       ]
     },
@@ -1153,6 +1262,71 @@
             "PUF",
             "信任根"
           ]
+        },
+        {
+          "term": "PQC安全開機",
+          "aliases": [
+            "PQC Secure Boot",
+            "後量子安全開機",
+            "composite Secure Boot",
+            "MLDSA87-ECDSA"
+          ],
+          "w": 1.0
+        },
+        {
+          "term": "嵌入式控制器",
+          "aliases": [
+            "Embedded Controller"
+          ],
+          "w": 0.7,
+          "requires_any": [
+            "PQC",
+            "後量子",
+            "量子",
+            "信任根",
+            "安全開機"
+          ]
+        },
+        {
+          "term": "EC",
+          "w": 0.5,
+          "requires_any": [
+            "PQC",
+            "後量子",
+            "信任根",
+            "安全開機"
+          ],
+          "note": "EC 須單字邊界＋大小寫敏感"
+        },
+        {
+          "term": "Windows 27H2",
+          "aliases": [
+            "Windows 2028",
+            "Windows 28H2"
+          ],
+          "w": 0.6,
+          "requires_any": [
+            "PQC",
+            "後量子",
+            "安全開機",
+            "Secure Boot"
+          ]
+        },
+        {
+          "term": "微碼認證",
+          "aliases": [
+            "microcode authentication",
+            "抗量子微碼"
+          ],
+          "w": 0.6
+        },
+        {
+          "term": "ArmorBoot",
+          "w": 0.6
+        },
+        {
+          "term": "ArmorFlash",
+          "w": 0.6
         }
       ]
     },
@@ -1472,6 +1646,13 @@
             "AI",
             "代理"
           ]
+        },
+        {
+          "term": "KYA",
+          "aliases": [
+            "Know Your Agent"
+          ],
+          "w": 0.8
         }
       ]
     },
@@ -1605,6 +1786,136 @@
           "w": 0.7
         }
       ]
+    },
+    {
+      "id": "G24_iot_compliance",
+      "name": "IoT 法規／產品資安檢測",
+      "weight": 0.8,
+      "window": "long",
+      "keywords": [
+        {
+          "term": "EN 18031",
+          "aliases": [
+            "EN18031"
+          ],
+          "w": 1.0
+        },
+        {
+          "term": "RED資安",
+          "aliases": [
+            "RED-DA",
+            "無線電設備指令"
+          ],
+          "w": 0.8,
+          "requires_any": [
+            "資安",
+            "網路安全",
+            "EN 18031"
+          ]
+        },
+        {
+          "term": "ETSI EN 303 645",
+          "aliases": [
+            "EN 303 645"
+          ],
+          "w": 0.8
+        },
+        {
+          "term": "Cyber Trust Mark",
+          "aliases": [
+            "網路信任標章"
+          ],
+          "w": 0.8
+        },
+        {
+          "term": "資安檢測",
+          "w": 0.6,
+          "requires_any": [
+            "標檢局",
+            "強制",
+            "產品",
+            "EN 18031"
+          ]
+        },
+        {
+          "term": "IEC 62443",
+          "aliases": [
+            "IEC 62443-4-1",
+            "IEC 62443-4-2"
+          ],
+          "w": 0.6
+        },
+        {
+          "term": "聯網設備",
+          "aliases": [
+            "聯網家電",
+            "物聯網設備",
+            "IoT設備"
+          ],
+          "w": 0.5,
+          "requires_any": [
+            "資安",
+            "入侵",
+            "漏洞",
+            "檢測"
+          ]
+        },
+        {
+          "term": "預設密碼",
+          "w": 0.4,
+          "requires_any": [
+            "禁止",
+            "法規",
+            "資安"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G25_cyber_resilience_backup",
+      "name": "資安韌性／防勒索備份",
+      "weight": 0.6,
+      "window": "medium",
+      "keywords": [
+        {
+          "term": "不可變備份",
+          "aliases": [
+            "不可變快照",
+            "Immutable"
+          ],
+          "w": 0.9
+        },
+        {
+          "term": "Airgap",
+          "aliases": [
+            "Air-gap",
+            "隔離備份",
+            "離線備份"
+          ],
+          "w": 0.8
+        },
+        {
+          "term": "資安韌性",
+          "aliases": [
+            "網路韌性"
+          ],
+          "w": 0.5,
+          "requires_any": [
+            "備份",
+            "還原",
+            "勒索"
+          ]
+        },
+        {
+          "term": "備份",
+          "w": 0.4,
+          "requires_any": [
+            "勒索",
+            "駭客",
+            "刪除"
+          ]
+        }
+      ]
     }
   ],
   "global_negative_terms": [
@@ -1631,6 +1942,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "SAP/ERP 為主，未見資安揭露",
       "aliases": [
         "東捷"
       ]
@@ -1657,6 +1971,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "智慧資安（無密碼/零信任）為主軸之一，占比未揭露",
       "aliases": [
         "偉康"
       ]
@@ -1685,29 +2002,10 @@
       "pqc_embedded": false,
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
-    },
-    {
-      "code": "6751",
-      "name": "智聯服務",
-      "groups": [
-        "G09_si_rotation"
-      ],
-      "code_verified": true,
-      "purity_tier": "?",
-      "cyber_rev_pct": null,
-      "purity_source": "未查",
-      "purity_as_of": "2026-12-02",
-      "security_hw_pct": null,
-      "ai_capability": "none",
-      "pqc_embedded": false,
-      "pqc_stage": [],
-      "security_rev_yoy": null,
-      "relation_verified": true,
       "listing": "TWSE/TPEx",
-      "aliases": [
-        "智聯"
-      ]
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "13 項 PQC 演算法 CAVP；目標 2028 PQC/融合機貢獻半數獲利；占比未揭露"
     },
     {
       "code": "6163",
@@ -1717,7 +2015,7 @@
       ],
       "code_verified": true,
       "purity_tier": "C",
-      "cyber_rev_pct": null,
+      "cyber_rev_pct": 6.5,
       "purity_source": "系統整合／政府標案，資安為四大領域之一，比重未揭露",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": null,
@@ -1726,7 +2024,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "資安應用服務約 6.5%（2025 年報計算）"
     },
     {
       "code": "6148",
@@ -1746,7 +2047,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "代理及系統整合 80%，資安未揭露"
     },
     {
       "code": "7823",
@@ -1767,6 +2071,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "訂閱 >90%（XCockpit），資安占比未單獨揭露",
       "aliases": [
         "奧義賽博",
         "奧義智慧"
@@ -1791,7 +2098,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "資安約 10%（2024 公司說法）"
     },
     {
       "code": "7765",
@@ -1812,7 +2122,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "年報：資安業務 100%"
     },
     {
       "code": "6690",
@@ -1823,7 +2136,7 @@
       ],
       "code_verified": true,
       "purity_tier": "A",
-      "cyber_rev_pct": 100,
+      "cyber_rev_pct": 88.22,
       "purity_source": "MoneyDJ 2025 年報：資訊安全業務 100%",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": null,
@@ -1834,6 +2147,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "年報：資訊安全服務 88.22%（2025，數位時代整理；MoneyDJ 列 100%）",
       "aliases": [
         "安碁"
       ]
@@ -1846,7 +2162,7 @@
       ],
       "code_verified": true,
       "purity_tier": "B",
-      "cyber_rev_pct": 44,
+      "cyber_rev_pct": 47,
       "purity_source": "2025 資安軟硬體 44%；2026 AI 伺服器成長稀釋中",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": null,
@@ -1856,7 +2172,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "網路與資安合計 47%（2026 前三季）"
     },
     {
       "code": "2453",
@@ -1876,7 +2195,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "系統整合 77%、維修 23%，未見資安"
     },
     {
       "code": "6112",
@@ -1887,7 +2209,7 @@
       ],
       "code_verified": true,
       "purity_tier": "C",
-      "cyber_rev_pct": null,
+      "cyber_rev_pct": 5.4,
       "purity_source": "代理與整合，未揭露",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": null,
@@ -1897,7 +2219,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "資安 5.4%（2026 前三季）"
     },
     {
       "code": "2471",
@@ -1917,7 +2242,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "系統整合，未見資安"
     },
     {
       "code": "6140",
@@ -1937,28 +2265,12 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "資服/系統整合，未見資安",
       "aliases": [
         "訊達電腦"
       ]
-    },
-    {
-      "code": "6870",
-      "name": "騰雲",
-      "groups": [
-        "G09_si_rotation"
-      ],
-      "code_verified": true,
-      "purity_tier": "C",
-      "cyber_rev_pct": null,
-      "purity_source": "電商系統，未揭露",
-      "purity_as_of": "2026-12-02",
-      "security_hw_pct": null,
-      "ai_capability": "none",
-      "pqc_embedded": false,
-      "pqc_stage": [],
-      "security_rev_yoy": null,
-      "relation_verified": true,
-      "listing": "TWSE/TPEx"
     },
     {
       "code": "2468",
@@ -1969,7 +2281,7 @@
       ],
       "code_verified": true,
       "purity_tier": "C",
-      "cyber_rev_pct": null,
+      "cyber_rev_pct": 4,
       "purity_source": "金融系統整合，未揭露",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": null,
@@ -1978,7 +2290,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "網路及資安 4%（2026Q3）"
     },
     {
       "code": "6689",
@@ -1998,7 +2313,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "AWS 服務整合雲端、數據、資安與 AI；資安未拆分"
     },
     {
       "code": "3564",
@@ -2009,9 +2327,9 @@
       ],
       "code_verified": true,
       "purity_tier": "A",
-      "cyber_rev_pct": 88,
-      "purity_source": "網路通訊設備 94%（2024），以網安平台為主，伺服器約 12%",
-      "security_hw_pct": 88,
+      "cyber_rev_pct": 86,
+      "purity_source": "2025 1–3Q 網路安全平台約 86%；伺服器占比上升，純度往下",
+      "security_hw_pct": 86,
       "hw_source": "網路通訊設備 94%（2024），以網安平台為主，伺服器約 12%",
       "recent_note": "2026Q3 營收 9.2 億創高",
       "ai_capability": "none",
@@ -2021,7 +2339,11 @@
       "pqc_embedded": false,
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-22",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "網路安全平台約 86%"
     },
     {
       "code": "6245",
@@ -2044,7 +2366,10 @@
       "pqc_embedded": false,
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "網路安全約 74%；IEC 62443-4-1（2026-05）；PQC uCPE PoC"
     },
     {
       "code": "6416",
@@ -2068,6 +2393,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "網路安全 66%＋SD-WAN 21%",
       "aliases": [
         "瑞祺"
       ]
@@ -2076,9 +2404,11 @@
       "code": "3529",
       "name": "力旺",
       "groups": [
+        "G04_regulation",
         "G07_security_chip",
         "G17_pqc_hw_spec",
-        "G23_device_identity"
+        "G23_device_identity",
+        "G24_iot_compliance"
       ],
       "code_verified": true,
       "purity_tier": "N",
@@ -2094,36 +2424,20 @@
       "pqc_embedded": false,
       "purity_as_of": "2026-12-06",
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "PUF 安全 IP 14.5%（年增 213%）；PQC IP 獲 BMC 業者導入"
     },
     {
       "code": "4919",
       "name": "新唐",
       "groups": [
+        "G04_regulation",
         "G07_security_chip",
         "G17_pqc_hw_spec",
-        "G23_device_identity"
-      ],
-      "code_verified": true,
-      "purity_tier": "N",
-      "cyber_rev_pct": null,
-      "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
-      "security_hw_pct": null,
-      "ai_capability": "none",
-      "pqc_embedded": true,
-      "pqc_stage": [
-        "chip"
-      ],
-      "security_rev_yoy": null,
-      "relation_verified": true,
-      "listing": "TWSE/TPEx"
-    },
-    {
-      "code": "2344",
-      "name": "華邦電",
-      "groups": [
-        "G07_security_chip",
-        "G10_pqc_network_finance"
+        "G23_device_identity",
+        "G24_iot_compliance"
       ],
       "code_verified": true,
       "purity_tier": "N",
@@ -2138,6 +2452,36 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "recent_note": "亦供應筆電 EC（推論），PQC 安全開機受惠",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "法說（2026-08）：越來越多產品 PQC ready；CRA 客戶詢問最多，案子下半年到明年開花"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "groups": [
+        "G04_regulation",
+        "G07_security_chip",
+        "G10_pqc_network_finance",
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": true,
+      "pqc_stage": [
+        "chip"
+      ],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "TrustME PQC NOR（LMS），單價為傳統 3–4 倍；CRA kit",
       "aliases": [
         "華邦"
       ]
@@ -2146,19 +2490,26 @@
       "code": "2337",
       "name": "旺宏",
       "groups": [
-        "G07_security_chip"
+        "G04_regulation",
+        "G07_security_chip",
+        "G17_pqc_hw_spec",
+        "G24_iot_compliance"
       ],
       "code_verified": true,
       "purity_tier": "N",
       "cyber_rev_pct": null,
-      "purity_source": "非資安本業：題材關聯股（晶片／網通／無人機）",
+      "purity_source": "ArmorFlash/ArmorBoot 對應 CRA、IEC 62443、ISO 21434；使用傳統演算法（AES/ECDSA），未見公開 PQC",
       "security_hw_pct": null,
       "ai_capability": "none",
       "pqc_embedded": false,
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-22",
+      "benefit_level": "spec",
+      "mention_evidence": "product_only",
+      "mention_source": "ArmorFlash/ArmorBoot（CRA、IEC 62443），傳統演算法"
     },
     {
       "code": "5274",
@@ -2178,7 +2529,10 @@
       "pqc_embedded": false,
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "Caliptra 2.x 信任根、AST1080 PQC 安全晶片（樣品 2026Q3）"
     },
     {
       "code": "2412",
@@ -2201,7 +2555,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "中華資安母公司；上網資安服務"
     },
     {
       "code": "3704",
@@ -2222,6 +2579,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "PQC 網通族群之一；資安為附加題材",
       "aliases": [
         "合勤"
       ]
@@ -2242,7 +2602,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "CES/MWC 2026 展 PQC 模組；O-RU 依 FIPS 140-3 L2 設計；OCP 展 PQC 方案"
     },
     {
       "code": "3558",
@@ -2261,7 +2624,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "2026 法說聚焦 AI 基礎架構、400G 交換器；未提資安"
     },
     {
       "code": "2458",
@@ -2279,7 +2645,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "非紅無人機晶片（G11），未提資安"
     },
     {
       "code": "6695",
@@ -2297,7 +2666,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "非紅無人機 AI 影像 SoC（G11），未提資安"
     },
     {
       "code": "6243",
@@ -2315,7 +2687,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "法說（2025-12）：32 位元 EC 功能擴展至資安"
     },
     {
       "code": "7714",
@@ -2327,8 +2702,8 @@
       ],
       "code_verified": true,
       "purity_tier": "A",
-      "cyber_rev_pct": 93,
-      "purity_source": "MoneyDJ 2025：資安硬體37/軟體29/訂閱26/人力及雲端7",
+      "cyber_rev_pct": 88,
+      "purity_source": "2025 資安 100%；2026H1 另有 AI 無人載具約 12%，實際約 88%",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": 37,
       "hw_source": "資安硬體轉售 37%＋軟體 29%（代理商）",
@@ -2339,6 +2714,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "2025 資安 100%；2026H1 另有 AI 無人載具約 12%",
       "aliases": [
         "創泓"
       ]
@@ -2361,7 +2739,10 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "none_found",
+      "mention_source": "雲端與系統整合，未見資安"
     },
     {
       "code": "8272",
@@ -2378,8 +2759,8 @@
       ],
       "code_verified": true,
       "purity_tier": "B",
-      "cyber_rev_pct": 40,
-      "purity_source": "零信任身分認證／MFA 約 40%，其餘多為 PKI／憑證安全軟體，實際純度可能更高，待年報確認",
+      "cyber_rev_pct": 76,
+      "purity_source": "安全認證 41%＋科技金融 35%（2026H1）；年報稱全部屬資安方案",
       "purity_as_of": "2026-12-02",
       "security_hw_pct": null,
       "ai_capability": "partial",
@@ -2393,6 +2774,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "安全認證 41%、科技金融 35%（2026H1），年報稱全部屬資安方案",
       "aliases": [
         "全景"
       ]
@@ -2419,6 +2803,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "direct",
+      "mention_evidence": "product_only",
+      "mention_source": "網路安全＋ADC；占比未揭露；虧損",
       "aliases": [
         "安瑞"
       ]
@@ -2434,13 +2821,16 @@
       "purity_tier": "?",
       "cyber_rev_pct": null,
       "security_hw_pct": null,
-      "purity_source": "網安平台＋工業電腦，比重未查；子公司椰棗科技做 OT 資安",
+      "purity_source": "2026-05 新聞稿：PQC-ready 邊緣資安平台；子公司椰棗做 OT 資安；占比未查",
       "ai_capability": "none",
       "pqc_embedded": false,
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "2026-05 新聞稿：PQC-ready 邊緣資安平台；子公司椰棗做 OT 資安；占比未查"
     },
     {
       "code": "6533",
@@ -2464,6 +2854,9 @@
       "security_rev_yoy": null,
       "relation_verified": true,
       "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "product_only",
+      "mention_source": "AndeSentry/TEE；與振生合作 PQC RISC-V",
       "aliases": [
         "晶心"
       ]
@@ -2488,7 +2881,15 @@
       "purity_source": "寬頻平台加入 Secure Boot＋PQC、50G-PON 閘道處理器支援 PQC；尚無實質營收，PQC 為規格不單獨計價",
       "security_rev_yoy": null,
       "relation_verified": true,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "vendor_victim_terms": [
+        "Airoha",
+        "達發",
+        "RACE"
+      ],
+      "benefit_level": "spec",
+      "mention_evidence": "product_only",
+      "mention_source": "50G-PON 閘道支援 PQC＋Secure Boot"
     },
     {
       "code": "7737",
@@ -2509,6 +2910,9 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "relation_verified": true,
+      "benefit_level": "spec",
+      "mention_evidence": "product_only",
+      "mention_source": "點點簽電子簽章＋行動自然人憑證（興櫃）",
       "aliases": [
         "凱鈿行動科技"
       ]
@@ -2531,6 +2935,9 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "inferred",
+      "mention_source": "電信門號電子卡為推論",
       "aliases": [
         "台灣大哥大",
         "台哥大"
@@ -2553,7 +2960,10 @@
       "pqc_embedded": false,
       "pqc_stage": [],
       "security_rev_yoy": null,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "inferred",
+      "mention_source": "電信門號電子卡為推論"
     },
     {
       "code": "5258",
@@ -2567,12 +2977,15 @@
       "security_hw_pct": null,
       "ai_capability": "none",
       "purity_as_of": "2026-12-06",
-      "relation_verified": false,
+      "relation_verified": true,
       "purity_source": "EMV 刷卡機；尚未查到 PQC 布局，觀察名單",
       "pqc_embedded": false,
       "pqc_stage": [],
       "security_rev_yoy": null,
       "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "PCI PTS 7.0 安全規範帶動換機（7-11、全家、中華郵政）；未見 PQC",
       "aliases": [
         "虹堡科技"
       ]
@@ -2590,12 +3003,15 @@
       "security_hw_pct": null,
       "ai_capability": "none",
       "purity_as_of": "2026-12-06",
-      "relation_verified": false,
+      "relation_verified": true,
       "purity_source": "FaceMe 臉部辨識／eKYC，周邊推論",
       "pqc_embedded": false,
       "pqc_stage": [],
       "security_rev_yoy": null,
-      "listing": "TWSE/TPEx"
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "FaceMe eKYC/FIDO、SDK 防注入攻擊；Computer Vision 約占 5.6%（2026Q2，非全屬資安）"
     },
     {
       "code": "3454",
@@ -2616,9 +3032,509 @@
       "pqc_stage": [],
       "security_rev_yoy": null,
       "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "inferred",
+      "mention_source": "C2PA 拍攝端簽章為推論",
       "aliases": [
         "晶睿通訊"
       ]
+    },
+    {
+      "code": "3014",
+      "name": "聯陽",
+      "groups": [
+        "G07_security_chip",
+        "G17_pqc_hw_spec"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "purity_as_of": "2026-12-06",
+      "purity_source": "筆電嵌入式控制器（EC）；Dell 2026 商用 PC 以升級 EC 強化信任根，PQC 安全開機為推論受惠",
+      "pqc_embedded": true,
+      "pqc_stage": [
+        "chip"
+      ],
+      "security_rev_yoy": null,
+      "relation_verified": false,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "theme",
+      "mention_evidence": "inferred",
+      "mention_source": "EC 取得代理式 AI PC 平台 design win；資安/PQC 未見公開說法（Microchip 已推 PQC EC）"
+    },
+    {
+      "code": "8932",
+      "name": "智通",
+      "groups": [
+        "G01_ai_security",
+        "G05_incident"
+      ],
+      "code_verified": true,
+      "purity_tier": "?",
+      "cyber_rev_pct": null,
+      "purity_source": "子公司 GLN（馬來西亞）FraudEyes 防詐、Captivity/Slaughtery/Infiltration；市場在東南亞；資安營收未揭露，軟體事業以專案建置為主",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "note": "觀察區，不進前 10；與台灣法規/標案連動低",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "法說：GLN FraudEyes 等四套資安方案（東南亞）；占比未揭露",
+      "observe_only": true
+    },
+    {
+      "code": "6146",
+      "name": "耕興",
+      "groups": [
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "C",
+      "cyber_rev_pct": null,
+      "purity_source": "EN 18031 資安檢測：在手訂單 6000 多萬元，預期年貢獻 1–2 億元（約占營收 2–4%，推估）；標檢局草案擬 2027 年初強制產品資安檢測",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "EN 18031 資安檢測在手 6000 多萬元、預期年 1–2 億"
+    },
+    {
+      "code": "7805",
+      "name": "威聯通",
+      "groups": [
+        "G05_incident",
+        "G25_cyber_resilience_backup",
+        "G04_regulation"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "NAS 防勒索備份（HBS、Airgap+、不可變快照）；IEC 62443-4-1（2026-09）；CRA 合規全線；資安營收未揭露",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "vendor_victim_terms": [
+        "QNAP",
+        "威聯通"
+      ],
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "防勒索備份、IEC 62443-4-1、CRA 合規全線"
+    },
+    {
+      "code": "3022",
+      "name": "威強電",
+      "groups": [
+        "G04_regulation",
+        "G14_security_hw_platform",
+        "G24_iot_compliance",
+        "G25_cyber_resilience_backup"
+      ],
+      "code_verified": true,
+      "purity_tier": "?",
+      "cyber_rev_pct": null,
+      "purity_source": "法說（2026-03/06/12）：大型防火牆專案、資安需求、歐盟 CRA 帶動新機換代；德國鐵路大型資安專案 2026Q4 放量；12/2 法說稱網通資安需求帶動 2027 訂單能見度。資安營收未揭露；另持有威聯通約 24%",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "note": "網通資安平台＋威聯通代理",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "法說：大型防火牆專案、CRA 換機、德國鐵路資安專案"
+    },
+    {
+      "code": "5388",
+      "name": "中磊",
+      "groups": [
+        "G10_pqc_network_finance",
+        "G17_pqc_hw_spec",
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "寬頻 CPE/企業網通代工；資安為規格。2026-12-18 法說：PQC 需在設計初期改用硬體，企業級先導入，需數年",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": true,
+      "pqc_stage": [
+        "equipment"
+      ],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "12/18 法說：PQC 需硬體重設計、企業級先導入"
+    },
+    {
+      "code": "2379",
+      "name": "瑞昱",
+      "groups": [
+        "G07_security_chip",
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "車用乙太網路晶片通過 ASIL-D、MACsec，延伸至人形機器人；未見公開 PQC",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "vendor_victim_terms": [
+        "Realtek",
+        "瑞昱"
+      ],
+      "benefit_level": "spec",
+      "mention_evidence": "product_only",
+      "mention_source": "車用乙太網路 MACsec＋ASIL-D"
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "groups": [
+        "G07_security_chip",
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "Wi-Fi/5G/Filogic 閘道 SoC；資安為規格；每月發布晶片安全公告；2026 Q2/Q3 法說未把資安列為成長題材",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "vendor_victim_terms": [
+        "MediaTek",
+        "聯發科"
+      ],
+      "benefit_level": "spec",
+      "mention_evidence": "none_found",
+      "mention_source": "法說未把資安列為成長題材；監控漏洞"
+    },
+    {
+      "code": "5269",
+      "name": "祥碩",
+      "groups": [
+        "G07_security_chip"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "USB/PCIe 控制晶片；2018 CTS Labs「Chimera」晶片組漏洞前例；2026 法說未提資安（PCIe Switch 應用含 NAS/IPC）",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "vendor_victim_terms": [
+        "ASMedia",
+        "祥碩"
+      ],
+      "benefit_level": "spec",
+      "mention_evidence": "none_found",
+      "mention_source": "法說未提資安；監控漏洞"
+    },
+    {
+      "code": "3694",
+      "name": "海華",
+      "groups": [
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "Wi-Fi/BT 模組；2025-12 法說未提資安；2025-07 曾發布遭駭重訊（受害者）",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": false,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "none",
+      "mention_evidence": "none_found",
+      "mention_source": "法說未提資安；EN 18031 模組推論不成立；2025-07 曾遭駭"
+    },
+    {
+      "code": "6546",
+      "name": "正基",
+      "groups": [
+        "G24_iot_compliance"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "Wi-Fi/5G RedCap 模組；2026-04 法說未提資安",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": false,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "none",
+      "mention_evidence": "none_found",
+      "mention_source": "法說未提資安；EN 18031 模組推論不成立；追蹤 SoM＋CRA"
+    },
+    {
+      "code": "6462",
+      "name": "神盾",
+      "groups": [
+        "G13_identity_sovereign",
+        "G21_ai_agent_identity",
+        "G07_security_chip"
+      ],
+      "code_verified": true,
+      "purity_tier": "C",
+      "cyber_rev_pct": null,
+      "purity_source": "FIDO 認證端到端身分驗證；副總張心玲任 FIDO 台灣分會會長；本業指紋辨識/IP/Chiplet",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "FIDO 認證產品；FIDO 台灣分會會長"
+    },
+    {
+      "code": "8054",
+      "name": "安國",
+      "groups": [
+        "G02_pqc",
+        "G07_security_chip",
+        "G17_pqc_hw_spec"
+      ],
+      "code_verified": true,
+      "purity_tier": "N",
+      "cyber_rev_pct": null,
+      "purity_source": "與振生合作 PUF-based PQC，取得 FIPS 140-3 CAVP、FIPS 203/204 認證；本業 Arm CPU 平台/ASIC",
+      "purity_as_of": "2026-12-22",
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": true,
+      "pqc_stage": [
+        "ip_license",
+        "chip"
+      ],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "與振生 PUF-PQC，FIPS 203/204 CAVP"
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": 8.9,
+      "security_hw_pct": null,
+      "ai_capability": "reseller",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-22",
+      "code": "8099",
+      "name": "大世科",
+      "groups": [
+        "G01_ai_security",
+        "G09_si_rotation"
+      ],
+      "purity_tier": "C",
+      "purity_source": "通訊協作／網路／資安合計 8.9%（2026 前三季，數位時代整理）",
+      "benefit_level": "material",
+      "mention_evidence": "disclosed_pct",
+      "mention_source": "通訊協作/網路/資安合計 8.9%"
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "partial",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-22",
+      "code": "6752",
+      "name": "叡揚",
+      "groups": [
+        "G01_ai_security",
+        "G13_identity_sovereign",
+        "G09_si_rotation"
+      ],
+      "purity_tier": "?",
+      "purity_source": "資訊治理及資訊安全產品；資安占比未揭露",
+      "benefit_level": "material",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "資訊治理及資安產品，占比未揭露"
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": true,
+      "pqc_stage": [
+        "equipment"
+      ],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-23",
+      "purity_tier": "N",
+      "code": "2345",
+      "name": "智邦",
+      "groups": [
+        "G10_pqc_network_finance",
+        "G17_pqc_hw_spec",
+        "G07_security_chip"
+      ],
+      "purity_source": "AI 資料中心交換器整合 PQC 韌體與硬體安全規格（SSH、TLS、MACsec、Secure Boot）",
+      "benefit_level": "spec",
+      "mention_evidence": "product_only",
+      "mention_source": "中時 2026-12-14：網通 PQC 族群領頭羊；公司法說未見單獨談資安"
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": false,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-23",
+      "purity_tier": "N",
+      "code": "6263",
+      "name": "普萊德",
+      "groups": [
+        "G10_pqc_network_finance",
+        "G24_iot_compliance"
+      ],
+      "purity_source": "媒體列入網通 PQC 族群，未查到公司 PQC 產品說明；2025 年多次交換器重大漏洞（CVSS 9.x）",
+      "benefit_level": "theme",
+      "mention_evidence": "inferred",
+      "mention_source": "僅媒體族群歸類；另為漏洞受害者",
+      "vendor_victim_terms": [
+        "Planet",
+        "普萊德"
+      ]
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-23",
+      "purity_tier": "N",
+      "code": "3088",
+      "name": "艾訊",
+      "groups": [
+        "G24_iot_compliance",
+        "G04_regulation",
+        "G03_ot_semi"
+      ],
+      "purity_source": "IEC 62443-4-1 ML2；規劃首項 IEC 62443-4-2 SL2 產品認證，配合 CRA",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "新聞稿：IEC 62443-4-1 ML2、CRA 布局"
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-23",
+      "purity_tier": "N",
+      "code": "5289",
+      "name": "宜鼎",
+      "groups": [
+        "G24_iot_compliance",
+        "G04_regulation"
+      ],
+      "purity_source": "IEC 62443-4-1 流程認證（2025-12），涵蓋工控記憶體/儲存、邊緣 AI、韌體、SDK",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "新聞稿：IEC 62443-4-1、CRA 超前部署"
+    },
+    {
+      "code_verified": true,
+      "cyber_rev_pct": null,
+      "security_hw_pct": null,
+      "ai_capability": "none",
+      "pqc_embedded": false,
+      "pqc_stage": [],
+      "security_rev_yoy": null,
+      "relation_verified": true,
+      "listing": "TWSE/TPEx",
+      "purity_as_of": "2026-12-23",
+      "purity_tier": "N",
+      "code": "4585",
+      "name": "達明",
+      "groups": [
+        "G24_iot_compliance",
+        "G03_ot_semi"
+      ],
+      "purity_source": "TM AI Cobot S 取得全球首張 IEC 62443-4-2 SL2（DEKRA，2026-10）",
+      "benefit_level": "spec",
+      "mention_evidence": "call_or_pr",
+      "mention_source": "新聞稿：IEC 62443-4-2 SL2"
     }
   ],
   "watch_negative_stocks": [
@@ -2653,6 +3569,14 @@
   },
   "regulatory_countdown": [
     {
+      "date": "2026-09-11",
+      "event": "歐盟 CRA：漏洞與事件通報義務生效（已過）",
+      "groups": [
+        "G04_regulation",
+        "G24_iot_compliance"
+      ]
+    },
+    {
       "date": "2026-12-24",
       "event": "歐盟各國須提供至少一套 EUDI 數位身分錢包",
       "groups": [
@@ -2669,6 +3593,14 @@
       ]
     },
     {
+      "date": "2027-01-01",
+      "event": "標檢局草案：產品資安檢測擬 2027 年初強制（日期為預估，待公告）",
+      "groups": [
+        "G24_iot_compliance"
+      ],
+      "estimated": true
+    },
+    {
       "date": "2027-03-15",
       "event": "TLS 憑證最長 100 天",
       "groups": [
@@ -2677,11 +3609,29 @@
       ]
     },
     {
+      "date": "2027-12-11",
+      "event": "歐盟 CRA 全面適用：聯網產品須安全開機、安全更新、SBOM、不得外露除錯介面",
+      "groups": [
+        "G04_regulation",
+        "G24_iot_compliance",
+        "G07_security_chip",
+        "G17_pqc_hw_spec"
+      ]
+    },
+    {
       "date": "2027-12-24",
       "event": "歐盟受監管業者須接受 EUDI 錢包（約一年後）",
       "groups": [
         "G20_digital_wallet",
         "G19_e_signature"
+      ]
+    },
+    {
+      "date": "2028-12-31",
+      "event": "微軟目標：Windows 2028 版本起新機預設 PQC 安全開機（27H2 為廠商選配）",
+      "groups": [
+        "G17_pqc_hw_spec",
+        "G07_security_chip"
       ]
     },
     {
@@ -2820,8 +3770,9 @@
         "G23_device_identity"
       ],
       "proxy_codes": [
+        "3529",
         "6533",
-        "3529"
+        "8054"
       ]
     },
     {
@@ -2867,6 +3818,47 @@
         "G21_ai_agent_identity"
       ],
       "proxy_codes": []
+    },
+    {
+      "name": "國際檢測驗證機構",
+      "aliases": [
+        "SGS",
+        "TÜV",
+        "TUV",
+        "DEKRA",
+        "德凱",
+        "Nemko",
+        "德國萊因"
+      ],
+      "groups": [
+        "G24_iot_compliance"
+      ],
+      "proxy_codes": [
+        "6146"
+      ]
+    },
+    {
+      "name": "睿控網安",
+      "aliases": [
+        "TXOne",
+        "TXOne Networks"
+      ],
+      "groups": [
+        "G03_ot_semi",
+        "G24_iot_compliance"
+      ],
+      "proxy_codes": []
+    },
+    {
+      "name": "四零四科技",
+      "aliases": [
+        "Moxa"
+      ],
+      "groups": [
+        "G24_iot_compliance",
+        "G03_ot_semi"
+      ],
+      "proxy_codes": []
     }
   ],
   "accelerator_rule": {
@@ -2874,5 +3866,35 @@
     "tier_label": "C+",
     "multiplier": 0.8,
     "desc": "資安占比低但資安營收翻倍成長（如力旺），倍數由 0.25/0.3 提高到 0.8"
+  },
+  "risk_notes": [
+    "PC/伺服器 PQC 需求多被正常汰換週期吸收；受惠集中在 TPM/EC/BMC/安全 Flash/IP，而非 CPU 出貨量",
+    "連網晶片/代工（瑞昱、聯發科、達發、中磊、祥碩）資安為規格不單獨計價，法規帶來的是合規成本與守住 design-win，非新營收；同時承擔 SDK 漏洞擴散風險"
+  ],
+  "vendor_victim_rule": {
+    "desc": "個股的 vendor_victim_terms 與 G05 victim triggers 或下列詞同句出現時，該股標記 victim（負分、不計受惠）",
+    "extra_triggers": [
+      "漏洞",
+      "CVE",
+      "後門",
+      "修補",
+      "遭利用"
+    ],
+    "penalty": -1.0,
+    "window": "short"
+  },
+  "benefit_level_def": {
+    "direct": "資安為主要營收（A/B 級）",
+    "material": "有揭露或法說提及資安營收/訂單，但占比小",
+    "spec": "資安/PQC 為產品規格，守住 design-win，不單獨計價",
+    "theme": "關聯薄弱或僅推論，只列觀察區",
+    "none": "查無資安關聯，移除"
+  },
+  "mention_evidence_def": {
+    "disclosed_pct": "年報/法說揭露資安營收占比",
+    "call_or_pr": "法說或新聞稿提及資安產品、訂單或時程",
+    "product_only": "僅產品規格/報導，公司未在法說談",
+    "none_found": "法說與公開資訊均未見",
+    "inferred": "僅為推論"
   }
 }
