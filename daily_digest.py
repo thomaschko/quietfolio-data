@@ -479,6 +479,9 @@ def cyber_summary(cy):
             "next_node": cy.get("next_node"), "pqc_progress": cy.get("pqc_progress") or [],
             "risk_flags": cy.get("risk_flags") or [], "unlisted_entities": cy.get("unlisted_entities") or [],
             "n_accelerator_stale": len(cy.get("accelerator_stale") or []),
+            # v2026-12-22:規格受惠區(benefit_level=spec)、晶片／設備漏洞事件、風險提醒
+            "spec_beneficiaries": (cy.get("spec_beneficiaries") or [])[:8], "chip_vuln": cy.get("chip_vuln") or [],
+            "risk_notes": cy.get("risk_notes") or [],
             "notes": cy.get("notes") or []}
 
 

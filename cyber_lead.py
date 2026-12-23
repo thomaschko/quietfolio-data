@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""資安領先指標 cyberLeadSignals() v2026-12-02-cyber(規格 §6c)—— 每檔 0–100 的 lead_score,配分照規格、未經驗證。
+"""資安領先指標 cyberLeadSignals() v2026-12-22-cyber(規格 §6c)—— 每檔 0–100 的 lead_score,配分照規格、未經驗證。
 
 1. 美系品牌領先:us_transcripts/cyber_lead.json(FTNT / PANW / CHKP 法說「product revenue / billings / firewall refresh / hardware」
    段落的平均情緒,本季 > 上季且 > 0 = 轉正)→ G14 資安硬體股(純度 A/B)+30;

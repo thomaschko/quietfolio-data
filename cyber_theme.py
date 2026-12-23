@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""發酵雷達「資安」題材分組關鍵詞模組 v2026-12-02-cyber(規格:使用者 2026-12-02 cybersecurity_radar_spec.md)
+"""發酵雷達「資安」題材分組關鍵詞模組 v2026-12-22-cyber(規格:使用者 2026-12-02 cybersecurity_radar_spec.md)
 
 文章來源(2026-12-02 與使用者確認):
 - 鉅亨搜尋只搜少數主幹詞(ANCHORS;標題 + 摘要可做同句比對),可指定日期 → 第一次執行回補 BACKFILL_DAYS 天當基準
@@ -16,6 +16,14 @@ v2026-12-06(使用者 2026-12-05 規格增量 §6b-3~6b-6,設定檔 2026-12-06,2
 - 加速股:純度 C / N 且資安營收年增 ≥ 100% → C+ × 0.8;purity_as_of 超過 120 天標 accelerator_stale
 - relation_verified=false → 只列「觀察」區;listing=Emerging → 標「興櫃」(代號用櫃買中心興櫃公司清單驗證)
 - 新組(G15~G23)從加入日起累積基準,未滿 20 天不算該組暴增比,也不納入總分的暴增比比較
+
+v2026-12-22(使用者 2026-12-23 規格增量 §6b-7、§6b-8,設定檔 2026-12-23,25 組 64 檔):
+- 新組 G24 IoT 法規 / G25 資安韌性(同樣從加入日起累積基準)
+- 廠商漏洞 victim(theme_groups.vendor_victim_rule)→ 不入任何受惠名單;摘要「晶片／設備漏洞事件」列廠商與 CVE
+- benefit_level:direct / material → 受惠排序(前 10);spec → 「規格受惠」區;theme → 觀察區;none → 不進任何受惠名單
+- mention_evidence 為 none_found / inferred → 個股分數再 × 0.5
+- observe_only(智通)處理同 relation_verified=false;倒數節點 estimated=true → 摘要標「預估」
+- risk_notes:PQC 硬體組(G07 / G17)或 IoT 法規組(G24)今日有分數時附在輸出
 """
 import datetime as dt
 import glob
@@ -54,6 +62,10 @@ LEGACY_GROUP_MAX = 14          # G01~G14 是 2026-12-02 起就有的組(基準�
 DIVERGENCE_PP = 3.0
 DIVERGENCE_MIN = 3.0
 LEAD_MIN = 50
+MAIN_LEVELS = {"direct", "material"}
+WEAK_EVIDENCE = {"none_found", "inferred"}
+WEAK_EVIDENCE_MULT = 0.5
+RISK_NOTE_GROUPS = {"G07_security_chip", "G17_pqc_hw_spec", "G24_iot_compliance"}
 
 
 def _load(p, default):
@@ -239,13 +251,18 @@ def countdown_mults(cfg, today):
     for node in sorted(cfg.get("regulatory_countdown") or [], key=lambda x: x["date"]):
         days = (dt.date.fromisoformat(node["date"]) - today).days
         if days >= 0 and nxt is None:
-            nxt = {"date": node["date"], "event": node["event"], "days": days, "groups": node.get("groups") or []}
+            nxt = {"date": node["date"], "event": node["event"], "days": days, "groups": node.get("groups") or [],
+                   "estimated": bool(node.get("estimated")), "also": []}
+        elif days >= 0 and nxt["date"] == node["date"]:      # 同一天的其他節點(例:2027-01-01 CNSA 2.0 + 標檢局預估)
+            nxt["also"].append({"event": node["event"], "groups": node.get("groups") or [],
+                                "estimated": bool(node.get("estimated"))})
         if days < -30 or days > max(wins):
             continue
         mult = mults[-1] if days < 0 else max((m_ for w, m_ in zip(wins, mults) if days <= w), default=1.0)
         for gid in node.get("groups") or []:
             if mult > out.get(gid, {}).get("mult", 1.0):
-                out[gid] = {"mult": mult, "date": node["date"], "event": node["event"], "days": days}
+                out[gid] = {"mult": mult, "date": node["date"], "event": node["event"], "days": days,
+                            "estimated": bool(node.get("estimated"))}
     return out, nxt
 
 
@@ -462,7 +479,8 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
                 if v["code"] not in vcodes:
                     vcodes.add(v["code"])
                     victims.append({"code": v["code"], "name": v["name"], "trigger": v["trigger"], "date": k,
-                                    "sentence": v.get("sentence")})
+                                    "sentence": v.get("sentence"), "kind": v.get("kind", "incident"),
+                                    "term": v.get("term"), "cve": v.get("cve") or [], "penalty": v.get("penalty")})
             flags += p.get("flags") or []
             ment |= set(p.get("mentioned") or [])
             for code, gs in (p.get("stocks") or {}).items():
@@ -485,20 +503,24 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
         fm = FinMind(tok, budget=2 * len(stocks_ok) + 5)
     lead, lead_limits = CL.cyber_lead_signals(stocks_ok, hist["days"], today, days_px, px, base, fm, pcc_get, sleep)
     limits += lead_limits
-    bens, observe = [], []
+    bens, observe, spec_bens = [], [], []
     for code, gs in sc.items():
         if code in vcodes or code in watch or code not in byname:
             continue
         st_ = byname[code]
+        level = st_.get("benefit_level") or "material"
+        if level == "none":
+            continue                                       # §6b-8:查無資安關聯 → 不進任何受惠名單
         tier, pmul = effective_tier(st_, cfg)
         # §6b-2:AI 防禦能力倍數只用在 G01 / G08 / G13;§6b:純度倍數乘在最後
         amul = am.get(st_.get("ai_capability") or "none", 1.0)
         raw_ = sum(v * (amul if g in am_groups else 1.0) for g, v in gs.items())
-        tot = round(raw_ * pmul, 2)
+        emul = WEAK_EVIDENCE_MULT if st_.get("mention_evidence") in WEAK_EVIDENCE else 1.0
+        tot = round(raw_ * pmul * emul, 2)
         if tot <= 0:
             continue
         tags = []
-        if tier == "C":
+        if tier == "C" and level in MAIN_LEVELS:
             if not rot:
                 continue                                   # C 級只在輪動訊號成立時列出
             tags.append("輪動／低純度")
@@ -513,16 +535,30 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
         hit_groups = sorted({g.split("@")[0] for g, v in gs.items() if g != "_mention" and v > 0})
         row = {"code": code, "name": st_["name"], "score": tot, "raw_score": round(raw_, 2),
                "purity_tier": tier, "cyber_rev_pct": st_.get("cyber_rev_pct"),
+               "benefit_level": level, "mention_evidence": st_.get("mention_evidence"),
+               "mention_source": st_.get("mention_source"),
                "ai_native": st_.get("ai_capability") == "native", "tags": tags + lead.get(code, {}).get("tags", []),
                "lead_score": lead.get(code, {}).get("score"), "groups": hit_groups,
                "pqc_stage": st_.get("pqc_stage") or [], "listing": st_.get("listing"),
                "windows": {g: stock_window(st_, g, cfg) for g in hit_groups if g in gcfg},
                "multipliers": {"group": {g: gmult.get(g, 1.0) for g in hit_groups if gmult.get(g, 1.0) != 1.0},
-                               "purity": pmul, "ai": amul if any(g in am_groups for g in hit_groups) else 1.0},
+                               "purity": pmul, "ai": amul if any(g in am_groups for g in hit_groups) else 1.0,
+                               "evidence": emul},
                "mentioned": "_mention" in gs, "price_pos": price_pos(code, days_px, px)}
-        (bens if st_.get("relation_verified", True) else observe).append(row)
+        if not st_.get("relation_verified", True) or st_.get("observe_only") or level == "theme":
+            observe.append(row)
+        elif level == "spec":
+            spec_bens.append(row)
+        else:
+            bens.append(row)
     bens.sort(key=lambda x: (TIER_ORDER.get(x["purity_tier"], 9), -x["score"]))
+    spec_bens.sort(key=lambda x: -x["score"])
     observe.sort(key=lambda x: -x["score"])
+    # 晶片／設備漏洞事件(§6b-7)
+    chip_vuln = [{"code": v["code"], "name": v["name"], "term": v.get("term"), "cve": v.get("cve") or [], "date": v["date"]}
+                 for v in victims if v.get("kind") == "vendor"]
+    graw = {g["id"]: g["today_raw"] + g["today_src4"] for g in groups}
+    risk_notes = list(cfg.get("risk_notes") or []) if any(graw.get(g, 0) > 0 for g in RISK_NOTE_GROUPS) else []
     # PQC 傳導進度(近 7 天,依 pqc_stage 彙總 PQC 組的個股原始分數)
     prog = {k: 0.0 for k in PQC_STAGE_ORDER}
     for i in range(7):
@@ -580,7 +616,8 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
            "total": round(total_series[-1], 3), "surge_ratio": tot_stat["ratio"], "z": tot_stat["z"],
            "baseline_days": tot_stat["baseline_days"],
            "groups": groups, "rotation_flag": rot, "ai_group_return_pct": ai_ret, "ai_group_day": ai_day,
-           "beneficiaries": bens[:15], "observe": observe[:10], "victims": victims, "watch_warnings": warnings,
+           "beneficiaries": bens[:15], "spec_beneficiaries": spec_bens[:10], "observe": observe[:10],
+           "victims": victims, "chip_vuln": chip_vuln, "risk_notes": risk_notes, "watch_warnings": warnings,
            "quantum_catalyst": sorted(qm), "countdown": {g: v for g, v in cdm.items()}, "next_node": next_node,
            "pqc_progress": pqc_progress, "risk_flags": rf, "unlisted_entities": sorted(set(ents)),
            "accelerator_stale": accel_stale,
@@ -596,7 +633,10 @@ def run(base=".", now=None, search=None, fetch4=None, names=None, pcc_get=None, 
                      "lead_score(0–100)配分照規格,未經驗證;只描述",
                      "組分數 ×(量子催化 1.3)×(法規倒數 1.1/1.2/1.3)→ 個股 × 純度 × AI;暴增比用未乘倍數的序列",
                      "C+ = 純度 C / N 但資安營收年增 ≥ 100%(× 0.8);relation_verified=false 的股票只列觀察區",
-                     "未上市實體(TWCA 等)與資安關鍵詞同句 → 計入對應組,proxy 個股得 0.3 倍"]}
+                     "未上市實體(TWCA 等)與資安關鍵詞同句 → 計入對應組,proxy 個股得 0.3 倍",
+                     "受惠排序只收 benefit_level direct / material;spec 列「規格受惠」區;theme 列觀察區;none 不列",
+                     "揭露證據 none_found / inferred 的個股分數 × 0.5",
+                     "廠商漏洞(vendor_victim_terms + 漏洞 / CVE / 後門…同句)→ 標 victim,不入受惠名單"]}
     json.dump(out, open(os.path.join(base, OUT), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return out
 
@@ -615,6 +655,8 @@ if __name__ == "__main__":
             print("   ", c, v["parts"])
     print("  領先＋未反映候選:", [(x["code"], x["name"], x["lead_score"]) for x in o["lead_candidates"]],
           " 背離:", o["divergence"], " 純度待更新:", len(o["purity_stale"]))
+    print("  規格受惠:", [(b["code"], b["name"], b["score"]) for b in o["spec_beneficiaries"][:8]])
+    print("  晶片漏洞:", o["chip_vuln"], " 風險提醒:", len(o["risk_notes"]))
     print("  受害者:", [(v["code"], v["name"], v["trigger"], v.get("sentence")) for v in o["victims"][:8]], " 觀察:", o["watch_warnings"])
     print("  代號驗證:")
     for r in o["code_check"]:

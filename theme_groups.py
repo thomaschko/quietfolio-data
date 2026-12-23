@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""題材分組關鍵詞引擎 v2026-12-02-cyber —— 通用(config/themes/*.json),第一個使用者是「資安」。
+"""題材分組關鍵詞引擎 v2026-12-22-cyber —— 通用(config/themes/*.json),第一個使用者是「資安」。
 
 比對規則(config.match_rules):
 - 含中日韓字的詞:去掉空白後子字串比對(「NIST 認證」= 「NIST認證」);詞的頭尾若是英數字,前後不可緊鄰英數字(OT資安 不中 BOT資安)
@@ -13,12 +13,16 @@ v2026-12-06(規格 §6b-3~6b-6):
 - stocks[].pqc_embedded 且 purity_tier N:該組命中的那一句要含 PQC / 後量子 / 安全開機才給分(規格受惠)
 - unlisted_entities:未上市實體名稱與任一組關鍵詞同句 → 計入它的組(w = ENTITY_W),proxy_codes 個股得該組分數 × PROXY_MULT
 - risk_flags:命中 RISK_TERMS(PQC-upgradable / 可升級PQC)→ firmware_upgrade_reduces_refresh
+v2026-12-22(規格 §6b-7):
+- vendor_victim_rule:stocks[].vendor_victim_terms(Airoha / QNAP / Realtek…)與 G05 victim triggers 或 extra_triggers
+  (漏洞 / CVE / 後門 / 修補 / 遭利用)同句 → 該股標 victim(kind=vendor,附句中 CVE 編號),計 penalty(-1.0)
+- 受害者優先:一篇文章裡被標 victim 的股票,這篇的正面映射分全部不計,只留 _victim 負分
 只描述,不構成買賣建議。
 """
 import math
 import re
 
-VERSION = "v2026-12-06-cyber"
+VERSION = "v2026-12-22-cyber"
 SENT_SPLIT = re.compile(r"[。！？；\n!?;]+")
 CJK = re.compile(r"[㐀-鿿豈-﫿]")
 ALNUM = "A-Za-z0-9"
@@ -27,6 +31,8 @@ EMBEDDED_REQ = ["PQC", "後量子", "安全開機"]
 ENTITY_W = 0.6            # 未上市實體帶動的組分數 = group.weight × 0.6(規格未定,事先設定)
 PROXY_MULT = 0.3          # 規格 §6b-6:proxy 個股得 0.3 倍映射分
 RISK_TERMS = {"PQC-upgradable": "firmware_upgrade_reduces_refresh"}
+CVE_RE = re.compile(r"CVE-\d{4}-\d{4,}")
+VICTIM_PENALTY = -1.0
 COMMON_WORD_NAMES = {"大量", "統一", "全家", "大同", "中華", "台灣", "國產", "新光", "遠東", "大眾", "第一"}
 
 
@@ -104,7 +110,7 @@ def score_article(text, cfg, m=None, company_names=None):
                     risk.append({"flag": RISK_TERMS[kw["term"]], "group": g["id"], "term": hit, "sentence": s[:80]})
                 if best is None or abs(sc) > abs(best["score"]) or (abs(sc) == abs(best["score"]) and sc < best["score"]):
                     best = {"score": round(sc, 4), "term": kw["term"], "w": kw["w"], "negated": neg}
-                    best_sent[g["id"]] = sn
+                    best_sent[g["id"]] = (s, sn)
         # 組的扣分詞:同句提到該組個股或觀察名單股才算(避免無關新聞的「搜索」「羈押」扣到整個題材)
         for s, sn in sents:
             p = m.any(g.get("penalty_terms"), s, sn)
@@ -150,7 +156,7 @@ def score_article(text, cfg, m=None, company_names=None):
             cur = groups_out.get(gid)
             if cur is None or (cur["score"] > 0 and not cur.get("penalty") and cur["score"] < sc):
                 groups_out[gid] = {"score": sc, "term": ent["name"], "w": ENTITY_W, "negated": False, "entity": True}
-                best_sent[gid] = hit_s[1]
+                best_sent[gid] = hit_s
             gsc = groups_out[gid]["score"]
             if gsc > 0:
                 for c in ent.get("proxy_codes") or []:
@@ -161,7 +167,8 @@ def score_article(text, cfg, m=None, company_names=None):
             continue
         for st in stocks:
             if gid in (st.get("groups") or []):
-                if st.get("pqc_embedded") and st.get("purity_tier") == "N" and not m.any(EMBEDDED_REQ, best_sent.get(gid, ""), best_sent.get(gid, "")):
+                bs, bsn = best_sent.get(gid, ("", ""))     # 2026-12-23 修:英數詞要用原句比對(去空白後「based PQC」會黏成 basedPQC)
+                if st.get("pqc_embedded") and st.get("purity_tier") == "N" and not m.any(EMBEDDED_REQ, bs, bsn):
                     continue                    # 規格受惠股:同句沒有 PQC / 後量子 / 安全開機 → 不計分
                 stock_hits.setdefault(st["code"], {})
                 stock_hits[st["code"]][gid] = max(stock_hits[st["code"]].get(gid, 0), r["score"])
@@ -171,6 +178,28 @@ def score_article(text, cfg, m=None, company_names=None):
             stock_hits.setdefault(c, {})
             if gid not in stock_hits[c]:
                 stock_hits[c][k] = max(stock_hits[c].get(k, 0), v)
+    # 廠商漏洞(§6b-7):vendor_victim_terms 與 victim trigger / extra_triggers 同句 → victim
+    vr = cfg.get("vendor_victim_rule") or {}
+    vtrig = [t for g in cfg["groups"] for t in ((g.get("victim_detection") or {}).get("triggers") or [])]
+    vtrig += list(vr.get("extra_triggers") or [])
+    seen_v = {v["code"] for v in victims}
+    for st in stocks:
+        terms = st.get("vendor_victim_terms")
+        if not terms or st["code"] in seen_v:
+            continue
+        for s, sn in sents:
+            vt, trig = m.any(terms, s, sn), m.any(vtrig, s, sn)
+            if vt and trig:
+                victims.append({"code": st["code"], "name": st["name"], "trigger": trig, "term": vt, "kind": "vendor",
+                                "cve": sorted(set(CVE_RE.findall(s))), "sentence": s[:80]})
+                seen_v.add(st["code"])
+                break
+    # 受害者優先:這篇被標 victim 的股票不拿正面分,改計 penalty
+    pen = vr.get("penalty", VICTIM_PENALTY)
+    for v in victims:
+        stock_hits[v["code"]] = {"_victim": pen}
+        v.setdefault("kind", "incident")
+        v["penalty"] = pen
     return {"groups": groups_out, "stock_hits": stock_hits, "mentioned": mentioned,
             "victims": victims, "flags": flags, "entities": entities, "risk_flags": risk}
 
