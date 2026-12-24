@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-23 22:48:54",
- "data_date": "2026-12-23",
+ "generated_at": "2026-12-24 20:02:44",
+ "data_date": "2026-12-24",
  "universe": "前200大(前60日平均成交值)",
  "universe_size": 200,
  "market_scan": {
   "上市": {
-   "scan_date": "2026-12-23",
+   "scan_date": "2026-12-24",
    "members": 148,
    "scanned": 148
   },
   "上櫃": {
-   "scan_date": "2026-12-23",
+   "scan_date": "2026-12-24",
    "members": 52,
    "scanned": 52
   }
@@ -28,29 +28,50 @@
   "COOLDOWN": 5
  },
  "market": {
-  "index_date": "2026-12-23",
-  "drawdown_from_20d_high": 0.1135,
+  "index_date": "2026-12-24",
+  "drawdown_from_20d_high": 0.0952,
   "market_stress": true
  },
  "backtest_note": "回測(2019–2026,前200大成交值股票池):扣成本後平均報酬為正,但與同一天在池內隨機買股、持有相同天數相比沒有顯著差異(樣本外 −0.42%,95% 信賴區間 −1.48%~+0.74%),報酬主要來自大盤急殺後的反彈。",
  "counts": {
-  "confirm": 0,
-  "noconfirm": 1,
-  "watch": 7
+  "confirm": 1,
+  "noconfirm": 0,
+  "watch": 6
  },
- "confirm": [],
- "noconfirm": [
+ "confirm": [
+  {
+   "code": "2880",
+   "name": "華南金",
+   "market": "上市",
+   "signal_date": "2026-12-24",
+   "turnover_rank": 139,
+   "close": 36.65,
+   "chg_today": 0.0339,
+   "drawdown_3d_max": 0.2318,
+   "drawdown_today": 0.1909,
+   "vol_mult_max_3d": 4.45,
+   "cap_dates": [
+    "2026-12-22"
+   ],
+   "ref_high": 45.3,
+   "trough_3d": 34.8,
+   "target": 41.1,
+   "stop": 31.71
+  }
+ ],
+ "noconfirm": [],
+ "watch": [
   {
    "code": "2455",
    "name": "全新",
    "market": "上市",
-   "signal_date": "2026-12-23",
-   "turnover_rank": 78,
-   "close": 266.5,
-   "chg_today": -0.0997,
+   "signal_date": "2026-12-24",
+   "turnover_rank": 76,
+   "close": 267.5,
+   "chg_today": 0.0038,
    "drawdown_3d_max": 0.2618,
-   "drawdown_today": 0.2618,
-   "vol_mult_max_3d": 2.33,
+   "drawdown_today": 0.259,
+   "vol_mult_max_3d": 2.31,
    "cap_dates": [
     "2026-12-23"
    ],
@@ -58,56 +79,15 @@
    "trough_3d": 266.5,
    "target": 323.2,
    "stop": 252.7
-  }
- ],
- "watch": [
-  {
-   "code": "4526",
-   "name": "東台",
-   "market": "上市",
-   "signal_date": "2026-12-23",
-   "turnover_rank": 183,
-   "close": 32.2,
-   "chg_today": -0.0852,
-   "drawdown_3d_max": 0.2648,
-   "drawdown_today": 0.2648,
-   "vol_mult_max_3d": 2.66,
-   "cap_dates": [
-    "2026-12-21"
-   ],
-   "ref_high": 43.8,
-   "trough_3d": 32.2,
-   "target": 39.16,
-   "stop": 30.66
-  },
-  {
-   "code": "2880",
-   "name": "華南金",
-   "market": "上市",
-   "signal_date": "2026-12-23",
-   "turnover_rank": 146,
-   "close": 35.45,
-   "chg_today": 0.0187,
-   "drawdown_3d_max": 0.2421,
-   "drawdown_today": 0.2174,
-   "vol_mult_max_3d": 6.85,
-   "cap_dates": [
-    "2026-12-21",
-    "2026-12-22"
-   ],
-   "ref_high": 45.3,
-   "trough_3d": 34.8,
-   "target": 41.1,
-   "stop": 31.71
   },
   {
    "code": "3450",
    "name": "聯鈞",
    "market": "上市",
-   "signal_date": "2026-12-23",
-   "turnover_rank": 90,
+   "signal_date": "2026-12-24",
+   "turnover_rank": 94,
    "close": 248.5,
-   "chg_today": -0.0996,
+   "chg_today": 0.0,
    "drawdown_3d_max": 0.2401,
    "drawdown_today": 0.2401,
    "vol_mult_max_3d": 2.25,
@@ -123,10 +103,10 @@
    "code": "3163",
    "name": "波若威",
    "market": "上櫃",
-   "signal_date": "2026-12-23",
-   "turnover_rank": 122,
+   "signal_date": "2026-12-24",
+   "turnover_rank": 119,
    "close": 337.5,
-   "chg_today": -0.0988,
+   "chg_today": 0.0,
    "drawdown_3d_max": 0.2347,
    "drawdown_today": 0.2347,
    "vol_mult_max_3d": 2.97,
@@ -142,13 +122,13 @@
    "code": "2891",
    "name": "中信金",
    "market": "上市",
-   "signal_date": "2026-12-23",
+   "signal_date": "2026-12-24",
    "turnover_rank": 51,
-   "close": 55.2,
-   "chg_today": 0.0018,
-   "drawdown_3d_max": 0.2089,
-   "drawdown_today": 0.1988,
-   "vol_mult_max_3d": 2.64,
+   "close": 56.4,
+   "chg_today": 0.0217,
+   "drawdown_3d_max": 0.2003,
+   "drawdown_today": 0.1814,
+   "vol_mult_max_3d": 2.3,
    "cap_dates": [
     "2026-12-22"
    ],
@@ -158,35 +138,15 @@
    "stop": 48.23
   },
   {
-   "code": "2886",
-   "name": "兆豐金",
-   "market": "上市",
-   "signal_date": "2026-12-23",
-   "turnover_rank": 102,
-   "close": 42.7,
-   "chg_today": 0.0118,
-   "drawdown_3d_max": 0.1936,
-   "drawdown_today": 0.1434,
-   "vol_mult_max_3d": 2.75,
-   "cap_dates": [
-    "2026-12-21",
-    "2026-12-22"
-   ],
-   "ref_high": 49.85,
-   "trough_3d": 42.2,
-   "target": 46.79,
-   "stop": 34.89
-  },
-  {
    "code": "3105",
    "name": "穩懋",
    "market": "上櫃",
-   "signal_date": "2026-12-23",
+   "signal_date": "2026-12-24",
    "turnover_rank": 9,
-   "close": 518.0,
-   "chg_today": -0.0991,
+   "close": 537.0,
+   "chg_today": 0.0367,
    "drawdown_3d_max": 0.1536,
-   "drawdown_today": 0.1536,
+   "drawdown_today": 0.1225,
    "vol_mult_max_3d": 2.04,
    "cap_dates": [
     "2026-12-22"
@@ -195,14 +155,33 @@
    "trough_3d": 518.0,
    "target": 574.4,
    "stop": 428.4
+  },
+  {
+   "code": "2886",
+   "name": "兆豐金",
+   "market": "上市",
+   "signal_date": "2026-12-24",
+   "turnover_rank": 96,
+   "close": 42.7,
+   "chg_today": -0.0,
+   "drawdown_3d_max": 0.1535,
+   "drawdown_today": 0.1434,
+   "vol_mult_max_3d": 2.75,
+   "cap_dates": [
+    "2026-12-22"
+   ],
+   "ref_high": 49.85,
+   "trough_3d": 42.2,
+   "target": 46.79,
+   "stop": 34.89
   }
  ],
  "data_quality": {
-  "usable": 1988,
+  "usable": 1987,
   "failed": 8,
   "official_dates": {
-   "上市": "2026-12-23",
-   "上櫃": "2026-12-23"
+   "上市": "2026-12-24",
+   "上櫃": "2026-12-24"
   },
   "official_source": {
    "上市": "證交所MI_INDEX(指定日期)",
@@ -210,16 +189,16 @@
   },
   "yahoo_last_dates": {
    "上市": {
-    "2026-12-23": 1078,
-    "2026-12-22": 12
+    "2026-12-24": 1081,
+    "2026-12-23": 8
    },
    "上櫃": {
-    "2026-12-23": 858,
-    "2026-12-22": 40
+    "2026-12-24": 869,
+    "2026-12-23": 29
    }
   },
-  "official_replaced": 1945,
-  "official_appended": 1,
+  "official_replaced": 1954,
+  "official_appended": 0,
   "official_inserted": 0
  }
 }
