@@ -74,6 +74,23 @@ def stock_names(stock):
     return [n for n in dict.fromkeys(names) if n]
 
 
+def victim_codes(sn, company_names):
+    """句中出現的公司代號;名稱整段落在另一家公司名稱裡的不算(2026-12-23 實測:「國泰金」裡的「泰金」6629 被誤判)"""
+    spans = []
+    for code, names in company_names.items():
+        for n in names:
+            if n in COMMON_WORD_NAMES:
+                continue
+            for mt in re.finditer(re.escape(n), sn):
+                spans.append((mt.start(), mt.end(), code))
+    out = []
+    for a, b, code in spans:
+        inside = any(a2 <= a and b <= b2 and (b2 - a2) > (b - a) and c2 != code for a2, b2, c2 in spans)
+        if not inside and code not in out:
+            out.append(code)
+    return out
+
+
 def score_article(text, cfg, m=None, company_names=None):
     """單篇文章 → {"groups": {gid: {"score", "term", "w"}}, "stock_hits": {code: {gid: score}}, "mentioned": set(code),
                    "victims": [{"code","name","trigger"}], "flags": [...]}"""
@@ -137,9 +154,8 @@ def score_article(text, cfg, m=None, company_names=None):
                 # 2026-12-02 實測:「受害」常是「受害於缺料」→ 同句還要有本組事件詞(駭客攻擊 / 遭駭 / 勒索軟體 / 資料外洩…)
                 if not trig or not m.any(gterms, s, sn):
                     continue
-                for code, names in company_names.items():
-                    if any(n in sn for n in names if n not in COMMON_WORD_NAMES):
-                        victims.append({"code": code, "name": names[0], "trigger": trig, "sentence": s[:80]})
+                for code in victim_codes(sn, company_names):
+                    victims.append({"code": code, "name": company_names[code][0], "trigger": trig, "sentence": s[:80]})
     # 未上市實體(§6b-6):名稱與任一組關鍵詞同句 → 計入它的組;proxy 個股得 0.3 倍
     gw = {g["id"]: g for g in cfg["groups"]}
     entities, proxy = [], {}

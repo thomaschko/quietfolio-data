@@ -473,3 +473,11 @@ def test_6b6_ec_windows_and_zyxel():
 def test_6b7_zyxel_g17_gap():
     r = _hits("中磊法說：PQC 需硬體重新設計")
     assert "G17_pqc_hw_spec" in r["groups"] and "5388" in r["stock_hits"]
+
+
+def test_victim_name_inside_longer_name():
+    cidx = {"2882": ["國泰金", "國泰銀行", "國泰銀", "國泰金控"], "6629": ["泰金"]}
+    r = TG.score_article("國泰世華銀驚傳遭駭　國泰金稱成功阻擋攻擊", CFG, TG.Matcher(), cidx)
+    assert [v["code"] for v in r["victims"]] == ["2882"]                                # 「泰金」在「國泰金」裡 → 不算
+    r = TG.score_article("泰金遭駭客攻擊", CFG, TG.Matcher(), cidx)
+    assert [v["code"] for v in r["victims"]] == ["6629"]                                # 單獨出現仍要標
