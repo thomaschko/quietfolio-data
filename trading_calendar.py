@@ -20,6 +20,23 @@ import json
 import datetime as dt
 
 DAY_RE = re.compile(r"^(20\d{6})\.json$")
+HOLIDAYS_FILE = os.path.join("config", "tw_market_holidays.json")   # 2026-12-28:證交所 API 沒涵蓋的休市日
+
+
+def extra_holidays(base="."):
+    """→ set('YYYYMMDD'):config/tw_market_holidays.json 列的休市日(列在裡面 = 非交易日)"""
+    try:
+        with open(os.path.join(base, HOLIDAYS_FILE), encoding="utf-8") as f:
+            rows = (json.load(f) or {}).get("dates") or []
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for r in rows:
+        try:
+            out.add(_norm(r.get("date") if isinstance(r, dict) else r))
+        except ValueError:
+            pass
+    return out
 
 
 def _norm(d):
@@ -46,12 +63,14 @@ def known_trading_days(base="."):
                 days.update(k for k in per_code if re.fullmatch(r"20\d{6}", k))
     except (OSError, ValueError, AttributeError):
         pass
-    return days
+    return days - extra_holidays(base)
 
 
-def check_trading_day(d, days):
-    """→ 'ok'(有開盤資料)/ 'unverified'(平日但沒有資料,無法確認)。週末 → ValueError。"""
+def check_trading_day(d, days, base="."):
+    """→ 'ok'(有開盤資料)/ 'unverified'(平日但沒有資料,無法確認)。週末、config 列的休市日 → ValueError。"""
     s = _norm(d)
+    if s in extra_holidays(base):
+        raise ValueError(f"{s} 是休市日({HOLIDAYS_FILE}),不是交易日")
     if s in days:
         return "ok"
     if dt.datetime.strptime(s, "%Y%m%d").weekday() >= 5:
@@ -63,3 +82,14 @@ def trading_days_between(after, upto, days):
     """(after, upto] 之間 repo 內確定的交易日(由舊到新)。after 不含、upto 含。"""
     a, b = _norm(after), _norm(upto)
     return sorted(x for x in days if a < x <= b)
+
+
+def is_trading_day(d, days=None, base="."):
+    """True = 確定或可能是交易日(平日、不在休市日清單);False = 週末或 config 列的休市日。
+    days 有給時,有開盤資料的日子一律 True。"""
+    s = _norm(d)
+    if days and s in days:
+        return True
+    if dt.datetime.strptime(s, "%Y%m%d").weekday() >= 5:
+        return False
+    return s not in extra_holidays(base)

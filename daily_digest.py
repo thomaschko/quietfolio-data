@@ -25,6 +25,7 @@ daily_digest.py — 每日摘要整合器
 """
 
 import json
+import re
 import os
 import datetime as dt
 from collections import defaultdict
@@ -112,6 +113,76 @@ def load_json(path):
         return None
 
 
+# 2026-12-28:券商覆蓋保險 —— GAS 從報告檔名取代號,曾把「1210國票早報-…」的日期 1210 當成大成、
+#   把「Semicon Taiwan 2026-20260907」的 0907 當成代號。digest 這端再用代號表擋一次。
+COMPANY_TABLE = os.path.join("af_data", "company.csv.gz")    # 上市櫃代號(company.csv.gz 沒有名稱欄)
+NAME_TABLE = os.path.join("ohlc_full", "names.json")         # 代號 → 簡稱(抓日 K 時記下)
+_ID_PREFIX = re.compile(r"^(?:[0-9A-Fa-f]{16,}|\d{12,})_")
+
+
+def load_code_names(base="."):
+    """→ ({代號: 簡稱或 None}, 錯誤訊息)。代號以 company.csv.gz 為準,名稱用 ohlc_full/names.json"""
+    import csv
+    import gzip
+    import io
+    codes = {}
+    try:
+        with gzip.open(os.path.join(base, COMPANY_TABLE), "rb") as fh:
+            for r in csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8")):
+                if r.get("code"):
+                    codes[r["code"].strip()] = None
+    except (OSError, ValueError) as e:
+        return {}, f"代號表讀取失敗:{str(e)[:80]}"
+    try:
+        names = json.load(open(os.path.join(base, NAME_TABLE), encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        names = {}
+    for c in codes:
+        codes[c] = names.get(c)
+    return codes, None
+
+
+def _title_supports(title, code, name):
+    """這個檔名是否真的在講這檔:代號出現在檔名開頭以外的位置、名稱出現在檔名裡,或開頭的代號後面緊接名稱"""
+    t = _ID_PREFIX.sub("", os.path.basename(str(title or "")))
+    if name and name in t:
+        return True
+    for m in re.finditer(r"(?<!\d)" + re.escape(code) + r"(?!\d)", t):
+        if m.start() > 0:
+            return True
+    return False
+
+
+def validate_broker_coverage(coverage, code_names):
+    """→ (保留, 排除)。代號不在表上,或所有 sampleTitles 都只在檔名開頭出現代號且後面沒接對應名稱 → 排除"""
+    keep, rejected = [], []
+    if not code_names:
+        return list(coverage or []), []
+    for c in coverage or []:
+        code = str(c.get("code") or "")
+        titles = c.get("sampleTitles") or c.get("sample_titles") or []
+        reason = None
+        if code not in code_names:
+            reason = "代號不在上市櫃代號表"
+        elif titles and not any(_title_supports(t, code, code_names.get(code)) for t in titles):
+            reason = "樣本檔名只在開頭出現代號、後面沒接對應名稱"
+        if reason:
+            rejected.append({"code": code, "reason": reason, "name": code_names.get(code),
+                             "broker_count": c.get("recentBrokerCount", c.get("recent_broker_count")),
+                             "sampleTitles": titles[:3]})
+        else:
+            keep.append(c)
+    return keep, rejected
+
+
+def source_health_summary(h):
+    """頁面用:source_health.json 的摘要(source_health.py 在 digest 之後執行,把這份寫回 daily_digest.json)"""
+    h = h or {}
+    sm = h.get("summary") or {}
+    return {"version": h.get("version"), "generated_at": h.get("generated_at"),
+            "warn": sm.get("warn", 0), "stale": sm.get("stale", 0), "bad": sm.get("bad") or []}
+
+
 def build_digest(today=None):
     """today:大會日曆用的日期(datetime.date);None = 台北時間今天。只影響日曆,不影響其他區塊。"""
     now = dt.datetime.now()
@@ -120,6 +191,9 @@ def build_digest(today=None):
     event = load_json("event_theme_raw.json") or {}
     newtheme = load_json("new_theme_candidates.json") or {}
     broker = load_json("broker_coverage.json") or {}
+    _code_names, _cn_err = load_code_names()
+    _bc_keep, broker_rejected = validate_broker_coverage(broker.get("coverage", []), _code_names)
+    broker = dict(broker, coverage=_bc_keep)
     earnings = load_json("earnings_keywords.json") or {}  # src6
     investor = load_json("investor_day_signals.json") or {}  # 2026-10-12:investor day/技術大會
     tracker = load_json("theme_tracker.json") or {}  # 題材追蹤(AI語意+jieba整合,含首見/追蹤中)
@@ -347,6 +421,7 @@ def build_digest(today=None):
         "H_sellside": sellside_summary(sellside, s7),
         "B_preferment_themes": preferment_themes,
         "C_broker_coverage": coverage_list,
+        "C_broker_coverage_rejected": broker_rejected,
         "D_surge_themes": surge_themes,
         "E_new_candidates": new_candidates,
         # 2026-09-15新增:固定關鍵字清單裡「有動能但未過暴增門檻」的詞(暴增比0.8~1.5),

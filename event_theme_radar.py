@@ -21,6 +21,7 @@ event_theme_radar.py — 事件/題材交易雷達 (GitHub Actions 端)
 ============================================================
 """
 
+import os
 import requests
 import re
 import json
@@ -315,14 +316,34 @@ def cnyes_search(keyword, start_ts, max_pages=10):
 # 分母固定3個交易日;週末/假日的新聞照樣計入分子(週末若有新消息會加分)。
 # 前段基線(17個日曆天)與門檻 SURGE_RATIO/NEAR_MISS_LOW 都不動:
 # 週三~週五執行時近期窗口與舊版幾乎相同,原本的校準結果不變。
-def load_tw_holidays():
-    """TWSE 休市日(date set)。抓不到就回空集合,只靠排除週末(不影響其他流程)。"""
+EXTRA_HOLIDAYS_FILE = os.path.join("config", "tw_market_holidays.json")
+
+
+def load_extra_holidays(base="."):
+    """config/tw_market_holidays.json:證交所 API 沒涵蓋的休市日(2026-12-28,先放 2026-12-25 行憲紀念日)"""
+    try:
+        with open(os.path.join(base, EXTRA_HOLIDAYS_FILE), encoding="utf-8") as f:
+            rows = (json.load(f) or {}).get("dates") or []
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for r in rows:
+        try:
+            out.add(dt.date.fromisoformat(str(r.get("date") if isinstance(r, dict) else r)))
+        except ValueError:
+            pass
+    return out
+
+
+def load_tw_holidays(base="."):
+    """TWSE 休市日(date set)∪ config/tw_market_holidays.json。API 抓不到時至少用這份檔案。"""
+    extra = load_extra_holidays(base)
     try:
         rows = _get_retry(TWSE_HOLIDAY_URL, headers=UA, timeout=20).json()
     except Exception as e:
-        print(f"  ⚠ 休市日表抓取失敗,只排除週末: {e}")
-        return set()
-    out = set()
+        print(f"  ⚠ 休市日表抓取失敗,只用 {EXTRA_HOLIDAYS_FILE}({len(extra)} 天)+ 排除週末: {e}")
+        return set(extra)
+    out = set(extra)
     for r in rows or []:
         text = f"{r.get('Name', '')}{r.get('Description', '')}"
         if "開始交易" in text or "最後交易" in text:   # 這類是交易日的註記,不是休市

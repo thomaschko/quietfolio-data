@@ -19,6 +19,7 @@ theme_tracker.json(新舊題材追蹤),格式化成清楚文字後呼叫Gemini,
 """
 import os
 import json
+import time
 import datetime as dt
 import requests
 
@@ -228,34 +229,76 @@ SYSTEM_PROMPT = """你是台股題材研究員,根據結構化資料撰寫每日
 10. 若某題材熱度上升發生在相關大會前後兩週內,報告必須註明這可能是大會的事件效應;不得僅憑大會舉辦就判斷題材成立,也不得把大會當作買進理由。"""
 
 
-def call_gemini(digest_text, date_str):
+RETRY_STATUS = (429, 500, 503)
+RETRY_WAITS = (10, 30)          # 最多重試 3 次:第 1、2 次失敗後等 10s、30s(第 3 次失敗再等 30s)
+MIN_REPORT_CHARS = 300
+
+
+def extract_text(data):
+    """2026-12-28:把 candidates[0].content.parts 所有 part 的 text 串起來(跳過 thought=true);
+    → (全文, finishReason)。之前只取 parts[0],回應分段時報告被截斷"""
+    cand = ((data or {}).get("candidates") or [{}])[0] or {}
+    parts = ((cand.get("content") or {}).get("parts")) or []
+    text = "".join(p.get("text") or "" for p in parts if isinstance(p, dict) and not p.get("thought"))
+    return text, cand.get("finishReason")
+
+
+def call_gemini(digest_text, date_str, post=None, sleep=time.sleep):
     """呼叫Gemini(免費層,複用你已有的GEMINI_API_KEY)。不用Search grounding
-    (那個額度極小、容易429),純文字生成,一般額度充足(之前實測7/500)。"""
+    (那個額度極小、容易429),純文字生成,一般額度充足(之前實測7/500)。
+    2026-12-28:finishReason 不是 STOP 或全文少於 300 字 → 當失敗;HTTP 429/500/503 最多重試 3 次。"""
     if not GEMINI_KEY:
         return None, "找不到 GEMINI_API_KEY"
+    post = post or requests.post
     prompt = f"今天是{date_str},以下是今日的題材雷達、發酵雷達、候選題材資料:\n\n{digest_text}\n\n請撰寫今日研究報告。"
     body = {
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.4, "maxOutputTokens": 2500},
     }
-    try:
-        r = requests.post(
-            GEMINI_URL,
-            headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY},
-            json=body, timeout=60,
-        )
+    err = None
+    for attempt in range(len(RETRY_WAITS) + 2):          # 第 1 次 + 重試 3 次
+        try:
+            r = post(
+                GEMINI_URL,
+                headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY},
+                json=body, timeout=60,
+            )
+        except Exception as e:      # noqa: BLE001
+            return None, str(e)
+        if r.status_code in RETRY_STATUS and attempt < len(RETRY_WAITS) + 1:
+            err = f"HTTP {r.status_code}: {r.text[:300]}"
+            sleep(RETRY_WAITS[min(attempt, len(RETRY_WAITS) - 1)])
+            continue
         if r.status_code != 200:
             return None, f"HTTP {r.status_code}: {r.text[:300]}"
-        data = r.json()
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        usage = data.get("usageMetadata", {})
-        return text, usage
-    except Exception as e:
-        return None, str(e)
+        try:
+            data = r.json()
+        except Exception as e:      # noqa: BLE001
+            return None, f"回應不是 JSON:{str(e)[:120]}"
+        text, finish = extract_text(data)
+        if finish != "STOP":
+            return None, f"finishReason={finish}(報告可能被截斷,{len(text)} 字)"
+        if len(text.strip()) < MIN_REPORT_CHARS:
+            return None, f"報告只有 {len(text.strip())} 字(少於 {MIN_REPORT_CHARS})"
+        return text, data.get("usageMetadata", {})
+    return None, err
 
 
-def main():
+def keep_previous_report(digest, err):
+    """最終失敗:不覆寫 daily_report,保留上一份(daily_report.json 最後一次成功的內容)並標 stale"""
+    prev = load_json(OUT_FILE) or {}
+    if prev.get("report"):
+        digest["daily_report"] = prev["report"]
+        if prev.get("date_str"):
+            digest["daily_report_date"] = prev["date_str"]
+    digest["daily_report_stale"] = True
+    digest["daily_report_error"] = str(err)[:300]
+    prev.update({"last_error": str(err)[:300], "last_error_at": str(dt.datetime.now())})
+    return digest, prev
+
+
+def main(post=None, sleep=time.sleep):
     now = dt.datetime.now()
     date_str = now.strftime("%Y年%m月%d日")
     print("=" * 60)
@@ -266,8 +309,9 @@ def main():
     tracker = load_json(TRACKER_FILE)
     if not digest:
         print("  ⚠ 找不到 daily_digest.json,無法產出報告")
-        json.dump({"generated_at": str(now), "report": None, "error": "no digest"},
-                  open(OUT_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        prev = load_json(OUT_FILE) or {}          # 2026-12-28:不清掉上一份報告(之後失敗時要拿來頂替)
+        prev.update({"last_error": "no digest", "last_error_at": str(now)})
+        json.dump(prev, open(OUT_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         return
 
     digest_text = format_digest_for_prompt(digest, tracker)
@@ -280,11 +324,12 @@ def main():
             print(f"  ⚠ 大會背景略過: {e}")
     print(f"  已格式化資料摘要(涵蓋發酵雷達+題材雷達+候選題材),長度 {len(digest_text)} 字元")
 
-    report_text, meta = call_gemini(digest_text, date_str)
+    report_text, meta = call_gemini(digest_text, date_str, post, sleep)
     if report_text is None:
-        print(f"  ⚠ 報告生成失敗: {meta}")
-        json.dump({"generated_at": str(now), "report": None, "error": str(meta)},
-                  open(OUT_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        print(f"  ⚠ 報告生成失敗: {meta}(保留上一份報告,標 daily_report_stale)")
+        digest, prev = keep_previous_report(digest, meta)
+        json.dump(prev, open(OUT_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(digest, open(DIGEST_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         return
 
     print(f"\n{'=' * 60}\n報告內容\n{'=' * 60}")
@@ -295,6 +340,7 @@ def main():
     out = {
         "generated_at": str(now),
         "date": now.strftime("%Y%m%d"),
+        "date_str": date_str,
         "report": report_text,
         "model": GEMINI_MODEL,
         "usage": meta if isinstance(meta, dict) else None,
@@ -309,6 +355,8 @@ def main():
     # 補上Page.html實際會讀的欄位名稱。
     digest["daily_report"] = report_text
     digest["daily_report_date"] = date_str
+    digest.pop("daily_report_stale", None)
+    digest.pop("daily_report_error", None)
     json.dump(digest, open(DIGEST_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"→ {DIGEST_FILE} 已補上daily_report/daily_report_date欄位(供Page.html顯示用)")
 

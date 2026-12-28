@@ -1,0 +1,7 @@
+{
+  "_note": "證交所休市日 API(TWSE holidaySchedule)沒涵蓋、但台股確定休市的日子。event_theme_radar.load_tw_holidays() 與 trading_calendar.py 都會讀。fixed_mmdd 要和 GAS Freshness.js 的 TW_FIXED_HOLIDAYS_MMDD 一致(2026-12-26 部署);dates 裡每一天的月日都必須在 fixed_mmdd 裡。",
+  "fixed_mmdd": ["0101", "0228", "0501", "1010", "1225"],
+  "dates": [
+    {"date": "2026-12-25", "name": "行憲紀念日(2025 年起恢復放假;證交所 API 未列)"}
+  ]
+}

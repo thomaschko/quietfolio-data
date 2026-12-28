@@ -292,18 +292,48 @@ def enrich(ev, ctx):
 
 
 # ------------------------------------------------------------------ 主程式
-def fetch(get=None, sleep=time.sleep):
+FETCH_TRIES = 3
+FETCH_WAITS = (5, 15)            # 第 1、2 次失敗後各等幾秒
+FETCH_TIMEOUT = (10, 60)         # (連線, 讀取)
+
+
+def _retryable(e):
+    """連線錯誤 / 逾時 / JSON 解碼錯誤 → 重試;其他(例如解析程式錯誤)不重試"""
+    return isinstance(e, (requests.exceptions.ConnectionError, requests.exceptions.Timeout, ValueError))
+
+
+def _last_ok(prev, mk):
+    """前一份 buyback_signals.json 的上次成功時間:成功的那次用 last_ok(舊檔沒有就用 generated_at),失敗的那次沿用 stale_from"""
+    st = ((prev or {}).get("sources") or {}).get(mk) or {}
+    if st.get("ok"):
+        return st.get("last_ok") or (prev or {}).get("generated_at")
+    return st.get("stale_from")
+
+
+def fetch(get=None, sleep=time.sleep, prev=None, now=None):
+    """2026-12-28:每個來源最多 3 次(間隔 5s、15s),timeout=(10,60);status 加 attempts,全失敗時加 stale_from"""
     s = requests.Session()
     s.headers.update(UA)
+    now_s = (now or dt.datetime.now(TPE)).isoformat(timespec="seconds")
     rows, status = [], {}
     for mk, url in SOURCES:
-        try:
-            j = get(url) if get else s.get(url, timeout=30).json()
-            got = parse_rows(j if isinstance(j, list) else [], mk)
-            rows += got
-            status[mk] = {"ok": True, "n_all": len(j) if isinstance(j, list) else 0, "n_buyback": len(got)}
-        except Exception as e:      # noqa: BLE001
-            status[mk] = {"ok": False, "err": str(e)[:200]}
+        err, attempts = None, 0
+        for attempts in range(1, FETCH_TRIES + 1):
+            try:
+                j = get(url) if get else s.get(url, timeout=FETCH_TIMEOUT).json()
+                got = parse_rows(j if isinstance(j, list) else [], mk)
+                rows += got
+                status[mk] = {"ok": True, "n_all": len(j) if isinstance(j, list) else 0, "n_buyback": len(got),
+                              "attempts": attempts, "last_ok": now_s}
+                err = None
+                break
+            except Exception as e:      # noqa: BLE001
+                err = e
+                if not _retryable(e) or attempts == FETCH_TRIES:
+                    break
+                sleep(FETCH_WAITS[attempts - 1])
+        if err is not None:
+            status[mk] = {"ok": False, "err": str(err)[:200], "attempts": attempts, "stale_from": _last_ok(prev, mk)}
         sleep(3)
     return rows, status
 
@@ -313,7 +343,11 @@ def run(base=".", now=None, get=None, sleep=time.sleep):
     evp = os.path.join(base, EV_FILE)
     events = json.load(open(evp, encoding="utf-8")) if os.path.exists(evp) else []
     seen = {(e["date"], e["code"], e["title"]) for e in events}
-    rows, status = fetch(get, sleep)
+    try:
+        prev = json.load(open(os.path.join(base, OUT), encoding="utf-8"))
+    except (OSError, ValueError):
+        prev = None
+    rows, status = fetch(get, sleep, prev, now)
     ctx = load_context(base)
     xs = cross_sets(base)
     new = 0
