@@ -217,7 +217,7 @@ def run(http=None, now=None, out_dir=OUT_DIR, base=".", sleep=time.sleep):
 
     try:
         data_date, rows = parse(decode(raw))
-        trading = trading_calendar.check_trading_day(data_date, trading_calendar.known_trading_days(base))
+        trading = trading_calendar.check_trading_day(data_date, trading_calendar.known_trading_days(base), base)
     except (TdccError, ValueError) as e:
         return finish("invalid", error=str(e))
 

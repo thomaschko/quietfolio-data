@@ -132,12 +132,19 @@ def parse_db_rss(xml):
 def parse_ms(page, base="https://www.morganstanley.com/insights"):
     """卡片 <a class="card-block__card" … aria-label="標題" href="/insights/…">;同一網址只留一次。
     卡片內若有 eyebrow 日期(Podcast)就用,否則 date=None(由呼叫端用第一次看到的日期)"""
+    # 2026-12-28:12/16 起 MS 改版(href 移到 class 前面、class 多一個值)→ 舊的「<a class="card-block__card"」寫死順序抓不到。
+    #   改成抓所有 <a>,class 屬性裡有 card-block__card 才算;href / aria-label 各自找;沒有 aria-label 用 card-block__title 文字
     out, seen = [], set()
-    for m in re.finditer(r'<a\s+class="card-block__card"(.*?)>(.*?)</a>', page or "", re.S):
+    for m in re.finditer(r'<a\b([^>]*)>(.*?)</a>', page or "", re.S | re.I):
         attrs, body = m.group(1), m.group(2)
-        href = re.search(r'href="([^"]+)"', attrs)
-        title = re.search(r'aria-label="([^"]+)"', attrs)
-        if not href or not title:
+        cls = re.search(r'\bclass\s*=\s*["\']([^"\']*)["\']', attrs)
+        if not cls or "card-block__card" not in cls.group(1).split():
+            continue
+        href = re.search(r'\bhref\s*=\s*["\']([^"\']+)["\']', attrs)
+        title = re.search(r'\baria-label\s*=\s*"([^"]+)"', attrs) or re.search(r"\baria-label\s*=\s*'([^']+)'", attrs)
+        if not title:
+            title = re.search(r'class="[^"]*\bcard-block__title\b[^"]*"[^>]*>(.*?)</(?:h\d|div|p|span)>', body, re.S)
+        if not href or not title or not clean(title.group(1)):
             continue
         url = urljoin(base, html.unescape(href.group(1)))
         if "/insights/" not in url or url in seen:
@@ -296,6 +303,25 @@ def load_json(path, default):
         return default
 
 
+ZERO_DUMP = os.path.join("fixtures", "src7", "_last_%s_zero.html")
+
+
+def zero_hit_note(page):
+    page = page or ""
+    t = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
+    return "0 筆:頁面 %d bytes,<title>%s" % (len(page.encode("utf-8")), clean(t.group(1))[:60] if t else "(無)")
+
+
+def dump_zero_page(base, src, page):
+    p = os.path.join(base, ZERO_DUMP % src)
+    try:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write((page or "")[:3000])
+    except OSError:
+        pass
+
+
 def run(fetcher=None, now=None, llm=None, base=".", urls=None):
     now = now or dt.datetime.now(TPE)
     today = now.date()
@@ -311,7 +337,12 @@ def run(fetcher=None, now=None, llm=None, base=".", urls=None):
         got, errs = [], []
         for u in us:
             try:
-                got += PARSERS[src](f.get(u))
+                page = f.get(u)
+                res = PARSERS[src](page)
+                if not res:                              # 200 但 0 筆 → 多半是改版:記頁面大小 / title,存前 3000 字方便比對
+                    errs.append(zero_hit_note(page))
+                    dump_zero_page(base, src, page)
+                got += res
             except Exception as e:                       # noqa: BLE001
                 errs.append(str(e)[:160])
         first_time = not any(o["source"] == src for o in old.values())

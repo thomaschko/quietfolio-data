@@ -74,6 +74,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add sellside_insights.json sellside_insights_history.json
+          git add fixtures/src7/_last_*_zero.html 2>/dev/null || true
           if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
           git commit -q -m "Sellside insights (src7) update"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((2**i)); done

@@ -140,3 +140,57 @@ def test_live_resolution_1623_and_title_variant():
     assert m["planned_pct_issued"] == 2.27                    # 用公告比率
     assert m["planned_cost_max"] == 1500000 * 237
     assert m["net_cash_vs_cost"] == round(500e6 / (1500000 * 237), 2)
+
+
+# ------------------------------------------------------------------ 2026-12-28:fetch 重試 / attempts / stale_from
+def _flaky(fail_n, exc):
+    import requests
+    calls = {}
+
+    def get(url):
+        calls[url] = calls.get(url, 0) + 1
+        if calls[url] <= fail_n:
+            raise exc(requests) if callable(exc) else exc
+        return []
+    return get, calls
+
+
+def test_fetch_retries_then_succeeds():
+    import requests
+    waits = []
+    get, calls = _flaky(2, lambda r: r.exceptions.ConnectionError("reset"))
+    rows, st = B.fetch(get, sleep=waits.append)
+    for mk, _ in B.SOURCES:
+        assert st[mk]["ok"] is True and st[mk]["attempts"] == 3 and st[mk]["last_ok"]
+    assert waits.count(5) == len(B.SOURCES) and waits.count(15) == len(B.SOURCES)
+
+
+def test_fetch_json_decode_error_is_retried():
+    get, _ = _flaky(1, lambda r: ValueError("Expecting value: line 1 column 1"))
+    _, st = B.fetch(get, sleep=lambda s: None)
+    assert all(st[mk]["ok"] and st[mk]["attempts"] == 2 for mk, _ in B.SOURCES)
+
+
+def test_fetch_all_fail_has_stale_from(tmp_path):
+    get, calls = _flaky(99, lambda r: r.exceptions.Timeout("read timeout"))
+    prev = {"generated_at": "2026-12-26T18:00:00+08:00",
+            "sources": {"twse": {"ok": True, "n_all": 4, "n_buyback": 0},
+                        "tpex": {"ok": False, "err": "x", "stale_from": "2026-12-20T18:00:00+08:00"}}}
+    _, st = B.fetch(get, sleep=lambda s: None, prev=prev)
+    assert st["twse"]["ok"] is False and st["twse"]["attempts"] == 3
+    assert st["twse"]["stale_from"] == "2026-12-26T18:00:00+08:00"      # 前一份成功 → 用它的時間
+    assert st["tpex"]["stale_from"] == "2026-12-20T18:00:00+08:00"      # 前一份也失敗 → 沿用原本的 stale_from
+    assert all(n == 3 for n in calls.values())
+
+
+def test_run_reads_previous_file_for_stale_from(tmp_path):
+    import requests
+    base = str(tmp_path)
+    B.run(base, get=lambda u: [], sleep=lambda s: None)
+    first = json.load(open(os.path.join(base, B.OUT), encoding="utf-8"))
+
+    def bad(u):
+        raise requests.exceptions.ConnectionError("down")
+    o = B.run(base, get=bad, sleep=lambda s: None)
+    assert o["sources"]["twse"]["ok"] is False
+    assert o["sources"]["twse"]["stale_from"] == first["sources"]["twse"]["last_ok"]

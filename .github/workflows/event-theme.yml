@@ -135,6 +135,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python daily_report.py
 
+      # 2026-12-28:資料來源健康檢查(source_health.json;GAS Freshness.js 併入 status.json,摘要寫回 daily_digest.json)
+      - name: Source health
+        continue-on-error: true
+        run: python source_health.py
+
       # 產業新聞日報 / 週報(2026-10-18新增):industry_news.py 用全部題材源標題(含新增的
       # 電子デバイス産業新聞)整理成給人讀的日報(每天)與週報(台北週六那次),輸出
       # industry_news/(JSON + 靜態 HTML)。只是閱讀頁面,不進雷達、不影響任何門檻。
@@ -187,6 +192,7 @@ jobs:
           [ -f cyber_theme.json ] && git add cyber_theme.json || true
           git add theme_groups_history/ 2>/dev/null || true
           [ -f daily_report.json ] && git add daily_report.json || true
+          [ -f source_health.json ] && git add source_health.json || true
           [ -f verification_ledger.json ] && git add verification_ledger.json || true
           git add industry_news/ 2>/dev/null || true
           if git diff --staged --quiet; then

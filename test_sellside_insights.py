@@ -179,3 +179,29 @@ def test_digest_src7_only_adds_bonus_never_triggers(monkeypatch):
     s7["generated_at"] = (now - dt.timedelta(days=5)).astimezone().isoformat(timespec="seconds")
     d = DG.build_digest()
     assert all(r["sellside_bonus"] == 0 for r in d["A_multi_source_resonance"])
+
+
+# ------------------------------------------------------------------ 2026-12-28:MS 改版(href 在前、class 多值)與 0 筆診斷
+def test_parse_ms_attr_order_and_multi_class():
+    page = ('<html><a href="/insights/articles/a1" data-x="1" class="foo card-block__card bar" aria-label="Card One">x</a>'
+            "<a aria-label='Card Two' class='card-block__card' href='/insights/articles/a2'></a>"
+            '<a class="card-block__card ms1" href="/insights/articles/a3"><h3 class="card-block__title ms1-card">  Card <span>Three</span> </h3></a>'
+            '<a class="card-block__cardx" href="/insights/articles/no" aria-label="Not a card"></a></html>')
+    out = S.parse_ms(page)
+    assert [x["title"] for x in out] == ["Card One", "Card Two", "Card Three"]
+    assert out[0]["url"] == "https://www.morganstanley.com/insights/articles/a1"
+
+
+def test_run_zero_hits_records_error_and_dumps_page(tmp_path):
+    base = _base(tmp_path)
+    urls = {"ms": ["https://www.morganstanley.com/insights"]}
+
+    class Z(FakeFetcher):
+        def get(self, url):
+            return "<html><head><title>Morgan Stanley | Insights redesigned</title></head><body>" + "x" * 5000 + "</body></html>"
+    o = S.run(Z(), dt.datetime(2026, 12, 16, 13, 30, tzinfo=S.TPE), None, base, urls)
+    ms = o["sources"]["ms"]
+    assert ms["status"] != "ok" and ms["errors"] is not None
+    assert ms["errors"][0].startswith("0 筆:頁面 ") and "Insights redesigned" in ms["errors"][0]
+    dump = open(os.path.join(base, "fixtures", "src7", "_last_ms_zero.html"), encoding="utf-8").read()
+    assert len(dump) == 3000 and dump.startswith("<html><head><title>Morgan Stanley")
