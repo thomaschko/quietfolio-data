@@ -1,0 +1,129 @@
+{
+ "version": "v2026-12-28-health",
+ "generated_at": "2026-12-30T01:06:20+08:00",
+ "items": [
+  {
+   "key": "sellside_db",
+   "label": "投行觀點 Deutsche Bank",
+   "status": "ok",
+   "last_ok": "2026-12-29T21:49:10+08:00",
+   "detail": null
+  },
+  {
+   "key": "sellside_ms",
+   "label": "投行觀點 Morgan Stanley",
+   "status": "stale",
+   "last_ok": "2026-12-11T05:09:40+08:00",
+   "detail": "status=stale、連續失敗 10 天(自 2026-12-20)"
+  },
+  {
+   "key": "sellside_hsbc",
+   "label": "投行觀點 HSBC",
+   "status": "ok",
+   "last_ok": "2026-12-29T21:49:10+08:00",
+   "detail": null
+  },
+  {
+   "key": "buyback_twse",
+   "label": "庫藏股公告 上市",
+   "status": "ok",
+   "last_ok": "2026-12-29T20:35:42+08:00",
+   "detail": null
+  },
+  {
+   "key": "buyback_tpex",
+   "label": "庫藏股公告 上櫃",
+   "status": "warn",
+   "last_ok": null,
+   "detail": "Expecting value: line 1 column 1 (char 0)(嘗試 ? 次)"
+  },
+  {
+   "key": "broker_parse",
+   "label": "券商覆蓋 檔名解析",
+   "status": "warn",
+   "last_ok": "2026-12-29T08:03:37.119Z",
+   "detail": "解析失敗 3344/7046(47%)"
+  },
+  {
+   "key": "broker_codes",
+   "label": "券商覆蓋 代號",
+   "status": "warn",
+   "last_ok": "2026-12-29T08:03:37.119Z",
+   "detail": "不在上市櫃代號表:0907"
+  },
+  {
+   "key": "margin_index",
+   "label": "融資增減 大盤漲跌幅",
+   "status": "skip",
+   "last_ok": "2026-12-29",
+   "detail": "沒有可比對的資料(marginDate=2026-12-29、加權指數 無該日)"
+  },
+  {
+   "key": "flowradar_dates",
+   "label": "金流雷達 上市/上櫃日期",
+   "status": "warn",
+   "last_ok": "20261228",
+   "detail": "上市 20261229、上櫃 20261228(上櫃落後)"
+  },
+  {
+   "key": "branchflow_empty",
+   "label": "券商分點",
+   "status": "stale",
+   "last_ok": "2026-12-29",
+   "detail": "branchDate 2026-12-29:universe 0、ranking 26 列全為 0、stockFocus 0 檔"
+  },
+  {
+   "key": "trading_day",
+   "label": "今日是否開盤",
+   "status": "skip",
+   "last_ok": null,
+   "detail": "週末或 16:00 前不檢查"
+  }
+ ],
+ "summary": {
+  "warn": 4,
+  "stale": 2,
+  "bad": [
+   {
+    "key": "sellside_ms",
+    "label": "投行觀點 Morgan Stanley",
+    "status": "stale",
+    "detail": "status=stale、連續失敗 10 天(自 2026-12-20)"
+   },
+   {
+    "key": "buyback_tpex",
+    "label": "庫藏股公告 上櫃",
+    "status": "warn",
+    "detail": "Expecting value: line 1 column 1 (char 0)(嘗試 ? 次)"
+   },
+   {
+    "key": "broker_parse",
+    "label": "券商覆蓋 檔名解析",
+    "status": "warn",
+    "detail": "解析失敗 3344/7046(47%)"
+   },
+   {
+    "key": "broker_codes",
+    "label": "券商覆蓋 代號",
+    "status": "warn",
+    "detail": "不在上市櫃代號表:0907"
+   },
+   {
+    "key": "flowradar_dates",
+    "label": "金流雷達 上市/上櫃日期",
+    "status": "warn",
+    "detail": "上市 20261229、上櫃 20261228(上櫃落後)"
+   },
+   {
+    "key": "branchflow_empty",
+    "label": "券商分點",
+    "status": "stale",
+    "detail": "branchDate 2026-12-29:universe 0、ranking 26 列全為 0、stockFocus 0 檔"
+   }
+  ]
+ },
+ "notes": [
+  "只檢查與描述,不修改來源資料",
+  "warn = 來源有異常但仍有資料;stale = 資料已停在舊日期或是空的"
+ ]
+}
