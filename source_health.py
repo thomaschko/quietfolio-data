@@ -12,7 +12,7 @@ GAS Freshness.js 讀這份檔,把 warn / stale 併進 status.json;daily_digest.j
   broker_codes     broker_coverage.json 有不在上市櫃代號表的代號 → warn
   margin_index     daily.json marginDrop.twseMarketChangePct 與 theme_page/cache/_TAIEX.json 同日漲跌幅差 > 1 個百分點 → warn
   flowradar_dates  daily.json flowRadar 的 twse_top 與 tpex_top 日期不同 → warn
-  branchflow_empty daily.json branchFlow 的 universe = 0 或 ranking 每列 buy、sell 都是 0 → stale
+  branchflow_empty daily.json branchFlow 的 universe = 0 或 ranking 每列 buy、sell、netBuy 都是 0 → stale
   trading_day      平日 16:00 後 price_history 與 insti_daily 都沒有當天檔案(且不在休市日清單)→ warn,
                    並在 event_theme_raw.json 的 window 加 trading_day_uncertain: true
 只檢查與描述,不修改來源資料(event_theme_raw.json 只加一個旗標)。
@@ -137,11 +137,12 @@ def check_flowradar(daily):
 
 
 def branchflow_empty(bf):
-    """universe 為 0、stockFocus 為空,或 ranking 每列 buy、sell 都是 0 → True"""
+    """universe 為 0,或 ranking 每列 buy、sell、netBuy 都是 0 → True"""
     if not bf:
         return True
     rk = bf.get("ranking") or []
-    allzero = not rk or all(not (r.get("buy") or 0) and not (r.get("sell") or 0) for r in rk)
+    # 2026-12-29:histock 改版後沒有買賣張(buy/sell 都是 0)→ netBuy 也全 0 才算空
+    allzero = not rk or all(not (r.get("buy") or 0) and not (r.get("sell") or 0) and not (r.get("netBuy") or 0) for r in rk)
     return not (bf.get("universe") or 0) or allzero
 
 

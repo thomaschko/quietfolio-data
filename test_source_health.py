@@ -106,3 +106,12 @@ def test_digest_gets_summary(tmp_path):
     sh = dg["source_health"]
     assert sh["stale"] >= 2 and {x["key"] for x in sh["bad"]} >= {"sellside_ms", "branchflow_empty"}
     assert json.load(open(os.path.join(b, H.OUT), encoding="utf-8"))["version"] == H.VERSION
+
+
+def test_branchflow_net_only_layout_not_empty():
+    """2026-12-29 histock 改版:沒有買賣張,只有淨額 → 不算空資料"""
+    bf = {"universe": 700, "branchDate": "2026-12-29", "stockFocus": [{"stock_id": "2330"}],
+          "ranking": [{"buy": 0, "sell": 0, "netBuy": -1498000}]}
+    assert H.branchflow_empty(bf) is False
+    bf["ranking"][0]["netBuy"] = 0
+    assert H.branchflow_empty(bf) is True
