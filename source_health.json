@@ -1,6 +1,6 @@
 {
  "version": "v2026-12-28-health",
- "generated_at": "2026-12-30T01:06:20+08:00",
+ "generated_at": "2026-12-30T18:30:43+08:00",
  "items": [
   {
    "key": "sellside_db",
@@ -27,36 +27,36 @@
    "key": "buyback_twse",
    "label": "庫藏股公告 上市",
    "status": "ok",
-   "last_ok": "2026-12-29T20:35:42+08:00",
+   "last_ok": "2026-12-30T14:26:37+08:00",
    "detail": null
   },
   {
    "key": "buyback_tpex",
    "label": "庫藏股公告 上櫃",
-   "status": "warn",
-   "last_ok": null,
-   "detail": "Expecting value: line 1 column 1 (char 0)(嘗試 ? 次)"
+   "status": "ok",
+   "last_ok": "2026-12-30T14:26:37+08:00",
+   "detail": null
   },
   {
    "key": "broker_parse",
    "label": "券商覆蓋 檔名解析",
    "status": "warn",
-   "last_ok": "2026-12-29T08:03:37.119Z",
-   "detail": "解析失敗 3344/7046(47%)"
+   "last_ok": "2026-12-30T08:04:11.225Z",
+   "detail": "解析失敗 4442/6878(65%)"
   },
   {
    "key": "broker_codes",
    "label": "券商覆蓋 代號",
-   "status": "warn",
-   "last_ok": "2026-12-29T08:03:37.119Z",
-   "detail": "不在上市櫃代號表:0907"
+   "status": "ok",
+   "last_ok": "2026-12-30T08:04:11.225Z",
+   "detail": null
   },
   {
    "key": "margin_index",
    "label": "融資增減 大盤漲跌幅",
-   "status": "skip",
+   "status": "warn",
    "last_ok": "2026-12-29",
-   "detail": "沒有可比對的資料(marginDate=2026-12-29、加權指數 無該日)"
+   "detail": "2026-12-29 twseMarketChangePct -0.04% vs 加權指數 +2.39%(差 2.43 個百分點)"
   },
   {
    "key": "flowradar_dates",
@@ -75,13 +75,13 @@
   {
    "key": "trading_day",
    "label": "今日是否開盤",
-   "status": "skip",
-   "last_ok": null,
-   "detail": "週末或 16:00 前不檢查"
+   "status": "ok",
+   "last_ok": "2026-12-30",
+   "detail": "有 price_history"
   }
  ],
  "summary": {
-  "warn": 4,
+  "warn": 3,
   "stale": 2,
   "bad": [
    {
@@ -91,22 +91,16 @@
     "detail": "status=stale、連續失敗 10 天(自 2026-12-20)"
    },
    {
-    "key": "buyback_tpex",
-    "label": "庫藏股公告 上櫃",
-    "status": "warn",
-    "detail": "Expecting value: line 1 column 1 (char 0)(嘗試 ? 次)"
-   },
-   {
     "key": "broker_parse",
     "label": "券商覆蓋 檔名解析",
     "status": "warn",
-    "detail": "解析失敗 3344/7046(47%)"
+    "detail": "解析失敗 4442/6878(65%)"
    },
    {
-    "key": "broker_codes",
-    "label": "券商覆蓋 代號",
+    "key": "margin_index",
+    "label": "融資增減 大盤漲跌幅",
     "status": "warn",
-    "detail": "不在上市櫃代號表:0907"
+    "detail": "2026-12-29 twseMarketChangePct -0.04% vs 加權指數 +2.39%(差 2.43 個百分點)"
    },
    {
     "key": "flowradar_dates",
