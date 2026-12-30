@@ -1,15 +1,34 @@
 {
-  "generated_at": "2026-12-30 10:11:57",
+  "generated_at": "2026-12-30 17:39:24",
   "version": "watchlist_suggester v2026-10-15",
   "tracker_date": "20261230",
   "counts": {
     "strong": 0,
-    "suggest": 30,
-    "watch": 2
+    "suggest": 32,
+    "watch": 0
   },
   "cnyes_checked": 10,
   "cnyes_all_empty": false,
   "suggestions": [
+    {
+      "term": "失業率",
+      "tier": "suggest",
+      "method": "jieba",
+      "streak_days": 15,
+      "hits": 2,
+      "reason": "",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": 8,
+      "cnyes_earlier_daily": 3.294,
+      "cnyes_ratio": 0.81,
+      "cnyes_viable": true,
+      "cnyes_truncated": false,
+      "notes": [
+        "純jieba,不列入可貼上清單"
+      ],
+      "confidence": ""
+    },
     {
       "term": "AWS",
       "tier": "suggest",
@@ -31,62 +50,23 @@
       "confidence": ""
     },
     {
-      "term": "失業率",
-      "tier": "suggest",
-      "method": "jieba",
-      "streak_days": 15,
-      "hits": 2,
-      "reason": "",
-      "stocks": [],
-      "names": {},
-      "cnyes_recent": 8,
-      "cnyes_earlier_daily": 3.294,
-      "cnyes_ratio": 0.81,
-      "cnyes_viable": true,
-      "cnyes_truncated": false,
-      "notes": [
-        "純jieba,不列入可貼上清單"
-      ],
-      "confidence": ""
-    },
-    {
-      "term": "foundry",
-      "tier": "suggest",
-      "method": "jieba",
-      "streak_days": 14,
-      "hits": 9,
-      "reason": "",
-      "stocks": [
-        "6706"
-      ],
-      "names": {},
-      "cnyes_recent": 1,
-      "cnyes_earlier_daily": 0.588,
-      "cnyes_ratio": 0.57,
-      "cnyes_viable": true,
-      "cnyes_truncated": false,
-      "notes": [
-        "G區無對應，加入後建議同步補 KW_TO_THEME",
-        "純jieba,不列入可貼上清單"
-      ],
-      "confidence": ""
-    },
-    {
       "term": "概念股",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 15,
-      "hits": 25,
+      "hits": 33,
       "reason": "",
       "stocks": [
-        "6669",
+        "2317",
         "2382",
-        "2317"
+        "4772",
+        "4749",
+        "6669"
       ],
       "names": {},
-      "cnyes_recent": 45,
-      "cnyes_earlier_daily": 3.235,
-      "cnyes_ratio": 4.64,
+      "cnyes_recent": 52,
+      "cnyes_earlier_daily": 2.824,
+      "cnyes_ratio": 6.14,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
@@ -99,16 +79,36 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 15,
+      "hits": 8,
+      "reason": "",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": 29,
+      "cnyes_earlier_daily": 4.176,
+      "cnyes_ratio": 2.31,
+      "cnyes_viable": null,
+      "cnyes_truncated": true,
+      "notes": [
+        "cnyes新聞量過大(抓滿頁數仍未到基線期),數字不可信;通常代表詞太泛"
+      ],
+      "confidence": ""
+    },
+    {
+      "term": "CEO",
+      "tier": "suggest",
+      "method": "jieba",
+      "streak_days": 15,
       "hits": 7,
       "reason": "",
       "stocks": [],
       "names": {},
-      "cnyes_recent": 26,
-      "cnyes_earlier_daily": 4.353,
-      "cnyes_ratio": 1.99,
+      "cnyes_recent": 56,
+      "cnyes_earlier_daily": 2.588,
+      "cnyes_ratio": 7.21,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
+        "G區無對應，加入後建議同步補 KW_TO_THEME",
         "cnyes新聞量過大(抓滿頁數仍未到基線期),數字不可信;通常代表詞太泛"
       ],
       "confidence": ""
@@ -125,9 +125,9 @@
         "2330"
       ],
       "names": {},
-      "cnyes_recent": 52,
-      "cnyes_earlier_daily": 2.824,
-      "cnyes_ratio": 6.14,
+      "cnyes_recent": 60,
+      "cnyes_earlier_daily": 2.353,
+      "cnyes_ratio": 8.5,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
@@ -156,22 +156,44 @@
       "confidence": ""
     },
     {
-      "term": "CEO",
+      "term": "IC",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 15,
-      "hits": 5,
+      "hits": 3,
       "reason": "",
       "stocks": [],
       "names": {},
-      "cnyes_recent": 46,
-      "cnyes_earlier_daily": 3.176,
-      "cnyes_ratio": 4.83,
+      "cnyes_recent": 94,
+      "cnyes_earlier_daily": 0.353,
+      "cnyes_ratio": 88.78,
       "cnyes_viable": null,
       "cnyes_truncated": true,
       "notes": [
         "G區無對應，加入後建議同步補 KW_TO_THEME",
         "cnyes新聞量過大(抓滿頁數仍未到基線期),數字不可信;通常代表詞太泛"
+      ],
+      "confidence": ""
+    },
+    {
+      "term": "foundry",
+      "tier": "suggest",
+      "method": "jieba",
+      "streak_days": 14,
+      "hits": 10,
+      "reason": "",
+      "stocks": [
+        "6706"
+      ],
+      "names": {},
+      "cnyes_recent": null,
+      "cnyes_earlier_daily": null,
+      "cnyes_ratio": null,
+      "cnyes_viable": null,
+      "cnyes_truncated": null,
+      "notes": [
+        "G區無對應，加入後建議同步補 KW_TO_THEME",
+        "未檢查cnyes(超過每日10個上限)"
       ],
       "confidence": ""
     },
@@ -200,7 +222,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 13,
-      "hits": 4,
+      "hits": 5,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -262,7 +284,8 @@
       "hits": 14,
       "reason": "",
       "stocks": [
-        "4923"
+        "4923",
+        "2330"
       ],
       "names": {},
       "cnyes_recent": null,
@@ -281,11 +304,9 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 9,
-      "hits": 6,
+      "hits": 5,
       "reason": "",
-      "stocks": [
-        "6706"
-      ],
+      "stocks": [],
       "names": {},
       "cnyes_recent": null,
       "cnyes_earlier_daily": null,
@@ -303,7 +324,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 9,
-      "hits": 3,
+      "hits": 4,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -322,11 +343,9 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 8,
-      "hits": 7,
+      "hits": 6,
       "reason": "",
-      "stocks": [
-        "2357"
-      ],
+      "stocks": [],
       "names": {},
       "cnyes_recent": null,
       "cnyes_earlier_daily": null,
@@ -362,7 +381,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 8,
-      "hits": 4,
+      "hits": 3,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -372,6 +391,26 @@
       "cnyes_viable": null,
       "cnyes_truncated": null,
       "notes": [
+        "未檢查cnyes(超過每日10個上限)"
+      ],
+      "confidence": ""
+    },
+    {
+      "term": "NASA",
+      "tier": "suggest",
+      "method": "jieba",
+      "streak_days": 8,
+      "hits": 2,
+      "reason": "",
+      "stocks": [],
+      "names": {},
+      "cnyes_recent": null,
+      "cnyes_earlier_daily": null,
+      "cnyes_ratio": null,
+      "cnyes_viable": null,
+      "cnyes_truncated": null,
+      "notes": [
+        "G區無對應，加入後建議同步補 KW_TO_THEME",
         "未檢查cnyes(超過每日10個上限)"
       ],
       "confidence": ""
@@ -420,7 +459,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 7,
-      "hits": 6,
+      "hits": 7,
       "reason": "",
       "stocks": [
         "2330",
@@ -463,9 +502,11 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 6,
-      "hits": 3,
+      "hits": 4,
       "reason": "",
-      "stocks": [],
+      "stocks": [
+        "4923"
+      ],
       "names": {},
       "cnyes_recent": null,
       "cnyes_earlier_daily": null,
@@ -502,7 +543,7 @@
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 5,
-      "hits": 21,
+      "hits": 20,
       "reason": "",
       "stocks": [
         "3363",
@@ -522,11 +563,11 @@
       "confidence": ""
     },
     {
-      "term": "半導体",
+      "term": "美債殖",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 5,
-      "hits": 10,
+      "hits": 8,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -541,11 +582,11 @@
       "confidence": ""
     },
     {
-      "term": "美債殖",
+      "term": "半導体",
       "tier": "suggest",
       "method": "jieba",
       "streak_days": 5,
-      "hits": 8,
+      "hits": 7,
       "reason": "",
       "stocks": [],
       "names": {},
@@ -619,44 +660,6 @@
         "cnyes基數不足，加入後src1暫時不會觸發"
       ],
       "confidence": ""
-    },
-    {
-      "term": "資料中心電源與散熱",
-      "tier": "watch",
-      "method": "ai",
-      "streak_days": 1,
-      "hits": 11,
-      "reason": "高功耗AI伺服器帶動液冷、HVDC與電源防護需求",
-      "stocks": [
-        "3324"
-      ],
-      "names": {
-        "3324": "雙鴻"
-      },
-      "cnyes_recent": null,
-      "cnyes_earlier_daily": null,
-      "cnyes_ratio": null,
-      "cnyes_viable": null,
-      "cnyes_truncated": null,
-      "notes": [],
-      "confidence": "medium"
-    },
-    {
-      "term": "寬能隙與次世代材料",
-      "tier": "watch",
-      "method": "ai",
-      "streak_days": 1,
-      "hits": 4,
-      "reason": "碳化矽(SiC)與氮化鎵(GaN)功率半導體應用",
-      "stocks": [],
-      "names": {},
-      "cnyes_recent": null,
-      "cnyes_earlier_daily": null,
-      "cnyes_ratio": null,
-      "cnyes_viable": null,
-      "cnyes_truncated": null,
-      "notes": [],
-      "confidence": "medium"
     }
   ],
   "rejected": [
@@ -669,12 +672,12 @@
       "reason": "is_company_name"
     },
     {
-      "term": "聯發科",
-      "reason": "is_company_name"
-    },
-    {
       "term": "wafer",
       "reason": "overlaps:Wafer-on-Wafer"
+    },
+    {
+      "term": "聯發科",
+      "reason": "is_company_name"
     },
     {
       "term": "Amazon",
@@ -693,12 +696,12 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "成關鍵",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
       "term": "HBM4E",
       "reason": "overlaps:HBM"
+    },
+    {
+      "term": "成關鍵",
+      "reason": "jieba_insufficient_streak"
     },
     {
       "term": "Counterpoint",
@@ -709,20 +712,12 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "日月光",
+      "term": "特斯拉",
       "reason": "is_company_name"
     },
     {
       "term": "Micron",
       "reason": "is_company_name"
-    },
-    {
-      "term": "特斯拉",
-      "reason": "is_company_name"
-    },
-    {
-      "term": "成交量",
-      "reason": "jieba_insufficient_streak"
     },
     {
       "term": "龔明鑫",
@@ -733,15 +728,11 @@
       "reason": "overlaps:HBM"
     },
     {
+      "term": "台達電",
+      "reason": "is_company_name"
+    },
+    {
       "term": "新一代",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "EUV",
-      "reason": "overlaps:High-NA EUV"
-    },
-    {
-      "term": "生態系",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -749,7 +740,15 @@
       "reason": "jieba_insufficient_streak"
     },
     {
+      "term": "生態系",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
       "term": "里程碑",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "管制法",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -761,19 +760,19 @@
       "reason": "is_company_name"
     },
     {
-      "term": "台達電",
-      "reason": "is_company_name"
+      "term": "EUV",
+      "reason": "overlaps:High-NA EUV"
     },
     {
-      "term": "SanDisk",
-      "reason": "jieba_insufficient_streak"
+      "term": "日月光",
+      "reason": "is_company_name"
     },
     {
       "term": "莫德納",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "管制法",
+      "term": "SanDisk",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -781,7 +780,7 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "外資連",
+      "term": "成交量",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -793,23 +792,11 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "MOU",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
       "term": "co-packaged",
       "reason": "jieba_insufficient_streak"
     },
     {
       "term": "伺服器",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "矽晶圓",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "KOSPI",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -821,7 +808,15 @@
       "reason": "is_company_name"
     },
     {
+      "term": "ADR",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
       "term": "競爭力",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "矽晶圓",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -829,15 +824,11 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "IT",
+      "term": "TrendForce",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "利潤率",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "前十強",
+      "term": "金管會",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -845,24 +836,8 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "MyData",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "數發部",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "創歷史",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
       "term": "NVDA",
       "reason": "is_company_name"
-    },
-    {
-      "term": "ADR",
-      "reason": "jieba_insufficient_streak"
     },
     {
       "term": "laser",
@@ -873,10 +848,6 @@
       "reason": "overlaps:HBM"
     },
     {
-      "term": "中芯國際",
-      "reason": "is_company_name"
-    },
-    {
       "term": "迎契機",
       "reason": "jieba_insufficient_streak"
     },
@@ -885,7 +856,11 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "TrendForce",
+      "term": "IT",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "KOSPI",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -897,11 +872,11 @@
       "reason": "is_company_name"
     },
     {
-      "term": "亞馬遜",
-      "reason": "is_company_name"
+      "term": "利潤率",
+      "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "性需求",
+      "term": "MyData",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -913,11 +888,15 @@
       "reason": "overlaps:NOR Flash"
     },
     {
-      "term": "Agent",
+      "term": "前十強",
       "reason": "jieba_insufficient_streak"
     },
     {
       "term": "00404A",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "Optimus",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -926,10 +905,6 @@
     },
     {
       "term": "AIDC",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "立法院",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -945,15 +920,15 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "RIG",
+      "term": "萬戶籍",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "Optimus",
+      "term": "數發部",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "資安商機",
+      "term": "創歷史",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -962,14 +937,6 @@
     },
     {
       "term": "美軍空襲",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "高風險",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "伊拉克",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -989,27 +956,7 @@
       "reason": "overlaps:Vera Rubin"
     },
     {
-      "term": "HBM與先進記憶體",
-      "reason": "overlaps:HBM"
-    },
-    {
-      "term": "先進封裝與設備",
-      "reason": "overlaps:先進封裝"
-    },
-    {
-      "term": "PQC與抗量子資安",
-      "reason": "overlaps:PQC"
-    },
-    {
-      "term": "衛星通訊與低軌衛星",
-      "reason": "overlaps:低軌衛星"
-    },
-    {
-      "term": "玻璃基板與先進基板",
-      "reason": "overlaps:玻璃基板"
-    },
-    {
-      "term": "銀行團",
+      "term": "PCB",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1017,11 +964,11 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "南茂獲",
-      "reason": "jieba_insufficient_streak"
+      "term": "日勝生",
+      "reason": "is_company_name"
     },
     {
-      "term": "Wedbush",
+      "term": "蘇萊曼",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1029,11 +976,7 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "交易所",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "外資賣",
+      "term": "銀行團",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1049,6 +992,10 @@
       "reason": "jieba_insufficient_streak"
     },
     {
+      "term": "威強電",
+      "reason": "is_company_name"
+    },
+    {
       "term": "台灣大",
       "reason": "is_company_name"
     },
@@ -1057,11 +1004,27 @@
       "reason": "jieba_insufficient_streak"
     },
     {
+      "term": "林華駿",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
       "term": "商用化",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "外媒點",
+      "term": "大軍來",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "存儲市",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "投審會",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "伊藤忠",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1093,6 +1056,10 @@
       "reason": "jieba_insufficient_streak"
     },
     {
+      "term": "應用將",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
       "term": "電泰國",
       "reason": "jieba_insufficient_streak"
     },
@@ -1101,7 +1068,7 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "證交稅",
+      "term": "千禧蟲",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1109,11 +1076,23 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "路易莎",
+      "term": "水資源",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "水資源",
+      "term": "Wedbush",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "GRAB",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "DLR",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "BR",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1121,11 +1100,7 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "終止連",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "中經院",
+      "term": "莊中慶",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1145,19 +1120,31 @@
       "reason": "jieba_insufficient_streak"
     },
     {
+      "term": "當下載",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
       "term": "Neo",
       "reason": "overlaps:NeoPUF"
     },
     {
-      "term": "蘇萊曼",
+      "term": "Pixel",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "Naver",
+      "term": "內政部",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "留馬斯克",
+      "term": "接班人",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "兩極化",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "交易所",
       "reason": "jieba_insufficient_streak"
     },
     {
@@ -1169,14 +1156,6 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "美光成",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
-      "term": "若放緩",
-      "reason": "jieba_insufficient_streak"
-    },
-    {
       "term": "暴延燒",
       "reason": "jieba_insufficient_streak"
     },
@@ -1185,33 +1164,45 @@
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "遇逆風",
+      "term": "FaceLocker",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "意想不到",
+      "term": "企業委外",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "獲泰國",
+      "term": "資安領",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "新階段",
+      "term": "軍大漲",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "無人載",
+      "term": "股震盪",
       "reason": "jieba_insufficient_streak"
     },
     {
-      "term": "這幾檔",
+      "term": "中經院",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "SDI",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "爆資安",
+      "reason": "jieba_insufficient_streak"
+    },
+    {
+      "term": "KD",
       "reason": "jieba_insufficient_streak"
     }
   ],
   "paste_block": "",
   "consensus": [],
-  "ai_failed": false,
+  "ai_failed": true,
   "auto_added": [],
   "stale_auto_added": [],
   "companies_promoted": []

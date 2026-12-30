@@ -1,40 +1,40 @@
 {
  "version": "v2026-12-28-health",
- "generated_at": "2026-12-30T18:30:43+08:00",
+ "generated_at": "2026-12-31T01:49:30+08:00",
  "items": [
   {
    "key": "sellside_db",
    "label": "投行觀點 Deutsche Bank",
    "status": "ok",
-   "last_ok": "2026-12-29T21:49:10+08:00",
+   "last_ok": "2026-12-30T21:00:21+08:00",
    "detail": null
   },
   {
    "key": "sellside_ms",
    "label": "投行觀點 Morgan Stanley",
-   "status": "stale",
-   "last_ok": "2026-12-11T05:09:40+08:00",
-   "detail": "status=stale、連續失敗 10 天(自 2026-12-20)"
+   "status": "ok",
+   "last_ok": "2026-12-30T21:00:21+08:00",
+   "detail": null
   },
   {
    "key": "sellside_hsbc",
    "label": "投行觀點 HSBC",
    "status": "ok",
-   "last_ok": "2026-12-29T21:49:10+08:00",
+   "last_ok": "2026-12-30T21:00:21+08:00",
    "detail": null
   },
   {
    "key": "buyback_twse",
    "label": "庫藏股公告 上市",
    "status": "ok",
-   "last_ok": "2026-12-30T14:26:37+08:00",
+   "last_ok": "2026-12-30T19:54:31+08:00",
    "detail": null
   },
   {
    "key": "buyback_tpex",
    "label": "庫藏股公告 上櫃",
    "status": "ok",
-   "last_ok": "2026-12-30T14:26:37+08:00",
+   "last_ok": "2026-12-30T19:54:31+08:00",
    "detail": null
   },
   {
@@ -54,65 +54,41 @@
   {
    "key": "margin_index",
    "label": "融資增減 大盤漲跌幅",
-   "status": "warn",
-   "last_ok": "2026-12-29",
-   "detail": "2026-12-29 twseMarketChangePct -0.04% vs 加權指數 +2.39%(差 2.43 個百分點)"
+   "status": "skip",
+   "last_ok": "2026-12-30",
+   "detail": "沒有可比對的資料(marginDate=2026-12-30、加權指數 無該日)"
   },
   {
    "key": "flowradar_dates",
    "label": "金流雷達 上市/上櫃日期",
-   "status": "warn",
-   "last_ok": "20261228",
-   "detail": "上市 20261229、上櫃 20261228(上櫃落後)"
+   "status": "ok",
+   "last_ok": "20261230",
+   "detail": null
   },
   {
    "key": "branchflow_empty",
    "label": "券商分點",
-   "status": "stale",
-   "last_ok": "2026-12-29",
-   "detail": "branchDate 2026-12-29:universe 0、ranking 26 列全為 0、stockFocus 0 檔"
+   "status": "ok",
+   "last_ok": "2026-12-30",
+   "detail": null
   },
   {
    "key": "trading_day",
    "label": "今日是否開盤",
-   "status": "ok",
-   "last_ok": "2026-12-30",
-   "detail": "有 price_history"
+   "status": "skip",
+   "last_ok": null,
+   "detail": "週末或 16:00 前不檢查"
   }
  ],
  "summary": {
-  "warn": 3,
-  "stale": 2,
+  "warn": 1,
+  "stale": 0,
   "bad": [
-   {
-    "key": "sellside_ms",
-    "label": "投行觀點 Morgan Stanley",
-    "status": "stale",
-    "detail": "status=stale、連續失敗 10 天(自 2026-12-20)"
-   },
    {
     "key": "broker_parse",
     "label": "券商覆蓋 檔名解析",
     "status": "warn",
     "detail": "解析失敗 4442/6878(65%)"
-   },
-   {
-    "key": "margin_index",
-    "label": "融資增減 大盤漲跌幅",
-    "status": "warn",
-    "detail": "2026-12-29 twseMarketChangePct -0.04% vs 加權指數 +2.39%(差 2.43 個百分點)"
-   },
-   {
-    "key": "flowradar_dates",
-    "label": "金流雷達 上市/上櫃日期",
-    "status": "warn",
-    "detail": "上市 20261229、上櫃 20261228(上櫃落後)"
-   },
-   {
-    "key": "branchflow_empty",
-    "label": "券商分點",
-    "status": "stale",
-    "detail": "branchDate 2026-12-29:universe 0、ranking 26 列全為 0、stockFocus 0 檔"
    }
   ]
  },
