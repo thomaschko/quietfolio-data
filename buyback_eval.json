@@ -1,15 +1,18 @@
 {
  "version": "v2026-11-30-bbeval",
  "prereg": "docs/prereg_buyback_signals.md",
- "generated_at": "2026-12-30T14:26:48+08:00",
+ "generated_at": "2026-12-30T19:54:43+08:00",
  "tracking_since": "2026-11-30",
  "n_events": 60,
- "pending": 60,
+ "pending": 53,
  "main": {
   "h": 20,
-  "n": 0,
+  "n": 7,
   "min_n": 30,
-  "entry_dates": 0,
+  "entry_dates": 1,
+  "mean": -6.35,
+  "median": 3.76,
+  "win": 57.1,
   "ci": null,
   "verdict": "樣本不足",
   "market_basis": 0
@@ -27,34 +30,34 @@
   "groups20": {
    "收盤在買回區間下半部(≤ 50%)": {
     "是": {
-     "n": 0
+     "n": 6
     },
     "否": {
-     "n": 0
+     "n": 1
     }
    },
    "距近期高點 ≤ −20%": {
     "是": {
-     "n": 0
+     "n": 4
     },
     "否": {
-     "n": 0
+     "n": 3
     }
    },
    "預定買回 ≥ 已發行 2%": {
     "是": {
-     "n": 0
+     "n": 2
     },
     "否": {
-     "n": 0
+     "n": 5
     }
    },
    "董監設質偏高(> 30%)": {
     "是": {
-     "n": 0
+     "n": 2
     },
     "否": {
-     "n": 0
+     "n": 5
     }
    },
    "公告時在錯殺回檔名單": {
@@ -62,7 +65,7 @@
      "n": 0
     },
     "否": {
-     "n": 0
+     "n": 7
     }
    },
    "公告時在多源共振名單": {
@@ -70,7 +73,7 @@
      "n": 0
     },
     "否": {
-     "n": 0
+     "n": 7
     }
    }
   },
@@ -116,7 +119,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 28.75
+   "entry_px": 28.75,
+   "ret20": 0.7,
+   "ex20": 6.52,
+   "basis20": "industry",
+   "peers20": 109
   },
   {
    "date": "2026-11-30",
@@ -147,7 +154,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 13.6
+   "entry_px": 13.6,
+   "ret20": 7.35,
+   "ex20": 6.81,
+   "basis20": "industry",
+   "peers20": 45
   },
   {
    "date": "2026-11-30",
@@ -178,7 +189,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 130.5
+   "entry_px": 130.5,
+   "ret20": -14.18,
+   "ex20": -8.39,
+   "basis20": "industry",
+   "peers20": 202
   },
   {
    "date": "2026-11-30",
@@ -210,7 +225,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 52.9
+   "entry_px": 52.9,
+   "ret20": -49.43,
+   "ex20": -70.25,
+   "basis20": "industry",
+   "peers20": 37
   },
   {
    "date": "2026-11-30",
@@ -242,7 +261,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 42.65
+   "entry_px": 42.65,
+   "ret20": 8.56,
+   "ex20": 3.76,
+   "basis20": "industry",
+   "peers20": 106
   },
   {
    "date": "2026-11-30",
@@ -274,7 +297,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 26.05
+   "entry_px": 26.05,
+   "ret20": -0.77,
+   "ex20": -8.37,
+   "basis20": "industry",
+   "peers20": 144
   },
   {
    "date": "2026-11-30",
@@ -305,7 +332,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 148.5
+   "entry_px": 148.5,
+   "ret20": 21.21,
+   "ex20": 25.45,
+   "basis20": "industry",
+   "peers20": 16
   },
   {
    "date": "2026-12-01",
@@ -1870,7 +1901,7 @@
    "name": "強生*",
    "market": "tpex",
    "industry": "22",
-   "entry_date": null,
+   "entry_date": "20261230",
    "m": {
     "planned_pct_issued": 2.2,
     "planned_cost_max": 47020000,
@@ -1893,7 +1924,8 @@
     "pledge_high": true
    },
    "cross": [],
-   "frozen_late": null
+   "frozen_late": null,
+   "entry_px": 19.7
   },
   {
    "date": "2026-12-29",
@@ -1901,7 +1933,7 @@
    "name": "振曜",
    "market": "tpex",
    "industry": "27",
-   "entry_date": null,
+   "entry_date": "20261230",
    "m": {
     "planned_pct_issued": 2.32,
     "planned_cost_max": 170000000,
@@ -1924,7 +1956,8 @@
     "pledge_high": false
    },
    "cross": [],
-   "frozen_late": null
+   "frozen_late": null,
+   "entry_px": 73.8
   },
   {
    "date": "2026-12-29",
@@ -1932,7 +1965,7 @@
    "name": "尖點",
    "market": "twse",
    "industry": "31",
-   "entry_date": null,
+   "entry_date": "20261230",
    "m": {
     "planned_pct_issued": 0.4,
     "planned_cost_max": 180000000,
@@ -1955,7 +1988,8 @@
     "pledge_high": false
    },
    "cross": [],
-   "frozen_late": null
+   "frozen_late": null,
+   "entry_px": 209.5
   },
   {
    "date": "2026-12-29",
@@ -1963,7 +1997,7 @@
    "name": "龍邦",
    "market": "twse",
    "industry": "20",
-   "entry_date": null,
+   "entry_date": "20261230",
    "m": {
     "planned_pct_issued": 2.53,
     "planned_cost_max": 135000000,
@@ -1986,7 +2020,8 @@
     "pledge_high": true
    },
    "cross": [],
-   "frozen_late": null
+   "frozen_late": null,
+   "entry_px": 10.35
   }
  ]
 }
