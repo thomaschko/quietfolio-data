@@ -1,19 +1,22 @@
 {
  "version": "v2026-11-30-bbeval",
  "prereg": "docs/prereg_buyback_signals.md",
- "generated_at": "2026-12-31T14:21:59+08:00",
+ "generated_at": "2026-12-31T20:22:11+08:00",
  "tracking_since": "2026-11-30",
  "n_events": 62,
- "pending": 55,
+ "pending": 51,
  "main": {
   "h": 20,
-  "n": 7,
+  "n": 11,
   "min_n": 30,
-  "entry_dates": 1,
-  "mean": -6.35,
+  "entry_dates": 2,
+  "mean": -1.53,
   "median": 3.76,
-  "win": 57.1,
-  "ci": null,
+  "win": 63.6,
+  "ci": [
+   -6.35,
+   6.91
+  ],
   "verdict": "樣本不足",
   "market_basis": 0
  },
@@ -33,7 +36,10 @@
   "groups20": {
    "收盤在買回區間下半部(≤ 50%)": {
     "是": {
-     "n": 6
+     "n": 10,
+     "mean": -2.06,
+     "median": 4.49,
+     "win": 60.0
     },
     "否": {
      "n": 1
@@ -41,18 +47,18 @@
    },
    "距近期高點 ≤ −20%": {
     "是": {
-     "n": 4
+     "n": 5
     },
     "否": {
-     "n": 3
+     "n": 6
     }
    },
    "預定買回 ≥ 已發行 2%": {
     "是": {
-     "n": 2
+     "n": 3
     },
     "否": {
-     "n": 5
+     "n": 8
     }
    },
    "董監設質偏高(> 30%)": {
@@ -60,7 +66,7 @@
      "n": 2
     },
     "否": {
-     "n": 5
+     "n": 9
     }
    },
    "公告時在錯殺回檔名單": {
@@ -68,7 +74,10 @@
      "n": 0
     },
     "否": {
-     "n": 7
+     "n": 11,
+     "mean": -1.53,
+     "median": 3.76,
+     "win": 63.6
     }
    },
    "公告時在多源共振名單": {
@@ -76,7 +85,10 @@
      "n": 0
     },
     "否": {
-     "n": 7
+     "n": 11,
+     "mean": -1.53,
+     "median": 3.76,
+     "win": 63.6
     }
    }
   },
@@ -378,7 +390,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 181.0
+   "entry_px": 181.0,
+   "ret20": -1.93,
+   "ex20": -2.62,
+   "basis20": "industry",
+   "peers20": 44
   },
   {
    "date": "2026-12-01",
@@ -410,7 +426,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 40.25
+   "entry_px": 40.25,
+   "ret20": -2.86,
+   "ex20": 2.46,
+   "basis20": "industry",
+   "peers20": 205
   },
   {
    "date": "2026-12-01",
@@ -442,7 +462,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 13.3
+   "entry_px": 13.3,
+   "ret20": 13.53,
+   "ex20": 10.89,
+   "basis20": "industry",
+   "peers20": 80
   },
   {
    "date": "2026-12-01",
@@ -474,7 +498,11 @@
    },
    "cross": [],
    "frozen_late": null,
-   "entry_px": 28.8
+   "entry_px": 28.8,
+   "ret20": 15.45,
+   "ex20": 16.92,
+   "basis20": "industry",
+   "peers20": 35
   },
   {
    "date": "2026-12-02",
@@ -2039,7 +2067,7 @@
    "name": "韋僑",
    "market": "tpex",
    "industry": "27",
-   "entry_date": null,
+   "entry_date": "20261231",
    "m": {
     "planned_pct_issued": 0.71,
     "planned_cost_max": 36000000,
@@ -2062,7 +2090,8 @@
     "pledge_high": false
    },
    "cross": [],
-   "frozen_late": null
+   "frozen_late": null,
+   "entry_px": 90.7
   },
   {
    "date": "2026-12-30",
@@ -2070,7 +2099,7 @@
    "name": "冠德",
    "market": "twse",
    "industry": "14",
-   "entry_date": null,
+   "entry_date": "20261231",
    "m": {
     "planned_pct_issued": 0.98,
     "planned_cost_max": 282780000,
@@ -2093,7 +2122,8 @@
     "pledge_high": false
    },
    "cross": [],
-   "frozen_late": null
+   "frozen_late": null,
+   "entry_px": 31.05
   }
  ]
 }
