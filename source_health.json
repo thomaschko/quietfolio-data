@@ -1,40 +1,40 @@
 {
  "version": "v2026-12-28-health",
- "generated_at": "2026-12-31T18:24:58+08:00",
+ "generated_at": "2027-01-01T00:57:23+08:00",
  "items": [
   {
    "key": "sellside_db",
    "label": "投行觀點 Deutsche Bank",
    "status": "ok",
-   "last_ok": "2026-12-30T21:00:21+08:00",
+   "last_ok": "2026-12-31T21:21:10+08:00",
    "detail": null
   },
   {
    "key": "sellside_ms",
    "label": "投行觀點 Morgan Stanley",
    "status": "ok",
-   "last_ok": "2026-12-30T21:00:21+08:00",
+   "last_ok": "2026-12-31T21:21:10+08:00",
    "detail": null
   },
   {
    "key": "sellside_hsbc",
    "label": "投行觀點 HSBC",
    "status": "ok",
-   "last_ok": "2026-12-30T21:00:21+08:00",
+   "last_ok": "2026-12-31T21:21:10+08:00",
    "detail": null
   },
   {
    "key": "buyback_twse",
    "label": "庫藏股公告 上市",
    "status": "ok",
-   "last_ok": "2026-12-31T14:21:50+08:00",
+   "last_ok": "2026-12-31T20:21:58+08:00",
    "detail": null
   },
   {
    "key": "buyback_tpex",
    "label": "庫藏股公告 上櫃",
    "status": "ok",
-   "last_ok": "2026-12-31T14:21:50+08:00",
+   "last_ok": "2026-12-31T20:21:58+08:00",
    "detail": null
   },
   {
@@ -54,15 +54,15 @@
   {
    "key": "margin_index",
    "label": "融資增減 大盤漲跌幅",
-   "status": "ok",
-   "last_ok": "2026-12-30",
-   "detail": "2026-12-30 twseMarketChangePct 0.78% vs 加權指數 +0.78%(差 0.00 個百分點)"
+   "status": "skip",
+   "last_ok": "2026-12-31",
+   "detail": "沒有可比對的資料(marginDate=2026-12-31、加權指數 無該日)"
   },
   {
    "key": "flowradar_dates",
    "label": "金流雷達 上市/上櫃日期",
    "status": "ok",
-   "last_ok": "20261230",
+   "last_ok": "20261231",
    "detail": null
   },
   {
@@ -75,9 +75,9 @@
   {
    "key": "trading_day",
    "label": "今日是否開盤",
-   "status": "ok",
-   "last_ok": "2026-12-31",
-   "detail": "有 price_history"
+   "status": "skip",
+   "last_ok": null,
+   "detail": "週末或 16:00 前不檢查"
   }
  ],
  "summary": {
