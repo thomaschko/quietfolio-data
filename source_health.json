@@ -1,6 +1,6 @@
 {
  "version": "v2026-12-28-health",
- "generated_at": "2027-01-01T00:57:23+08:00",
+ "generated_at": "2027-01-01T18:23:43+08:00",
  "items": [
   {
    "key": "sellside_db",
@@ -27,36 +27,36 @@
    "key": "buyback_twse",
    "label": "庫藏股公告 上市",
    "status": "ok",
-   "last_ok": "2026-12-31T20:21:58+08:00",
+   "last_ok": "2027-01-01T14:54:40+08:00",
    "detail": null
   },
   {
    "key": "buyback_tpex",
    "label": "庫藏股公告 上櫃",
    "status": "ok",
-   "last_ok": "2026-12-31T20:21:58+08:00",
+   "last_ok": "2027-01-01T14:54:40+08:00",
    "detail": null
   },
   {
    "key": "broker_parse",
    "label": "券商覆蓋 檔名解析",
    "status": "warn",
-   "last_ok": "2026-12-30T08:04:11.225Z",
+   "last_ok": "2027-01-01T08:04:26.294Z",
    "detail": "解析失敗 4442/6878(65%)"
   },
   {
    "key": "broker_codes",
    "label": "券商覆蓋 代號",
    "status": "ok",
-   "last_ok": "2026-12-30T08:04:11.225Z",
+   "last_ok": "2027-01-01T08:04:26.294Z",
    "detail": null
   },
   {
    "key": "margin_index",
    "label": "融資增減 大盤漲跌幅",
-   "status": "skip",
+   "status": "ok",
    "last_ok": "2026-12-31",
-   "detail": "沒有可比對的資料(marginDate=2026-12-31、加權指數 無該日)"
+   "detail": "2026-12-31 twseMarketChangePct -0.62% vs 加權指數 -0.62%(差 0.00 個百分點)"
   },
   {
    "key": "flowradar_dates",
@@ -75,13 +75,13 @@
   {
    "key": "trading_day",
    "label": "今日是否開盤",
-   "status": "skip",
+   "status": "warn",
    "last_ok": null,
-   "detail": "週末或 16:00 前不檢查"
+   "detail": "2027-01-01 平日 16:00 後 price_history 與 insti_daily 都沒有當天檔案:可能是休市日表沒列到的假日,或資料延遲"
   }
  ],
  "summary": {
-  "warn": 1,
+  "warn": 2,
   "stale": 0,
   "bad": [
    {
@@ -89,6 +89,12 @@
     "label": "券商覆蓋 檔名解析",
     "status": "warn",
     "detail": "解析失敗 4442/6878(65%)"
+   },
+   {
+    "key": "trading_day",
+    "label": "今日是否開盤",
+    "status": "warn",
+    "detail": "2027-01-01 平日 16:00 後 price_history 與 insti_daily 都沒有當天檔案:可能是休市日表沒列到的假日,或資料延遲"
    }
   ]
  },
