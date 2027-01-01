@@ -1,40 +1,40 @@
 {
  "version": "v2026-12-28-health",
- "generated_at": "2027-01-01T18:23:43+08:00",
+ "generated_at": "2027-01-02T01:14:12+08:00",
  "items": [
   {
    "key": "sellside_db",
    "label": "投行觀點 Deutsche Bank",
    "status": "ok",
-   "last_ok": "2026-12-31T21:21:10+08:00",
+   "last_ok": "2027-01-01T21:51:39+08:00",
    "detail": null
   },
   {
    "key": "sellside_ms",
    "label": "投行觀點 Morgan Stanley",
    "status": "ok",
-   "last_ok": "2026-12-31T21:21:10+08:00",
+   "last_ok": "2027-01-01T21:51:39+08:00",
    "detail": null
   },
   {
    "key": "sellside_hsbc",
    "label": "投行觀點 HSBC",
    "status": "ok",
-   "last_ok": "2026-12-31T21:21:10+08:00",
+   "last_ok": "2027-01-01T21:51:39+08:00",
    "detail": null
   },
   {
    "key": "buyback_twse",
    "label": "庫藏股公告 上市",
    "status": "ok",
-   "last_ok": "2027-01-01T14:54:40+08:00",
+   "last_ok": "2027-01-01T20:51:11+08:00",
    "detail": null
   },
   {
    "key": "buyback_tpex",
    "label": "庫藏股公告 上櫃",
    "status": "ok",
-   "last_ok": "2027-01-01T14:54:40+08:00",
+   "last_ok": "2027-01-01T20:51:11+08:00",
    "detail": null
   },
   {
@@ -55,7 +55,7 @@
    "key": "margin_index",
    "label": "融資增減 大盤漲跌幅",
    "status": "ok",
-   "last_ok": "2026-12-31",
+   "last_ok": "2027-01-01",
    "detail": "2026-12-31 twseMarketChangePct -0.62% vs 加權指數 -0.62%(差 0.00 個百分點)"
   },
   {
@@ -75,13 +75,13 @@
   {
    "key": "trading_day",
    "label": "今日是否開盤",
-   "status": "warn",
+   "status": "skip",
    "last_ok": null,
-   "detail": "2027-01-01 平日 16:00 後 price_history 與 insti_daily 都沒有當天檔案:可能是休市日表沒列到的假日,或資料延遲"
+   "detail": "週末或 16:00 前不檢查"
   }
  ],
  "summary": {
-  "warn": 2,
+  "warn": 1,
   "stale": 0,
   "bad": [
    {
@@ -89,12 +89,6 @@
     "label": "券商覆蓋 檔名解析",
     "status": "warn",
     "detail": "解析失敗 4442/6878(65%)"
-   },
-   {
-    "key": "trading_day",
-    "label": "今日是否開盤",
-    "status": "warn",
-    "detail": "2027-01-01 平日 16:00 後 price_history 與 insti_daily 都沒有當天檔案:可能是休市日表沒列到的假日,或資料延遲"
    }
   ]
  },
