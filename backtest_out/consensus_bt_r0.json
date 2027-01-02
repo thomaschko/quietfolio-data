@@ -11,12 +11,12 @@
   "2026-11-30 r1(審查 F7):另列 Bonferroni 校正判定(α = 0.05 / 檢定數)",
   "2026-11-30 r1(審查 F8):有 adj_factors 的股票用還原價"
  ],
- "generated_at": "2026-12-26T16:51:06+08:00",
+ "generated_at": "2027-01-02T17:28:53+08:00",
  "period": [
   "20260922",
-  "20261225"
+  "20270101"
  ],
- "split_cut": "20261128",
+ "split_cut": "20261203",
  "grid_size": 6,
  "groups": [
   "ALL",
@@ -25,32 +25,32 @@
  ],
  "n_tests": 18,
  "alpha_bonf": 0.00278,
- "events": 1525,
- "events_with_prices": 1496,
+ "events": 1625,
+ "events_with_prices": 1590,
  "coverage": {
   "TPEx": {
-   "events": 429,
-   "with_prices": 418,
-   "ratio": 0.974
+   "events": 466,
+   "with_prices": 452,
+   "ratio": 0.97
   },
   "TWSE": {
-   "events": 1096,
-   "with_prices": 1078,
-   "ratio": 0.984
+   "events": 1159,
+   "with_prices": 1138,
+   "ratio": 0.982
   }
  },
  "tpex_ok": true,
  "twse_ok": true,
- "adjusted_stocks": 329,
- "stocks_with_prices": 330,
+ "adjusted_stocks": 332,
+ "stocks_with_prices": 333,
  "level_counts": {
-  "1": 884,
-  "2": 514,
-  "3": 96,
+  "1": 910,
+  "2": 551,
+  "3": 127,
   "4": 2
  },
- "fund_known": 868,
- "intl_known": 384,
+ "fund_known": 943,
+ "intl_known": 478,
  "notes": [
   "只描述歷史統計,不構成買賣建議",
   "判定看相對「同日、同題材籃子隨機股」(B0d)的超額報酬 CI;絕對報酬另列,會受大盤漲跌主導",
@@ -71,1097 +71,276 @@
    "group": "ALL",
    "cost": {
     "all": {
-     "n": 682,
-     "dates": 83,
-     "win": 19.5,
+     "n": 709,
+     "dates": 90,
+     "win": 20.5,
      "W_pct": 6.25,
-     "L_pct": 5.74,
-     "WL": 1.09,
-     "E_pct": -3.4,
-     "E_R": -0.554,
-     "PF": 0.26,
-     "MDD_R": 377.84,
-     "avg_hold": 3.0,
-     "p_star": 47.9,
-     "ci_pct": [
-      -4.57,
-      -2.29
-     ],
-     "exits": {
-      "gap_stop": 4,
-      "gap_target": 6,
-      "locked_exit": 5,
-      "ma_break": 421,
-      "ma_break_close": 10,
-      "stop": 189,
-      "target": 46,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.13,
-     "vs_b0_random_timing_pct": -0.52,
-     "b0_n": 3283,
-     "vs_b0d_pct": 0.41,
-     "vs_b0d_dates": 82,
-     "vs_b0d_ci": [
-      -0.68,
-      1.59
-     ],
-     "vs_b0d_ci_bonf": [
-      -1.32,
-      2.24
-     ],
-     "b0d_n": 3837
-    },
-    "is": {
-     "n": 440,
-     "dates": 60,
-     "win": 15.5,
-     "W_pct": 7.57,
-     "L_pct": 5.28,
-     "WL": 1.43,
-     "E_pct": -3.29,
-     "E_R": -0.664,
-     "PF": 0.26,
-     "MDD_R": 317.02,
-     "avg_hold": 3.1,
-     "p_star": 41.1,
-     "ci_pct": [
-      -4.2,
-      -2.33
-     ],
-     "exits": {
-      "gap_stop": 4,
-      "gap_target": 6,
-      "ma_break": 244,
-      "stop": 148,
-      "target": 37,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.92,
-     "vs_b0_random_timing_pct": -0.83,
-     "b0_n": 2179,
-     "vs_b0d_pct": 0.75,
-     "vs_b0d_dates": 59,
-     "vs_b0d_ci": [
-      -0.75,
-      2.59
-     ],
-     "vs_b0d_ci_bonf": [
-      -1.91,
-      3.72
-     ],
-     "b0d_n": 2230
-    },
-    "oos": {
-     "n": 242,
-     "dates": 23,
-     "win": 26.9,
-     "W_pct": 4.88,
-     "L_pct": 6.72,
-     "WL": 0.73,
-     "E_pct": -3.6,
-     "E_R": -0.355,
-     "PF": 0.27,
-     "MDD_R": 87.87,
-     "avg_hold": 2.8,
-     "p_star": 57.9,
-     "ci_pct": [
-      -6.4,
-      -1.2
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 177,
-      "ma_break_close": 10,
-      "stop": 41,
-      "target": 9
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.52,
-     "vs_b0_random_timing_pct": 0.11,
-     "b0_n": 1104,
-     "vs_b0d_pct": -0.47,
-     "vs_b0d_dates": 23,
-     "vs_b0d_ci": [
-      -1.26,
-      0.39
-     ],
-     "vs_b0d_ci_bonf": [
-      -1.65,
-      0.78
-     ],
-     "b0d_n": 1607
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 682,
-     "dates": 83,
-     "win": 23.6,
-     "W_pct": 5.82,
-     "L_pct": 5.4,
-     "WL": 1.08,
-     "E_pct": -2.75,
-     "E_R": -0.305,
-     "PF": 0.33,
-     "MDD_R": 225.09,
-     "avg_hold": 3.0,
-     "p_star": 48.1,
-     "ci_pct": [
-      -3.93,
-      -1.7
-     ],
-     "exits": {
-      "gap_stop": 4,
-      "gap_target": 6,
-      "locked_exit": 5,
-      "ma_break": 421,
-      "ma_break_close": 10,
-      "stop": 189,
-      "target": 46,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.48
-    },
-    "is": {
-     "n": 440,
-     "dates": 60,
-     "win": 17.7,
-     "W_pct": 7.29,
-     "L_pct": 4.78,
-     "WL": 1.52,
-     "E_pct": -2.64,
-     "E_R": -0.394,
-     "PF": 0.33,
-     "MDD_R": 203.76,
-     "avg_hold": 3.1,
-     "p_star": 39.6,
-     "ci_pct": [
-      -3.59,
-      -1.62
-     ],
-     "exits": {
-      "gap_stop": 4,
-      "gap_target": 6,
-      "ma_break": 244,
-      "stop": 148,
-      "target": 37,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.27
-    },
-    "oos": {
-     "n": 242,
-     "dates": 23,
-     "win": 34.3,
-     "W_pct": 4.44,
-     "L_pct": 6.82,
-     "WL": 0.65,
-     "E_pct": -2.96,
-     "E_R": -0.145,
-     "PF": 0.34,
-     "MDD_R": 50.32,
-     "avg_hold": 2.8,
-     "p_star": 60.5,
-     "ci_pct": [
-      -5.71,
-      -0.38
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 177,
-      "ma_break_close": 10,
-      "stop": 41,
-      "target": 9
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.87
-    }
-   },
-   "b0": {
-    "n": 3283,
-    "dates": 60,
-    "win": 23.7,
-    "W_pct": 6.0,
-    "L_pct": 5.63,
-    "WL": 1.07,
-    "E_pct": -2.88,
-    "E_R": -0.517,
-    "PF": 0.33,
-    "MDD_R": 1734.65,
-    "avg_hold": 3.1,
-    "p_star": 48.4,
-    "ci_pct": [
-     -3.9,
-     -1.92
-    ],
-    "exits": {
-     "gap_stop": 16,
-     "gap_target": 49,
-     "locked_exit": 7,
-     "locked_stop": 5,
-     "ma_break": 2003,
-     "ma_break_close": 6,
-     "stop": 901,
-     "target": 296
-    },
-    "unadjusted_trades": 2
-   },
-   "b0d": {
-    "n": 3837,
-    "dates": 82,
-    "win": 24.2,
-    "W_pct": 5.78,
-    "L_pct": 5.76,
-    "WL": 1.0,
-    "E_pct": -2.96,
-    "E_R": -0.891,
-    "PF": 0.32,
-    "MDD_R": 3480.6,
-    "avg_hold": 3.1,
-    "p_star": 49.9,
-    "ci_pct": [
-     -4.21,
-     -1.87
-    ],
-    "exits": {
-     "gap_stop": 22,
-     "gap_target": 35,
-     "locked_exit": 14,
-     "locked_stop": 3,
-     "ma_break": 2441,
-     "ma_break_close": 23,
-     "stop": 967,
-     "target": 332
-    },
-    "unadjusted_trades": 2
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 5,
-    "k": 1.0
-   },
-   "group": "C2+",
-   "cost": {
-    "all": {
-     "n": 296,
-     "dates": 58,
-     "win": 20.6,
-     "W_pct": 5.81,
-     "L_pct": 6.65,
-     "WL": 0.87,
-     "E_pct": -4.08,
-     "E_R": -0.557,
-     "PF": 0.23,
-     "MDD_R": 164.73,
-     "avg_hold": 2.9,
-     "p_star": 53.4,
-     "ci_pct": [
-      -5.89,
-      -2.38
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 2,
-      "locked_exit": 5,
-      "ma_break": 182,
-      "ma_break_close": 10,
-      "stop": 78,
-      "target": 18
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.53,
-     "vs_b0_random_timing_pct": -1.23,
-     "b0_n": 1433,
-     "vs_b0d_pct": 0.01,
-     "vs_b0d_dates": 58,
-     "vs_b0d_ci": [
-      -1.27,
-      1.41
-     ],
-     "vs_b0d_ci_bonf": [
-      -2.0,
-      2.31
-     ],
-     "b0d_n": 1738
-    },
-    "is": {
-     "n": 120,
-     "dates": 36,
-     "win": 15.8,
-     "W_pct": 8.28,
-     "L_pct": 6.28,
-     "WL": 1.32,
-     "E_pct": -3.97,
-     "E_R": -0.785,
-     "PF": 0.25,
-     "MDD_R": 104.05,
-     "avg_hold": 3.1,
-     "p_star": 43.1,
-     "ci_pct": [
-      -5.99,
-      -1.89
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 2,
-      "ma_break": 54,
-      "stop": 50,
-      "target": 13
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.81,
-     "vs_b0_random_timing_pct": -1.41,
-     "b0_n": 962,
-     "vs_b0d_pct": 0.39,
-     "vs_b0d_dates": 36,
-     "vs_b0d_ci": [
-      -1.51,
-      2.43
-     ],
-     "vs_b0d_ci_bonf": [
-      -2.38,
-      3.71
-     ],
-     "b0d_n": 579
-    },
-    "oos": {
-     "n": 176,
-     "dates": 22,
-     "win": 23.9,
-     "W_pct": 4.69,
-     "L_pct": 6.93,
-     "WL": 0.68,
-     "E_pct": -4.16,
-     "E_R": -0.401,
-     "PF": 0.21,
-     "MDD_R": 70.76,
-     "avg_hold": 2.8,
-     "p_star": 59.6,
-     "ci_pct": [
-      -6.93,
-      -1.42
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 128,
-      "ma_break_close": 10,
-      "stop": 28,
-      "target": 5
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.03,
-     "vs_b0_random_timing_pct": -0.73,
-     "b0_n": 471,
-     "vs_b0d_pct": -0.62,
-     "vs_b0d_dates": 22,
-     "vs_b0d_ci": [
-      -1.47,
-      0.2
-     ],
-     "vs_b0d_ci_bonf": [
-      -2.06,
-      0.57
-     ],
-     "b0d_n": 1159
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 296,
-     "dates": 58,
-     "win": 25.0,
-     "W_pct": 5.44,
-     "L_pct": 6.39,
-     "WL": 0.85,
-     "E_pct": -3.44,
-     "E_R": -0.306,
-     "PF": 0.28,
-     "MDD_R": 94.33,
-     "avg_hold": 2.9,
-     "p_star": 54.0,
-     "ci_pct": [
-      -5.24,
-      -1.66
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 2,
-      "locked_exit": 5,
-      "ma_break": 182,
-      "ma_break_close": 10,
-      "stop": 78,
-      "target": 18
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.89
-    },
-    "is": {
-     "n": 120,
-     "dates": 36,
-     "win": 16.7,
-     "W_pct": 8.59,
-     "L_pct": 5.71,
-     "WL": 1.5,
-     "E_pct": -3.33,
-     "E_R": -0.463,
-     "PF": 0.3,
-     "MDD_R": 67.24,
-     "avg_hold": 3.1,
-     "p_star": 39.9,
-     "ci_pct": [
-      -5.24,
-      -1.21
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 2,
-      "ma_break": 54,
-      "stop": 50,
-      "target": 13
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.16
-    },
-    "oos": {
-     "n": 176,
-     "dates": 22,
-     "win": 30.7,
-     "W_pct": 4.27,
-     "L_pct": 6.95,
-     "WL": 0.61,
-     "E_pct": -3.51,
-     "E_R": -0.199,
-     "PF": 0.27,
-     "MDD_R": 37.19,
-     "avg_hold": 2.8,
-     "p_star": 61.9,
-     "ci_pct": [
-      -6.31,
-      -1.03
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 128,
-      "ma_break_close": 10,
-      "stop": 28,
-      "target": 5
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.38
-    }
-   },
-   "b0": {
-    "n": 1433,
-    "dates": 60,
-    "win": 24.0,
-    "W_pct": 6.23,
-    "L_pct": 5.71,
-    "WL": 1.09,
-    "E_pct": -2.85,
-    "E_R": -0.474,
-    "PF": 0.34,
-    "MDD_R": 709.76,
-    "avg_hold": 3.2,
-    "p_star": 47.8,
-    "ci_pct": [
-     -3.9,
-     -1.92
-    ],
-    "exits": {
-     "gap_stop": 5,
-     "gap_target": 23,
-     "locked_exit": 2,
-     "locked_stop": 2,
-     "ma_break": 864,
-     "ma_break_close": 3,
-     "stop": 397,
-     "target": 137
-    },
-    "unadjusted_trades": 2
-   },
-   "b0d": {
-    "n": 1738,
-    "dates": 58,
-    "win": 24.5,
-    "W_pct": 5.05,
-    "L_pct": 6.71,
-    "WL": 0.75,
-    "E_pct": -3.84,
-    "E_R": -0.519,
-    "PF": 0.24,
-    "MDD_R": 909.95,
-    "avg_hold": 2.8,
-    "p_star": 57.1,
-    "ci_pct": [
-     -5.58,
-     -1.98
-    ],
-    "exits": {
-     "gap_target": 14,
-     "locked_exit": 11,
-     "ma_break": 1164,
-     "ma_break_close": 22,
-     "stop": 427,
-     "target": 100
-    },
-    "unadjusted_trades": 1
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 5,
-    "k": 1.0
-   },
-   "group": "C3",
-   "cost": {
-    "all": {
-     "n": 49,
-     "dates": 21,
-     "win": 14.3,
-     "W_pct": 8.89,
-     "L_pct": 6.61,
-     "WL": 1.35,
-     "E_pct": -4.39,
-     "E_R": -0.79,
-     "PF": 0.22,
-     "MDD_R": 40.3,
-     "avg_hold": 2.5,
-     "p_star": 42.6,
-     "ci_pct": [
-      -7.42,
-      -1.36
-     ],
-     "exits": {
-      "gap_target": 1,
-      "locked_exit": 1,
-      "ma_break": 31,
-      "ma_break_close": 3,
-      "stop": 11,
-      "target": 2
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.62,
-     "vs_b0_random_timing_pct": -1.08,
-     "b0_n": 224,
-     "vs_b0d_pct": -0.74,
-     "vs_b0d_dates": 21,
-     "vs_b0d_ci": [
-      -3.35,
-      2.52
-     ],
-     "vs_b0d_ci_bonf": [
-      -4.58,
-      4.26
-     ],
-     "b0d_n": 295
-    },
-    "is": {
-     "n": 6,
-     "dates": 6,
-     "win": 33.3,
-     "W_pct": 19.49,
-     "L_pct": 8.5,
-     "WL": 2.29,
-     "E_pct": 0.83,
-     "E_R": -0.064,
-     "PF": 1.15,
-     "MDD_R": 3.87,
-     "avg_hold": 2.7,
-     "p_star": 30.4,
-     "ci_pct": [
-      -10.32,
-      11.99
-     ],
-     "exits": {
-      "gap_target": 1,
-      "ma_break": 3,
-      "stop": 1,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": 1.83,
-     "vs_b0_random_timing_pct": 3.71,
-     "b0_n": 145,
-     "vs_b0d_pct": 2.18,
-     "vs_b0d_dates": 6,
-     "vs_b0d_ci": [
-      -5.84,
-      12.17
-     ],
-     "vs_b0d_ci_bonf": [
-      -8.23,
-      15.49
-     ],
-     "b0d_n": 24
-    },
-    "oos": {
-     "n": 43,
-     "dates": 15,
-     "win": 11.6,
-     "W_pct": 4.65,
-     "L_pct": 6.41,
-     "WL": 0.72,
-     "E_pct": -5.12,
-     "E_R": -0.891,
-     "PF": 0.1,
-     "MDD_R": 38.33,
-     "avg_hold": 2.5,
-     "p_star": 58.0,
-     "ci_pct": [
-      -7.87,
-      -2.36
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 28,
-      "ma_break_close": 3,
-      "stop": 10,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -4.38,
-     "vs_b0_random_timing_pct": -1.02,
-     "b0_n": 79,
-     "vs_b0d_pct": -1.91,
-     "vs_b0d_dates": 15,
-     "vs_b0d_ci": [
-      -3.19,
-      -0.6
-     ],
-     "vs_b0d_ci_bonf": [
-      -3.85,
-      -0.05
-     ],
-     "b0d_n": 271
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 49,
-     "dates": 21,
-     "win": 20.4,
-     "W_pct": 6.84,
-     "L_pct": 6.46,
-     "WL": 1.06,
-     "E_pct": -3.75,
-     "E_R": -0.345,
-     "PF": 0.27,
-     "MDD_R": 18.61,
-     "avg_hold": 2.5,
-     "p_star": 48.6,
-     "ci_pct": [
-      -6.74,
-      -0.75
-     ],
-     "exits": {
-      "gap_target": 1,
-      "locked_exit": 1,
-      "ma_break": 31,
-      "ma_break_close": 3,
-      "stop": 11,
-      "target": 2
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.98
-    },
-    "is": {
-     "n": 6,
-     "dates": 6,
-     "win": 33.3,
-     "W_pct": 20.3,
-     "L_pct": 7.88,
-     "WL": 2.58,
-     "E_pct": 1.51,
-     "E_R": 0.044,
-     "PF": 1.29,
-     "MDD_R": 3.46,
-     "avg_hold": 2.7,
-     "p_star": 28.0,
-     "ci_pct": [
-      -9.05,
-      13.12
-     ],
-     "exits": {
-      "gap_target": 1,
-      "ma_break": 3,
-      "stop": 1,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": 2.51
-    },
-    "oos": {
-     "n": 43,
-     "dates": 15,
-     "win": 18.6,
-     "W_pct": 3.47,
-     "L_pct": 6.3,
-     "WL": 0.55,
-     "E_pct": -4.48,
-     "E_R": -0.399,
-     "PF": 0.13,
-     "MDD_R": 17.15,
-     "avg_hold": 2.5,
-     "p_star": 64.5,
-     "ci_pct": [
-      -7.53,
-      -1.89
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 28,
-      "ma_break_close": 3,
-      "stop": 10,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.74
-    }
-   },
-   "b0": {
-    "n": 224,
-    "dates": 53,
-    "win": 22.3,
-    "W_pct": 6.29,
-    "L_pct": 6.07,
-    "WL": 1.04,
-    "E_pct": -3.31,
-    "E_R": -0.378,
-    "PF": 0.3,
-    "MDD_R": 106.56,
-    "avg_hold": 3.1,
-    "p_star": 49.1,
-    "ci_pct": [
-     -5.02,
-     -1.78
-    ],
-    "exits": {
-     "gap_target": 2,
-     "locked_exit": 2,
-     "ma_break": 140,
-     "ma_break_close": 1,
-     "stop": 63,
-     "target": 16
-    },
-    "unadjusted_trades": 0
-   },
-   "b0d": {
-    "n": 295,
-    "dates": 21,
-    "win": 26.8,
-    "W_pct": 4.87,
-    "L_pct": 6.79,
-    "WL": 0.72,
-    "E_pct": -3.67,
-    "E_R": -0.54,
-    "PF": 0.26,
-    "MDD_R": 159.3,
-    "avg_hold": 2.6,
-    "p_star": 58.2,
-    "ci_pct": [
-     -6.58,
-     -0.98
-    ],
-    "exits": {
-     "ma_break": 204,
-     "ma_break_close": 7,
-     "stop": 62,
-     "target": 22
-    },
-    "unadjusted_trades": 0
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 5,
-    "k": 1.5
-   },
-   "group": "ALL",
-   "cost": {
-    "all": {
-     "n": 722,
-     "dates": 85,
-     "win": 21.7,
-     "W_pct": 5.61,
-     "L_pct": 5.9,
-     "WL": 0.95,
-     "E_pct": -3.4,
-     "E_R": -0.325,
-     "PF": 0.26,
-     "MDD_R": 244.08,
-     "avg_hold": 3.3,
-     "p_star": 51.3,
-     "ci_pct": [
-      -4.65,
-      -2.33
-     ],
-     "exits": {
-      "gap_stop": 3,
-      "locked_exit": 5,
-      "ma_break": 604,
-      "ma_break_close": 10,
-      "stop": 67,
-      "target": 32,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.08,
-     "vs_b0_random_timing_pct": -0.37,
-     "b0_n": 3582,
-     "vs_b0d_pct": 0.58,
-     "vs_b0d_dates": 84,
-     "vs_b0d_ci": [
-      -0.3,
-      1.6
-     ],
-     "vs_b0d_ci_bonf": [
-      -0.77,
-      2.11
-     ],
-     "b0d_n": 4214
-    },
-    "is": {
-     "n": 470,
-     "dates": 62,
-     "win": 16.0,
-     "W_pct": 5.93,
-     "L_pct": 5.47,
-     "WL": 1.09,
-     "E_pct": -3.65,
-     "E_R": -0.435,
-     "PF": 0.21,
-     "MDD_R": 213.02,
-     "avg_hold": 3.4,
-     "p_star": 48.0,
-     "ci_pct": [
-      -4.58,
-      -2.71
-     ],
-     "exits": {
-      "gap_stop": 3,
-      "ma_break": 383,
-      "stop": 61,
-      "target": 22,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.15,
-     "vs_b0_random_timing_pct": -0.86,
-     "b0_n": 2446,
-     "vs_b0d_pct": 0.95,
-     "vs_b0d_dates": 61,
-     "vs_b0d_ci": [
-      -0.23,
-      2.22
-     ],
-     "vs_b0d_ci_bonf": [
-      -0.93,
-      2.99
-     ],
-     "b0d_n": 2469
-    },
-    "oos": {
-     "n": 252,
-     "dates": 23,
-     "win": 32.5,
-     "W_pct": 5.31,
-     "L_pct": 6.9,
-     "WL": 0.77,
-     "E_pct": -2.93,
-     "E_R": -0.12,
-     "PF": 0.37,
-     "MDD_R": 34.01,
-     "avg_hold": 2.9,
-     "p_star": 56.5,
-     "ci_pct": [
-      -6.07,
-      -0.34
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 221,
-      "ma_break_close": 10,
-      "stop": 6,
-      "target": 10
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.95,
-     "vs_b0_random_timing_pct": 0.61,
-     "b0_n": 1136,
-     "vs_b0d_pct": -0.42,
-     "vs_b0d_dates": 23,
-     "vs_b0d_ci": [
-      -1.38,
-      0.51
-     ],
-     "vs_b0d_ci_bonf": [
-      -2.03,
-      0.95
-     ],
-     "b0d_n": 1745
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 722,
-     "dates": 85,
-     "win": 26.5,
-     "W_pct": 5.26,
-     "L_pct": 5.63,
-     "WL": 0.94,
-     "E_pct": -2.75,
-     "E_R": -0.215,
-     "PF": 0.34,
-     "MDD_R": 180.84,
-     "avg_hold": 3.3,
-     "p_star": 51.7,
-     "ci_pct": [
-      -3.98,
-      -1.62
-     ],
-     "exits": {
-      "gap_stop": 3,
-      "locked_exit": 5,
-      "ma_break": 604,
-      "ma_break_close": 10,
-      "stop": 67,
-      "target": 32,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.43
-    },
-    "is": {
-     "n": 470,
-     "dates": 62,
-     "win": 19.1,
-     "W_pct": 5.61,
-     "L_pct": 5.04,
+     "L_pct": 5.66,
      "WL": 1.11,
-     "E_pct": -3.0,
-     "E_R": -0.306,
-     "PF": 0.26,
-     "MDD_R": 156.28,
-     "avg_hold": 3.4,
+     "E_pct": -3.22,
+     "E_R": -0.527,
+     "PF": 0.28,
+     "MDD_R": 378.29,
+     "avg_hold": 3.0,
+     "p_star": 47.5,
+     "ci_pct": [
+      -4.35,
+      -2.12
+     ],
+     "exits": {
+      "gap_stop": 4,
+      "gap_target": 6,
+      "locked_exit": 5,
+      "ma_break": 443,
+      "ma_break_close": 5,
+      "stop": 191,
+      "target": 53,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.99,
+     "vs_b0_random_timing_pct": -0.5,
+     "b0_n": 3403,
+     "vs_b0d_pct": 0.43,
+     "vs_b0d_dates": 89,
+     "vs_b0d_ci": [
+      -0.7,
+      1.51
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.2,
+      1.99
+     ],
+     "b0d_n": 3945
+    },
+    "is": {
+     "n": 501,
+     "dates": 65,
+     "win": 14.6,
+     "W_pct": 7.91,
+     "L_pct": 6.15,
+     "WL": 1.29,
+     "E_pct": -4.1,
+     "E_R": -0.661,
+     "PF": 0.22,
+     "MDD_R": 336.14,
+     "avg_hold": 3.2,
+     "p_star": 43.7,
+     "ci_pct": [
+      -5.59,
+      -2.8
+     ],
+     "exits": {
+      "gap_stop": 4,
+      "gap_target": 6,
+      "ma_break": 296,
+      "stop": 154,
+      "target": 39,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.39,
+     "vs_b0_random_timing_pct": -0.98,
+     "b0_n": 2386,
+     "vs_b0d_pct": 0.54,
+     "vs_b0d_dates": 64,
+     "vs_b0d_ci": [
+      -0.95,
+      1.99
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.95,
+      2.76
+     ],
+     "b0d_n": 2725
+    },
+    "oos": {
+     "n": 208,
+     "dates": 25,
+     "win": 34.6,
+     "W_pct": 4.58,
+     "L_pct": 4.11,
+     "WL": 1.11,
+     "E_pct": -1.1,
+     "E_R": -0.205,
+     "PF": 0.59,
+     "MDD_R": 48.41,
+     "avg_hold": 2.7,
      "p_star": 47.3,
      "ci_pct": [
-      -3.96,
-      -2.1
-     ],
-     "exits": {
-      "gap_stop": 3,
-      "ma_break": 383,
-      "stop": 61,
-      "target": 22,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.5
-    },
-    "oos": {
-     "n": 252,
-     "dates": 23,
-     "win": 40.1,
-     "W_pct": 4.95,
-     "L_pct": 7.1,
-     "WL": 0.7,
-     "E_pct": -2.27,
-     "E_R": -0.044,
-     "PF": 0.47,
-     "MDD_R": 29.62,
-     "avg_hold": 2.9,
-     "p_star": 58.9,
-     "ci_pct": [
-      -5.21,
-      0.34
+      -1.93,
+      -0.25
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 221,
-      "ma_break_close": 10,
-      "stop": 6,
-      "target": 10
+      "ma_break": 147,
+      "ma_break_close": 5,
+      "stop": 37,
+      "target": 14
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.3
+     "vs_index_pct": -1.04,
+     "vs_b0_random_timing_pct": 0.68,
+     "b0_n": 1017,
+     "vs_b0d_pct": 0.17,
+     "vs_b0d_dates": 25,
+     "vs_b0d_ci": [
+      -0.59,
+      0.93
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.98,
+      1.34
+     ],
+     "b0d_n": 1220
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 709,
+     "dates": 90,
+     "win": 24.4,
+     "W_pct": 5.9,
+     "L_pct": 5.3,
+     "WL": 1.11,
+     "E_pct": -2.57,
+     "E_R": -0.279,
+     "PF": 0.36,
+     "MDD_R": 225.09,
+     "avg_hold": 3.0,
+     "p_star": 47.3,
+     "ci_pct": [
+      -3.74,
+      -1.54
+     ],
+     "exits": {
+      "gap_stop": 4,
+      "gap_target": 6,
+      "locked_exit": 5,
+      "ma_break": 443,
+      "ma_break_close": 5,
+      "stop": 191,
+      "target": 53,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.34
+    },
+    "is": {
+     "n": 501,
+     "dates": 65,
+     "win": 16.6,
+     "W_pct": 7.65,
+     "L_pct": 5.66,
+     "WL": 1.35,
+     "E_pct": -3.45,
+     "E_R": -0.416,
+     "PF": 0.27,
+     "MDD_R": 213.72,
+     "avg_hold": 3.2,
+     "p_star": 42.5,
+     "ci_pct": [
+      -4.95,
+      -2.05
+     ],
+     "exits": {
+      "gap_stop": 4,
+      "gap_target": 6,
+      "ma_break": 296,
+      "stop": 154,
+      "target": 39,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.74
+    },
+    "oos": {
+     "n": 208,
+     "dates": 25,
+     "win": 43.3,
+     "W_pct": 4.29,
+     "L_pct": 4.04,
+     "WL": 1.06,
+     "E_pct": -0.43,
+     "E_R": 0.052,
+     "PF": 0.81,
+     "MDD_R": 21.06,
+     "avg_hold": 2.7,
+     "p_star": 48.5,
+     "ci_pct": [
+      -1.29,
+      0.42
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 147,
+      "ma_break_close": 5,
+      "stop": 37,
+      "target": 14
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.37
     }
    },
    "b0": {
-    "n": 3582,
-    "dates": 60,
-    "win": 24.5,
-    "W_pct": 5.87,
-    "L_pct": 5.92,
-    "WL": 0.99,
-    "E_pct": -3.03,
-    "E_R": -0.305,
-    "PF": 0.32,
-    "MDD_R": 1141.84,
-    "avg_hold": 3.5,
-    "p_star": 50.2,
+    "n": 3403,
+    "dates": 65,
+    "win": 24.6,
+    "W_pct": 5.41,
+    "L_pct": 5.37,
+    "WL": 1.01,
+    "E_pct": -2.72,
+    "E_R": -0.603,
+    "PF": 0.33,
+    "MDD_R": 2089.93,
+    "avg_hold": 3.1,
+    "p_star": 49.8,
     "ci_pct": [
-     -4.06,
-     -2.11
+     -3.53,
+     -1.97
     ],
     "exits": {
-     "gap_stop": 10,
-     "gap_target": 39,
-     "locked_exit": 16,
-     "ma_break": 3032,
-     "ma_break_close": 7,
-     "stop": 321,
-     "target": 157
+     "gap_stop": 12,
+     "gap_target": 53,
+     "locked_exit": 12,
+     "locked_stop": 3,
+     "ma_break": 2027,
+     "ma_break_close": 24,
+     "stop": 926,
+     "target": 345,
+     "time": 1
     },
     "unadjusted_trades": 3
    },
    "b0d": {
-    "n": 4214,
-    "dates": 84,
-    "win": 26.4,
-    "W_pct": 5.59,
-    "L_pct": 5.87,
-    "WL": 0.95,
-    "E_pct": -2.85,
-    "E_R": -0.291,
-    "PF": 0.34,
-    "MDD_R": 1340.4,
-    "avg_hold": 3.3,
-    "p_star": 51.2,
+    "n": 3945,
+    "dates": 89,
+    "win": 23.6,
+    "W_pct": 6.0,
+    "L_pct": 5.76,
+    "WL": 1.04,
+    "E_pct": -2.99,
+    "E_R": -0.865,
+    "PF": 0.32,
+    "MDD_R": 3435.47,
+    "avg_hold": 3.2,
+    "p_star": 49.0,
     "ci_pct": [
-     -4.06,
-     -1.76
+     -4.12,
+     -1.94
     ],
     "exits": {
-     "gap_stop": 13,
-     "gap_target": 32,
-     "locked_exit": 23,
-     "ma_break": 3567,
-     "ma_break_close": 19,
-     "stop": 370,
-     "target": 190
+     "gap_stop": 20,
+     "gap_target": 20,
+     "locked_exit": 14,
+     "locked_stop": 2,
+     "ma_break": 2471,
+     "ma_break_close": 24,
+     "stop": 1034,
+     "target": 347,
+     "time": 13
     },
-    "unadjusted_trades": 0
+    "unadjusted_trades": 1
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -1172,264 +351,1095 @@
    "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
    "params": {
     "N": 5,
-    "k": 1.5
+    "k": 1.0
    },
    "group": "C2+",
    "cost": {
     "all": {
-     "n": 308,
-     "dates": 59,
-     "win": 22.4,
-     "W_pct": 6.4,
-     "L_pct": 6.87,
-     "WL": 0.93,
-     "E_pct": -3.9,
-     "E_R": -0.304,
-     "PF": 0.27,
-     "MDD_R": 96.96,
-     "avg_hold": 3.2,
-     "p_star": 51.8,
+     "n": 313,
+     "dates": 62,
+     "win": 22.0,
+     "W_pct": 5.73,
+     "L_pct": 6.47,
+     "WL": 0.88,
+     "E_pct": -3.78,
+     "E_R": -0.52,
+     "PF": 0.25,
+     "MDD_R": 165.17,
+     "avg_hold": 2.9,
+     "p_star": 53.1,
      "ci_pct": [
-      -5.92,
-      -2.02
+      -5.61,
+      -2.17
      ],
      "exits": {
+      "gap_stop": 1,
+      "gap_target": 2,
       "locked_exit": 5,
-      "ma_break": 254,
-      "ma_break_close": 10,
-      "stop": 26,
+      "ma_break": 198,
+      "ma_break_close": 5,
+      "stop": 79,
+      "target": 23
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.32,
+     "vs_b0_random_timing_pct": -0.99,
+     "b0_n": 1529,
+     "vs_b0d_pct": -0.22,
+     "vs_b0d_dates": 61,
+     "vs_b0d_ci": [
+      -1.38,
+      0.85
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.82,
+      1.34
+     ],
+     "b0d_n": 1784
+    },
+    "is": {
+     "n": 163,
+     "dates": 40,
+     "win": 12.3,
+     "W_pct": 7.89,
+     "L_pct": 7.99,
+     "WL": 0.99,
+     "E_pct": -6.04,
+     "E_R": -0.777,
+     "PF": 0.14,
+     "MDD_R": 128.69,
+     "avg_hold": 3.1,
+     "p_star": 50.3,
+     "ci_pct": [
+      -8.49,
+      -3.4
+     ],
+     "exits": {
+      "gap_stop": 1,
+      "gap_target": 2,
+      "ma_break": 93,
+      "stop": 54,
       "target": 13
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.38,
-     "vs_b0_random_timing_pct": -0.88,
-     "b0_n": 1525,
-     "vs_b0d_pct": -0.48,
-     "vs_b0d_dates": 57,
+     "vs_index_pct": -3.29,
+     "vs_b0_random_timing_pct": -2.8,
+     "b0_n": 1088,
+     "vs_b0d_pct": -0.21,
+     "vs_b0d_dates": 39,
      "vs_b0d_ci": [
-      -1.64,
-      0.63
+      -1.79,
+      1.45
      ],
      "vs_b0d_ci_bonf": [
-      -2.44,
-      1.31
+      -3.04,
+      2.34
      ],
-     "b0d_n": 1824
-    },
-    "is": {
-     "n": 128,
-     "dates": 37,
-     "win": 14.8,
-     "W_pct": 7.91,
-     "L_pct": 6.69,
-     "WL": 1.18,
-     "E_pct": -4.52,
-     "E_R": -0.502,
-     "PF": 0.21,
-     "MDD_R": 68.15,
-     "avg_hold": 3.5,
-     "p_star": 45.8,
-     "ci_pct": [
-      -6.52,
-      -2.33
-     ],
-     "exits": {
-      "ma_break": 100,
-      "stop": 22,
-      "target": 6
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.31,
-     "vs_b0_random_timing_pct": -1.78,
-     "b0_n": 1039,
-     "vs_b0d_pct": -0.82,
-     "vs_b0d_dates": 35,
-     "vs_b0d_ci": [
-      -2.53,
-      0.88
-     ],
-     "vs_b0d_ci_bonf": [
-      -3.64,
-      1.72
-     ],
-     "b0d_n": 601
+     "b0d_n": 915
     },
     "oos": {
-     "n": 180,
+     "n": 150,
      "dates": 22,
-     "win": 27.8,
-     "W_pct": 5.82,
-     "L_pct": 7.03,
-     "WL": 0.83,
-     "E_pct": -3.46,
-     "E_R": -0.162,
-     "PF": 0.32,
-     "MDD_R": 30.73,
-     "avg_hold": 3,
-     "p_star": 54.7,
+     "win": 32.7,
+     "W_pct": 4.84,
+     "L_pct": 4.32,
+     "WL": 1.12,
+     "E_pct": -1.33,
+     "E_R": -0.239,
+     "PF": 0.54,
+     "MDD_R": 44.19,
+     "avg_hold": 2.7,
+     "p_star": 47.2,
      "ci_pct": [
-      -6.39,
-      -0.6
+      -2.26,
+      -0.46
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 154,
-      "ma_break_close": 10,
-      "stop": 4,
-      "target": 7
+      "ma_break": 105,
+      "ma_break_close": 5,
+      "stop": 25,
+      "target": 10
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.42,
-     "vs_b0_random_timing_pct": 0.16,
-     "b0_n": 486,
-     "vs_b0d_pct": 0.06,
+     "vs_index_pct": -1.26,
+     "vs_b0_random_timing_pct": 0.37,
+     "b0_n": 441,
+     "vs_b0d_pct": -0.25,
      "vs_b0d_dates": 22,
      "vs_b0d_ci": [
-      -1.15,
-      1.27
+      -1.05,
+      0.57
      ],
      "vs_b0d_ci_bonf": [
-      -1.79,
-      1.82
+      -1.62,
+      0.94
      ],
-     "b0d_n": 1223
+     "b0d_n": 869
     }
    },
    "cost0": {
     "all": {
-     "n": 308,
-     "dates": 59,
-     "win": 26.9,
-     "W_pct": 5.98,
-     "L_pct": 6.66,
-     "WL": 0.9,
-     "E_pct": -3.25,
-     "E_R": -0.222,
-     "PF": 0.33,
-     "MDD_R": 78.8,
-     "avg_hold": 3.2,
-     "p_star": 52.7,
+     "n": 313,
+     "dates": 62,
+     "win": 26.2,
+     "W_pct": 5.48,
+     "L_pct": 6.19,
+     "WL": 0.88,
+     "E_pct": -3.13,
+     "E_R": -0.266,
+     "PF": 0.31,
+     "MDD_R": 94.33,
+     "avg_hold": 2.9,
+     "p_star": 53.1,
      "ci_pct": [
-      -5.37,
-      -1.3
+      -4.95,
+      -1.41
      ],
      "exits": {
+      "gap_stop": 1,
+      "gap_target": 2,
       "locked_exit": 5,
-      "ma_break": 254,
-      "ma_break_close": 10,
-      "stop": 26,
-      "target": 13
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.73
-    },
-    "is": {
-     "n": 128,
-     "dates": 37,
-     "win": 16.4,
-     "W_pct": 7.87,
-     "L_pct": 6.18,
-     "WL": 1.27,
-     "E_pct": -3.88,
-     "E_R": -0.399,
-     "PF": 0.25,
-     "MDD_R": 56.28,
-     "avg_hold": 3.5,
-     "p_star": 44.0,
-     "ci_pct": [
-      -5.9,
-      -1.69
-     ],
-     "exits": {
-      "ma_break": 100,
-      "stop": 22,
-      "target": 6
+      "ma_break": 198,
+      "ma_break_close": 5,
+      "stop": 79,
+      "target": 23
      },
      "unadjusted_trades": 0,
      "vs_index_pct": -1.67
     },
-    "oos": {
-     "n": 180,
-     "dates": 22,
-     "win": 34.4,
-     "W_pct": 5.34,
-     "L_pct": 7.09,
-     "WL": 0.75,
-     "E_pct": -2.81,
-     "E_R": -0.096,
-     "PF": 0.4,
-     "MDD_R": 25.66,
-     "avg_hold": 3,
-     "p_star": 57.0,
+    "is": {
+     "n": 163,
+     "dates": 40,
+     "win": 12.9,
+     "W_pct": 8.24,
+     "L_pct": 7.43,
+     "WL": 1.11,
+     "E_pct": -5.41,
+     "E_R": -0.525,
+     "PF": 0.16,
+     "MDD_R": 87.64,
+     "avg_hold": 3.1,
+     "p_star": 47.4,
      "ci_pct": [
-      -5.88,
-      0.05
+      -7.86,
+      -2.64
+     ],
+     "exits": {
+      "gap_stop": 1,
+      "gap_target": 2,
+      "ma_break": 93,
+      "stop": 54,
+      "target": 13
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.66
+    },
+    "oos": {
+     "n": 150,
+     "dates": 22,
+     "win": 40.7,
+     "W_pct": 4.53,
+     "L_pct": 4.22,
+     "WL": 1.07,
+     "E_pct": -0.66,
+     "E_R": 0.015,
+     "PF": 0.74,
+     "MDD_R": 16.85,
+     "avg_hold": 2.7,
+     "p_star": 48.2,
+     "ci_pct": [
+      -1.55,
+      0.22
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 154,
-      "ma_break_close": 10,
-      "stop": 4,
-      "target": 7
+      "ma_break": 105,
+      "ma_break_close": 5,
+      "stop": 25,
+      "target": 10
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.77
+     "vs_index_pct": -0.59
     }
    },
    "b0": {
-    "n": 1525,
-    "dates": 59,
-    "win": 24.4,
-    "W_pct": 6.03,
-    "L_pct": 5.94,
-    "WL": 1.02,
-    "E_pct": -3.02,
-    "E_R": -0.298,
-    "PF": 0.33,
-    "MDD_R": 477.75,
-    "avg_hold": 3.5,
-    "p_star": 49.6,
+    "n": 1529,
+    "dates": 64,
+    "win": 24.3,
+    "W_pct": 5.14,
+    "L_pct": 5.34,
+    "WL": 0.96,
+    "E_pct": -2.79,
+    "E_R": -0.427,
+    "PF": 0.31,
+    "MDD_R": 670.54,
+    "avg_hold": 3.0,
+    "p_star": 50.9,
     "ci_pct": [
-     -3.95,
-     -2.06
+     -3.54,
+     -2.05
     ],
     "exits": {
-     "gap_stop": 3,
-     "gap_target": 15,
-     "locked_exit": 2,
-     "ma_break": 1298,
-     "ma_break_close": 3,
-     "stop": 132,
-     "target": 72
+     "gap_stop": 4,
+     "gap_target": 18,
+     "locked_exit": 7,
+     "locked_stop": 1,
+     "ma_break": 900,
+     "ma_break_close": 10,
+     "stop": 430,
+     "target": 159
     },
     "unadjusted_trades": 1
    },
    "b0d": {
-    "n": 1824,
-    "dates": 57,
-    "win": 27.7,
-    "W_pct": 4.87,
-    "L_pct": 6.89,
-    "WL": 0.71,
-    "E_pct": -3.63,
-    "E_R": -0.267,
-    "PF": 0.27,
-    "MDD_R": 500.55,
-    "avg_hold": 3.0,
-    "p_star": 58.6,
+    "n": 1784,
+    "dates": 61,
+    "win": 23.7,
+    "W_pct": 5.29,
+    "L_pct": 6.57,
+    "WL": 0.8,
+    "E_pct": -3.76,
+    "E_R": -0.577,
+    "PF": 0.25,
+    "MDD_R": 1031.11,
+    "avg_hold": 2.8,
+    "p_star": 55.4,
     "ci_pct": [
-     -5.51,
-     -1.83
+     -5.48,
+     -1.98
     ],
     "exits": {
-     "gap_target": 11,
-     "locked_exit": 10,
-     "ma_break": 1612,
-     "ma_break_close": 19,
-     "stop": 119,
-     "target": 53
+     "gap_stop": 4,
+     "gap_target": 9,
+     "locked_exit": 9,
+     "ma_break": 1202,
+     "ma_break_close": 24,
+     "stop": 423,
+     "target": 108,
+     "time": 5
     },
     "unadjusted_trades": 0
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 5,
+    "k": 1.0
+   },
+   "group": "C3",
+   "cost": {
+    "all": {
+     "n": 59,
+     "dates": 25,
+     "win": 18.6,
+     "W_pct": 7.92,
+     "L_pct": 6.01,
+     "WL": 1.32,
+     "E_pct": -3.41,
+     "E_R": -0.665,
+     "PF": 0.3,
+     "MDD_R": 40.93,
+     "avg_hold": 2.4,
+     "p_star": 43.2,
+     "ci_pct": [
+      -6.2,
+      -0.63
+     ],
+     "exits": {
+      "gap_target": 1,
+      "locked_exit": 1,
+      "ma_break": 36,
+      "ma_break_close": 5,
+      "stop": 12,
+      "target": 4
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.8,
+     "vs_b0_random_timing_pct": -0.42,
+     "b0_n": 299,
+     "vs_b0d_pct": -0.34,
+     "vs_b0d_dates": 23,
+     "vs_b0d_ci": [
+      -2.45,
+      2.23
+     ],
+     "vs_b0d_ci_bonf": [
+      -3.24,
+      3.93
+     ],
+     "b0d_n": 326
+    },
+    "is": {
+     "n": 15,
+     "dates": 9,
+     "win": 13.3,
+     "W_pct": 19.49,
+     "L_pct": 11.99,
+     "WL": 1.63,
+     "E_pct": -7.79,
+     "E_R": -0.489,
+     "PF": 0.25,
+     "MDD_R": 8.91,
+     "avg_hold": 3.3,
+     "p_star": 38.1,
+     "ci_pct": [
+      -13.58,
+      2.97
+     ],
+     "exits": {
+      "gap_target": 1,
+      "ma_break": 12,
+      "stop": 1,
+      "target": 1
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -4.29,
+     "vs_b0_random_timing_pct": -4.3,
+     "b0_n": 205,
+     "vs_b0d_pct": -1.53,
+     "vs_b0d_dates": 7,
+     "vs_b0d_ci": [
+      -6.45,
+      5.01
+     ],
+     "vs_b0d_ci_bonf": [
+      -8.23,
+      8.4
+     ],
+     "b0d_n": 84
+    },
+    "oos": {
+     "n": 44,
+     "dates": 16,
+     "win": 20.5,
+     "W_pct": 5.34,
+     "L_pct": 3.79,
+     "WL": 1.41,
+     "E_pct": -1.92,
+     "E_R": -0.725,
+     "PF": 0.36,
+     "MDD_R": 34.01,
+     "avg_hold": 2.1,
+     "p_star": 41.5,
+     "ci_pct": [
+      -3.5,
+      -0.13
+     ],
+     "exits": {
+      "locked_exit": 1,
+      "ma_break": 24,
+      "ma_break_close": 5,
+      "stop": 11,
+      "target": 3
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.29,
+     "vs_b0_random_timing_pct": -0.0,
+     "b0_n": 94,
+     "vs_b0d_pct": 0.18,
+     "vs_b0d_dates": 16,
+     "vs_b0d_ci": [
+      -1.81,
+      2.63
+     ],
+     "vs_b0d_ci_bonf": [
+      -2.46,
+      4.23
+     ],
+     "b0d_n": 242
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 59,
+     "dates": 25,
+     "win": 23.7,
+     "W_pct": 6.86,
+     "L_pct": 5.76,
+     "WL": 1.19,
+     "E_pct": -2.76,
+     "E_R": -0.253,
+     "PF": 0.37,
+     "MDD_R": 18.76,
+     "avg_hold": 2.4,
+     "p_star": 45.6,
+     "ci_pct": [
+      -5.49,
+      0.08
+     ],
+     "exits": {
+      "gap_target": 1,
+      "locked_exit": 1,
+      "ma_break": 36,
+      "ma_break_close": 5,
+      "stop": 12,
+      "target": 4
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.15
+    },
+    "is": {
+     "n": 15,
+     "dates": 9,
+     "win": 13.3,
+     "W_pct": 20.3,
+     "L_pct": 11.39,
+     "WL": 1.78,
+     "E_pct": -7.17,
+     "E_R": -0.422,
+     "PF": 0.27,
+     "MDD_R": 8.05,
+     "avg_hold": 3.3,
+     "p_star": 36.0,
+     "ci_pct": [
+      -12.9,
+      3.54
+     ],
+     "exits": {
+      "gap_target": 1,
+      "ma_break": 12,
+      "stop": 1,
+      "target": 1
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.67
+    },
+    "oos": {
+     "n": 44,
+     "dates": 16,
+     "win": 27.3,
+     "W_pct": 4.62,
+     "L_pct": 3.47,
+     "WL": 1.33,
+     "E_pct": -1.26,
+     "E_R": -0.196,
+     "PF": 0.5,
+     "MDD_R": 13.33,
+     "avg_hold": 2.1,
+     "p_star": 42.8,
+     "ci_pct": [
+      -2.85,
+      0.59
+     ],
+     "exits": {
+      "locked_exit": 1,
+      "ma_break": 24,
+      "ma_break_close": 5,
+      "stop": 11,
+      "target": 3
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.63
+    }
+   },
+   "b0": {
+    "n": 299,
+    "dates": 57,
+    "win": 21.4,
+    "W_pct": 5.35,
+    "L_pct": 5.27,
+    "WL": 1.02,
+    "E_pct": -2.99,
+    "E_R": -0.435,
+    "PF": 0.28,
+    "MDD_R": 131.27,
+    "avg_hold": 2.7,
+    "p_star": 49.6,
+    "ci_pct": [
+     -4.0,
+     -2.05
+    ],
+    "exits": {
+     "gap_target": 2,
+     "locked_exit": 3,
+     "ma_break": 174,
+     "ma_break_close": 3,
+     "stop": 90,
+     "target": 27
+    },
+    "unadjusted_trades": 0
+   },
+   "b0d": {
+    "n": 326,
+    "dates": 23,
+    "win": 25.5,
+    "W_pct": 4.21,
+    "L_pct": 6.62,
+    "WL": 0.64,
+    "E_pct": -3.87,
+    "E_R": -0.449,
+    "PF": 0.22,
+    "MDD_R": 148.22,
+    "avg_hold": 2.4,
+    "p_star": 61.1,
+    "ci_pct": [
+     -6.91,
+     -1.27
+    ],
+    "exits": {
+     "locked_exit": 1,
+     "ma_break": 219,
+     "ma_break_close": 23,
+     "stop": 65,
+     "target": 18
+    },
+    "unadjusted_trades": 0
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 5,
+    "k": 1.5
+   },
+   "group": "ALL",
+   "cost": {
+    "all": {
+     "n": 754,
+     "dates": 92,
+     "win": 22.3,
+     "W_pct": 5.67,
+     "L_pct": 5.76,
+     "WL": 0.98,
+     "E_pct": -3.21,
+     "E_R": -0.309,
+     "PF": 0.28,
+     "MDD_R": 244.08,
+     "avg_hold": 3.3,
+     "p_star": 50.4,
+     "ci_pct": [
+      -4.35,
+      -2.14
+     ],
+     "exits": {
+      "gap_stop": 3,
+      "locked_exit": 5,
+      "ma_break": 634,
+      "ma_break_close": 8,
+      "stop": 67,
+      "target": 35,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.94,
+     "vs_b0_random_timing_pct": -0.2,
+     "b0_n": 3828,
+     "vs_b0d_pct": 0.56,
+     "vs_b0d_dates": 91,
+     "vs_b0d_ci": [
+      -0.34,
+      1.59
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.9,
+      1.99
+     ],
+     "b0d_n": 4418
+    },
+    "is": {
+     "n": 531,
+     "dates": 67,
+     "win": 15.1,
+     "W_pct": 6.37,
+     "L_pct": 6.3,
+     "WL": 1.01,
+     "E_pct": -4.39,
+     "E_R": -0.446,
+     "PF": 0.18,
+     "MDD_R": 243.04,
+     "avg_hold": 3.5,
+     "p_star": 49.7,
+     "ci_pct": [
+      -5.8,
+      -3.08
+     ],
+     "exits": {
+      "gap_stop": 3,
+      "ma_break": 442,
+      "stop": 61,
+      "target": 23,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.58,
+     "vs_b0_random_timing_pct": -0.46,
+     "b0_n": 2698,
+     "vs_b0d_pct": 0.74,
+     "vs_b0d_dates": 66,
+     "vs_b0d_ci": [
+      -0.41,
+      2.06
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.96,
+      2.83
+     ],
+     "b0d_n": 2958
+    },
+    "oos": {
+     "n": 223,
+     "dates": 25,
+     "win": 39.5,
+     "W_pct": 5.04,
+     "L_pct": 3.98,
+     "WL": 1.26,
+     "E_pct": -0.42,
+     "E_R": 0.017,
+     "PF": 0.82,
+     "MDD_R": 17.26,
+     "avg_hold": 2.8,
+     "p_star": 44.2,
+     "ci_pct": [
+      -1.44,
+      0.7
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 192,
+      "ma_break_close": 8,
+      "stop": 6,
+      "target": 12
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.43,
+     "vs_b0_random_timing_pct": 0.4,
+     "b0_n": 1130,
+     "vs_b0d_pct": 0.09,
+     "vs_b0d_dates": 25,
+     "vs_b0d_ci": [
+      -0.81,
+      1.11
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.3,
+      1.65
+     ],
+     "b0d_n": 1460
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 754,
+     "dates": 92,
+     "win": 27.1,
+     "W_pct": 5.32,
+     "L_pct": 5.49,
+     "WL": 0.97,
+     "E_pct": -2.56,
+     "E_R": -0.198,
+     "PF": 0.36,
+     "MDD_R": 180.84,
+     "avg_hold": 3.3,
+     "p_star": 50.8,
+     "ci_pct": [
+      -3.76,
+      -1.52
+     ],
+     "exits": {
+      "gap_stop": 3,
+      "locked_exit": 5,
+      "ma_break": 634,
+      "ma_break_close": 8,
+      "stop": 67,
+      "target": 35,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.29
+    },
+    "is": {
+     "n": 531,
+     "dates": 67,
+     "win": 17.9,
+     "W_pct": 6.04,
+     "L_pct": 5.87,
+     "WL": 1.03,
+     "E_pct": -3.74,
+     "E_R": -0.326,
+     "PF": 0.22,
+     "MDD_R": 180.84,
+     "avg_hold": 3.5,
+     "p_star": 49.3,
+     "ci_pct": [
+      -5.17,
+      -2.45
+     ],
+     "exits": {
+      "gap_stop": 3,
+      "ma_break": 442,
+      "stop": 61,
+      "target": 23,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.93
+    },
+    "oos": {
+     "n": 223,
+     "dates": 25,
+     "win": 48.9,
+     "W_pct": 4.7,
+     "L_pct": 4.01,
+     "WL": 1.17,
+     "E_pct": 0.25,
+     "E_R": 0.109,
+     "PF": 1.12,
+     "MDD_R": 10.65,
+     "avg_hold": 2.8,
+     "p_star": 46.0,
+     "ci_pct": [
+      -0.77,
+      1.35
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 192,
+      "ma_break_close": 8,
+      "stop": 6,
+      "target": 12
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": 0.25
+    }
+   },
+   "b0": {
+    "n": 3828,
+    "dates": 65,
+    "win": 25.6,
+    "W_pct": 5.19,
+    "L_pct": 5.83,
+    "WL": 0.89,
+    "E_pct": -3.01,
+    "E_R": -0.313,
+    "PF": 0.31,
+    "MDD_R": 1231.15,
+    "avg_hold": 3.4,
+    "p_star": 52.9,
+    "ci_pct": [
+     -3.98,
+     -2.11
+    ],
+    "exits": {
+     "gap_stop": 10,
+     "gap_target": 29,
+     "locked_exit": 16,
+     "ma_break": 3207,
+     "ma_break_close": 37,
+     "stop": 379,
+     "target": 148,
+     "time": 2
+    },
+    "unadjusted_trades": 2
+   },
+   "b0d": {
+    "n": 4418,
+    "dates": 91,
+    "win": 27.4,
+    "W_pct": 5.56,
+    "L_pct": 5.82,
+    "WL": 0.96,
+    "E_pct": -2.7,
+    "E_R": -0.261,
+    "PF": 0.36,
+    "MDD_R": 1299.02,
+    "avg_hold": 3.3,
+    "p_star": 51.1,
+    "ci_pct": [
+     -3.96,
+     -1.67
+    ],
+    "exits": {
+     "gap_stop": 14,
+     "gap_target": 31,
+     "locked_exit": 16,
+     "ma_break": 3721,
+     "ma_break_close": 56,
+     "stop": 356,
+     "target": 213,
+     "time": 11
+    },
+    "unadjusted_trades": 1
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 5,
+    "k": 1.5
+   },
+   "group": "C2+",
+   "cost": {
+    "all": {
+     "n": 331,
+     "dates": 64,
+     "win": 23.3,
+     "W_pct": 6.25,
+     "L_pct": 6.56,
+     "WL": 0.95,
+     "E_pct": -3.58,
+     "E_R": -0.28,
+     "PF": 0.29,
+     "MDD_R": 96.96,
+     "avg_hold": 3.1,
+     "p_star": 51.2,
+     "ci_pct": [
+      -5.43,
+      -1.78
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 277,
+      "ma_break_close": 8,
+      "stop": 26,
+      "target": 15
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.14,
+     "vs_b0_random_timing_pct": -0.27,
+     "b0_n": 1736,
+     "vs_b0d_pct": 0.28,
+     "vs_b0d_dates": 63,
+     "vs_b0d_ci": [
+      -0.77,
+      1.39
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.22,
+      2.0
+     ],
+     "b0d_n": 1984
+    },
+    "is": {
+     "n": 171,
+     "dates": 41,
+     "win": 11.7,
+     "W_pct": 7.54,
+     "L_pct": 8.27,
+     "WL": 0.91,
+     "E_pct": -6.42,
+     "E_R": -0.529,
+     "PF": 0.12,
+     "MDD_R": 92.53,
+     "avg_hold": 3.5,
+     "p_star": 52.3,
+     "ci_pct": [
+      -8.78,
+      -3.78
+     ],
+     "exits": {
+      "ma_break": 143,
+      "stop": 22,
+      "target": 6
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.65,
+     "vs_b0_random_timing_pct": -2.15,
+     "b0_n": 1226,
+     "vs_b0d_pct": 0.35,
+     "vs_b0d_dates": 41,
+     "vs_b0d_ci": [
+      -1.08,
+      1.87
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.85,
+      2.79
+     ],
+     "b0d_n": 971
+    },
+    "oos": {
+     "n": 160,
+     "dates": 23,
+     "win": 35.6,
+     "W_pct": 5.8,
+     "L_pct": 4.05,
+     "WL": 1.43,
+     "E_pct": -0.54,
+     "E_R": -0.014,
+     "PF": 0.79,
+     "MDD_R": 17.13,
+     "avg_hold": 2.8,
+     "p_star": 41.1,
+     "ci_pct": [
+      -1.69,
+      0.62
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 134,
+      "ma_break_close": 8,
+      "stop": 4,
+      "target": 9
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.53,
+     "vs_b0_random_timing_pct": 0.48,
+     "b0_n": 510,
+     "vs_b0d_pct": 0.15,
+     "vs_b0d_dates": 22,
+     "vs_b0d_ci": [
+      -1.03,
+      1.41
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.53,
+      1.95
+     ],
+     "b0d_n": 1013
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 331,
+     "dates": 64,
+     "win": 28.1,
+     "W_pct": 5.84,
+     "L_pct": 6.35,
+     "WL": 0.92,
+     "E_pct": -2.93,
+     "E_R": -0.194,
+     "PF": 0.36,
+     "MDD_R": 78.8,
+     "avg_hold": 3.1,
+     "p_star": 52.1,
+     "ci_pct": [
+      -4.74,
+      -1.12
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 277,
+      "ma_break_close": 8,
+      "stop": 26,
+      "target": 15
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.49
+    },
+    "is": {
+     "n": 171,
+     "dates": 41,
+     "win": 12.9,
+     "W_pct": 7.57,
+     "L_pct": 7.76,
+     "WL": 0.98,
+     "E_pct": -5.79,
+     "E_R": -0.442,
+     "PF": 0.14,
+     "MDD_R": 77.86,
+     "avg_hold": 3.5,
+     "p_star": 50.6,
+     "ci_pct": [
+      -8.14,
+      -3.08
+     ],
+     "exits": {
+      "ma_break": 143,
+      "stop": 22,
+      "target": 6
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.02
+    },
+    "oos": {
+     "n": 160,
+     "dates": 23,
+     "win": 44.4,
+     "W_pct": 5.3,
+     "L_pct": 4.0,
+     "WL": 1.33,
+     "E_pct": 0.13,
+     "E_R": 0.071,
+     "PF": 1.06,
+     "MDD_R": 11.79,
+     "avg_hold": 2.8,
+     "p_star": 43.0,
+     "ci_pct": [
+      -1.02,
+      1.3
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 134,
+      "ma_break_close": 8,
+      "stop": 4,
+      "target": 9
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": 0.14
+    }
+   },
+   "b0": {
+    "n": 1736,
+    "dates": 65,
+    "win": 24.3,
+    "W_pct": 5.38,
+    "L_pct": 6.1,
+    "WL": 0.88,
+    "E_pct": -3.31,
+    "E_R": -0.334,
+    "PF": 0.28,
+    "MDD_R": 591.88,
+    "avg_hold": 3.3,
+    "p_star": 53.1,
+    "ci_pct": [
+     -4.34,
+     -2.33
+    ],
+    "exits": {
+     "gap_stop": 3,
+     "gap_target": 13,
+     "locked_exit": 6,
+     "ma_break": 1432,
+     "ma_break_close": 18,
+     "stop": 190,
+     "target": 73,
+     "time": 1
+    },
+    "unadjusted_trades": 0
+   },
+   "b0d": {
+    "n": 1984,
+    "dates": 63,
+    "win": 28.5,
+    "W_pct": 4.81,
+    "L_pct": 6.69,
+    "WL": 0.72,
+    "E_pct": -3.41,
+    "E_R": -0.254,
+    "PF": 0.29,
+    "MDD_R": 512.98,
+    "avg_hold": 3.0,
+    "p_star": 58.1,
+    "ci_pct": [
+     -5.34,
+     -1.61
+    ],
+    "exits": {
+     "gap_stop": 1,
+     "gap_target": 11,
+     "locked_exit": 5,
+     "ma_break": 1719,
+     "ma_break_close": 55,
+     "stop": 124,
+     "target": 65,
+     "time": 4
+    },
+    "unadjusted_trades": 1
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -1445,1637 +1455,1646 @@
    "group": "C3",
    "cost": {
     "all": {
-     "n": 49,
-     "dates": 21,
-     "win": 14.3,
-     "W_pct": 7.75,
-     "L_pct": 6.76,
-     "WL": 1.15,
-     "E_pct": -4.69,
-     "E_R": -0.346,
-     "PF": 0.19,
-     "MDD_R": 18.4,
-     "avg_hold": 2.9,
-     "p_star": 46.6,
-     "ci_pct": [
-      -7.71,
-      -1.86
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 41,
-      "ma_break_close": 3,
-      "stop": 3,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.48,
-     "vs_b0_random_timing_pct": -1.09,
-     "b0_n": 270,
-     "vs_b0d_pct": -3.19,
-     "vs_b0d_dates": 20,
-     "vs_b0d_ci": [
-      -5.21,
-      -1.29
-     ],
-     "vs_b0d_ci_bonf": [
-      -6.28,
-      -0.33
-     ],
-     "b0d_n": 296
-    },
-    "is": {
-     "n": 6,
-     "dates": 6,
-     "win": 16.7,
-     "W_pct": 27.32,
-     "L_pct": 7.65,
-     "WL": 3.57,
-     "E_pct": -1.83,
-     "E_R": -0.265,
-     "PF": 0.71,
-     "MDD_R": 3.04,
-     "avg_hold": 3.8,
-     "p_star": 21.9,
-     "ci_pct": [
-      -11.49,
-      10.47
-     ],
-     "exits": {
-      "ma_break": 4,
-      "stop": 1,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": 1.2,
-     "vs_b0_random_timing_pct": 1.74,
-     "b0_n": 182,
-     "vs_b0d_pct": -6.71,
-     "vs_b0d_dates": 5,
-     "vs_b0d_ci": [
-      -10.78,
-      -2.65
-     ],
-     "vs_b0d_ci_bonf": [
-      -12.52,
-      -1.82
-     ],
-     "b0d_n": 23
-    },
-    "oos": {
-     "n": 43,
-     "dates": 15,
-     "win": 14.0,
-     "W_pct": 4.48,
-     "L_pct": 6.64,
-     "WL": 0.68,
-     "E_pct": -5.09,
-     "E_R": -0.357,
-     "PF": 0.11,
-     "MDD_R": 15.36,
-     "avg_hold": 2.8,
-     "p_star": 59.7,
-     "ci_pct": [
-      -8.22,
-      -2.4
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 37,
-      "ma_break_close": 3,
-      "stop": 2
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -4.13,
-     "vs_b0_random_timing_pct": -1.42,
-     "b0_n": 88,
-     "vs_b0d_pct": -2.02,
-     "vs_b0d_dates": 15,
-     "vs_b0d_ci": [
-      -3.94,
-      -0.26
-     ],
-     "vs_b0d_ci_bonf": [
-      -4.84,
-      0.54
-     ],
-     "b0d_n": 273
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 49,
-     "dates": 21,
-     "win": 22.4,
-     "W_pct": 5.53,
-     "L_pct": 6.82,
-     "WL": 0.81,
-     "E_pct": -4.05,
-     "E_R": -0.281,
-     "PF": 0.23,
-     "MDD_R": 15.32,
-     "avg_hold": 2.9,
-     "p_star": 55.2,
-     "ci_pct": [
-      -6.94,
-      -1.25
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 41,
-      "ma_break_close": 3,
-      "stop": 3,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.84
-    },
-    "is": {
-     "n": 6,
-     "dates": 6,
-     "win": 33.3,
-     "W_pct": 14.36,
-     "L_pct": 8.92,
-     "WL": 1.61,
-     "E_pct": -1.16,
-     "E_R": -0.205,
-     "PF": 0.8,
-     "MDD_R": 2.83,
-     "avg_hold": 3.8,
-     "p_star": 38.3,
-     "ci_pct": [
-      -10.78,
-      12.0
-     ],
-     "exits": {
-      "ma_break": 4,
-      "stop": 1,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": 1.87
-    },
-    "oos": {
-     "n": 43,
-     "dates": 15,
-     "win": 20.9,
-     "W_pct": 3.57,
-     "L_pct": 6.57,
-     "WL": 0.54,
-     "E_pct": -4.45,
-     "E_R": -0.292,
-     "PF": 0.14,
-     "MDD_R": 12.54,
-     "avg_hold": 2.8,
-     "p_star": 64.8,
-     "ci_pct": [
-      -7.62,
-      -1.84
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 37,
-      "ma_break_close": 3,
-      "stop": 2
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.49
-    }
-   },
-   "b0": {
-    "n": 270,
-    "dates": 56,
-    "win": 21.5,
-    "W_pct": 5.2,
-    "L_pct": 6.01,
-    "WL": 0.87,
-    "E_pct": -3.6,
-    "E_R": -0.364,
-    "PF": 0.24,
-    "MDD_R": 108.88,
-    "avg_hold": 3.4,
-    "p_star": 53.6,
-    "ci_pct": [
-     -4.66,
-     -2.61
-    ],
-    "exits": {
-     "gap_target": 1,
-     "locked_exit": 1,
-     "ma_break": 229,
-     "ma_break_close": 1,
-     "stop": 29,
-     "target": 9
-    },
-    "unadjusted_trades": 0
-   },
-   "b0d": {
-    "n": 296,
-    "dates": 20,
-    "win": 29.1,
-    "W_pct": 5.81,
-    "L_pct": 7.26,
-    "WL": 0.8,
-    "E_pct": -3.47,
-    "E_R": -0.204,
-    "PF": 0.33,
-    "MDD_R": 65.8,
-    "avg_hold": 2.9,
-    "p_star": 55.6,
-    "ci_pct": [
-     -6.63,
-     -0.43
-    ],
-    "exits": {
-     "gap_target": 3,
-     "locked_exit": 1,
-     "ma_break": 256,
-     "ma_break_close": 5,
-     "stop": 22,
-     "target": 9
-    },
-    "unadjusted_trades": 0
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 10,
-    "k": 1.0
-   },
-   "group": "ALL",
-   "cost": {
-    "all": {
-     "n": 926,
-     "dates": 84,
-     "win": 21.5,
-     "W_pct": 5.71,
-     "L_pct": 5.56,
-     "WL": 1.03,
-     "E_pct": -3.14,
-     "E_R": -0.54,
-     "PF": 0.28,
-     "MDD_R": 500.37,
-     "avg_hold": 2.8,
-     "p_star": 49.3,
-     "ci_pct": [
-      -4.03,
-      -2.3
-     ],
-     "exits": {
-      "gap_stop": 8,
-      "gap_target": 10,
-      "locked_exit": 5,
-      "ma_break": 548,
-      "ma_break_close": 10,
-      "stop": 272,
-      "target": 72,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.11,
-     "vs_b0_random_timing_pct": -0.54,
-     "b0_n": 5703,
-     "vs_b0d_pct": -0.05,
-     "vs_b0d_dates": 83,
-     "vs_b0d_ci": [
-      -0.71,
-      0.64
-     ],
-     "vs_b0d_ci_bonf": [
-      -0.99,
-      0.95
-     ],
-     "b0d_n": 5934
-    },
-    "is": {
-     "n": 668,
-     "dates": 61,
-     "win": 19.9,
-     "W_pct": 6.15,
-     "L_pct": 5.19,
-     "WL": 1.18,
-     "E_pct": -2.93,
-     "E_R": -0.599,
-     "PF": 0.29,
-     "MDD_R": 465.79,
-     "avg_hold": 2.9,
-     "p_star": 45.8,
-     "ci_pct": [
-      -3.63,
-      -2.2
-     ],
-     "exits": {
-      "gap_stop": 8,
-      "gap_target": 10,
-      "ma_break": 365,
-      "stop": 221,
-      "target": 63,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.88,
-     "vs_b0_random_timing_pct": -0.62,
-     "b0_n": 4080,
-     "vs_b0d_pct": 0.13,
-     "vs_b0d_dates": 60,
-     "vs_b0d_ci": [
-      -0.7,
-      0.99
-     ],
-     "vs_b0d_ci_bonf": [
-      -1.12,
-      1.37
-     ],
-     "b0d_n": 4112
-    },
-    "oos": {
-     "n": 258,
-     "dates": 23,
-     "win": 25.6,
-     "W_pct": 4.81,
-     "L_pct": 6.58,
-     "WL": 0.73,
-     "E_pct": -3.66,
-     "E_R": -0.389,
-     "PF": 0.25,
-     "MDD_R": 102.27,
-     "avg_hold": 2.7,
-     "p_star": 57.8,
-     "ci_pct": [
-      -6.42,
-      -1.38
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 183,
-      "ma_break_close": 10,
-      "stop": 51,
-      "target": 9
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.71,
-     "vs_b0_random_timing_pct": -0.34,
-     "b0_n": 1623,
-     "vs_b0d_pct": -0.51,
-     "vs_b0d_dates": 23,
-     "vs_b0d_ci": [
-      -1.39,
-      0.48
-     ],
-     "vs_b0d_ci_bonf": [
-      -1.83,
-      1.17
-     ],
-     "b0d_n": 1822
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 926,
-     "dates": 84,
-     "win": 25.2,
-     "W_pct": 5.54,
-     "L_pct": 5.18,
-     "WL": 1.07,
-     "E_pct": -2.48,
-     "E_R": -0.275,
-     "PF": 0.36,
-     "MDD_R": 293.71,
-     "avg_hold": 2.8,
-     "p_star": 48.3,
-     "ci_pct": [
-      -3.39,
-      -1.62
-     ],
-     "exits": {
-      "gap_stop": 8,
-      "gap_target": 10,
-      "locked_exit": 5,
-      "ma_break": 548,
-      "ma_break_close": 10,
-      "stop": 272,
-      "target": 72,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.46
-    },
-    "is": {
-     "n": 668,
-     "dates": 61,
-     "win": 22.2,
-     "W_pct": 6.22,
-     "L_pct": 4.7,
-     "WL": 1.32,
-     "E_pct": -2.28,
-     "E_R": -0.311,
-     "PF": 0.38,
-     "MDD_R": 293.71,
-     "avg_hold": 2.9,
-     "p_star": 43.0,
-     "ci_pct": [
-      -2.97,
-      -1.55
-     ],
-     "exits": {
-      "gap_stop": 8,
-      "gap_target": 10,
-      "ma_break": 365,
-      "stop": 221,
-      "target": 63,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.22
-    },
-    "oos": {
-     "n": 258,
-     "dates": 23,
-     "win": 32.9,
-     "W_pct": 4.35,
-     "L_pct": 6.64,
-     "WL": 0.66,
-     "E_pct": -3.02,
-     "E_R": -0.18,
+     "n": 63,
+     "dates": 25,
+     "win": 19.0,
+     "W_pct": 7.85,
+     "L_pct": 5.84,
+     "WL": 1.34,
+     "E_pct": -3.24,
+     "E_R": -0.233,
      "PF": 0.32,
-     "MDD_R": 51.0,
+     "MDD_R": 19.38,
      "avg_hold": 2.7,
-     "p_star": 60.4,
+     "p_star": 42.7,
      "ci_pct": [
-      -5.6,
-      -0.71
+      -5.98,
+      -0.67
      ],
      "exits": {
-      "locked_exit": 5,
-      "ma_break": 183,
-      "ma_break_close": 10,
-      "stop": 51,
-      "target": 9
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.06
-    }
-   },
-   "b0": {
-    "n": 5703,
-    "dates": 60,
-    "win": 25.2,
-    "W_pct": 5.92,
-    "L_pct": 5.47,
-    "WL": 1.08,
-    "E_pct": -2.6,
-    "E_R": -0.605,
-    "PF": 0.37,
-    "MDD_R": 3495.66,
-    "avg_hold": 3.0,
-    "p_star": 48.0,
-    "ci_pct": [
-     -3.44,
-     -1.87
-    ],
-    "exits": {
-     "gap_stop": 31,
-     "gap_target": 94,
-     "locked_exit": 19,
-     "locked_stop": 5,
-     "ma_break": 3294,
-     "ma_break_close": 12,
-     "stop": 1663,
-     "target": 582,
-     "time": 3
-    },
-    "unadjusted_trades": 7
-   },
-   "b0d": {
-    "n": 5934,
-    "dates": 83,
-    "win": 24.6,
-    "W_pct": 5.38,
-    "L_pct": 5.48,
-    "WL": 0.98,
-    "E_pct": -2.81,
-    "E_R": -0.725,
-    "PF": 0.32,
-    "MDD_R": 4301.78,
-    "avg_hold": 3.0,
-    "p_star": 50.5,
-    "ci_pct": [
-     -3.62,
-     -2.07
-    ],
-    "exits": {
-     "gap_stop": 42,
-     "gap_target": 54,
-     "locked_exit": 19,
-     "locked_stop": 2,
-     "ma_break": 3543,
-     "ma_break_close": 25,
-     "stop": 1683,
-     "target": 566
-    },
-    "unadjusted_trades": 2
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 10,
-    "k": 1.0
-   },
-   "group": "C2+",
-   "cost": {
-    "all": {
-     "n": 375,
-     "dates": 64,
-     "win": 23.7,
-     "W_pct": 5.53,
-     "L_pct": 6.35,
-     "WL": 0.87,
-     "E_pct": -3.53,
-     "E_R": -0.494,
-     "PF": 0.27,
-     "MDD_R": 185.27,
-     "avg_hold": 2.8,
-     "p_star": 53.4,
-     "ci_pct": [
-      -5.08,
-      -2.18
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 3,
-      "locked_exit": 5,
-      "ma_break": 218,
-      "ma_break_close": 10,
-      "stop": 108,
-      "target": 30
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.37,
-     "vs_b0_random_timing_pct": -0.6,
-     "b0_n": 2321,
-     "vs_b0d_pct": -0.65,
-     "vs_b0d_dates": 64,
-     "vs_b0d_ci": [
-      -1.82,
-      0.4
-     ],
-     "vs_b0d_ci_bonf": [
-      -2.56,
-      1.04
-     ],
-     "b0d_n": 2396
-    },
-    "is": {
-     "n": 187,
-     "dates": 42,
-     "win": 25.1,
-     "W_pct": 6.29,
-     "L_pct": 5.87,
-     "WL": 1.07,
-     "E_pct": -2.81,
-     "E_R": -0.546,
-     "PF": 0.36,
-     "MDD_R": 133.05,
-     "avg_hold": 3.0,
-     "p_star": 48.3,
-     "ci_pct": [
-      -4.31,
-      -1.44
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 3,
-      "ma_break": 87,
-      "stop": 71,
-      "target": 25
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.49,
-     "vs_b0_random_timing_pct": -0.16,
-     "b0_n": 1675,
-     "vs_b0d_pct": -0.52,
-     "vs_b0d_dates": 42,
-     "vs_b0d_ci": [
-      -2.31,
-      1.04
-     ],
-     "vs_b0d_ci_bonf": [
-      -3.13,
-      1.8
-     ],
-     "b0d_n": 1060
-    },
-    "oos": {
-     "n": 188,
-     "dates": 22,
-     "win": 22.3,
-     "W_pct": 4.69,
-     "L_pct": 6.81,
-     "WL": 0.69,
-     "E_pct": -4.24,
-     "E_R": -0.442,
-     "PF": 0.2,
-     "MDD_R": 83.37,
-     "avg_hold": 2.7,
-     "p_star": 59.2,
-     "ci_pct": [
-      -6.96,
-      -1.98
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 131,
-      "ma_break_close": 10,
-      "stop": 37,
-      "target": 5
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.23,
-     "vs_b0_random_timing_pct": -0.58,
-     "b0_n": 646,
-     "vs_b0d_pct": -0.89,
-     "vs_b0d_dates": 22,
-     "vs_b0d_ci": [
-      -1.66,
-      -0.08
-     ],
-     "vs_b0d_ci_bonf": [
-      -2.11,
-      0.29
-     ],
-     "b0d_n": 1336
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 375,
-     "dates": 64,
-     "win": 27.7,
-     "W_pct": 5.4,
-     "L_pct": 6.05,
-     "WL": 0.89,
-     "E_pct": -2.88,
-     "E_R": -0.245,
-     "PF": 0.34,
-     "MDD_R": 91.79,
-     "avg_hold": 2.8,
-     "p_star": 52.9,
-     "ci_pct": [
-      -4.44,
-      -1.46
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 3,
-      "locked_exit": 5,
-      "ma_break": 218,
-      "ma_break_close": 10,
-      "stop": 108,
-      "target": 30
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.71
-    },
-    "is": {
-     "n": 187,
-     "dates": 42,
-     "win": 26.7,
-     "W_pct": 6.61,
-     "L_pct": 5.36,
-     "WL": 1.23,
-     "E_pct": -2.16,
-     "E_R": -0.248,
-     "PF": 0.45,
-     "MDD_R": 84.85,
-     "avg_hold": 3.0,
-     "p_star": 44.7,
-     "ci_pct": [
-      -3.62,
-      -0.71
-     ],
-     "exits": {
-      "gap_stop": 1,
-      "gap_target": 3,
-      "ma_break": 87,
-      "stop": 71,
-      "target": 25
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -0.84
-    },
-    "oos": {
-     "n": 188,
-     "dates": 22,
-     "win": 28.7,
-     "W_pct": 4.27,
-     "L_pct": 6.77,
-     "WL": 0.63,
-     "E_pct": -3.6,
-     "E_R": -0.241,
-     "PF": 0.25,
-     "MDD_R": 45.8,
-     "avg_hold": 2.7,
-     "p_star": 61.3,
-     "ci_pct": [
-      -6.3,
-      -1.29
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 131,
-      "ma_break_close": 10,
-      "stop": 37,
-      "target": 5
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.59
-    }
-   },
-   "b0": {
-    "n": 2321,
-    "dates": 60,
-    "win": 23.5,
-    "W_pct": 5.78,
-    "L_pct": 5.6,
-    "WL": 1.03,
-    "E_pct": -2.93,
-    "E_R": -0.627,
-    "PF": 0.32,
-    "MDD_R": 1478.04,
-    "avg_hold": 3.0,
-    "p_star": 49.2,
-    "ci_pct": [
-     -3.77,
-     -2.17
-    ],
-    "exits": {
-     "gap_stop": 14,
-     "gap_target": 28,
-     "locked_exit": 6,
-     "locked_stop": 1,
-     "ma_break": 1333,
-     "ma_break_close": 7,
-     "stop": 709,
-     "target": 222,
-     "time": 1
-    },
-    "unadjusted_trades": 7
-   },
-   "b0d": {
-    "n": 2396,
-    "dates": 64,
-    "win": 28.0,
-    "W_pct": 4.9,
-    "L_pct": 6.28,
-    "WL": 0.78,
-    "E_pct": -3.15,
-    "E_R": -0.413,
-    "PF": 0.3,
-    "MDD_R": 996.39,
-    "avg_hold": 2.7,
-    "p_star": 56.2,
-    "ci_pct": [
-     -4.72,
-     -1.78
-    ],
-    "exits": {
-     "gap_stop": 5,
-     "gap_target": 11,
-     "locked_exit": 9,
-     "ma_break": 1516,
-     "ma_break_close": 25,
-     "stop": 623,
-     "target": 207
-    },
-    "unadjusted_trades": 0
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 10,
-    "k": 1.0
-   },
-   "group": "C3",
-   "cost": {
-    "all": {
-     "n": 60,
-     "dates": 24,
-     "win": 15.0,
-     "W_pct": 7.46,
-     "L_pct": 6.5,
-     "WL": 1.15,
-     "E_pct": -4.41,
-     "E_R": -0.757,
-     "PF": 0.2,
-     "MDD_R": 45.43,
-     "avg_hold": 2.3,
-     "p_star": 46.6,
-     "ci_pct": [
-      -6.87,
-      -2.01
-     ],
-     "exits": {
-      "gap_target": 1,
       "locked_exit": 1,
-      "ma_break": 35,
-      "ma_break_close": 3,
-      "stop": 17,
-      "target": 3
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.86,
-     "vs_b0_random_timing_pct": -0.65,
-     "b0_n": 369,
-     "vs_b0d_pct": -0.95,
-     "vs_b0d_dates": 24,
-     "vs_b0d_ci": [
-      -3.22,
-      1.69
-     ],
-     "vs_b0d_ci_bonf": [
-      -3.93,
-      2.96
-     ],
-     "b0d_n": 382
-    },
-    "is": {
-     "n": 11,
-     "dates": 9,
-     "win": 36.4,
-     "W_pct": 10.97,
-     "L_pct": 7.53,
-     "WL": 1.46,
-     "E_pct": -0.8,
-     "E_R": -0.141,
-     "PF": 0.83,
-     "MDD_R": 5.26,
-     "avg_hold": 2.2,
-     "p_star": 40.7,
-     "ci_pct": [
-      -7.17,
-      6.51
-     ],
-     "exits": {
-      "gap_target": 1,
-      "ma_break": 5,
+      "ma_break": 49,
+      "ma_break_close": 7,
       "stop": 3,
-      "target": 2
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -0.22,
-     "vs_b0_random_timing_pct": 2.6,
-     "b0_n": 284,
-     "vs_b0d_pct": 1.97,
-     "vs_b0d_dates": 9,
-     "vs_b0d_ci": [
-      -3.59,
-      8.4
-     ],
-     "vs_b0d_ci_bonf": [
-      -5.26,
-      11.48
-     ],
-     "b0d_n": 59
-    },
-    "oos": {
-     "n": 49,
-     "dates": 15,
-     "win": 10.2,
-     "W_pct": 4.65,
-     "L_pct": 6.34,
-     "WL": 0.73,
-     "E_pct": -5.22,
-     "E_R": -0.895,
-     "PF": 0.08,
-     "MDD_R": 43.88,
-     "avg_hold": 2.3,
-     "p_star": 57.7,
-     "ci_pct": [
-      -7.89,
-      -3.14
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 30,
-      "ma_break_close": 3,
-      "stop": 14,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -4.68,
-     "vs_b0_random_timing_pct": -0.24,
-     "b0_n": 85,
-     "vs_b0d_pct": -2.7,
-     "vs_b0d_dates": 15,
-     "vs_b0d_ci": [
-      -3.8,
-      -1.54
-     ],
-     "vs_b0d_ci_bonf": [
-      -4.31,
-      -1.11
-     ],
-     "b0d_n": 323
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 60,
-     "dates": 24,
-     "win": 20.0,
-     "W_pct": 6.22,
-     "L_pct": 6.26,
-     "WL": 0.99,
-     "E_pct": -3.76,
-     "E_R": -0.368,
-     "PF": 0.25,
-     "MDD_R": 22.06,
-     "avg_hold": 2.3,
-     "p_star": 50.1,
-     "ci_pct": [
-      -6.33,
-      -1.38
-     ],
-     "exits": {
-      "gap_target": 1,
-      "locked_exit": 1,
-      "ma_break": 35,
-      "ma_break_close": 3,
-      "stop": 17,
       "target": 3
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -3.22
-    },
-    "is": {
-     "n": 11,
-     "dates": 9,
-     "win": 36.4,
-     "W_pct": 11.72,
-     "L_pct": 6.91,
-     "WL": 1.7,
-     "E_pct": -0.13,
-     "E_R": -0.016,
-     "PF": 0.97,
-     "MDD_R": 4.36,
-     "avg_hold": 2.2,
-     "p_star": 37.1,
-     "ci_pct": [
-      -6.69,
-      7.39
-     ],
-     "exits": {
-      "gap_target": 1,
-      "ma_break": 5,
-      "stop": 3,
-      "target": 2
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": 0.45
-    },
-    "oos": {
-     "n": 49,
-     "dates": 15,
-     "win": 16.3,
-     "W_pct": 3.47,
-     "L_pct": 6.15,
-     "WL": 0.56,
-     "E_pct": -4.58,
-     "E_R": -0.447,
-     "PF": 0.11,
-     "MDD_R": 21.88,
-     "avg_hold": 2.3,
-     "p_star": 63.9,
-     "ci_pct": [
-      -7.5,
-      -2.44
-     ],
-     "exits": {
-      "locked_exit": 1,
-      "ma_break": 30,
-      "ma_break_close": 3,
-      "stop": 14,
-      "target": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -4.04
-    }
-   },
-   "b0": {
-    "n": 369,
-    "dates": 58,
-    "win": 18.7,
-    "W_pct": 5.4,
-    "L_pct": 5.87,
-    "WL": 0.92,
-    "E_pct": -3.76,
-    "E_R": -0.605,
-    "PF": 0.21,
-    "MDD_R": 226.45,
-    "avg_hold": 3.0,
-    "p_star": 52.1,
-    "ci_pct": [
-     -4.61,
-     -2.89
-    ],
-    "exits": {
-     "gap_target": 2,
-     "ma_break": 220,
-     "ma_break_close": 1,
-     "stop": 118,
-     "target": 28
-    },
-    "unadjusted_trades": 1
-   },
-   "b0d": {
-    "n": 382,
-    "dates": 24,
-    "win": 28.0,
-    "W_pct": 4.68,
-    "L_pct": 6.14,
-    "WL": 0.76,
-    "E_pct": -3.11,
-    "E_R": -0.488,
-    "PF": 0.3,
-    "MDD_R": 186.79,
-    "avg_hold": 2.5,
-    "p_star": 56.7,
-    "ci_pct": [
-     -5.94,
-     -0.89
-    ],
-    "exits": {
-     "gap_target": 2,
-     "locked_exit": 1,
-     "ma_break": 277,
-     "ma_break_close": 11,
-     "stop": 68,
-     "target": 23
-    },
-    "unadjusted_trades": 0
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 10,
-    "k": 1.5
-   },
-   "group": "ALL",
-   "cost": {
-    "all": {
-     "n": 984,
-     "dates": 85,
-     "win": 23.3,
-     "W_pct": 5.25,
-     "L_pct": 5.7,
-     "WL": 0.92,
-     "E_pct": -3.16,
-     "E_R": -0.325,
-     "PF": 0.28,
-     "MDD_R": 324.74,
-     "avg_hold": 3.1,
-     "p_star": 52.1,
-     "ci_pct": [
-      -4.05,
-      -2.36
-     ],
-     "exits": {
-      "gap_stop": 7,
-      "locked_exit": 5,
-      "ma_break": 825,
-      "ma_break_close": 10,
-      "stop": 96,
-      "target": 40,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.13,
-     "vs_b0_random_timing_pct": -0.19,
-     "b0_n": 6326,
-     "vs_b0d_pct": 0.46,
-     "vs_b0d_dates": 85,
-     "vs_b0d_ci": [
-      -0.19,
-      1.21
-     ],
-     "vs_b0d_ci_bonf": [
-      -0.53,
-      1.57
-     ],
-     "b0d_n": 6685
-    },
-    "is": {
-     "n": 716,
-     "dates": 62,
-     "win": 20.4,
-     "W_pct": 5.25,
-     "L_pct": 5.38,
-     "WL": 0.98,
-     "E_pct": -3.21,
-     "E_R": -0.395,
-     "PF": 0.25,
-     "MDD_R": 299.3,
-     "avg_hold": 3.2,
-     "p_star": 50.6,
-     "ci_pct": [
-      -3.85,
-      -2.55
-     ],
-     "exits": {
-      "gap_stop": 7,
-      "ma_break": 589,
-      "stop": 89,
-      "target": 30,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.12,
-     "vs_b0_random_timing_pct": -0.24,
-     "b0_n": 4600,
-     "vs_b0d_pct": 0.67,
-     "vs_b0d_dates": 62,
-     "vs_b0d_ci": [
-      -0.12,
-      1.64
-     ],
-     "vs_b0d_ci_bonf": [
-      -0.49,
-      2.2
-     ],
-     "b0d_n": 4709
-    },
-    "oos": {
-     "n": 268,
-     "dates": 23,
-     "win": 31.0,
-     "W_pct": 5.25,
-     "L_pct": 6.7,
-     "WL": 0.78,
-     "E_pct": -3.0,
-     "E_R": -0.139,
-     "PF": 0.35,
-     "MDD_R": 37.25,
-     "avg_hold": 2.9,
-     "p_star": 56.1,
-     "ci_pct": [
-      -5.88,
-      -0.57
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 236,
-      "ma_break_close": 10,
-      "stop": 7,
-      "target": 10
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -2.15,
-     "vs_b0_random_timing_pct": -0.04,
-     "b0_n": 1726,
-     "vs_b0d_pct": -0.12,
-     "vs_b0d_dates": 23,
-     "vs_b0d_ci": [
-      -1.03,
-      0.92
-     ],
-     "vs_b0d_ci_bonf": [
-      -1.41,
-      1.46
-     ],
-     "b0d_n": 1976
-    }
-   },
-   "cost0": {
-    "all": {
-     "n": 984,
-     "dates": 85,
-     "win": 27.4,
-     "W_pct": 5.11,
-     "L_pct": 5.38,
-     "WL": 0.95,
-     "E_pct": -2.5,
-     "E_R": -0.212,
-     "PF": 0.36,
-     "MDD_R": 233.19,
-     "avg_hold": 3.1,
-     "p_star": 51.3,
-     "ci_pct": [
-      -3.37,
-      -1.58
-     ],
-     "exits": {
-      "gap_stop": 7,
-      "locked_exit": 5,
-      "ma_break": 825,
-      "ma_break_close": 10,
-      "stop": 96,
-      "target": 40,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.48
-    },
-    "is": {
-     "n": 716,
-     "dates": 62,
-     "win": 23.3,
-     "W_pct": 5.26,
-     "L_pct": 4.94,
-     "WL": 1.06,
-     "E_pct": -2.56,
-     "E_R": -0.269,
-     "PF": 0.32,
-     "MDD_R": 221.98,
-     "avg_hold": 3.2,
-     "p_star": 48.4,
-     "ci_pct": [
-      -3.22,
-      -1.89
-     ],
-     "exits": {
-      "gap_stop": 7,
-      "ma_break": 589,
-      "stop": 89,
-      "target": 30,
-      "time": 1
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.47
-    },
-    "oos": {
-     "n": 268,
-     "dates": 23,
-     "win": 38.4,
-     "W_pct": 4.86,
-     "L_pct": 6.85,
-     "WL": 0.71,
-     "E_pct": -2.35,
-     "E_R": -0.063,
-     "PF": 0.44,
-     "MDD_R": 29.62,
-     "avg_hold": 2.9,
-     "p_star": 58.5,
-     "ci_pct": [
-      -5.01,
-      0.21
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 236,
-      "ma_break_close": 10,
-      "stop": 7,
-      "target": 10
-     },
-     "unadjusted_trades": 0,
-     "vs_index_pct": -1.49
-    }
-   },
-   "b0": {
-    "n": 6326,
-    "dates": 60,
-    "win": 25.9,
-    "W_pct": 5.2,
-    "L_pct": 5.83,
-    "WL": 0.89,
-    "E_pct": -2.97,
-    "E_R": -0.318,
-    "PF": 0.31,
-    "MDD_R": 2080.87,
-    "avg_hold": 3.4,
-    "p_star": 52.9,
-    "ci_pct": [
-     -3.72,
-     -2.29
-    ],
-    "exits": {
-     "gap_stop": 21,
-     "gap_target": 51,
-     "locked_exit": 31,
-     "ma_break": 5357,
-     "ma_break_close": 11,
-     "stop": 616,
-     "target": 234,
-     "time": 5
-    },
-    "unadjusted_trades": 4
-   },
-   "b0d": {
-    "n": 6685,
-    "dates": 85,
-    "win": 24.9,
-    "W_pct": 5.32,
-    "L_pct": 5.76,
-    "WL": 0.92,
-    "E_pct": -3.0,
-    "E_R": -0.335,
-    "PF": 0.31,
-    "MDD_R": 2372.27,
-    "avg_hold": 3.3,
-    "p_star": 52.0,
-    "ci_pct": [
-     -3.9,
-     -2.22
-    ],
-    "exits": {
-     "gap_stop": 50,
-     "gap_target": 33,
-     "locked_exit": 20,
-     "ma_break": 5562,
-     "ma_break_close": 18,
-     "stop": 727,
-     "target": 275
-    },
-    "unadjusted_trades": 9
-   },
-   "status": "樣本不足",
-   "status_bonf": "樣本不足",
-   "rule": "r0"
-  },
-  {
-   "strategy": "S1",
-   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
-   "params": {
-    "N": 10,
-    "k": 1.5
-   },
-   "group": "C2+",
-   "cost": {
-    "all": {
-     "n": 389,
-     "dates": 65,
-     "win": 25.4,
-     "W_pct": 5.95,
-     "L_pct": 6.63,
-     "WL": 0.9,
-     "E_pct": -3.43,
-     "E_R": -0.268,
-     "PF": 0.31,
-     "MDD_R": 104.34,
-     "avg_hold": 3.2,
-     "p_star": 52.7,
-     "ci_pct": [
-      -4.99,
-      -1.9
-     ],
-     "exits": {
-      "locked_exit": 5,
-      "ma_break": 325,
-      "ma_break_close": 10,
-      "stop": 31,
-      "target": 18
      },
      "unadjusted_trades": 0,
      "vs_index_pct": -2.29,
-     "vs_b0_random_timing_pct": -0.17,
-     "b0_n": 2535,
-     "vs_b0d_pct": 0.3,
-     "vs_b0d_dates": 65,
+     "vs_b0_random_timing_pct": 0.66,
+     "b0_n": 340,
+     "vs_b0d_pct": -1.84,
+     "vs_b0d_dates": 25,
      "vs_b0d_ci": [
-      -0.63,
-      1.24
+      -4.57,
+      0.97
      ],
      "vs_b0d_ci_bonf": [
-      -0.99,
-      1.73
+      -6.27,
+      2.92
      ],
-     "b0d_n": 2607
+     "b0d_n": 401
     },
     "is": {
-     "n": 197,
-     "dates": 43,
-     "win": 24.9,
-     "W_pct": 6.08,
-     "L_pct": 6.41,
-     "WL": 0.95,
-     "E_pct": -3.31,
-     "E_R": -0.35,
-     "PF": 0.31,
-     "MDD_R": 80.91,
-     "avg_hold": 3.4,
-     "p_star": 51.3,
+     "n": 15,
+     "dates": 9,
+     "win": 6.7,
+     "W_pct": 27.32,
+     "L_pct": 11.44,
+     "WL": 2.39,
+     "E_pct": -8.85,
+     "E_R": -0.477,
+     "PF": 0.17,
+     "MDD_R": 8.61,
+     "avg_hold": 3.8,
+     "p_star": 29.5,
      "ci_pct": [
-      -4.82,
-      -1.78
+      -14.02,
+      0.85
      ],
      "exits": {
-      "ma_break": 160,
-      "stop": 26,
-      "target": 11
+      "ma_break": 13,
+      "stop": 1,
+      "target": 1
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.95,
-     "vs_b0_random_timing_pct": -0.06,
-     "b0_n": 1851,
-     "vs_b0d_pct": 0.45,
-     "vs_b0d_dates": 43,
+     "vs_index_pct": -4.54,
+     "vs_b0_random_timing_pct": -3.94,
+     "b0_n": 234,
+     "vs_b0d_pct": -4.62,
+     "vs_b0d_dates": 9,
      "vs_b0d_ci": [
-      -0.85,
-      1.86
+      -10.68,
+      0.86
      ],
      "vs_b0d_ci_bonf": [
-      -1.31,
-      2.5
+      -14.17,
+      3.12
      ],
-     "b0d_n": 1212
+     "b0d_n": 99
     },
     "oos": {
-     "n": 192,
-     "dates": 22,
-     "win": 26.0,
-     "W_pct": 5.82,
-     "L_pct": 6.86,
-     "WL": 0.85,
-     "E_pct": -3.56,
-     "E_R": -0.184,
-     "PF": 0.3,
-     "MDD_R": 35.38,
-     "avg_hold": 2.9,
-     "p_star": 54.1,
+     "n": 48,
+     "dates": 16,
+     "win": 22.9,
+     "W_pct": 6.08,
+     "L_pct": 3.73,
+     "WL": 1.63,
+     "E_pct": -1.48,
+     "E_R": -0.157,
+     "PF": 0.49,
+     "MDD_R": 11.76,
+     "avg_hold": 2.4,
+     "p_star": 38.0,
      "ci_pct": [
-      -6.39,
-      -0.95
+      -3.08,
+      0.53
      ],
      "exits": {
-      "locked_exit": 5,
-      "ma_break": 165,
-      "ma_break_close": 10,
-      "stop": 5,
-      "target": 7
+      "locked_exit": 1,
+      "ma_break": 36,
+      "ma_break_close": 7,
+      "stop": 2,
+      "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.65,
-     "vs_b0_random_timing_pct": -0.28,
-     "b0_n": 684,
-     "vs_b0d_pct": 0.0,
-     "vs_b0d_dates": 22,
+     "vs_index_pct": -1.59,
+     "vs_b0_random_timing_pct": 0.17,
+     "b0_n": 106,
+     "vs_b0d_pct": -0.28,
+     "vs_b0d_dates": 16,
      "vs_b0d_ci": [
-      -1.09,
-      1.14
+      -2.72,
+      2.57
      ],
      "vs_b0d_ci_bonf": [
-      -1.61,
-      1.71
+      -4.17,
+      3.91
      ],
-     "b0d_n": 1395
+     "b0d_n": 302
     }
    },
    "cost0": {
     "all": {
-     "n": 389,
-     "dates": 65,
-     "win": 29.6,
-     "W_pct": 5.79,
-     "L_pct": 6.38,
-     "WL": 0.91,
-     "E_pct": -2.78,
-     "E_R": -0.183,
-     "PF": 0.38,
-     "MDD_R": 77.09,
-     "avg_hold": 3.2,
-     "p_star": 52.4,
+     "n": 63,
+     "dates": 25,
+     "win": 27.0,
+     "W_pct": 6.17,
+     "L_pct": 5.82,
+     "WL": 1.06,
+     "E_pct": -2.58,
+     "E_R": -0.155,
+     "PF": 0.39,
+     "MDD_R": 15.94,
+     "avg_hold": 2.7,
+     "p_star": 48.5,
      "ci_pct": [
-      -4.38,
-      -1.25
+      -5.3,
+      0.14
      ],
      "exits": {
-      "locked_exit": 5,
-      "ma_break": 325,
-      "ma_break_close": 10,
-      "stop": 31,
-      "target": 18
+      "locked_exit": 1,
+      "ma_break": 49,
+      "ma_break_close": 7,
+      "stop": 3,
+      "target": 3
      },
      "unadjusted_trades": 0,
      "vs_index_pct": -1.64
     },
     "is": {
-     "n": 197,
-     "dates": 43,
-     "win": 26.9,
-     "W_pct": 6.32,
-     "L_pct": 5.96,
-     "WL": 1.06,
-     "E_pct": -2.65,
-     "E_R": -0.248,
-     "PF": 0.39,
-     "MDD_R": 66.33,
-     "avg_hold": 3.4,
-     "p_star": 48.5,
+     "n": 15,
+     "dates": 9,
+     "win": 13.3,
+     "W_pct": 14.36,
+     "L_pct": 11.72,
+     "WL": 1.23,
+     "E_pct": -8.24,
+     "E_R": -0.435,
+     "PF": 0.19,
+     "MDD_R": 8.08,
+     "avg_hold": 3.8,
+     "p_star": 44.9,
      "ci_pct": [
-      -4.18,
-      -1.09
+      -13.48,
+      1.4
      ],
      "exits": {
-      "ma_break": 160,
+      "ma_break": 13,
+      "stop": 1,
+      "target": 1
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.93
+    },
+    "oos": {
+     "n": 48,
+     "dates": 16,
+     "win": 31.2,
+     "W_pct": 5.08,
+     "L_pct": 3.49,
+     "WL": 1.45,
+     "E_pct": -0.82,
+     "E_R": -0.068,
+     "PF": 0.66,
+     "MDD_R": 9.06,
+     "avg_hold": 2.4,
+     "p_star": 40.8,
+     "ci_pct": [
+      -2.57,
+      1.14
+     ],
+     "exits": {
+      "locked_exit": 1,
+      "ma_break": 36,
+      "ma_break_close": 7,
+      "stop": 2,
+      "target": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.93
+    }
+   },
+   "b0": {
+    "n": 340,
+    "dates": 63,
+    "win": 22.4,
+    "W_pct": 4.35,
+    "L_pct": 6.27,
+    "WL": 0.69,
+    "E_pct": -3.9,
+    "E_R": -0.401,
+    "PF": 0.2,
+    "MDD_R": 140.54,
+    "avg_hold": 3.2,
+    "p_star": 59.0,
+    "ci_pct": [
+     -5.0,
+     -2.77
+    ],
+    "exits": {
+     "gap_stop": 1,
+     "gap_target": 1,
+     "locked_exit": 1,
+     "ma_break": 274,
+     "ma_break_close": 6,
+     "stop": 46,
+     "target": 10,
+     "time": 1
+    },
+    "unadjusted_trades": 0
+   },
+   "b0d": {
+    "n": 401,
+    "dates": 25,
+    "win": 31.2,
+    "W_pct": 4.92,
+    "L_pct": 6.03,
+    "WL": 0.82,
+    "E_pct": -2.61,
+    "E_R": -0.149,
+    "PF": 0.37,
+    "MDD_R": 65.78,
+    "avg_hold": 2.5,
+    "p_star": 55.0,
+    "ci_pct": [
+     -5.49,
+     -0.21
+    ],
+    "exits": {
+     "gap_target": 3,
+     "ma_break": 321,
+     "ma_break_close": 48,
+     "stop": 17,
+     "target": 12
+    },
+    "unadjusted_trades": 0
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 10,
+    "k": 1.0
+   },
+   "group": "ALL",
+   "cost": {
+    "all": {
+     "n": 954,
+     "dates": 91,
+     "win": 22.1,
+     "W_pct": 5.74,
+     "L_pct": 5.49,
+     "WL": 1.04,
+     "E_pct": -3.01,
+     "E_R": -0.52,
+     "PF": 0.3,
+     "MDD_R": 500.82,
+     "avg_hold": 2.9,
+     "p_star": 48.9,
+     "ci_pct": [
+      -3.88,
+      -2.21
+     ],
+     "exits": {
+      "gap_stop": 8,
+      "gap_target": 10,
+      "locked_exit": 5,
+      "ma_break": 571,
+      "ma_break_close": 5,
+      "stop": 274,
+      "target": 79,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.0,
+     "vs_b0_random_timing_pct": -0.38,
+     "b0_n": 5773,
+     "vs_b0d_pct": 0.4,
+     "vs_b0d_dates": 90,
+     "vs_b0d_ci": [
+      -0.22,
+      1.08
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.51,
+      1.45
+     ],
+     "b0d_n": 6191
+    },
+    "is": {
+     "n": 729,
+     "dates": 66,
+     "win": 18.9,
+     "W_pct": 6.39,
+     "L_pct": 5.83,
+     "WL": 1.09,
+     "E_pct": -3.52,
+     "E_R": -0.603,
+     "PF": 0.26,
+     "MDD_R": 465.79,
+     "avg_hold": 3.0,
+     "p_star": 47.7,
+     "ci_pct": [
+      -4.62,
+      -2.51
+     ],
+     "exits": {
+      "gap_stop": 8,
+      "gap_target": 10,
+      "ma_break": 417,
+      "stop": 227,
+      "target": 65,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.2,
+     "vs_b0_random_timing_pct": -0.48,
+     "b0_n": 4313,
+     "vs_b0d_pct": 0.44,
+     "vs_b0d_dates": 65,
+     "vs_b0d_ci": [
+      -0.35,
+      1.31
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.81,
+      1.66
+     ],
+     "b0d_n": 4688
+    },
+    "oos": {
+     "n": 225,
+     "dates": 25,
+     "win": 32.4,
+     "W_pct": 4.52,
+     "L_pct": 4.17,
+     "WL": 1.08,
+     "E_pct": -1.35,
+     "E_R": -0.254,
+     "PF": 0.52,
+     "MDD_R": 62.81,
+     "avg_hold": 2.6,
+     "p_star": 48.0,
+     "ci_pct": [
+      -2.12,
+      -0.43
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 154,
+      "ma_break_close": 5,
+      "stop": 47,
+      "target": 14
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.37,
+     "vs_b0_random_timing_pct": 0.06,
+     "b0_n": 1460,
+     "vs_b0d_pct": 0.29,
+     "vs_b0d_dates": 25,
+     "vs_b0d_ci": [
+      -0.47,
+      1.13
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.86,
+      1.55
+     ],
+     "b0d_n": 1503
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 954,
+     "dates": 91,
+     "win": 25.7,
+     "W_pct": 5.61,
+     "L_pct": 5.11,
+     "WL": 1.1,
+     "E_pct": -2.35,
+     "E_R": -0.256,
+     "PF": 0.38,
+     "MDD_R": 293.71,
+     "avg_hold": 2.9,
+     "p_star": 47.7,
+     "ci_pct": [
+      -3.27,
+      -1.53
+     ],
+     "exits": {
+      "gap_stop": 8,
+      "gap_target": 10,
+      "locked_exit": 5,
+      "ma_break": 571,
+      "ma_break_close": 5,
+      "stop": 274,
+      "target": 79,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.35
+    },
+    "is": {
+     "n": 729,
+     "dates": 66,
+     "win": 21.0,
+     "W_pct": 6.45,
+     "L_pct": 5.34,
+     "WL": 1.21,
+     "E_pct": -2.87,
+     "E_R": -0.334,
+     "PF": 0.32,
+     "MDD_R": 293.71,
+     "avg_hold": 3.0,
+     "p_star": 45.3,
+     "ci_pct": [
+      -3.98,
+      -1.84
+     ],
+     "exits": {
+      "gap_stop": 8,
+      "gap_target": 10,
+      "ma_break": 417,
+      "stop": 227,
+      "target": 65,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.55
+    },
+    "oos": {
+     "n": 225,
+     "dates": 25,
+     "win": 40.9,
+     "W_pct": 4.21,
+     "L_pct": 4.07,
+     "WL": 1.03,
+     "E_pct": -0.69,
+     "E_R": -0.004,
+     "PF": 0.72,
+     "MDD_R": 22.45,
+     "avg_hold": 2.6,
+     "p_star": 49.2,
+     "ci_pct": [
+      -1.44,
+      0.26
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 154,
+      "ma_break_close": 5,
+      "stop": 47,
+      "target": 14
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.7
+    }
+   },
+   "b0": {
+    "n": 5773,
+    "dates": 65,
+    "win": 24.7,
+    "W_pct": 5.6,
+    "L_pct": 5.33,
+    "WL": 1.05,
+    "E_pct": -2.63,
+    "E_R": -0.634,
+    "PF": 0.34,
+    "MDD_R": 3684.18,
+    "avg_hold": 3.1,
+    "p_star": 48.8,
+    "ci_pct": [
+     -3.38,
+     -1.96
+    ],
+    "exits": {
+     "gap_stop": 26,
+     "gap_target": 80,
+     "locked_exit": 24,
+     "locked_stop": 3,
+     "ma_break": 3359,
+     "ma_break_close": 40,
+     "stop": 1645,
+     "target": 593,
+     "time": 3
+    },
+    "unadjusted_trades": 5
+   },
+   "b0d": {
+    "n": 6191,
+    "dates": 90,
+    "win": 23.5,
+    "W_pct": 5.52,
+    "L_pct": 5.49,
+    "WL": 1.01,
+    "E_pct": -2.9,
+    "E_R": -0.803,
+    "PF": 0.31,
+    "MDD_R": 4972.98,
+    "avg_hold": 3.0,
+    "p_star": 49.8,
+    "ci_pct": [
+     -3.75,
+     -2.21
+    ],
+    "exits": {
+     "gap_stop": 47,
+     "gap_target": 55,
+     "locked_exit": 17,
+     "locked_stop": 1,
+     "ma_break": 3583,
+     "ma_break_close": 36,
+     "stop": 1870,
+     "target": 572,
+     "time": 10
+    },
+    "unadjusted_trades": 6
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 10,
+    "k": 1.0
+   },
+   "group": "C2+",
+   "cost": {
+    "all": {
+     "n": 393,
+     "dates": 68,
+     "win": 24.7,
+     "W_pct": 5.5,
+     "L_pct": 6.2,
+     "WL": 0.89,
+     "E_pct": -3.31,
+     "E_R": -0.467,
+     "PF": 0.29,
+     "MDD_R": 185.72,
+     "avg_hold": 2.8,
+     "p_star": 53.0,
+     "ci_pct": [
+      -4.78,
+      -2.02
+     ],
+     "exits": {
+      "gap_stop": 1,
+      "gap_target": 3,
+      "locked_exit": 5,
+      "ma_break": 235,
+      "ma_break_close": 5,
+      "stop": 109,
+      "target": 35
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.2,
+     "vs_b0_random_timing_pct": -0.41,
+     "b0_n": 2384,
+     "vs_b0d_pct": 0.27,
+     "vs_b0d_dates": 68,
+     "vs_b0d_ci": [
+      -0.73,
+      1.31
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.32,
+      1.79
+     ],
+     "b0d_n": 2540
+    },
+    "is": {
+     "n": 230,
+     "dates": 46,
+     "win": 20.9,
+     "W_pct": 6.17,
+     "L_pct": 7.3,
+     "WL": 0.84,
+     "E_pct": -4.49,
+     "E_R": -0.585,
+     "PF": 0.22,
+     "MDD_R": 136.65,
+     "avg_hold": 3.0,
+     "p_star": 54.2,
+     "ci_pct": [
+      -6.72,
+      -2.41
+     ],
+     "exits": {
+      "gap_stop": 1,
+      "gap_target": 3,
+      "ma_break": 126,
+      "stop": 75,
+      "target": 25
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.61,
+     "vs_b0_random_timing_pct": -1.15,
+     "b0_n": 1769,
+     "vs_b0d_pct": 0.41,
+     "vs_b0d_dates": 46,
+     "vs_b0d_ci": [
+      -1.02,
+      1.88
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.84,
+      2.6
+     ],
+     "b0d_n": 1451
+    },
+    "oos": {
+     "n": 163,
+     "dates": 22,
+     "win": 30.1,
+     "W_pct": 4.84,
+     "L_pct": 4.43,
+     "WL": 1.09,
+     "E_pct": -1.64,
+     "E_R": -0.299,
+     "PF": 0.47,
+     "MDD_R": 56.8,
+     "avg_hold": 2.6,
+     "p_star": 47.8,
+     "ci_pct": [
+      -2.39,
+      -0.81
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 109,
+      "ma_break_close": 5,
+      "stop": 34,
+      "target": 10
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.62,
+     "vs_b0_random_timing_pct": 0.0,
+     "b0_n": 615,
+     "vs_b0d_pct": -0.04,
+     "vs_b0d_dates": 22,
+     "vs_b0d_ci": [
+      -0.87,
+      0.89
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.38,
+      1.35
+     ],
+     "b0d_n": 1089
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 393,
+     "dates": 68,
+     "win": 28.5,
+     "W_pct": 5.43,
+     "L_pct": 5.88,
+     "WL": 0.92,
+     "E_pct": -2.66,
+     "E_R": -0.215,
+     "PF": 0.37,
+     "MDD_R": 92.15,
+     "avg_hold": 2.8,
+     "p_star": 52.0,
+     "ci_pct": [
+      -4.15,
+      -1.32
+     ],
+     "exits": {
+      "gap_stop": 1,
+      "gap_target": 3,
+      "locked_exit": 5,
+      "ma_break": 235,
+      "ma_break_close": 5,
+      "stop": 109,
+      "target": 35
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.55
+    },
+    "is": {
+     "n": 230,
+     "dates": 46,
+     "win": 22.2,
+     "W_pct": 6.51,
+     "L_pct": 6.8,
+     "WL": 0.96,
+     "E_pct": -3.85,
+     "E_R": -0.332,
+     "PF": 0.27,
+     "MDD_R": 84.85,
+     "avg_hold": 3.0,
+     "p_star": 51.1,
+     "ci_pct": [
+      -6.02,
+      -1.76
+     ],
+     "exits": {
+      "gap_stop": 1,
+      "gap_target": 3,
+      "ma_break": 126,
+      "stop": 75,
+      "target": 25
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.96
+    },
+    "oos": {
+     "n": 163,
+     "dates": 22,
+     "win": 37.4,
+     "W_pct": 4.53,
+     "L_pct": 4.27,
+     "WL": 1.06,
+     "E_pct": -0.98,
+     "E_R": -0.051,
+     "PF": 0.63,
+     "MDD_R": 24.36,
+     "avg_hold": 2.6,
+     "p_star": 48.5,
+     "ci_pct": [
+      -1.7,
+      -0.14
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 109,
+      "ma_break_close": 5,
+      "stop": 34,
+      "target": 10
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.96
+    }
+   },
+   "b0": {
+    "n": 2384,
+    "dates": 65,
+    "win": 23.2,
+    "W_pct": 5.52,
+    "L_pct": 5.45,
+    "WL": 1.01,
+    "E_pct": -2.9,
+    "E_R": -0.812,
+    "PF": 0.31,
+    "MDD_R": 1956.48,
+    "avg_hold": 3.0,
+    "p_star": 49.7,
+    "ci_pct": [
+     -3.69,
+     -2.21
+    ],
+    "exits": {
+     "gap_stop": 7,
+     "gap_target": 24,
+     "locked_exit": 12,
+     "locked_stop": 2,
+     "ma_break": 1349,
+     "ma_break_close": 17,
+     "stop": 723,
+     "target": 249,
+     "time": 1
+    },
+    "unadjusted_trades": 2
+   },
+   "b0d": {
+    "n": 2540,
+    "dates": 68,
+    "win": 25.3,
+    "W_pct": 5.36,
+    "L_pct": 6.24,
+    "WL": 0.86,
+    "E_pct": -3.3,
+    "E_R": -0.52,
+    "PF": 0.29,
+    "MDD_R": 1320.85,
+    "avg_hold": 2.7,
+    "p_star": 53.8,
+    "ci_pct": [
+     -4.82,
+     -2.02
+    ],
+    "exits": {
+     "gap_stop": 1,
+     "gap_target": 21,
+     "locked_exit": 9,
+     "ma_break": 1565,
+     "ma_break_close": 35,
+     "stop": 711,
+     "target": 192,
+     "time": 6
+    },
+    "unadjusted_trades": 2
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 10,
+    "k": 1.0
+   },
+   "group": "C3",
+   "cost": {
+    "all": {
+     "n": 70,
+     "dates": 28,
+     "win": 18.6,
+     "W_pct": 7.08,
+     "L_pct": 6.01,
+     "WL": 1.18,
+     "E_pct": -3.58,
+     "E_R": -0.656,
+     "PF": 0.27,
+     "MDD_R": 46.06,
+     "avg_hold": 2.2,
+     "p_star": 45.9,
+     "ci_pct": [
+      -6.0,
+      -1.35
+     ],
+     "exits": {
+      "gap_target": 1,
+      "locked_exit": 1,
+      "ma_break": 40,
+      "ma_break_close": 5,
+      "stop": 18,
+      "target": 5
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.13,
+     "vs_b0_random_timing_pct": 0.37,
+     "b0_n": 430,
+     "vs_b0d_pct": 0.81,
+     "vs_b0d_dates": 28,
+     "vs_b0d_ci": [
+      -1.73,
+      3.65
+     ],
+     "vs_b0d_ci_bonf": [
+      -2.58,
+      5.52
+     ],
+     "b0d_n": 460
+    },
+    "is": {
+     "n": 20,
+     "dates": 12,
+     "win": 20.0,
+     "W_pct": 10.97,
+     "L_pct": 10.91,
+     "WL": 1.01,
+     "E_pct": -6.53,
+     "E_R": -0.425,
+     "PF": 0.25,
+     "MDD_R": 8.5,
+     "avg_hold": 2.9,
+     "p_star": 49.9,
+     "ci_pct": [
+      -11.55,
+      0.94
+     ],
+     "exits": {
+      "gap_target": 1,
+      "ma_break": 14,
+      "stop": 3,
+      "target": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.89,
+     "vs_b0_random_timing_pct": -2.14,
+     "b0_n": 327,
+     "vs_b0d_pct": 1.64,
+     "vs_b0d_dates": 12,
+     "vs_b0d_ci": [
+      -3.07,
+      8.01
+     ],
+     "vs_b0d_ci_bonf": [
+      -4.19,
+      11.37
+     ],
+     "b0d_n": 138
+    },
+    "oos": {
+     "n": 50,
+     "dates": 16,
+     "win": 18.0,
+     "W_pct": 5.34,
+     "L_pct": 4.09,
+     "WL": 1.31,
+     "E_pct": -2.4,
+     "E_R": -0.749,
+     "PF": 0.29,
+     "MDD_R": 39.56,
+     "avg_hold": 2.0,
+     "p_star": 43.4,
+     "ci_pct": [
+      -3.61,
+      -1.06
+     ],
+     "exits": {
+      "locked_exit": 1,
+      "ma_break": 26,
+      "ma_break_close": 5,
+      "stop": 15,
+      "target": 3
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.83,
+     "vs_b0_random_timing_pct": 0.17,
+     "b0_n": 103,
+     "vs_b0d_pct": 0.18,
+     "vs_b0d_dates": 16,
+     "vs_b0d_ci": [
+      -2.14,
+      2.87
+     ],
+     "vs_b0d_ci_bonf": [
+      -3.25,
+      4.5
+     ],
+     "b0d_n": 322
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 70,
+     "dates": 28,
+     "win": 22.9,
+     "W_pct": 6.4,
+     "L_pct": 5.69,
+     "WL": 1.12,
+     "E_pct": -2.93,
+     "E_R": -0.288,
+     "PF": 0.33,
+     "MDD_R": 22.21,
+     "avg_hold": 2.2,
+     "p_star": 47.1,
+     "ci_pct": [
+      -5.26,
+      -0.65
+     ],
+     "exits": {
+      "gap_target": 1,
+      "locked_exit": 1,
+      "ma_break": 40,
+      "ma_break_close": 5,
+      "stop": 18,
+      "target": 5
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.48
+    },
+    "is": {
+     "n": 20,
+     "dates": 12,
+     "win": 20.0,
+     "W_pct": 11.72,
+     "L_pct": 10.31,
+     "WL": 1.14,
+     "E_pct": -5.9,
+     "E_R": -0.338,
+     "PF": 0.28,
+     "MDD_R": 6.77,
+     "avg_hold": 2.9,
+     "p_star": 46.8,
+     "ci_pct": [
+      -11.2,
+      1.32
+     ],
+     "exits": {
+      "gap_target": 1,
+      "ma_break": 14,
+      "stop": 3,
+      "target": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -3.26
+    },
+    "oos": {
+     "n": 50,
+     "dates": 16,
+     "win": 24.0,
+     "W_pct": 4.62,
+     "L_pct": 3.75,
+     "WL": 1.23,
+     "E_pct": -1.74,
+     "E_R": -0.267,
+     "PF": 0.39,
+     "MDD_R": 18.07,
+     "avg_hold": 2.0,
+     "p_star": 44.8,
+     "ci_pct": [
+      -2.88,
+      -0.22
+     ],
+     "exits": {
+      "locked_exit": 1,
+      "ma_break": 26,
+      "ma_break_close": 5,
+      "stop": 15,
+      "target": 3
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.17
+    }
+   },
+   "b0": {
+    "n": 430,
+    "dates": 64,
+    "win": 20.2,
+    "W_pct": 4.68,
+    "L_pct": 6.14,
+    "WL": 0.76,
+    "E_pct": -3.95,
+    "E_R": -0.615,
+    "PF": 0.19,
+    "MDD_R": 269.97,
+    "avg_hold": 2.7,
+    "p_star": 56.8,
+    "ci_pct": [
+     -5.03,
+     -2.78
+    ],
+    "exits": {
+     "gap_target": 3,
+     "locked_exit": 5,
+     "ma_break": 229,
+     "ma_break_close": 3,
+     "stop": 151,
+     "target": 38,
+     "time": 1
+    },
+    "unadjusted_trades": 0
+   },
+   "b0d": {
+    "n": 460,
+    "dates": 28,
+    "win": 23.9,
+    "W_pct": 3.78,
+    "L_pct": 5.89,
+    "WL": 0.64,
+    "E_pct": -3.57,
+    "E_R": -0.505,
+    "PF": 0.2,
+    "MDD_R": 232.39,
+    "avg_hold": 2.3,
+    "p_star": 60.9,
+    "ci_pct": [
+     -5.8,
+     -1.69
+    ],
+    "exits": {
+     "gap_target": 3,
+     "locked_exit": 2,
+     "ma_break": 301,
+     "ma_break_close": 31,
+     "stop": 104,
+     "target": 19
+    },
+    "unadjusted_trades": 0
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 10,
+    "k": 1.5
+   },
+   "group": "ALL",
+   "cost": {
+    "all": {
+     "n": 1019,
+     "dates": 92,
+     "win": 23.7,
+     "W_pct": 5.27,
+     "L_pct": 5.6,
+     "WL": 0.94,
+     "E_pct": -3.02,
+     "E_R": -0.311,
+     "PF": 0.29,
+     "MDD_R": 324.74,
+     "avg_hold": 3.1,
+     "p_star": 51.5,
+     "ci_pct": [
+      -3.9,
+      -2.21
+     ],
+     "exits": {
+      "gap_stop": 7,
+      "locked_exit": 5,
+      "ma_break": 856,
+      "ma_break_close": 10,
+      "stop": 96,
+      "target": 43,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.02,
+     "vs_b0_random_timing_pct": -0.27,
+     "b0_n": 6599,
+     "vs_b0d_pct": 0.23,
+     "vs_b0d_dates": 92,
+     "vs_b0d_ci": [
+      -0.31,
+      0.79
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.63,
+      1.01
+     ],
+     "b0d_n": 7063
+    },
+    "is": {
+     "n": 777,
+     "dates": 67,
+     "win": 19.4,
+     "W_pct": 5.5,
+     "L_pct": 5.98,
+     "WL": 0.92,
+     "E_pct": -3.75,
+     "E_R": -0.405,
+     "PF": 0.22,
+     "MDD_R": 324.74,
+     "avg_hold": 3.3,
+     "p_star": 52.1,
+     "ci_pct": [
+      -4.79,
+      -2.84
+     ],
+     "exits": {
+      "gap_stop": 7,
+      "ma_break": 648,
+      "stop": 89,
+      "target": 31,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.42,
+     "vs_b0_random_timing_pct": -0.32,
+     "b0_n": 4903,
+     "vs_b0d_pct": 0.2,
+     "vs_b0d_dates": 67,
+     "vs_b0d_ci": [
+      -0.42,
+      0.94
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.79,
+      1.26
+     ],
+     "b0d_n": 5353
+    },
+    "oos": {
+     "n": 242,
+     "dates": 25,
+     "win": 37.6,
+     "W_pct": 4.9,
+     "L_pct": 4.02,
+     "WL": 1.22,
+     "E_pct": -0.66,
+     "E_R": -0.006,
+     "PF": 0.73,
+     "MDD_R": 23.1,
+     "avg_hold": 2.7,
+     "p_star": 45.1,
+     "ci_pct": [
+      -1.63,
+      0.52
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 208,
+      "ma_break_close": 10,
+      "stop": 7,
+      "target": 12
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.73,
+     "vs_b0_random_timing_pct": 0.14,
+     "b0_n": 1696,
+     "vs_b0d_pct": 0.3,
+     "vs_b0d_dates": 25,
+     "vs_b0d_ci": [
+      -0.53,
+      1.15
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.88,
+      1.65
+     ],
+     "b0d_n": 1710
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 1019,
+     "dates": 92,
+     "win": 28.0,
+     "W_pct": 5.14,
+     "L_pct": 5.28,
+     "WL": 0.97,
+     "E_pct": -2.36,
+     "E_R": -0.197,
+     "PF": 0.38,
+     "MDD_R": 233.19,
+     "avg_hold": 3.1,
+     "p_star": 50.7,
+     "ci_pct": [
+      -3.24,
+      -1.57
+     ],
+     "exits": {
+      "gap_stop": 7,
+      "locked_exit": 5,
+      "ma_break": 856,
+      "ma_break_close": 10,
+      "stop": 96,
+      "target": 43,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.37
+    },
+    "is": {
+     "n": 777,
+     "dates": 67,
+     "win": 22.1,
+     "W_pct": 5.5,
+     "L_pct": 5.55,
+     "WL": 0.99,
+     "E_pct": -3.1,
+     "E_R": -0.285,
+     "PF": 0.28,
+     "MDD_R": 233.19,
+     "avg_hold": 3.3,
+     "p_star": 50.2,
+     "ci_pct": [
+      -4.12,
+      -2.15
+     ],
+     "exits": {
+      "gap_stop": 7,
+      "ma_break": 648,
+      "stop": 89,
+      "target": 31,
+      "time": 2
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.77
+    },
+    "oos": {
+     "n": 242,
+     "dates": 25,
+     "win": 46.7,
+     "W_pct": 4.58,
+     "L_pct": 4.0,
+     "WL": 1.14,
+     "E_pct": 0.01,
+     "E_R": 0.088,
+     "PF": 1.0,
+     "MDD_R": 15.27,
+     "avg_hold": 2.7,
+     "p_star": 46.6,
+     "ci_pct": [
+      -0.93,
+      1.19
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 208,
+      "ma_break_close": 10,
+      "stop": 7,
+      "target": 12
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.06
+    }
+   },
+   "b0": {
+    "n": 6599,
+    "dates": 65,
+    "win": 26.4,
+    "W_pct": 5.08,
+    "L_pct": 5.55,
+    "WL": 0.91,
+    "E_pct": -2.75,
+    "E_R": -0.292,
+    "PF": 0.33,
+    "MDD_R": 1963.08,
+    "avg_hold": 3.4,
+    "p_star": 52.3,
+    "ci_pct": [
+     -3.51,
+     -2.1
+    ],
+    "exits": {
+     "gap_stop": 25,
+     "gap_target": 59,
+     "locked_exit": 22,
+     "ma_break": 5585,
+     "ma_break_close": 93,
+     "stop": 560,
+     "target": 248,
+     "time": 7
+    },
+    "unadjusted_trades": 3
+   },
+   "b0d": {
+    "n": 7063,
+    "dates": 92,
+    "win": 25.7,
+    "W_pct": 5.3,
+    "L_pct": 5.59,
+    "WL": 0.95,
+    "E_pct": -2.79,
+    "E_R": -0.305,
+    "PF": 0.33,
+    "MDD_R": 2285.09,
+    "avg_hold": 3.3,
+    "p_star": 51.3,
+    "ci_pct": [
+     -3.59,
+     -2.09
+    ],
+    "exits": {
+     "gap_stop": 49,
+     "gap_target": 41,
+     "locked_exit": 15,
+     "ma_break": 5883,
+     "ma_break_close": 74,
+     "stop": 690,
+     "target": 298,
+     "time": 13
+    },
+    "unadjusted_trades": 3
+   },
+   "status": "樣本不足",
+   "status_bonf": "樣本不足",
+   "rule": "r0"
+  },
+  {
+   "strategy": "S1",
+   "label": "共識回檔(回到 MA20 ±1 ATR 且收紅)",
+   "params": {
+    "N": 10,
+    "k": 1.5
+   },
+   "group": "C2+",
+   "cost": {
+    "all": {
+     "n": 415,
+     "dates": 70,
+     "win": 26.3,
+     "W_pct": 5.79,
+     "L_pct": 6.37,
+     "WL": 0.91,
+     "E_pct": -3.17,
+     "E_R": -0.245,
+     "PF": 0.32,
+     "MDD_R": 104.65,
+     "avg_hold": 3.1,
+     "p_star": 52.4,
+     "ci_pct": [
+      -4.73,
+      -1.7
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 349,
+      "ma_break_close": 10,
+      "stop": 31,
+      "target": 20
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.09,
+     "vs_b0_random_timing_pct": -0.34,
+     "b0_n": 2659,
+     "vs_b0d_pct": -0.08,
+     "vs_b0d_dates": 69,
+     "vs_b0d_ci": [
+      -1.17,
+      0.86
+     ],
+     "vs_b0d_ci_bonf": [
+      -2.03,
+      1.3
+     ],
+     "b0d_n": 2795
+    },
+    "is": {
+     "n": 240,
+     "dates": 47,
+     "win": 20.8,
+     "W_pct": 5.97,
+     "L_pct": 7.73,
+     "WL": 0.77,
+     "E_pct": -4.88,
+     "E_R": -0.397,
+     "PF": 0.2,
+     "MDD_R": 97.26,
+     "avg_hold": 3.4,
+     "p_star": 56.4,
+     "ci_pct": [
+      -7.17,
+      -2.8
+     ],
+     "exits": {
+      "ma_break": 203,
       "stop": 26,
       "target": 11
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.3
+     "vs_index_pct": -2.97,
+     "vs_b0_random_timing_pct": -1.33,
+     "b0_n": 1940,
+     "vs_b0d_pct": -0.28,
+     "vs_b0d_dates": 47,
+     "vs_b0d_ci": [
+      -1.65,
+      1.03
+     ],
+     "vs_b0d_ci_bonf": [
+      -2.37,
+      1.78
+     ],
+     "b0d_n": 1587
     },
     "oos": {
-     "n": 192,
-     "dates": 22,
-     "win": 32.3,
-     "W_pct": 5.34,
-     "L_pct": 6.84,
-     "WL": 0.78,
-     "E_pct": -2.91,
-     "E_R": -0.117,
-     "PF": 0.37,
-     "MDD_R": 25.66,
-     "avg_hold": 2.9,
-     "p_star": 56.2,
+     "n": 175,
+     "dates": 23,
+     "win": 33.7,
+     "W_pct": 5.64,
+     "L_pct": 4.14,
+     "WL": 1.36,
+     "E_pct": -0.84,
+     "E_R": -0.037,
+     "PF": 0.69,
+     "MDD_R": 21.27,
+     "avg_hold": 2.7,
+     "p_star": 42.3,
      "ci_pct": [
-      -5.93,
-      -0.34
+      -1.85,
+      0.49
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 165,
+      "ma_break": 146,
       "ma_break_close": 10,
       "stop": 5,
-      "target": 7
+      "target": 9
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.0
+     "vs_index_pct": -0.89,
+     "vs_b0_random_timing_pct": 0.04,
+     "b0_n": 719,
+     "vs_b0d_pct": 0.33,
+     "vs_b0d_dates": 22,
+     "vs_b0d_ci": [
+      -0.77,
+      1.37
+     ],
+     "vs_b0d_ci_bonf": [
+      -1.48,
+      2.04
+     ],
+     "b0d_n": 1208
+    }
+   },
+   "cost0": {
+    "all": {
+     "n": 415,
+     "dates": 70,
+     "win": 30.6,
+     "W_pct": 5.64,
+     "L_pct": 6.12,
+     "WL": 0.92,
+     "E_pct": -2.52,
+     "E_R": -0.155,
+     "PF": 0.41,
+     "MDD_R": 77.09,
+     "avg_hold": 3.1,
+     "p_star": 52.0,
+     "ci_pct": [
+      -4.08,
+      -1.09
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 349,
+      "ma_break_close": 10,
+      "stop": 31,
+      "target": 20
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -1.44
+    },
+    "is": {
+     "n": 240,
+     "dates": 47,
+     "win": 22.5,
+     "W_pct": 6.22,
+     "L_pct": 7.27,
+     "WL": 0.86,
+     "E_pct": -4.23,
+     "E_R": -0.306,
+     "PF": 0.25,
+     "MDD_R": 76.6,
+     "avg_hold": 3.4,
+     "p_star": 53.9,
+     "ci_pct": [
+      -6.36,
+      -2.13
+     ],
+     "exits": {
+      "ma_break": 203,
+      "stop": 26,
+      "target": 11
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -2.33
+    },
+    "oos": {
+     "n": 175,
+     "dates": 23,
+     "win": 41.7,
+     "W_pct": 5.21,
+     "L_pct": 4.02,
+     "WL": 1.3,
+     "E_pct": -0.17,
+     "E_R": 0.052,
+     "PF": 0.93,
+     "MDD_R": 15.82,
+     "avg_hold": 2.7,
+     "p_star": 43.6,
+     "ci_pct": [
+      -1.17,
+      1.02
+     ],
+     "exits": {
+      "locked_exit": 5,
+      "ma_break": 146,
+      "ma_break_close": 10,
+      "stop": 5,
+      "target": 9
+     },
+     "unadjusted_trades": 0,
+     "vs_index_pct": -0.23
     }
    },
    "b0": {
-    "n": 2535,
-    "dates": 60,
-    "win": 26.0,
-    "W_pct": 4.85,
-    "L_pct": 6.11,
-    "WL": 0.79,
-    "E_pct": -3.26,
-    "E_R": -0.333,
-    "PF": 0.28,
-    "MDD_R": 882.37,
-    "avg_hold": 3.3,
-    "p_star": 55.8,
+    "n": 2659,
+    "dates": 65,
+    "win": 26.3,
+    "W_pct": 5.1,
+    "L_pct": 5.66,
+    "WL": 0.9,
+    "E_pct": -2.83,
+    "E_R": -0.293,
+    "PF": 0.32,
+    "MDD_R": 808.47,
+    "avg_hold": 3.4,
+    "p_star": 52.6,
     "ci_pct": [
-     -4.07,
-     -2.54
+     -3.62,
+     -2.13
     ],
     "exits": {
-     "gap_stop": 7,
-     "gap_target": 25,
-     "locked_exit": 19,
-     "ma_break": 2143,
-     "ma_break_close": 6,
-     "stop": 255,
-     "target": 79,
-     "time": 1
+     "gap_stop": 6,
+     "gap_target": 27,
+     "locked_exit": 11,
+     "ma_break": 2258,
+     "ma_break_close": 46,
+     "stop": 223,
+     "target": 85,
+     "time": 3
     },
     "unadjusted_trades": 1
    },
    "b0d": {
-    "n": 2607,
-    "dates": 65,
-    "win": 28.8,
-    "W_pct": 4.81,
-    "L_pct": 6.64,
-    "WL": 0.72,
-    "E_pct": -3.34,
-    "E_R": -0.272,
+    "n": 2795,
+    "dates": 69,
+    "win": 27.7,
+    "W_pct": 4.76,
+    "L_pct": 6.27,
+    "WL": 0.76,
+    "E_pct": -3.21,
+    "E_R": -0.27,
     "PF": 0.29,
-    "MDD_R": 747.53,
-    "avg_hold": 3.0,
-    "p_star": 58.0,
+    "MDD_R": 768.83,
+    "avg_hold": 2.9,
+    "p_star": 56.9,
     "ci_pct": [
-     -5.04,
-     -1.93
+     -4.59,
+     -1.96
     ],
     "exits": {
-     "gap_stop": 2,
-     "gap_target": 10,
+     "gap_stop": 4,
+     "gap_target": 12,
      "locked_exit": 8,
-     "ma_break": 2270,
-     "ma_break_close": 18,
-     "stop": 211,
-     "target": 88
+     "ma_break": 2390,
+     "ma_break_close": 72,
+     "stop": 218,
+     "target": 83,
+     "time": 8
     },
-    "unadjusted_trades": 2
+    "unadjusted_trades": 0
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -3091,256 +3110,258 @@
    "group": "C3",
    "cost": {
     "all": {
-     "n": 60,
-     "dates": 24,
-     "win": 15.0,
-     "W_pct": 6.42,
-     "L_pct": 6.56,
-     "WL": 0.98,
-     "E_pct": -4.61,
-     "E_R": -0.355,
-     "PF": 0.17,
-     "MDD_R": 21.31,
-     "avg_hold": 2.8,
-     "p_star": 50.5,
+     "n": 76,
+     "dates": 28,
+     "win": 21.1,
+     "W_pct": 6.25,
+     "L_pct": 5.81,
+     "WL": 1.08,
+     "E_pct": -3.27,
+     "E_R": -0.226,
+     "PF": 0.29,
+     "MDD_R": 21.41,
+     "avg_hold": 2.6,
+     "p_star": 48.2,
      "ci_pct": [
-      -7.24,
-      -2.35
+      -5.66,
+      -1.15
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 51,
-      "ma_break_close": 3,
+      "ma_break": 59,
+      "ma_break_close": 9,
       "stop": 4,
-      "target": 1
+      "target": 3
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.91,
-     "vs_b0_random_timing_pct": -0.76,
-     "b0_n": 401,
-     "vs_b0d_pct": -2.35,
-     "vs_b0d_dates": 24,
+     "vs_index_pct": -2.71,
+     "vs_b0_random_timing_pct": -0.01,
+     "b0_n": 500,
+     "vs_b0d_pct": -0.12,
+     "vs_b0d_dates": 28,
      "vs_b0d_ci": [
-      -5.08,
-      1.15
+      -2.49,
+      2.69
      ],
      "vs_b0d_ci_bonf": [
-      -5.92,
-      3.52
+      -3.31,
+      4.61
      ],
-     "b0d_n": 381
+     "b0d_n": 513
     },
     "is": {
-     "n": 11,
-     "dates": 9,
-     "win": 27.3,
+     "n": 20,
+     "dates": 12,
+     "win": 15.0,
      "W_pct": 10.29,
-     "L_pct": 8.01,
-     "WL": 1.28,
-     "E_pct": -3.02,
-     "E_R": -0.347,
-     "PF": 0.48,
-     "MDD_R": 4.34,
-     "avg_hold": 3,
-     "p_star": 43.8,
+     "L_pct": 10.94,
+     "WL": 0.94,
+     "E_pct": -7.75,
+     "E_R": -0.469,
+     "PF": 0.17,
+     "MDD_R": 9.38,
+     "avg_hold": 3.4,
+     "p_star": 51.5,
      "ci_pct": [
-      -9.14,
-      4.85
+      -12.47,
+      -1.1
      ],
      "exits": {
-      "ma_break": 8,
+      "ma_break": 17,
       "stop": 2,
       "target": 1
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.37,
-     "vs_b0_random_timing_pct": 0.88,
-     "b0_n": 295,
-     "vs_b0d_pct": -2.12,
-     "vs_b0d_dates": 9,
+     "vs_index_pct": -4.52,
+     "vs_b0_random_timing_pct": -3.85,
+     "b0_n": 361,
+     "vs_b0d_pct": -0.4,
+     "vs_b0d_dates": 12,
      "vs_b0d_ci": [
-      -8.89,
-      7.28
+      -4.9,
+      6.2
      ],
      "vs_b0d_ci_bonf": [
-      -10.58,
-      14.25
+      -5.78,
+      9.82
      ],
-     "b0d_n": 60
+     "b0d_n": 134
     },
     "oos": {
-     "n": 49,
-     "dates": 15,
-     "win": 12.2,
-     "W_pct": 4.48,
-     "L_pct": 6.29,
-     "WL": 0.71,
-     "E_pct": -4.97,
-     "E_R": -0.357,
-     "PF": 0.1,
-     "MDD_R": 17.49,
-     "avg_hold": 2.7,
-     "p_star": 58.4,
+     "n": 56,
+     "dates": 16,
+     "win": 23.2,
+     "W_pct": 5.32,
+     "L_pct": 3.78,
+     "WL": 1.41,
+     "E_pct": -1.67,
+     "E_R": -0.14,
+     "PF": 0.43,
+     "MDD_R": 13.03,
+     "avg_hold": 2.3,
+     "p_star": 41.5,
      "ci_pct": [
-      -7.93,
-      -2.76
+      -3.03,
+      -0.11
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 43,
-      "ma_break_close": 3,
-      "stop": 2
+      "ma_break": 42,
+      "ma_break_close": 9,
+      "stop": 2,
+      "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -4.47,
-     "vs_b0_random_timing_pct": -1.25,
-     "b0_n": 106,
-     "vs_b0d_pct": -2.49,
-     "vs_b0d_dates": 15,
+     "vs_index_pct": -2.07,
+     "vs_b0_random_timing_pct": -0.06,
+     "b0_n": 139,
+     "vs_b0d_pct": 0.09,
+     "vs_b0d_dates": 16,
      "vs_b0d_ci": [
-      -4.06,
-      -1.15
+      -2.22,
+      2.3
      ],
      "vs_b0d_ci_bonf": [
-      -4.85,
-      -0.74
+      -3.71,
+      3.46
      ],
-     "b0d_n": 321
+     "b0d_n": 379
     }
    },
    "cost0": {
     "all": {
-     "n": 60,
-     "dates": 24,
-     "win": 21.7,
-     "W_pct": 5.06,
-     "L_pct": 6.47,
-     "WL": 0.78,
-     "E_pct": -3.97,
-     "E_R": -0.289,
-     "PF": 0.22,
-     "MDD_R": 17.32,
-     "avg_hold": 2.8,
-     "p_star": 56.1,
+     "n": 76,
+     "dates": 28,
+     "win": 27.6,
+     "W_pct": 5.4,
+     "L_pct": 5.68,
+     "WL": 0.95,
+     "E_pct": -2.62,
+     "E_R": -0.137,
+     "PF": 0.36,
+     "MDD_R": 17.43,
+     "avg_hold": 2.6,
+     "p_star": 51.2,
      "ci_pct": [
-      -6.59,
-      -1.55
+      -5.0,
+      -0.38
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 51,
-      "ma_break_close": 3,
+      "ma_break": 59,
+      "ma_break_close": 9,
       "stop": 4,
-      "target": 1
+      "target": 3
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.26
+     "vs_index_pct": -2.06
     },
     "is": {
-     "n": 11,
-     "dates": 9,
-     "win": 36.4,
+     "n": 20,
+     "dates": 12,
+     "win": 20.0,
      "W_pct": 8.41,
-     "L_pct": 8.52,
-     "WL": 0.99,
-     "E_pct": -2.37,
-     "E_R": -0.28,
-     "PF": 0.56,
-     "MDD_R": 3.83,
-     "avg_hold": 3,
-     "p_star": 50.3,
+     "L_pct": 11.02,
+     "WL": 0.76,
+     "E_pct": -7.13,
+     "E_R": -0.419,
+     "PF": 0.19,
+     "MDD_R": 8.37,
+     "avg_hold": 3.4,
+     "p_star": 56.7,
      "ci_pct": [
-      -8.6,
-      5.36
+      -12.06,
+      -0.5
      ],
      "exits": {
-      "ma_break": 8,
+      "ma_break": 17,
       "stop": 2,
       "target": 1
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -0.72
+     "vs_index_pct": -3.9
     },
     "oos": {
-     "n": 49,
-     "dates": 15,
-     "win": 18.4,
-     "W_pct": 3.57,
-     "L_pct": 6.11,
-     "WL": 0.58,
-     "E_pct": -4.33,
-     "E_R": -0.291,
-     "PF": 0.13,
-     "MDD_R": 14.24,
-     "avg_hold": 2.7,
-     "p_star": 63.1,
+     "n": 56,
+     "dates": 16,
+     "win": 30.4,
+     "W_pct": 4.7,
+     "L_pct": 3.49,
+     "WL": 1.35,
+     "E_pct": -1.01,
+     "E_R": -0.036,
+     "PF": 0.59,
+     "MDD_R": 10.25,
+     "avg_hold": 2.3,
+     "p_star": 42.6,
      "ci_pct": [
-      -7.39,
-      -2.06
+      -2.35,
+      0.62
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 43,
-      "ma_break_close": 3,
-      "stop": 2
+      "ma_break": 42,
+      "ma_break_close": 9,
+      "stop": 2,
+      "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.83
+     "vs_index_pct": -1.4
     }
    },
    "b0": {
-    "n": 401,
-    "dates": 60,
-    "win": 22.7,
-    "W_pct": 3.7,
-    "L_pct": 6.07,
-    "WL": 0.61,
-    "E_pct": -3.85,
-    "E_R": -0.37,
-    "PF": 0.18,
-    "MDD_R": 155.58,
-    "avg_hold": 3.1,
-    "p_star": 62.2,
+    "n": 500,
+    "dates": 65,
+    "win": 23.6,
+    "W_pct": 5.37,
+    "L_pct": 5.93,
+    "WL": 0.91,
+    "E_pct": -3.26,
+    "E_R": -0.31,
+    "PF": 0.28,
+    "MDD_R": 159.81,
+    "avg_hold": 3.3,
+    "p_star": 52.5,
     "ci_pct": [
-     -4.62,
-     -3.08
+     -4.32,
+     -2.26
     ],
     "exits": {
-     "gap_stop": 1,
-     "gap_target": 1,
-     "locked_exit": 2,
-     "ma_break": 342,
-     "ma_break_close": 2,
+     "gap_target": 8,
+     "locked_exit": 1,
+     "ma_break": 422,
+     "ma_break_close": 12,
      "stop": 44,
-     "target": 9
+     "target": 12,
+     "time": 1
     },
     "unadjusted_trades": 0
    },
    "b0d": {
-    "n": 381,
-    "dates": 24,
-    "win": 29.1,
-    "W_pct": 5.85,
-    "L_pct": 6.65,
-    "WL": 0.88,
-    "E_pct": -3.01,
-    "E_R": -0.149,
-    "PF": 0.36,
-    "MDD_R": 63.37,
-    "avg_hold": 2.9,
-    "p_star": 53.2,
+    "n": 513,
+    "dates": 28,
+    "win": 26.7,
+    "W_pct": 3.37,
+    "L_pct": 5.58,
+    "WL": 0.6,
+    "E_pct": -3.19,
+    "E_R": -0.24,
+    "PF": 0.22,
+    "MDD_R": 124.54,
+    "avg_hold": 2.4,
+    "p_star": 62.4,
     "ci_pct": [
-     -6.18,
-     -0.41
+     -5.31,
+     -1.67
     ],
     "exits": {
-     "gap_target": 5,
-     "ma_break": 336,
-     "ma_break_close": 9,
-     "stop": 16,
-     "target": 15
+     "locked_exit": 1,
+     "ma_break": 417,
+     "ma_break_close": 55,
+     "stop": 31,
+     "target": 9
     },
-    "unadjusted_trades": 1
+    "unadjusted_trades": 0
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -3356,276 +3377,276 @@
    "group": "ALL",
    "cost": {
     "all": {
-     "n": 1115,
-     "dates": 85,
-     "win": 23.0,
-     "W_pct": 5.7,
-     "L_pct": 5.46,
-     "WL": 1.04,
-     "E_pct": -2.89,
-     "E_R": -0.472,
-     "PF": 0.31,
-     "MDD_R": 526.28,
-     "avg_hold": 2.7,
-     "p_star": 48.9,
+     "n": 1147,
+     "dates": 92,
+     "win": 23.8,
+     "W_pct": 5.67,
+     "L_pct": 5.4,
+     "WL": 1.05,
+     "E_pct": -2.77,
+     "E_R": -0.453,
+     "PF": 0.33,
+     "MDD_R": 525.4,
+     "avg_hold": 2.8,
+     "p_star": 48.8,
      "ci_pct": [
-      -3.72,
-      -2.19
+      -3.56,
+      -2.08
      ],
      "exits": {
       "gap_stop": 8,
       "gap_target": 17,
       "locked_exit": 5,
-      "ma_break": 649,
-      "ma_break_close": 10,
-      "stop": 325,
-      "target": 100,
-      "time": 1
+      "ma_break": 672,
+      "ma_break_close": 5,
+      "stop": 327,
+      "target": 111,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.93,
-     "vs_b0_random_timing_pct": -0.45,
-     "b0_n": 7943,
-     "vs_b0d_pct": 0.06,
-     "vs_b0d_dates": 85,
+     "vs_index_pct": -1.83,
+     "vs_b0_random_timing_pct": -0.38,
+     "b0_n": 8014,
+     "vs_b0d_pct": 0.2,
+     "vs_b0d_dates": 92,
      "vs_b0d_ci": [
-      -0.5,
-      0.67
+      -0.39,
+      0.78
      ],
      "vs_b0d_ci_bonf": [
-      -0.78,
-      0.97
-     ],
-     "b0d_n": 8366
-    },
-    "is": {
-     "n": 856,
-     "dates": 62,
-     "win": 22.3,
-     "W_pct": 6.01,
-     "L_pct": 5.14,
-     "WL": 1.17,
-     "E_pct": -2.65,
-     "E_R": -0.497,
-     "PF": 0.34,
-     "MDD_R": 516.92,
-     "avg_hold": 2.7,
-     "p_star": 46.1,
-     "ci_pct": [
-      -3.28,
-      -2.0
-     ],
-     "exits": {
-      "gap_stop": 8,
-      "gap_target": 17,
-      "ma_break": 465,
-      "stop": 274,
-      "target": 91,
-      "time": 1
-     },
-     "unadjusted_trades": 1,
-     "vs_index_pct": -1.69,
-     "vs_b0_random_timing_pct": -0.43,
-     "b0_n": 6061,
-     "vs_b0d_pct": 0.26,
-     "vs_b0d_dates": 62,
-     "vs_b0d_ci": [
-      -0.42,
+      -0.64,
       1.04
      ],
-     "vs_b0d_ci_bonf": [
-      -0.79,
-      1.41
+     "b0d_n": 8809
+    },
+    "is": {
+     "n": 921,
+     "dates": 67,
+     "win": 21.6,
+     "W_pct": 6.13,
+     "L_pct": 5.66,
+     "WL": 1.08,
+     "E_pct": -3.12,
+     "E_R": -0.502,
+     "PF": 0.3,
+     "MDD_R": 516.92,
+     "avg_hold": 2.8,
+     "p_star": 48.0,
+     "ci_pct": [
+      -4.03,
+      -2.29
      ],
-     "b0d_n": 6586
+     "exits": {
+      "gap_stop": 8,
+      "gap_target": 17,
+      "ma_break": 518,
+      "stop": 280,
+      "target": 96,
+      "time": 2
+     },
+     "unadjusted_trades": 1,
+     "vs_index_pct": -1.94,
+     "vs_b0_random_timing_pct": -0.46,
+     "b0_n": 6247,
+     "vs_b0d_pct": 0.18,
+     "vs_b0d_dates": 67,
+     "vs_b0d_ci": [
+      -0.53,
+      0.95
+     ],
+     "vs_b0d_ci_bonf": [
+      -0.95,
+      1.31
+     ],
+     "b0d_n": 7234
     },
     "oos": {
-     "n": 259,
-     "dates": 23,
-     "win": 25.5,
-     "W_pct": 4.81,
-     "L_pct": 6.56,
-     "WL": 0.73,
-     "E_pct": -3.66,
-     "E_R": -0.389,
-     "PF": 0.25,
-     "MDD_R": 102.89,
-     "avg_hold": 2.7,
-     "p_star": 57.7,
+     "n": 226,
+     "dates": 25,
+     "win": 32.7,
+     "W_pct": 4.46,
+     "L_pct": 4.17,
+     "WL": 1.07,
+     "E_pct": -1.34,
+     "E_R": -0.252,
+     "PF": 0.52,
+     "MDD_R": 62.52,
+     "avg_hold": 2.6,
+     "p_star": 48.3,
      "ci_pct": [
-      -6.35,
-      -1.4
+      -2.1,
+      -0.44
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 184,
-      "ma_break_close": 10,
-      "stop": 51,
-      "target": 9
+      "ma_break": 154,
+      "ma_break_close": 5,
+      "stop": 47,
+      "target": 15
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.72,
-     "vs_b0_random_timing_pct": -0.53,
-     "b0_n": 1882,
-     "vs_b0d_pct": -0.5,
-     "vs_b0d_dates": 23,
+     "vs_index_pct": -1.36,
+     "vs_b0_random_timing_pct": 0.1,
+     "b0_n": 1767,
+     "vs_b0d_pct": 0.24,
+     "vs_b0d_dates": 25,
      "vs_b0d_ci": [
-      -1.44,
-      0.53
+      -0.57,
+      1.1
      ],
      "vs_b0d_ci_bonf": [
-      -1.79,
-      0.93
+      -0.96,
+      1.47
      ],
-     "b0d_n": 1780
+     "b0d_n": 1575
     }
    },
    "cost0": {
     "all": {
-     "n": 1115,
-     "dates": 85,
-     "win": 26.8,
-     "W_pct": 5.57,
-     "L_pct": 5.09,
-     "WL": 1.09,
-     "E_pct": -2.23,
-     "E_R": -0.216,
-     "PF": 0.4,
+     "n": 1147,
+     "dates": 92,
+     "win": 27.5,
+     "W_pct": 5.58,
+     "L_pct": 5.03,
+     "WL": 1.11,
+     "E_pct": -2.11,
+     "E_R": -0.194,
+     "PF": 0.42,
      "MDD_R": 327.06,
-     "avg_hold": 2.7,
-     "p_star": 47.8,
+     "avg_hold": 2.8,
+     "p_star": 47.4,
      "ci_pct": [
-      -3.01,
-      -1.46
+      -2.9,
+      -1.41
      ],
      "exits": {
       "gap_stop": 8,
       "gap_target": 17,
       "locked_exit": 5,
-      "ma_break": 649,
-      "ma_break_close": 10,
-      "stop": 325,
-      "target": 100,
-      "time": 1
+      "ma_break": 672,
+      "ma_break_close": 5,
+      "stop": 327,
+      "target": 111,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.27
+     "vs_index_pct": -1.17
     },
     "is": {
-     "n": 856,
-     "dates": 62,
-     "win": 25.0,
-     "W_pct": 6.05,
-     "L_pct": 4.68,
-     "WL": 1.29,
-     "E_pct": -2.0,
-     "E_R": -0.226,
-     "PF": 0.43,
+     "n": 921,
+     "dates": 67,
+     "win": 24.1,
+     "W_pct": 6.17,
+     "L_pct": 5.21,
+     "WL": 1.19,
+     "E_pct": -2.46,
+     "E_R": -0.243,
+     "PF": 0.38,
      "MDD_R": 327.06,
-     "avg_hold": 2.7,
-     "p_star": 43.6,
+     "avg_hold": 2.8,
+     "p_star": 45.7,
      "ci_pct": [
-      -2.61,
-      -1.35
+      -3.4,
+      -1.59
      ],
      "exits": {
       "gap_stop": 8,
       "gap_target": 17,
-      "ma_break": 465,
-      "stop": 274,
-      "target": 91,
-      "time": 1
+      "ma_break": 518,
+      "stop": 280,
+      "target": 96,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.03
+     "vs_index_pct": -1.29
     },
     "oos": {
-     "n": 259,
-     "dates": 23,
-     "win": 32.8,
-     "W_pct": 4.35,
-     "L_pct": 6.61,
-     "WL": 0.66,
-     "E_pct": -3.01,
-     "E_R": -0.181,
-     "PF": 0.32,
-     "MDD_R": 51.0,
-     "avg_hold": 2.7,
-     "p_star": 60.3,
+     "n": 226,
+     "dates": 25,
+     "win": 41.2,
+     "W_pct": 4.17,
+     "L_pct": 4.07,
+     "WL": 1.02,
+     "E_pct": -0.68,
+     "E_R": 0.005,
+     "PF": 0.72,
+     "MDD_R": 21.93,
+     "avg_hold": 2.6,
+     "p_star": 49.4,
      "ci_pct": [
-      -5.5,
-      -0.68
+      -1.4,
+      0.22
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 184,
-      "ma_break_close": 10,
-      "stop": 51,
-      "target": 9
+      "ma_break": 154,
+      "ma_break_close": 5,
+      "stop": 47,
+      "target": 15
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.07
+     "vs_index_pct": -0.7
     }
    },
    "b0": {
-    "n": 7943,
-    "dates": 60,
-    "win": 26.7,
-    "W_pct": 5.94,
-    "L_pct": 5.48,
-    "WL": 1.08,
-    "E_pct": -2.44,
-    "E_R": -0.527,
+    "n": 8014,
+    "dates": 65,
+    "win": 26.0,
+    "W_pct": 5.79,
+    "L_pct": 5.26,
+    "WL": 1.1,
+    "E_pct": -2.39,
+    "E_R": -0.593,
     "PF": 0.39,
-    "MDD_R": 4242.37,
+    "MDD_R": 4775.6,
     "avg_hold": 2.9,
-    "p_star": 48.0,
+    "p_star": 47.6,
     "ci_pct": [
-     -3.09,
+     -3.01,
      -1.82
     ],
     "exits": {
-     "gap_stop": 31,
-     "gap_target": 179,
-     "locked_exit": 19,
-     "locked_stop": 4,
-     "ma_break": 4413,
-     "ma_break_close": 11,
-     "stop": 2352,
-     "target": 932,
-     "time": 2
+     "gap_stop": 35,
+     "gap_target": 163,
+     "locked_exit": 28,
+     "locked_stop": 7,
+     "ma_break": 4526,
+     "ma_break_close": 43,
+     "stop": 2327,
+     "target": 874,
+     "time": 11
     },
     "unadjusted_trades": 6
    },
    "b0d": {
-    "n": 8366,
-    "dates": 85,
-    "win": 25.7,
-    "W_pct": 5.81,
-    "L_pct": 5.43,
-    "WL": 1.07,
-    "E_pct": -2.55,
-    "E_R": -0.764,
-    "PF": 0.37,
-    "MDD_R": 6422.97,
-    "avg_hold": 2.9,
-    "p_star": 48.3,
+    "n": 8809,
+    "dates": 92,
+    "win": 25.9,
+    "W_pct": 5.93,
+    "L_pct": 5.36,
+    "WL": 1.11,
+    "E_pct": -2.43,
+    "E_R": -1.058,
+    "PF": 0.39,
+    "MDD_R": 9359.97,
+    "avg_hold": 2.8,
+    "p_star": 47.5,
     "ci_pct": [
-     -3.22,
-     -1.95
+     -3.13,
+     -1.85
     ],
     "exits": {
-     "gap_stop": 44,
-     "gap_target": 142,
-     "locked_exit": 22,
-     "locked_stop": 1,
-     "ma_break": 4607,
-     "ma_break_close": 12,
-     "stop": 2576,
-     "target": 959,
-     "time": 3
+     "gap_stop": 61,
+     "gap_target": 151,
+     "locked_exit": 19,
+     "locked_stop": 2,
+     "ma_break": 4750,
+     "ma_break_close": 26,
+     "stop": 2733,
+     "target": 1061,
+     "time": 6
     },
-    "unadjusted_trades": 6
+    "unadjusted_trades": 8
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -3641,269 +3662,271 @@
    "group": "C2+",
    "cost": {
     "all": {
-     "n": 456,
-     "dates": 66,
-     "win": 27.0,
-     "W_pct": 5.59,
-     "L_pct": 6.23,
-     "WL": 0.9,
-     "E_pct": -3.04,
-     "E_R": -0.386,
-     "PF": 0.33,
-     "MDD_R": 175.95,
+     "n": 478,
+     "dates": 70,
+     "win": 28.2,
+     "W_pct": 5.46,
+     "L_pct": 6.11,
+     "WL": 0.89,
+     "E_pct": -2.84,
+     "E_R": -0.359,
+     "PF": 0.35,
+     "MDD_R": 175.08,
      "avg_hold": 2.7,
-     "p_star": 52.7,
+     "p_star": 52.8,
      "ci_pct": [
-      -4.39,
-      -1.82
+      -4.16,
+      -1.71
      ],
      "exits": {
       "gap_stop": 1,
       "gap_target": 8,
       "locked_exit": 5,
-      "ma_break": 260,
-      "ma_break_close": 10,
-      "stop": 127,
-      "target": 45
+      "ma_break": 277,
+      "ma_break_close": 5,
+      "stop": 128,
+      "target": 54
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.97,
-     "vs_b0_random_timing_pct": -0.37,
-     "b0_n": 3254,
-     "vs_b0d_pct": -0.0,
-     "vs_b0d_dates": 66,
+     "vs_index_pct": -1.81,
+     "vs_b0_random_timing_pct": -0.48,
+     "b0_n": 3282,
+     "vs_b0d_pct": 0.05,
+     "vs_b0d_dates": 70,
      "vs_b0d_ci": [
-      -0.91,
-      0.9
+      -0.85,
+      0.99
      ],
      "vs_b0d_ci_bonf": [
-      -1.39,
-      1.43
+      -1.33,
+      1.46
      ],
-     "b0d_n": 3339
+     "b0d_n": 3638
     },
     "is": {
-     "n": 267,
-     "dates": 44,
-     "win": 30.3,
-     "W_pct": 6.06,
-     "L_pct": 5.8,
-     "WL": 1.04,
-     "E_pct": -2.2,
-     "E_R": -0.345,
-     "PF": 0.46,
+     "n": 314,
+     "dates": 48,
+     "win": 27.1,
+     "W_pct": 5.88,
+     "L_pct": 6.94,
+     "WL": 0.85,
+     "E_pct": -3.47,
+     "E_R": -0.392,
+     "PF": 0.31,
      "MDD_R": 141.01,
      "avg_hold": 2.8,
-     "p_star": 48.9,
+     "p_star": 54.2,
      "ci_pct": [
-      -3.25,
-      -1.15
+      -5.36,
+      -1.83
      ],
      "exits": {
       "gap_stop": 1,
       "gap_target": 8,
-      "ma_break": 128,
-      "stop": 90,
-      "target": 40
+      "ma_break": 168,
+      "stop": 94,
+      "target": 43
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.06,
-     "vs_b0_random_timing_pct": 0.19,
-     "b0_n": 2499,
-     "vs_b0d_pct": 0.38,
-     "vs_b0d_dates": 44,
+     "vs_index_pct": -1.91,
+     "vs_b0_random_timing_pct": -0.84,
+     "b0_n": 2543,
+     "vs_b0d_pct": 0.15,
+     "vs_b0d_dates": 48,
      "vs_b0d_ci": [
-      -0.86,
-      1.67
+      -1.07,
+      1.43
      ],
      "vs_b0d_ci_bonf": [
-      -1.5,
-      2.18
+      -1.73,
+      2.01
      ],
-     "b0d_n": 2036
+     "b0d_n": 2499
     },
     "oos": {
-     "n": 189,
+     "n": 164,
      "dates": 22,
-     "win": 22.2,
-     "W_pct": 4.69,
-     "L_pct": 6.78,
-     "WL": 0.69,
-     "E_pct": -4.23,
-     "E_R": -0.443,
-     "PF": 0.2,
-     "MDD_R": 83.98,
-     "avg_hold": 2.7,
-     "p_star": 59.1,
+     "win": 30.5,
+     "W_pct": 4.75,
+     "L_pct": 4.43,
+     "WL": 1.07,
+     "E_pct": -1.63,
+     "E_R": -0.296,
+     "PF": 0.47,
+     "MDD_R": 56.8,
+     "avg_hold": 2.5,
+     "p_star": 48.3,
      "ci_pct": [
-      -6.92,
-      -1.98
+      -2.36,
+      -0.77
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 132,
-      "ma_break_close": 10,
-      "stop": 37,
-      "target": 5
+      "ma_break": 109,
+      "ma_break_close": 5,
+      "stop": 34,
+      "target": 11
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.24,
-     "vs_b0_random_timing_pct": -0.62,
-     "b0_n": 755,
-     "vs_b0d_pct": -0.78,
+     "vs_index_pct": -1.61,
+     "vs_b0_random_timing_pct": -0.18,
+     "b0_n": 739,
+     "vs_b0d_pct": -0.18,
      "vs_b0d_dates": 22,
      "vs_b0d_ci": [
-      -1.81,
-      0.25
+      -1.17,
+      0.73
      ],
      "vs_b0d_ci_bonf": [
-      -2.23,
-      0.83
+      -1.87,
+      1.21
      ],
-     "b0d_n": 1303
+     "b0d_n": 1139
     }
    },
    "cost0": {
     "all": {
-     "n": 456,
-     "dates": 66,
-     "win": 30.7,
-     "W_pct": 5.59,
-     "L_pct": 5.92,
-     "WL": 0.94,
-     "E_pct": -2.39,
-     "E_R": -0.145,
-     "PF": 0.42,
+     "n": 478,
+     "dates": 70,
+     "win": 31.8,
+     "W_pct": 5.52,
+     "L_pct": 5.78,
+     "WL": 0.96,
+     "E_pct": -2.19,
+     "E_R": -0.107,
+     "PF": 0.45,
      "MDD_R": 87.46,
      "avg_hold": 2.7,
-     "p_star": 51.5,
+     "p_star": 51.1,
      "ci_pct": [
-      -3.75,
-      -1.2
+      -3.47,
+      -1.06
      ],
      "exits": {
       "gap_stop": 1,
       "gap_target": 8,
       "locked_exit": 5,
-      "ma_break": 260,
-      "ma_break_close": 10,
-      "stop": 127,
-      "target": 45
+      "ma_break": 277,
+      "ma_break_close": 5,
+      "stop": 128,
+      "target": 54
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.31
+     "vs_index_pct": -1.15
     },
     "is": {
-     "n": 267,
-     "dates": 44,
-     "win": 32.2,
-     "W_pct": 6.41,
-     "L_pct": 5.32,
-     "WL": 1.2,
-     "E_pct": -1.54,
-     "E_R": -0.076,
-     "PF": 0.57,
+     "n": 314,
+     "dates": 48,
+     "win": 28.7,
+     "W_pct": 6.25,
+     "L_pct": 6.47,
+     "WL": 0.97,
+     "E_pct": -2.82,
+     "E_R": -0.143,
+     "PF": 0.39,
      "MDD_R": 87.46,
      "avg_hold": 2.8,
-     "p_star": 45.4,
+     "p_star": 50.9,
      "ci_pct": [
-      -2.62,
-      -0.43
+      -4.7,
+      -1.12
      ],
      "exits": {
       "gap_stop": 1,
       "gap_target": 8,
-      "ma_break": 128,
-      "stop": 90,
-      "target": 40
+      "ma_break": 168,
+      "stop": 94,
+      "target": 43
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -0.4
+     "vs_index_pct": -1.25
     },
     "oos": {
-     "n": 189,
+     "n": 164,
      "dates": 22,
-     "win": 28.6,
-     "W_pct": 4.27,
-     "L_pct": 6.73,
-     "WL": 0.63,
-     "E_pct": -3.59,
-     "E_R": -0.242,
-     "PF": 0.25,
-     "MDD_R": 46.26,
-     "avg_hold": 2.7,
-     "p_star": 61.2,
+     "win": 37.8,
+     "W_pct": 4.47,
+     "L_pct": 4.27,
+     "WL": 1.05,
+     "E_pct": -0.97,
+     "E_R": -0.038,
+     "PF": 0.64,
+     "MDD_R": 24.36,
+     "avg_hold": 2.5,
+     "p_star": 48.9,
      "ci_pct": [
-      -6.22,
-      -1.38
+      -1.69,
+      -0.15
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 132,
-      "ma_break_close": 10,
-      "stop": 37,
-      "target": 5
+      "ma_break": 109,
+      "ma_break_close": 5,
+      "stop": 34,
+      "target": 11
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.6
+     "vs_index_pct": -0.95
     }
    },
    "b0": {
-    "n": 3254,
-    "dates": 60,
-    "win": 24.9,
-    "W_pct": 6.11,
-    "L_pct": 5.59,
-    "WL": 1.09,
-    "E_pct": -2.67,
-    "E_R": -0.507,
-    "PF": 0.36,
-    "MDD_R": 1656.31,
-    "avg_hold": 2.9,
-    "p_star": 47.8,
+    "n": 3282,
+    "dates": 65,
+    "win": 26.3,
+    "W_pct": 5.84,
+    "L_pct": 5.29,
+    "WL": 1.1,
+    "E_pct": -2.36,
+    "E_R": -0.481,
+    "PF": 0.39,
+    "MDD_R": 1590.03,
+    "avg_hold": 2.8,
+    "p_star": 47.6,
     "ci_pct": [
-     -3.37,
-     -2.08
+     -3.08,
+     -1.76
     ],
     "exits": {
      "gap_stop": 14,
-     "gap_target": 72,
-     "locked_exit": 9,
-     "locked_stop": 1,
-     "ma_break": 1777,
-     "ma_break_close": 4,
-     "stop": 1000,
-     "target": 376,
-     "time": 1
+     "gap_target": 63,
+     "locked_exit": 14,
+     "locked_stop": 2,
+     "ma_break": 1802,
+     "ma_break_close": 25,
+     "stop": 976,
+     "target": 384,
+     "time": 2
     },
-    "unadjusted_trades": 4
+    "unadjusted_trades": 2
    },
    "b0d": {
-    "n": 3339,
-    "dates": 66,
-    "win": 28.8,
-    "W_pct": 5.84,
-    "L_pct": 6.16,
+    "n": 3638,
+    "dates": 70,
+    "win": 28.4,
+    "W_pct": 5.7,
+    "L_pct": 6.02,
     "WL": 0.95,
-    "E_pct": -2.71,
-    "E_R": -0.429,
+    "E_pct": -2.69,
+    "E_R": -0.473,
     "PF": 0.38,
-    "MDD_R": 1433.98,
+    "MDD_R": 1723.62,
     "avg_hold": 2.6,
     "p_star": 51.3,
     "ci_pct": [
-     -3.93,
-     -1.66
+     -3.84,
+     -1.72
     ],
     "exits": {
-     "gap_target": 57,
-     "locked_exit": 12,
-     "ma_break": 1929,
-     "ma_break_close": 12,
-     "stop": 949,
-     "target": 380
+     "gap_stop": 2,
+     "gap_target": 40,
+     "locked_exit": 10,
+     "ma_break": 2042,
+     "ma_break_close": 25,
+     "stop": 1077,
+     "target": 440,
+     "time": 2
     },
-    "unadjusted_trades": 2
+    "unadjusted_trades": 5
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -3919,260 +3942,260 @@
    "group": "C3",
    "cost": {
     "all": {
-     "n": 71,
-     "dates": 28,
-     "win": 19.7,
-     "W_pct": 6.3,
-     "L_pct": 6.33,
-     "WL": 0.99,
-     "E_pct": -3.84,
-     "E_R": -0.609,
-     "PF": 0.24,
-     "MDD_R": 44.79,
-     "avg_hold": 2.3,
-     "p_star": 50.1,
+     "n": 81,
+     "dates": 32,
+     "win": 22.2,
+     "W_pct": 6.28,
+     "L_pct": 5.9,
+     "WL": 1.06,
+     "E_pct": -3.2,
+     "E_R": -0.541,
+     "PF": 0.3,
+     "MDD_R": 45.42,
+     "avg_hold": 2.2,
+     "p_star": 48.4,
      "ci_pct": [
-      -5.94,
-      -1.64
+      -5.38,
+      -1.19
      ],
      "exits": {
       "gap_target": 1,
       "locked_exit": 1,
-      "ma_break": 40,
-      "ma_break_close": 3,
-      "stop": 19,
-      "target": 7
+      "ma_break": 45,
+      "ma_break_close": 5,
+      "stop": 20,
+      "target": 9
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.47,
-     "vs_b0_random_timing_pct": -1.01,
-     "b0_n": 517,
-     "vs_b0d_pct": -0.23,
-     "vs_b0d_dates": 28,
+     "vs_index_pct": -2.89,
+     "vs_b0_random_timing_pct": -0.4,
+     "b0_n": 593,
+     "vs_b0d_pct": -0.04,
+     "vs_b0d_dates": 32,
      "vs_b0d_ci": [
-      -2.67,
-      2.6
+      -2.17,
+      2.61
      ],
      "vs_b0d_ci_bonf": [
-      -3.76,
-      4.42
+      -2.88,
+      4.17
      ],
-     "b0d_n": 491
+     "b0d_n": 589
     },
     "is": {
-     "n": 21,
-     "dates": 13,
-     "win": 42.9,
+     "n": 31,
+     "dates": 16,
+     "win": 29.0,
      "W_pct": 7.22,
-     "L_pct": 6.63,
-     "WL": 1.09,
-     "E_pct": -0.7,
-     "E_R": 0.059,
-     "PF": 0.82,
-     "MDD_R": 5.26,
-     "avg_hold": 2.0,
-     "p_star": 47.9,
+     "L_pct": 9.27,
+     "WL": 0.78,
+     "E_pct": -4.49,
+     "E_R": -0.204,
+     "PF": 0.32,
+     "MDD_R": 7.86,
+     "avg_hold": 2.5,
+     "p_star": 56.2,
      "ci_pct": [
-      -4.61,
-      3.93
+      -8.8,
+      0.45
      ],
      "exits": {
       "gap_target": 1,
-      "ma_break": 9,
+      "ma_break": 19,
       "stop": 5,
       "target": 6
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -0.55,
-     "vs_b0_random_timing_pct": 1.64,
-     "b0_n": 385,
-     "vs_b0d_pct": 2.08,
-     "vs_b0d_dates": 13,
+     "vs_index_pct": -2.98,
+     "vs_b0_random_timing_pct": -1.19,
+     "b0_n": 463,
+     "vs_b0d_pct": 0.07,
+     "vs_b0d_dates": 16,
      "vs_b0d_ci": [
-      -2.96,
-      7.76
+      -3.97,
+      4.78
      ],
      "vs_b0d_ci_bonf": [
-      -4.62,
-      11.1
+      -5.33,
+      7.29
      ],
-     "b0d_n": 154
+     "b0d_n": 252
     },
     "oos": {
      "n": 50,
-     "dates": 15,
-     "win": 10.0,
-     "W_pct": 4.65,
-     "L_pct": 6.25,
-     "WL": 0.74,
-     "E_pct": -5.16,
-     "E_R": -0.89,
-     "PF": 0.08,
-     "MDD_R": 44.5,
-     "avg_hold": 2.3,
-     "p_star": 57.4,
+     "dates": 16,
+     "win": 18.0,
+     "W_pct": 5.34,
+     "L_pct": 4.09,
+     "WL": 1.31,
+     "E_pct": -2.4,
+     "E_R": -0.749,
+     "PF": 0.29,
+     "MDD_R": 39.56,
+     "avg_hold": 2.0,
+     "p_star": 43.4,
      "ci_pct": [
-      -7.71,
-      -3.13
+      -3.59,
+      -0.89
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 31,
-      "ma_break_close": 3,
-      "stop": 14,
-      "target": 1
+      "ma_break": 26,
+      "ma_break_close": 5,
+      "stop": 15,
+      "target": 3
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -4.69,
-     "vs_b0_random_timing_pct": -0.89,
-     "b0_n": 132,
-     "vs_b0d_pct": -2.22,
-     "vs_b0d_dates": 15,
+     "vs_index_pct": -2.83,
+     "vs_b0_random_timing_pct": -1.36,
+     "b0_n": 130,
+     "vs_b0d_pct": -0.16,
+     "vs_b0d_dates": 16,
      "vs_b0d_ci": [
-      -3.66,
-      -0.79
+      -2.03,
+      1.94
      ],
      "vs_b0d_ci_bonf": [
-      -4.33,
-      -0.33
+      -2.84,
+      3.06
      ],
      "b0d_n": 337
     }
    },
    "cost0": {
     "all": {
-     "n": 71,
-     "dates": 28,
-     "win": 23.9,
-     "W_pct": 5.84,
-     "L_pct": 6.04,
-     "WL": 0.97,
-     "E_pct": -3.19,
-     "E_R": -0.244,
-     "PF": 0.3,
-     "MDD_R": 22.59,
-     "avg_hold": 2.3,
-     "p_star": 50.8,
+     "n": 81,
+     "dates": 32,
+     "win": 25.9,
+     "W_pct": 6.05,
+     "L_pct": 5.55,
+     "WL": 1.09,
+     "E_pct": -2.54,
+     "E_R": -0.19,
+     "PF": 0.38,
+     "MDD_R": 22.74,
+     "avg_hold": 2.2,
+     "p_star": 47.9,
      "ci_pct": [
-      -5.37,
-      -1.0
+      -4.61,
+      -0.4
      ],
      "exits": {
       "gap_target": 1,
       "locked_exit": 1,
-      "ma_break": 40,
-      "ma_break_close": 3,
-      "stop": 19,
-      "target": 7
+      "ma_break": 45,
+      "ma_break_close": 5,
+      "stop": 20,
+      "target": 9
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.82
+     "vs_index_pct": -2.23
     },
     "is": {
-     "n": 21,
-     "dates": 13,
-     "win": 42.9,
+     "n": 31,
+     "dates": 16,
+     "win": 29.0,
      "W_pct": 7.94,
-     "L_pct": 6.0,
-     "WL": 1.32,
-     "E_pct": -0.03,
-     "E_R": 0.239,
-     "PF": 0.99,
-     "MDD_R": 4.36,
-     "avg_hold": 2.0,
-     "p_star": 43.1,
+     "L_pct": 8.66,
+     "WL": 0.92,
+     "E_pct": -3.84,
+     "E_R": -0.066,
+     "PF": 0.38,
+     "MDD_R": 7.3,
+     "avg_hold": 2.5,
+     "p_star": 52.2,
      "ci_pct": [
-      -3.89,
-      4.46
+      -8.1,
+      1.13
      ],
      "exits": {
       "gap_target": 1,
-      "ma_break": 9,
+      "ma_break": 19,
       "stop": 5,
       "target": 6
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": 0.12
+     "vs_index_pct": -2.33
     },
     "oos": {
      "n": 50,
-     "dates": 15,
-     "win": 16.0,
-     "W_pct": 3.47,
-     "L_pct": 6.05,
-     "WL": 0.57,
-     "E_pct": -4.52,
-     "E_R": -0.447,
-     "PF": 0.11,
-     "MDD_R": 22.34,
-     "avg_hold": 2.3,
-     "p_star": 63.5,
+     "dates": 16,
+     "win": 24.0,
+     "W_pct": 4.62,
+     "L_pct": 3.75,
+     "WL": 1.23,
+     "E_pct": -1.74,
+     "E_R": -0.267,
+     "PF": 0.39,
+     "MDD_R": 18.07,
+     "avg_hold": 2.0,
+     "p_star": 44.8,
      "ci_pct": [
-      -7.23,
-      -2.47
+      -2.91,
+      -0.18
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 31,
-      "ma_break_close": 3,
-      "stop": 14,
-      "target": 1
+      "ma_break": 26,
+      "ma_break_close": 5,
+      "stop": 15,
+      "target": 3
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -4.05
+     "vs_index_pct": -2.17
     }
    },
    "b0": {
-    "n": 517,
-    "dates": 60,
-    "win": 23.2,
-    "W_pct": 6.15,
-    "L_pct": 5.55,
-    "WL": 1.11,
-    "E_pct": -2.83,
-    "E_R": -0.502,
-    "PF": 0.34,
-    "MDD_R": 260.06,
-    "avg_hold": 2.8,
-    "p_star": 47.4,
+    "n": 593,
+    "dates": 65,
+    "win": 24.3,
+    "W_pct": 5.69,
+    "L_pct": 5.53,
+    "WL": 1.03,
+    "E_pct": -2.8,
+    "E_R": -0.417,
+    "PF": 0.33,
+    "MDD_R": 253.18,
+    "avg_hold": 3.0,
+    "p_star": 49.3,
     "ci_pct": [
-     -3.66,
-     -2.04
+     -3.7,
+     -2.03
     ],
     "exits": {
      "gap_stop": 1,
-     "gap_target": 9,
-     "locked_exit": 1,
-     "ma_break": 276,
-     "ma_break_close": 2,
-     "stop": 174,
-     "target": 54
+     "gap_target": 10,
+     "locked_exit": 2,
+     "ma_break": 331,
+     "ma_break_close": 6,
+     "stop": 177,
+     "target": 66
     },
     "unadjusted_trades": 0
    },
    "b0d": {
-    "n": 491,
-    "dates": 28,
-    "win": 26.7,
-    "W_pct": 5.83,
-    "L_pct": 6.86,
-    "WL": 0.85,
-    "E_pct": -3.47,
-    "E_R": -0.474,
-    "PF": 0.31,
-    "MDD_R": 233.8,
-    "avg_hold": 2.6,
-    "p_star": 54.0,
+    "n": 589,
+    "dates": 32,
+    "win": 28.4,
+    "W_pct": 6.1,
+    "L_pct": 6.15,
+    "WL": 0.99,
+    "E_pct": -2.68,
+    "E_R": -0.4,
+    "PF": 0.39,
+    "MDD_R": 237.45,
+    "avg_hold": 2.3,
+    "p_star": 50.2,
     "ci_pct": [
-     -5.69,
-     -1.52
+     -4.64,
+     -1.13
     ],
     "exits": {
-     "gap_target": 6,
-     "ma_break": 327,
-     "ma_break_close": 3,
-     "stop": 116,
-     "target": 39
+     "gap_target": 8,
+     "ma_break": 337,
+     "ma_break_close": 24,
+     "stop": 156,
+     "target": 64
     },
     "unadjusted_trades": 0
    },
@@ -4190,270 +4213,270 @@
    "group": "ALL",
    "cost": {
     "all": {
-     "n": 1184,
-     "dates": 85,
-     "win": 23.2,
-     "W_pct": 4.81,
-     "L_pct": 5.59,
-     "WL": 0.86,
-     "E_pct": -3.18,
-     "E_R": -0.33,
-     "PF": 0.26,
+     "n": 1222,
+     "dates": 92,
+     "win": 23.6,
+     "W_pct": 4.85,
+     "L_pct": 5.49,
+     "WL": 0.88,
+     "E_pct": -3.06,
+     "E_R": -0.317,
+     "PF": 0.27,
      "MDD_R": 395.27,
      "avg_hold": 3.1,
-     "p_star": 53.8,
+     "p_star": 53.1,
      "ci_pct": [
-      -3.96,
-      -2.5
+      -3.79,
+      -2.38
      ],
      "exits": {
       "gap_stop": 7,
       "locked_exit": 5,
-      "ma_break": 1008,
+      "ma_break": 1042,
       "ma_break_close": 10,
       "stop": 112,
-      "target": 41,
-      "time": 1
+      "target": 44,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -2.23,
-     "vs_b0_random_timing_pct": -0.23,
-     "b0_n": 8833,
+     "vs_index_pct": -2.13,
+     "vs_b0_random_timing_pct": -0.22,
+     "b0_n": 9132,
      "vs_b0d_pct": 0.26,
-     "vs_b0d_dates": 85,
+     "vs_b0d_dates": 92,
      "vs_b0d_ci": [
-      -0.29,
-      0.92
+      -0.24,
+      0.79
      ],
      "vs_b0d_ci_bonf": [
-      -0.59,
-      1.18
+      -0.45,
+      1.09
      ],
-     "b0d_n": 9500
+     "b0d_n": 9777
     },
     "is": {
-     "n": 915,
-     "dates": 62,
-     "win": 21.0,
-     "W_pct": 4.62,
-     "L_pct": 5.31,
-     "WL": 0.87,
-     "E_pct": -3.23,
-     "E_R": -0.386,
-     "PF": 0.23,
-     "MDD_R": 363.78,
-     "avg_hold": 3.1,
-     "p_star": 53.5,
+     "n": 979,
+     "dates": 67,
+     "win": 20.1,
+     "W_pct": 4.83,
+     "L_pct": 5.79,
+     "WL": 0.84,
+     "E_pct": -3.65,
+     "E_R": -0.395,
+     "PF": 0.21,
+     "MDD_R": 395.27,
+     "avg_hold": 3.2,
+     "p_star": 54.5,
      "ci_pct": [
-      -3.75,
-      -2.65
+      -4.49,
+      -2.92
      ],
      "exits": {
       "gap_stop": 7,
-      "ma_break": 771,
+      "ma_break": 833,
       "stop": 105,
-      "target": 31,
-      "time": 1
+      "target": 32,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -2.25,
-     "vs_b0_random_timing_pct": -0.26,
-     "b0_n": 6794,
-     "vs_b0d_pct": 0.35,
-     "vs_b0d_dates": 62,
+     "vs_index_pct": -2.48,
+     "vs_b0_random_timing_pct": -0.28,
+     "b0_n": 7143,
+     "vs_b0d_pct": 0.3,
+     "vs_b0d_dates": 67,
      "vs_b0d_ci": [
-      -0.35,
-      1.18
+      -0.29,
+      0.99
      ],
      "vs_b0d_ci_bonf": [
-      -0.71,
-      1.53
+      -0.52,
+      1.31
      ],
-     "b0d_n": 7550
+     "b0d_n": 8058
     },
     "oos": {
-     "n": 269,
-     "dates": 23,
-     "win": 30.9,
-     "W_pct": 5.25,
-     "L_pct": 6.68,
-     "WL": 0.79,
-     "E_pct": -3.0,
-     "E_R": -0.14,
-     "PF": 0.35,
-     "MDD_R": 37.67,
-     "avg_hold": 2.9,
-     "p_star": 56.0,
+     "n": 243,
+     "dates": 25,
+     "win": 37.4,
+     "W_pct": 4.9,
+     "L_pct": 3.99,
+     "WL": 1.23,
+     "E_pct": -0.66,
+     "E_R": -0.007,
+     "PF": 0.73,
+     "MDD_R": 23.1,
+     "avg_hold": 2.7,
+     "p_star": 44.9,
      "ci_pct": [
-      -5.86,
-      -0.58
+      -1.63,
+      0.51
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 237,
+      "ma_break": 209,
       "ma_break_close": 10,
       "stop": 7,
-      "target": 10
+      "target": 12
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.16,
-     "vs_b0_random_timing_pct": -0.12,
-     "b0_n": 2039,
-     "vs_b0d_pct": 0.01,
-     "vs_b0d_dates": 23,
+     "vs_index_pct": -0.73,
+     "vs_b0_random_timing_pct": 0.27,
+     "b0_n": 1989,
+     "vs_b0d_pct": 0.14,
+     "vs_b0d_dates": 25,
      "vs_b0d_ci": [
-      -0.91,
-      0.93
+      -0.71,
+      1.1
      ],
      "vs_b0d_ci_bonf": [
-      -1.29,
-      1.35
+      -1.09,
+      1.59
      ],
-     "b0d_n": 1950
+     "b0d_n": 1719
     }
    },
    "cost0": {
     "all": {
-     "n": 1184,
-     "dates": 85,
-     "win": 28.1,
-     "W_pct": 4.62,
-     "L_pct": 5.32,
-     "WL": 0.87,
-     "E_pct": -2.52,
-     "E_R": -0.219,
-     "PF": 0.34,
+     "n": 1222,
+     "dates": 92,
+     "win": 28.7,
+     "W_pct": 4.63,
+     "L_pct": 5.24,
+     "WL": 0.88,
+     "E_pct": -2.4,
+     "E_R": -0.204,
+     "PF": 0.36,
      "MDD_R": 283.53,
      "avg_hold": 3.1,
-     "p_star": 53.5,
+     "p_star": 53.1,
      "ci_pct": [
-      -3.25,
-      -1.75
+      -3.14,
+      -1.72
      ],
      "exits": {
       "gap_stop": 7,
       "locked_exit": 5,
-      "ma_break": 1008,
+      "ma_break": 1042,
       "ma_break_close": 10,
       "stop": 112,
-      "target": 41,
-      "time": 1
+      "target": 44,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.57
+     "vs_index_pct": -1.48
     },
     "is": {
-     "n": 915,
-     "dates": 62,
-     "win": 25.1,
-     "W_pct": 4.51,
-     "L_pct": 4.96,
-     "WL": 0.91,
-     "E_pct": -2.58,
-     "E_R": -0.264,
-     "PF": 0.31,
-     "MDD_R": 259.42,
-     "avg_hold": 3.1,
-     "p_star": 52.3,
+     "n": 979,
+     "dates": 67,
+     "win": 24.2,
+     "W_pct": 4.67,
+     "L_pct": 5.45,
+     "WL": 0.86,
+     "E_pct": -3.0,
+     "E_R": -0.277,
+     "PF": 0.27,
+     "MDD_R": 283.53,
+     "avg_hold": 3.2,
+     "p_star": 53.8,
      "ci_pct": [
-      -3.1,
-      -2.02
+      -3.83,
+      -2.23
      ],
      "exits": {
       "gap_stop": 7,
-      "ma_break": 771,
+      "ma_break": 833,
       "stop": 105,
-      "target": 31,
-      "time": 1
+      "target": 32,
+      "time": 2
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.6
+     "vs_index_pct": -1.83
     },
     "oos": {
-     "n": 269,
-     "dates": 23,
-     "win": 38.3,
-     "W_pct": 4.86,
-     "L_pct": 6.82,
-     "WL": 0.71,
-     "E_pct": -2.35,
-     "E_R": -0.064,
-     "PF": 0.44,
-     "MDD_R": 29.62,
-     "avg_hold": 2.9,
-     "p_star": 58.4,
+     "n": 243,
+     "dates": 25,
+     "win": 46.9,
+     "W_pct": 4.54,
+     "L_pct": 4.0,
+     "WL": 1.14,
+     "E_pct": 0.01,
+     "E_R": 0.089,
+     "PF": 1.0,
+     "MDD_R": 15.27,
+     "avg_hold": 2.7,
+     "p_star": 46.8,
      "ci_pct": [
-      -4.99,
-      0.21
+      -0.93,
+      1.19
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 237,
+      "ma_break": 209,
       "ma_break_close": 10,
       "stop": 7,
-      "target": 10
+      "target": 12
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.5
+     "vs_index_pct": -0.06
     }
    },
    "b0": {
-    "n": 8833,
-    "dates": 60,
-    "win": 25.5,
-    "W_pct": 5.11,
-    "L_pct": 5.7,
-    "WL": 0.9,
-    "E_pct": -2.95,
-    "E_R": -0.318,
-    "PF": 0.31,
-    "MDD_R": 2851.29,
+    "n": 9132,
+    "dates": 65,
+    "win": 25.4,
+    "W_pct": 5.22,
+    "L_pct": 5.58,
+    "WL": 0.93,
+    "E_pct": -2.84,
+    "E_R": -0.31,
+    "PF": 0.32,
+    "MDD_R": 2910.69,
     "avg_hold": 3.3,
-    "p_star": 52.7,
+    "p_star": 51.7,
     "ci_pct": [
-     -3.63,
-     -2.34
+     -3.52,
+     -2.21
     ],
     "exits": {
-     "gap_stop": 38,
-     "gap_target": 55,
+     "gap_stop": 31,
+     "gap_target": 65,
      "locked_exit": 32,
-     "ma_break": 7560,
-     "ma_break_close": 10,
-     "stop": 816,
-     "target": 321,
-     "time": 1
+     "ma_break": 7708,
+     "ma_break_close": 92,
+     "stop": 862,
+     "target": 333,
+     "time": 9
     },
     "unadjusted_trades": 9
    },
    "b0d": {
-    "n": 9500,
-    "dates": 85,
-    "win": 25.1,
-    "W_pct": 5.0,
-    "L_pct": 5.63,
-    "WL": 0.89,
-    "E_pct": -2.97,
-    "E_R": -0.333,
-    "PF": 0.3,
-    "MDD_R": 3304.61,
+    "n": 9777,
+    "dates": 92,
+    "win": 25.3,
+    "W_pct": 5.09,
+    "L_pct": 5.62,
+    "WL": 0.9,
+    "E_pct": -2.92,
+    "E_R": -0.327,
+    "PF": 0.31,
+    "MDD_R": 3300.07,
     "avg_hold": 3.2,
-    "p_star": 53.0,
+    "p_star": 52.5,
     "ci_pct": [
-     -3.61,
-     -2.37
+     -3.53,
+     -2.35
     ],
     "exits": {
-     "gap_stop": 60,
-     "gap_target": 36,
-     "locked_exit": 16,
-     "ma_break": 8020,
-     "ma_break_close": 15,
-     "stop": 979,
-     "target": 373,
-     "time": 1
+     "gap_stop": 62,
+     "gap_target": 49,
+     "locked_exit": 28,
+     "ma_break": 8190,
+     "ma_break_close": 83,
+     "stop": 993,
+     "target": 358,
+     "time": 14
     },
-    "unadjusted_trades": 11
+    "unadjusted_trades": 8
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -4469,259 +4492,262 @@
    "group": "C2+",
    "cost": {
     "all": {
-     "n": 473,
-     "dates": 67,
-     "win": 26.6,
-     "W_pct": 5.26,
-     "L_pct": 6.4,
-     "WL": 0.82,
-     "E_pct": -3.3,
-     "E_R": -0.265,
-     "PF": 0.3,
-     "MDD_R": 125.61,
-     "avg_hold": 3.2,
-     "p_star": 54.9,
+     "n": 502,
+     "dates": 72,
+     "win": 27.1,
+     "W_pct": 5.19,
+     "L_pct": 6.14,
+     "WL": 0.84,
+     "E_pct": -3.07,
+     "E_R": -0.246,
+     "PF": 0.31,
+     "MDD_R": 125.93,
+     "avg_hold": 3.1,
+     "p_star": 54.2,
      "ci_pct": [
-      -4.78,
-      -2.0
+      -4.41,
+      -1.9
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 403,
+      "ma_break": 430,
       "ma_break_close": 10,
       "stop": 36,
-      "target": 19
+      "target": 21
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -2.27,
-     "vs_b0_random_timing_pct": -0.11,
-     "b0_n": 3545,
-     "vs_b0d_pct": 0.46,
-     "vs_b0d_dates": 67,
+     "vs_index_pct": -2.1,
+     "vs_b0_random_timing_pct": 0.09,
+     "b0_n": 3748,
+     "vs_b0d_pct": 0.19,
+     "vs_b0d_dates": 72,
      "vs_b0d_ci": [
-      -0.45,
-      1.45
+      -0.67,
+      1.07
      ],
      "vs_b0d_ci_bonf": [
-      -0.93,
-      2.14
+      -1.07,
+      1.55
      ],
-     "b0d_n": 3632
+     "b0d_n": 3854
     },
     "is": {
-     "n": 280,
-     "dates": 45,
-     "win": 27.1,
-     "W_pct": 4.89,
-     "L_pct": 6.11,
-     "WL": 0.8,
-     "E_pct": -3.12,
-     "E_R": -0.321,
-     "PF": 0.3,
-     "MDD_R": 95.22,
+     "n": 326,
+     "dates": 49,
+     "win": 23.6,
+     "W_pct": 4.83,
+     "L_pct": 7.1,
+     "WL": 0.68,
+     "E_pct": -4.28,
+     "E_R": -0.358,
+     "PF": 0.21,
+     "MDD_R": 120.0,
      "avg_hold": 3.3,
-     "p_star": 55.5,
+     "p_star": 59.5,
      "ci_pct": [
-      -4.32,
-      -1.97
+      -6.11,
+      -2.71
      ],
      "exits": {
-      "ma_break": 237,
+      "ma_break": 283,
       "stop": 31,
       "target": 12
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -2.0,
-     "vs_b0_random_timing_pct": 0.11,
-     "b0_n": 2724,
-     "vs_b0d_pct": 0.53,
-     "vs_b0d_dates": 45,
+     "vs_index_pct": -2.75,
+     "vs_b0_random_timing_pct": -0.63,
+     "b0_n": 2911,
+     "vs_b0d_pct": 0.2,
+     "vs_b0d_dates": 49,
      "vs_b0d_ci": [
-      -0.68,
-      1.83
+      -0.83,
+      1.36
      ],
      "vs_b0d_ci_bonf": [
-      -1.28,
-      2.61
+      -1.36,
+      1.89
      ],
-     "b0d_n": 2280
+     "b0d_n": 2649
     },
     "oos": {
-     "n": 193,
-     "dates": 22,
-     "win": 25.9,
-     "W_pct": 5.82,
-     "L_pct": 6.83,
-     "WL": 0.85,
-     "E_pct": -3.55,
-     "E_R": -0.185,
-     "PF": 0.3,
-     "MDD_R": 35.8,
-     "avg_hold": 2.9,
-     "p_star": 54.0,
+     "n": 176,
+     "dates": 23,
+     "win": 33.5,
+     "W_pct": 5.64,
+     "L_pct": 4.1,
+     "WL": 1.38,
+     "E_pct": -0.84,
+     "E_R": -0.038,
+     "PF": 0.69,
+     "MDD_R": 21.27,
+     "avg_hold": 2.7,
+     "p_star": 42.1,
      "ci_pct": [
-      -6.44,
-      -1.05
+      -1.83,
+      0.51
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 166,
+      "ma_break": 147,
       "ma_break_close": 10,
       "stop": 5,
-      "target": 7
+      "target": 9
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.66,
-     "vs_b0_random_timing_pct": -0.48,
-     "b0_n": 821,
-     "vs_b0d_pct": 0.3,
-     "vs_b0d_dates": 22,
+     "vs_index_pct": -0.9,
+     "vs_b0_random_timing_pct": 0.59,
+     "b0_n": 837,
+     "vs_b0d_pct": 0.17,
+     "vs_b0d_dates": 23,
      "vs_b0d_ci": [
-      -0.74,
-      1.35
+      -0.97,
+      1.26
      ],
      "vs_b0d_ci_bonf": [
-      -1.3,
+      -1.45,
       1.8
      ],
-     "b0d_n": 1352
+     "b0d_n": 1205
     }
    },
    "cost0": {
     "all": {
-     "n": 473,
-     "dates": 67,
-     "win": 31.3,
-     "W_pct": 5.14,
-     "L_pct": 6.19,
+     "n": 502,
+     "dates": 72,
+     "win": 32.5,
+     "W_pct": 4.99,
+     "L_pct": 5.98,
      "WL": 0.83,
-     "E_pct": -2.65,
-     "E_R": -0.177,
-     "PF": 0.38,
+     "E_pct": -2.42,
+     "E_R": -0.152,
+     "PF": 0.4,
      "MDD_R": 91.21,
-     "avg_hold": 3.2,
-     "p_star": 54.6,
+     "avg_hold": 3.1,
+     "p_star": 54.5,
      "ci_pct": [
-      -4.0,
-      -1.39
+      -3.75,
+      -1.23
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 403,
+      "ma_break": 430,
       "ma_break_close": 10,
       "stop": 36,
-      "target": 19
+      "target": 21
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.62
+     "vs_index_pct": -1.45
     },
     "is": {
-     "n": 280,
-     "dates": 45,
-     "win": 30.7,
-     "W_pct": 5.0,
-     "L_pct": 5.78,
-     "WL": 0.87,
-     "E_pct": -2.47,
-     "E_R": -0.218,
-     "PF": 0.38,
-     "MDD_R": 75.28,
+     "n": 326,
+     "dates": 49,
+     "win": 27.3,
+     "W_pct": 4.86,
+     "L_pct": 6.83,
+     "WL": 0.71,
+     "E_pct": -3.64,
+     "E_R": -0.262,
+     "PF": 0.27,
+     "MDD_R": 90.27,
      "avg_hold": 3.3,
-     "p_star": 53.6,
+     "p_star": 58.4,
      "ci_pct": [
-      -3.66,
-      -1.39
+      -5.49,
+      -2.02
      ],
      "exits": {
-      "ma_break": 237,
+      "ma_break": 283,
       "stop": 31,
       "target": 12
      },
      "unadjusted_trades": 1,
-     "vs_index_pct": -1.35
+     "vs_index_pct": -2.1
     },
     "oos": {
-     "n": 193,
-     "dates": 22,
-     "win": 32.1,
-     "W_pct": 5.34,
-     "L_pct": 6.8,
-     "WL": 0.78,
-     "E_pct": -2.9,
-     "E_R": -0.118,
-     "PF": 0.37,
-     "MDD_R": 25.66,
-     "avg_hold": 2.9,
-     "p_star": 56.0,
+     "n": 176,
+     "dates": 23,
+     "win": 42.0,
+     "W_pct": 5.14,
+     "L_pct": 4.02,
+     "WL": 1.28,
+     "E_pct": -0.17,
+     "E_R": 0.053,
+     "PF": 0.93,
+     "MDD_R": 15.82,
+     "avg_hold": 2.7,
+     "p_star": 43.9,
      "ci_pct": [
-      -5.88,
-      -0.35
+      -1.18,
+      1.06
      ],
      "exits": {
       "locked_exit": 5,
-      "ma_break": 166,
+      "ma_break": 147,
       "ma_break_close": 10,
       "stop": 5,
-      "target": 7
+      "target": 9
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.01
+     "vs_index_pct": -0.23
     }
    },
    "b0": {
-    "n": 3545,
-    "dates": 60,
-    "win": 24.5,
-    "W_pct": 4.76,
-    "L_pct": 5.77,
-    "WL": 0.82,
-    "E_pct": -3.19,
-    "E_R": -0.331,
-    "PF": 0.27,
-    "MDD_R": 1175.15,
+    "n": 3748,
+    "dates": 65,
+    "win": 24.0,
+    "W_pct": 5.02,
+    "L_pct": 5.73,
+    "WL": 0.88,
+    "E_pct": -3.16,
+    "E_R": -0.322,
+    "PF": 0.28,
+    "MDD_R": 1251.45,
     "avg_hold": 3.3,
-    "p_star": 54.8,
+    "p_star": 53.3,
     "ci_pct": [
-     -3.86,
-     -2.58
+     -3.82,
+     -2.53
     ],
     "exits": {
-     "gap_stop": 11,
-     "gap_target": 18,
-     "locked_exit": 12,
-     "ma_break": 3051,
-     "ma_break_close": 8,
-     "stop": 334,
-     "target": 111
+     "gap_stop": 8,
+     "gap_target": 24,
+     "locked_exit": 17,
+     "ma_break": 3170,
+     "ma_break_close": 29,
+     "stop": 356,
+     "target": 141,
+     "time": 3
     },
-    "unadjusted_trades": 3
+    "unadjusted_trades": 4
    },
    "b0d": {
-    "n": 3632,
-    "dates": 67,
-    "win": 27.0,
-    "W_pct": 4.79,
-    "L_pct": 6.46,
+    "n": 3854,
+    "dates": 72,
+    "win": 28.0,
+    "W_pct": 4.54,
+    "L_pct": 6.11,
     "WL": 0.74,
-    "E_pct": -3.42,
-    "E_R": -0.319,
-    "PF": 0.27,
-    "MDD_R": 1168.63,
-    "avg_hold": 3.0,
+    "E_pct": -3.13,
+    "E_R": -0.283,
+    "PF": 0.29,
+    "MDD_R": 1106.8,
+    "avg_hold": 2.9,
     "p_star": 57.4,
     "ci_pct": [
-     -4.63,
-     -2.41
+     -4.27,
+     -2.19
     ],
     "exits": {
+     "gap_stop": 2,
      "gap_target": 12,
-     "locked_exit": 7,
-     "ma_break": 3151,
-     "ma_break_close": 15,
-     "stop": 345,
-     "target": 102
+     "locked_exit": 12,
+     "ma_break": 3283,
+     "ma_break_close": 78,
+     "stop": 338,
+     "target": 122,
+     "time": 7
     },
-    "unadjusted_trades": 6
+    "unadjusted_trades": 3
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
@@ -4737,255 +4763,257 @@
    "group": "C3",
    "cost": {
     "all": {
-     "n": 71,
-     "dates": 28,
-     "win": 19.7,
-     "W_pct": 5.56,
-     "L_pct": 6.25,
-     "WL": 0.89,
-     "E_pct": -3.92,
-     "E_R": -0.277,
-     "PF": 0.22,
-     "MDD_R": 19.67,
-     "avg_hold": 2.9,
-     "p_star": 52.9,
+     "n": 87,
+     "dates": 32,
+     "win": 24.1,
+     "W_pct": 5.72,
+     "L_pct": 5.61,
+     "WL": 1.02,
+     "E_pct": -2.88,
+     "E_R": -0.179,
+     "PF": 0.32,
+     "MDD_R": 19.78,
+     "avg_hold": 2.8,
+     "p_star": 49.5,
      "ci_pct": [
-      -6.18,
-      -1.77
+      -5.07,
+      -0.89
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 61,
-      "ma_break_close": 3,
+      "ma_break": 69,
+      "ma_break_close": 9,
       "stop": 4,
-      "target": 2
+      "target": 4
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.48,
-     "vs_b0_random_timing_pct": -0.34,
-     "b0_n": 540,
-     "vs_b0d_pct": -0.21,
-     "vs_b0d_dates": 28,
+     "vs_index_pct": -2.52,
+     "vs_b0_random_timing_pct": 0.96,
+     "b0_n": 659,
+     "vs_b0d_pct": 0.39,
+     "vs_b0d_dates": 32,
      "vs_b0d_ci": [
-      -2.49,
-      2.72
+      -1.46,
+      2.88
      ],
      "vs_b0d_ci_bonf": [
-      -3.41,
-      4.2
+      -2.2,
+      4.34
      ],
-     "b0d_n": 510
+     "b0d_n": 645
     },
     "is": {
-     "n": 21,
-     "dates": 13,
-     "win": 38.1,
+     "n": 31,
+     "dates": 16,
+     "win": 25.8,
      "W_pct": 6.36,
-     "L_pct": 6.42,
-     "WL": 0.99,
-     "E_pct": -1.55,
-     "E_R": -0.084,
-     "PF": 0.61,
-     "MDD_R": 4.63,
+     "L_pct": 9.04,
+     "WL": 0.7,
+     "E_pct": -5.06,
+     "E_R": -0.25,
+     "PF": 0.24,
+     "MDD_R": 9.21,
      "avg_hold": 3.5,
-     "p_star": 50.2,
+     "p_star": 58.7,
      "ci_pct": [
-      -5.87,
-      2.72
+      -9.68,
+      0.01
      ],
      "exits": {
-      "ma_break": 17,
+      "ma_break": 27,
       "stop": 2,
       "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -1.08,
-     "vs_b0_random_timing_pct": 2.02,
-     "b0_n": 420,
-     "vs_b0d_pct": 1.26,
-     "vs_b0d_dates": 13,
+     "vs_index_pct": -3.34,
+     "vs_b0_random_timing_pct": -0.46,
+     "b0_n": 508,
+     "vs_b0d_pct": 1.0,
+     "vs_b0d_dates": 16,
      "vs_b0d_ci": [
-      -3.04,
-      7.17
+      -2.03,
+      5.16
      ],
      "vs_b0d_ci_bonf": [
-      -4.48,
-      10.14
+      -3.12,
+      7.26
      ],
-     "b0d_n": 176
+     "b0d_n": 261
     },
     "oos": {
-     "n": 50,
-     "dates": 15,
-     "win": 12.0,
-     "W_pct": 4.48,
-     "L_pct": 6.2,
-     "WL": 0.72,
-     "E_pct": -4.92,
-     "E_R": -0.358,
-     "PF": 0.1,
-     "MDD_R": 17.91,
-     "avg_hold": 2.7,
-     "p_star": 58.0,
+     "n": 56,
+     "dates": 16,
+     "win": 23.2,
+     "W_pct": 5.32,
+     "L_pct": 3.78,
+     "WL": 1.41,
+     "E_pct": -1.67,
+     "E_R": -0.14,
+     "PF": 0.43,
+     "MDD_R": 13.03,
+     "avg_hold": 2.3,
+     "p_star": 41.5,
      "ci_pct": [
-      -7.77,
-      -2.75
+      -3.05,
+      -0.05
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 44,
-      "ma_break_close": 3,
-      "stop": 2
+      "ma_break": 42,
+      "ma_break_close": 9,
+      "stop": 2,
+      "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -4.49,
-     "vs_b0_random_timing_pct": -1.33,
-     "b0_n": 120,
-     "vs_b0d_pct": -1.49,
-     "vs_b0d_dates": 15,
+     "vs_index_pct": -2.07,
+     "vs_b0_random_timing_pct": -0.36,
+     "b0_n": 151,
+     "vs_b0d_pct": -0.23,
+     "vs_b0d_dates": 16,
      "vs_b0d_ci": [
-      -3.13,
-      -0.08
+      -2.33,
+      1.96
      ],
      "vs_b0d_ci_bonf": [
-      -4.26,
-      0.36
+      -3.69,
+      3.12
      ],
-     "b0d_n": 334
+     "b0d_n": 384
     }
    },
    "cost0": {
     "all": {
-     "n": 71,
-     "dates": 28,
-     "win": 26.8,
-     "W_pct": 4.73,
-     "L_pct": 6.2,
-     "WL": 0.76,
-     "E_pct": -3.28,
-     "E_R": -0.205,
-     "PF": 0.28,
-     "MDD_R": 14.54,
-     "avg_hold": 2.9,
-     "p_star": 56.7,
+     "n": 87,
+     "dates": 32,
+     "win": 31.0,
+     "W_pct": 5.1,
+     "L_pct": 5.52,
+     "WL": 0.92,
+     "E_pct": -2.22,
+     "E_R": -0.087,
+     "PF": 0.42,
+     "MDD_R": 14.65,
+     "avg_hold": 2.8,
+     "p_star": 52.0,
      "ci_pct": [
-      -5.7,
-      -1.03
+      -4.37,
+      -0.19
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 61,
-      "ma_break_close": 3,
+      "ma_break": 69,
+      "ma_break_close": 9,
       "stop": 4,
-      "target": 2
+      "target": 4
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -2.84
+     "vs_index_pct": -1.86
     },
     "is": {
-     "n": 21,
-     "dates": 13,
-     "win": 47.6,
+     "n": 31,
+     "dates": 16,
+     "win": 32.3,
      "W_pct": 5.78,
-     "L_pct": 6.94,
-     "WL": 0.83,
-     "E_pct": -0.89,
-     "E_R": 0.0,
-     "PF": 0.76,
-     "MDD_R": 3.83,
+     "L_pct": 9.28,
+     "WL": 0.62,
+     "E_pct": -4.42,
+     "E_R": -0.18,
+     "PF": 0.3,
+     "MDD_R": 7.28,
      "avg_hold": 3.5,
-     "p_star": 54.6,
+     "p_star": 61.6,
      "ci_pct": [
-      -5.37,
-      3.31
+      -8.95,
+      0.46
      ],
      "exits": {
-      "ma_break": 17,
+      "ma_break": 27,
       "stop": 2,
       "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -0.42
+     "vs_index_pct": -2.7
     },
     "oos": {
-     "n": 50,
-     "dates": 15,
-     "win": 18.0,
-     "W_pct": 3.57,
-     "L_pct": 6.0,
-     "WL": 0.59,
-     "E_pct": -4.28,
-     "E_R": -0.291,
-     "PF": 0.13,
-     "MDD_R": 14.55,
-     "avg_hold": 2.7,
-     "p_star": 62.7,
+     "n": 56,
+     "dates": 16,
+     "win": 30.4,
+     "W_pct": 4.7,
+     "L_pct": 3.49,
+     "WL": 1.35,
+     "E_pct": -1.01,
+     "E_R": -0.036,
+     "PF": 0.59,
+     "MDD_R": 10.25,
+     "avg_hold": 2.3,
+     "p_star": 42.6,
      "ci_pct": [
-      -7.19,
-      -2.12
+      -2.33,
+      0.67
      ],
      "exits": {
       "locked_exit": 1,
-      "ma_break": 44,
-      "ma_break_close": 3,
-      "stop": 2
+      "ma_break": 42,
+      "ma_break_close": 9,
+      "stop": 2,
+      "target": 2
      },
      "unadjusted_trades": 0,
-     "vs_index_pct": -3.85
+     "vs_index_pct": -1.4
     }
    },
    "b0": {
-    "n": 540,
-    "dates": 60,
-    "win": 23.5,
-    "W_pct": 3.57,
-    "L_pct": 5.77,
-    "WL": 0.62,
-    "E_pct": -3.58,
-    "E_R": -0.362,
+    "n": 659,
+    "dates": 65,
+    "win": 22.0,
+    "W_pct": 4.0,
+    "L_pct": 6.06,
+    "WL": 0.66,
+    "E_pct": -3.84,
+    "E_R": -0.351,
     "PF": 0.19,
-    "MDD_R": 199.43,
-    "avg_hold": 3.3,
-    "p_star": 61.8,
+    "MDD_R": 239.8,
+    "avg_hold": 3.2,
+    "p_star": 60.2,
     "ci_pct": [
-     -4.27,
-     -2.87
-    ],
-    "exits": {
-     "gap_target": 1,
-     "locked_exit": 1,
-     "ma_break": 466,
-     "ma_break_close": 3,
-     "stop": 60,
-     "target": 9
-    },
-    "unadjusted_trades": 0
-   },
-   "b0d": {
-    "n": 510,
-    "dates": 28,
-    "win": 26.3,
-    "W_pct": 5.79,
-    "L_pct": 7.01,
-    "WL": 0.83,
-    "E_pct": -3.64,
-    "E_R": -0.275,
-    "PF": 0.29,
-    "MDD_R": 140.35,
-    "avg_hold": 3.0,
-    "p_star": 54.7,
-    "ci_pct": [
-     -6.09,
-     -1.68
+     -4.61,
+     -3.07
     ],
     "exits": {
      "gap_target": 4,
-     "ma_break": 444,
-     "ma_break_close": 5,
-     "stop": 42,
+     "locked_exit": 4,
+     "ma_break": 576,
+     "ma_break_close": 4,
+     "stop": 56,
      "target": 15
     },
-    "unadjusted_trades": 0
+    "unadjusted_trades": 1
+   },
+   "b0d": {
+    "n": 645,
+    "dates": 32,
+    "win": 28.1,
+    "W_pct": 3.38,
+    "L_pct": 5.89,
+    "WL": 0.57,
+    "E_pct": -3.29,
+    "E_R": -0.269,
+    "PF": 0.22,
+    "MDD_R": 177.33,
+    "avg_hold": 2.4,
+    "p_star": 63.5,
+    "ci_pct": [
+     -5.24,
+     -1.83
+    ],
+    "exits": {
+     "gap_target": 1,
+     "ma_break": 511,
+     "ma_break_close": 56,
+     "stop": 60,
+     "target": 17
+    },
+    "unadjusted_trades": 1
    },
    "status": "樣本不足",
    "status_bonf": "樣本不足",
