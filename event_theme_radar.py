@@ -193,19 +193,74 @@ def build_name2code():
     return name2code, code2name
 
 
-def extract_codes(text, name2code):
-    """回傳 {code: weight}。有股號格式(1234)=明確點名權重2;純股名比對權重1。"""
+# 2027-01-02 修正三種誤配(1/1 雷達 log 實例):
+#   A 年份當股號:「明(2027)年」→ 2027 大成鋼、「(2025)」→ 2025 千興。括號數字後面緊接「年」,
+#     或數字在 2020–2030 且前一字是今 / 明 / 去 / 前 → 不算股號
+#   B 名稱包含:「華新科」也比到「華新」(1605)、「聯發科」也比到「聯發」(1459)。改成名稱由長到短比對,
+#     比到的位置先遮掉,短名稱不能再用同一段文字
+#   C 兩字常用詞:「聯合國」→ 4129 聯合。兩字簡稱同一句要有該股代號才採計;「聯合」後接「國」直接排除
+YEAR_PREV_CHARS = "今明去前"
+SENT_SPLIT = re.compile(r"[。！？!?；;\n]")
+SHORT_NAME_NEXT_EXCLUDE = {"聯合": "國"}
+# C 的「兩字簡稱同句要有代號」開關。1/1 log 36 列證據中,開著會讓 19 列兩字命中消失(聯電、和碩、創意、
+#   群聯、宏碁…大多是正確命中);關掉時只靠 B(長名稱遮罩)和「聯合國」排除詞,誤配一樣會消失
+TWO_CHAR_REQUIRE_CODE = True
+_NAMES_SORTED_CACHE = {}
+
+
+def _names_by_len(name2code):
+    key = (id(name2code), len(name2code))
+    hit = _NAMES_SORTED_CACHE.get(key)
+    if hit is None:
+        hit = sorted((nm for nm in name2code if len(nm) >= 2), key=lambda n: (-len(n), n))
+        _NAMES_SORTED_CACHE.clear()
+        _NAMES_SORTED_CACHE[key] = hit
+    return hit
+
+
+def _is_year_paren(text, m):
+    code = m.group(1)
+    nxt = text[m.end():m.end() + 1]
+    prev = text[m.start() - 1:m.start()] if m.start() > 0 else ""
+    return nxt == "年" or (2020 <= int(code) <= 2030 and prev != "" and prev in YEAR_PREV_CHARS)
+
+
+def extract_codes(text, name2code, strict_short=True):
+    """回傳 {code: weight}。有股號格式(1234)=明確點名權重2;純股名比對權重1。
+    strict_short=False:text 本身就是一個公司名稱(new_theme_discovery 對 Gemini 回傳的名稱),不套 C 規則。"""
     if not text:
         return {}
     codes = {}
-    # 明確股號格式 (1234) → 高可信度
-    for m in re.findall(r"[（(](\d{4})[)）]", text):
-        codes[m] = 2
-    # 純股名比對 → 低可信度(易誤中,尤其2字股名)
-    for nm, cd in name2code.items():
-        if len(nm) >= 2 and nm in text:
-            if cd not in codes:
+    # 明確股號格式 (1234) → 高可信度(A:年份不算)
+    for m in re.finditer(r"[（(](\d{4})[)）]", text):
+        if not _is_year_paren(text, m):
+            codes[m.group(1)] = 2
+    # 純股名比對 → 低可信度。B:由長到短、比到就遮掉
+    buf = list(text)
+    sents = None
+    for nm in _names_by_len(name2code):
+        if nm not in text:
+            continue
+        cur = "".join(buf)
+        start = cur.find(nm)
+        cd = name2code[nm]
+        while start != -1:
+            end = start + len(nm)
+            ok = True
+            excl = SHORT_NAME_NEXT_EXCLUDE.get(nm)
+            if excl and cur[end:end + len(excl)] == excl:
+                ok = False                                   # C:「聯合國」
+            elif strict_short and TWO_CHAR_REQUIRE_CODE and len(nm) == 2:
+                if sents is None:
+                    sents = [(mm.start(), mm.end()) for mm in re.finditer(r"[^。！？!?；;\n]+", text)]
+                sent = next((text[a:b] for a, b in sents if a <= start < b), text)
+                ok = re.search(r"(?<!\d)" + cd + r"(?!\d)", sent) is not None   # C:同句要有代號
+            if ok and cd not in codes:
                 codes[cd] = 1
+            for i in range(start, end):                     # B:遮掉,短名稱不能再用這段文字
+                buf[i] = "\x00"
+            cur = "".join(buf)
+            start = cur.find(nm, end)
     return codes
 
 
