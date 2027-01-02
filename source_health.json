@@ -1,6 +1,6 @@
 {
  "version": "v2027-01-02-health",
- "generated_at": "2027-01-02T14:47:04+08:00",
+ "generated_at": "2027-01-02T18:27:41+08:00",
  "items": [
   {
    "key": "sellside_db",
@@ -40,15 +40,15 @@
   {
    "key": "broker_parse",
    "label": "券商覆蓋 檔名解析",
-   "status": "warn",
-   "last_ok": "2027-01-01T08:04:26.294Z",
-   "detail": "解析失敗 4442/6878(65%);舊版統計,GAS 部署後改算有代號數字的檔名"
+   "status": "ok",
+   "last_ok": "2027-01-02T08:07:48.250Z",
+   "detail": "有代號數字的檔名解析失敗 827/3263(25%);其中數字在代號表但名稱對不上 608、只有年份 147;全部失敗 4442"
   },
   {
    "key": "broker_codes",
    "label": "券商覆蓋 代號",
    "status": "ok",
-   "last_ok": "2027-01-01T08:04:26.294Z",
+   "last_ok": "2027-01-02T08:07:48.250Z",
    "detail": null
   },
   {
@@ -89,16 +89,9 @@
  ],
  "daily_json_date": "2027-01-01",
  "summary": {
-  "warn": 1,
+  "warn": 0,
   "stale": 0,
-  "bad": [
-   {
-    "key": "broker_parse",
-    "label": "券商覆蓋 檔名解析",
-    "status": "warn",
-    "detail": "解析失敗 4442/6878(65%);舊版統計,GAS 部署後改算有代號數字的檔名"
-   }
-  ]
+  "bad": []
  },
  "notes": [
   "只檢查與描述,不修改來源資料",
