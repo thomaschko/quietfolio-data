@@ -12,7 +12,11 @@ GAS Freshness.js 讀這份檔,把 warn / stale 併進 status.json;daily_digest.j
   broker_codes     broker_coverage.json 有不在上市櫃代號表的代號 → warn
   margin_index     daily.json marginDrop.twseMarketChangePct 與 theme_page/cache/_TAIEX.json 同日漲跌幅差 > 1 個百分點 → warn
   flowradar_dates  daily.json flowRadar 的 twse_top 與 tpex_top 日期不同 → warn
+  mainforce_empty  (2027-01-02)daily.json mainForce 的 qualified = 0 或 topBuy、topSell 都空 → stale
   branchflow_empty daily.json branchFlow 的 universe = 0 或 ranking 每列 buy、sell、netBuy 都是 0 → stale
+  (2027-01-02)daily.json 的 updated 不是今天(台北)→ margin_index / flowradar_dates / branchflow_empty 標 pending「待更新」,
+                   不拿前一天的 daily.json 下判斷;source-health.yml 在 daily.json 推送後會再跑一次
+  broker_parse     (2027-01-02 改)只算「有 4 位數字、對不到代號表」的檔名:parse_fail_digit / (parse_ok + parse_fail_digit) > 0.4
   trading_day      平日 16:00 後 price_history 與 insti_daily 都沒有當天檔案(且不在休市日清單)→ warn,
                    並在 event_theme_raw.json 的 window 加 trading_day_uncertain: true
 只檢查與描述,不修改來源資料(event_theme_raw.json 只加一個旗標)。
@@ -23,7 +27,7 @@ import json
 import os
 import sys
 
-VERSION = "v2026-12-28-health"
+VERSION = "v2027-01-02-health"
 OUT = "source_health.json"
 TPE = dt.timezone(dt.timedelta(hours=8))
 STALE_FAIL_DAYS = 3
@@ -89,11 +93,21 @@ def check_broker(bc, code_names):
     out = []
     if not bc:
         return [_item("broker_parse", "券商覆蓋 檔名解析", "skip", None, "沒有 broker_coverage.json")]
-    ok_n, fail_n = bc.get("parse_ok") or 0, bc.get("parse_fail") or 0
-    tot = ok_n + fail_n
-    ratio = fail_n / tot if tot else 0.0
-    out.append(_item("broker_parse", "券商覆蓋 檔名解析", "warn" if ratio > BROKER_FAIL_RATIO else "ok", bc.get("generated_at"),
-                     f"解析失敗 {fail_n}/{tot}({ratio:.0%})" if tot else "沒有解析統計"))
+    ok_n = bc.get("parse_ok") or 0
+    if "parse_fail_digit" in bc:
+        # 2027-01-02:只算有 4 位數字、對不到代號表的檔名(沒數字的產業 / 總經報告不算失敗)
+        fail_n = bc.get("parse_fail_digit") or 0
+        tot = ok_n + fail_n
+        ratio = fail_n / tot if tot else 0.0
+        extra = (f";其中數字在代號表但名稱對不上 {bc.get('parse_fail_digit_in_table') or 0}、"
+                 f"只有年份 {bc.get('parse_fail_digit_year_only') or 0};全部失敗 {bc.get('parse_fail') or 0}")
+        detail = f"有代號數字的檔名解析失敗 {fail_n}/{tot}({ratio:.0%}){extra}" if tot else "沒有解析統計"
+    else:
+        fail_n = bc.get("parse_fail") or 0
+        tot = ok_n + fail_n
+        ratio = fail_n / tot if tot else 0.0
+        detail = (f"解析失敗 {fail_n}/{tot}({ratio:.0%});舊版統計,GAS 部署後改算有代號數字的檔名" if tot else "沒有解析統計")
+    out.append(_item("broker_parse", "券商覆蓋 檔名解析", "warn" if ratio > BROKER_FAIL_RATIO else "ok", bc.get("generated_at"), detail))
     if code_names:
         bad = sorted({str(c.get("code")) for c in bc.get("coverage") or [] if str(c.get("code")) not in code_names})
         out.append(_item("broker_codes", "券商覆蓋 代號", "warn" if bad else "ok", bc.get("generated_at"),
@@ -185,6 +199,40 @@ def mark_radar_uncertain(base):
 
 
 # ------------------------------------------------------------------ 主流程
+DAILY_ITEMS = (("margin_index", "融資增減 大盤漲跌幅"), ("flowradar_dates", "金流雷達 上市/上櫃日期"),
+               ("branchflow_empty", "券商分點"), ("mainforce_empty", "最大分點排行"))
+
+
+def check_mainforce(daily):
+    """2027-01-02:qualified 0,或 topBuy、topSell 都空 → stale(12/31 histock 改版,空資料覆寫了 12/30)"""
+    mf = (daily or {}).get("mainForce")
+    if not mf:
+        return [_item("mainforce_empty", "最大分點排行", "skip", None, "daily.json 沒有 mainForce")]
+    empty = (not mf.get("qualified")) or (not mf.get("topBuy") and not mf.get("topSell"))
+    return [_item("mainforce_empty", "最大分點排行", "stale" if empty else "ok", mf.get("mainForceDate"),
+                  (f"資料是空的(qualified {mf.get('qualified') or 0}、買超 {len(mf.get('topBuy') or [])}、"
+                   f"賣超 {len(mf.get('topSell') or [])})") if empty else None)]
+
+
+def daily_updated_date(daily):
+    """daily.json 的 updated(UTC ISO)→ 台北日期;沒有 → None"""
+    u = (daily or {}).get("updated")
+    if not u:
+        return None
+    try:
+        t = dt.datetime.fromisoformat(str(u).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return t.astimezone(TPE).date()
+
+
+def pending_daily_items(daily_day):
+    why = f"待更新:daily.json 是 {daily_day.isoformat()} 的" if daily_day else "待更新:daily.json 沒有 updated"
+    return [_item(k, lab, "pending", None, why + ",22:30 推送後重跑") for k, lab in DAILY_ITEMS]
+
+
 def run(base=".", now=None, code_names=None, write_digest=True):
     now = now or dt.datetime.now(TPE)
     if code_names is None:
@@ -194,22 +242,29 @@ def run(base=".", now=None, code_names=None, write_digest=True):
         except Exception:       # noqa: BLE001
             code_names = {}
     daily = _load(base, "daily.json", {})
+    daily_day = daily_updated_date(daily)
     items = []
     items += check_sellside(_load(base, "sellside_insights.json"), _load(base, "sellside_insights_history.json"))
     items += check_buyback(_load(base, "buyback_signals.json"))
     items += check_broker(_load(base, "broker_coverage.json"), code_names)
-    items += check_margin_index(daily, _load(base, os.path.join("theme_page", "cache", "_TAIEX.json")))
-    items += check_flowradar(daily)
-    items += check_branchflow(daily)
+    if daily_day == now.astimezone(TPE).date():
+        items += check_margin_index(daily, _load(base, os.path.join("theme_page", "cache", "_TAIEX.json")))
+        items += check_flowradar(daily)
+        items += check_branchflow(daily)
+        items += check_mainforce(daily)
+    else:
+        items += pending_daily_items(daily_day)
     td_items, uncertain = check_trading_day(base, now)
     items += td_items
     if uncertain:
         mark_radar_uncertain(base)
     bad = [x for x in items if x["status"] in ("warn", "stale")]
     out = {"version": VERSION, "generated_at": now.isoformat(timespec="seconds"), "items": items,
+           "daily_json_date": daily_day.isoformat() if daily_day else None,
            "summary": {"warn": sum(x["status"] == "warn" for x in items), "stale": sum(x["status"] == "stale" for x in items),
                        "bad": [{k: x[k] for k in ("key", "label", "status", "detail")} for x in bad]},
-           "notes": ["只檢查與描述,不修改來源資料", "warn = 來源有異常但仍有資料;stale = 資料已停在舊日期或是空的"]}
+           "notes": ["只檢查與描述,不修改來源資料", "warn = 來源有異常但仍有資料;stale = 資料已停在舊日期或是空的",
+                     "pending = 待更新:daily.json 還不是今天的,22:30 推送後 source-health.yml 會重跑"]}
     with open(os.path.join(base, OUT), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     if write_digest:

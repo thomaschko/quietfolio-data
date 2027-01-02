@@ -1,0 +1,54 @@
+name: Source Health (after daily.json push)
+
+# 2027-01-02:event-theme.yml 18:30 那次跑 source_health 時,GAS 22:30 才推 daily.json,
+# 所以 margin_index / flowradar_dates / branchflow_empty 永遠在看前一天的 daily.json。
+# 這裡在 daily.json 推上 main 之後再跑一次(GAS 用 PAT 推送,會觸發 push 事件)。
+# 只寫 source_health.json 與 daily_digest.json 的 source_health 摘要,不改其他資料。
+on:
+  push:
+    branches: [main]
+    paths: ['daily.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install requests
+
+      - name: Source health
+        run: python source_health.py
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions"
+          git config user.email "actions@github.com"
+          [ -f source_health.json ] && git add source_health.json || true
+          [ -f daily_digest.json ] && git add daily_digest.json || true
+          if git diff --staged --quiet; then
+            echo "無變更,不 commit"
+          else
+            git commit -m "Source health after daily.json $(date -u +%Y-%m-%d)"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 10
+            done
+          fi

@@ -115,3 +115,35 @@ def test_branchflow_net_only_layout_not_empty():
     assert H.branchflow_empty(bf) is False
     bf["ranking"][0]["netBuy"] = 0
     assert H.branchflow_empty(bf) is True
+
+
+# ---- 2027-01-02 ----
+def test_daily_not_today_is_pending(tmp_path):
+    # 18:30 那次:daily.json 還是 12/24 的 → 三項 daily 檢查 + mainforce 都標 pending,不拿舊資料下判斷
+    o = H.run(_base(tmp_path, "1224"), now=dt.datetime(2026, 12, 25, 18, 30, tzinfo=TPE), code_names=CODES, write_digest=False)
+    it = _by(o)
+    for k in ("margin_index", "flowradar_dates", "branchflow_empty", "mainforce_empty"):
+        assert it[k]["status"] == "pending" and "待更新" in it[k]["detail"] and "2026-12-24" in it[k]["detail"]
+    assert o["daily_json_date"] == "2026-12-24"
+    assert all(x["key"] != "margin_index" for x in o["summary"]["bad"])
+
+
+def test_mainforce_empty_is_stale():
+    empty = {"mainForce": {"mainForceDate": "2026-12-31", "universe": 727, "qualified": 0, "topBuy": [], "topSell": []}}
+    x = H.check_mainforce(empty)[0]
+    assert x["status"] == "stale" and "qualified 0" in x["detail"]
+    ok = {"mainForce": {"mainForceDate": "2026-12-30", "qualified": 703, "topBuy": [{}] * 50, "topSell": [{}] * 50}}
+    assert H.check_mainforce(ok)[0]["status"] == "ok"
+    half = {"mainForce": {"mainForceDate": "2026-12-30", "qualified": 3, "topBuy": [], "topSell": []}}
+    assert H.check_mainforce(half)[0]["status"] == "stale"
+
+
+def test_broker_ratio_only_digit_titles():
+    bc = {"generated_at": "g", "parse_ok": 2436, "parse_fail": 4442, "parse_fail_digit": 900,
+          "parse_fail_digit_in_table": 300, "parse_fail_digit_year_only": 250, "coverage": []}
+    x = H.check_broker(bc, CODES)[0]
+    assert x["status"] == "ok" and "900/3336(27%)" in x["detail"] and "全部失敗 4442" in x["detail"]
+    bc["parse_fail_digit"] = 2000
+    assert H.check_broker(bc, CODES)[0]["status"] == "warn"            # 2000/4436 = 45% > 40%
+    old = {"generated_at": "g", "parse_ok": 2436, "parse_fail": 4442, "coverage": []}
+    assert "舊版統計" in H.check_broker(old, CODES)[0]["detail"]
