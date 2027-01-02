@@ -23,20 +23,45 @@ DAY_RE = re.compile(r"^(20\d{6})\.json$")
 HOLIDAYS_FILE = os.path.join("config", "tw_market_holidays.json")   # 2026-12-28:證交所 API 沒涵蓋的休市日
 
 
-def extra_holidays(base="."):
-    """→ set('YYYYMMDD'):config/tw_market_holidays.json 列的休市日(列在裡面 = 非交易日)"""
+def _load_holiday_cfg(base="."):
     try:
         with open(os.path.join(base, HOLIDAYS_FILE), encoding="utf-8") as f:
-            rows = (json.load(f) or {}).get("dates") or []
+            return json.load(f) or {}
     except (OSError, ValueError):
-        return set()
+        return {}
+
+
+def fixed_holiday_dates(cfg, years):
+    """fixed_mmdd × 年份 → set('YYYYMMDD');只套用 fixed_mmdd_from_year(預設 2026)以後的年份。
+    12/25 是 2025 年才恢復放假(2024-12-25 照常交易),往前套會把真的交易日刪掉。"""
+    start = int(cfg.get("fixed_mmdd_from_year") or 2026)
     out = set()
-    for r in rows:
+    for y in years:
+        if y < start:
+            continue
+        for mmdd in cfg.get("fixed_mmdd") or []:
+            s = f"{y}{mmdd}"
+            try:
+                dt.datetime.strptime(s, "%Y%m%d")
+                out.add(s)
+            except ValueError:
+                pass
+    return out
+
+
+def extra_holidays(base=".", years=None):
+    """→ set('YYYYMMDD'):config/tw_market_holidays.json 的休市日 = dates 清單 ∪ fixed_mmdd(每年固定)。
+    years 預設是 fixed_mmdd_from_year 到明年。"""
+    cfg = _load_holiday_cfg(base)
+    out = set()
+    for r in cfg.get("dates") or []:
         try:
             out.add(_norm(r.get("date") if isinstance(r, dict) else r))
         except ValueError:
             pass
-    return out
+    if years is None:
+        years = range(int(cfg.get("fixed_mmdd_from_year") or 2026), dt.date.today().year + 2)
+    return out | fixed_holiday_dates(cfg, years)
 
 
 def _norm(d):

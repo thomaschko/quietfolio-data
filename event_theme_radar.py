@@ -320,19 +320,10 @@ EXTRA_HOLIDAYS_FILE = os.path.join("config", "tw_market_holidays.json")
 
 
 def load_extra_holidays(base="."):
-    """config/tw_market_holidays.json:證交所 API 沒涵蓋的休市日(2026-12-28,先放 2026-12-25 行憲紀念日)"""
-    try:
-        with open(os.path.join(base, EXTRA_HOLIDAYS_FILE), encoding="utf-8") as f:
-            rows = (json.load(f) or {}).get("dates") or []
-    except (OSError, ValueError):
-        return set()
-    out = set()
-    for r in rows:
-        try:
-            out.add(dt.date.fromisoformat(str(r.get("date") if isinstance(r, dict) else r)))
-        except ValueError:
-            pass
-    return out
+    """config/tw_market_holidays.json:證交所 API 沒涵蓋的休市日 = dates 清單 ∪ fixed_mmdd(每年固定,
+    只套用 fixed_mmdd_from_year 以後;2027-01-02 起)。和 trading_calendar.extra_holidays() 同一套規則。"""
+    import trading_calendar as _tc
+    return {dt.date(int(s[:4]), int(s[4:6]), int(s[6:])) for s in _tc.extra_holidays(base)}
 
 
 def load_tw_holidays(base="."):
