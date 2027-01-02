@@ -411,7 +411,7 @@ def main():
         mentioned = result.get("mentioned_companies", []) or []
         matched_codes, unmatched_names = [], []
         for name in mentioned:
-            hits = extract_codes(name, name2code)
+            hits = extract_codes(name, name2code, strict_short=False)   # 2027-01-02:單一公司名稱,不套兩字規則
             if hits:
                 # 一個公司名稱理論上只會命中一檔股票,取信心分數最高的那個
                 best_code = max(hits, key=hits.get)
