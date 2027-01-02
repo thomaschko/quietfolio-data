@@ -1,6 +1,6 @@
 {
- "version": "v2026-12-28-health",
- "generated_at": "2027-01-02T01:14:12+08:00",
+ "version": "v2027-01-02-health",
+ "generated_at": "2027-01-02T14:47:04+08:00",
  "items": [
   {
    "key": "sellside_db",
@@ -27,14 +27,14 @@
    "key": "buyback_twse",
    "label": "庫藏股公告 上市",
    "status": "ok",
-   "last_ok": "2027-01-01T20:51:11+08:00",
+   "last_ok": "2027-01-02T14:14:44+08:00",
    "detail": null
   },
   {
    "key": "buyback_tpex",
    "label": "庫藏股公告 上櫃",
    "status": "ok",
-   "last_ok": "2027-01-01T20:51:11+08:00",
+   "last_ok": "2027-01-02T14:14:44+08:00",
    "detail": null
   },
   {
@@ -42,7 +42,7 @@
    "label": "券商覆蓋 檔名解析",
    "status": "warn",
    "last_ok": "2027-01-01T08:04:26.294Z",
-   "detail": "解析失敗 4442/6878(65%)"
+   "detail": "解析失敗 4442/6878(65%);舊版統計,GAS 部署後改算有代號數字的檔名"
   },
   {
    "key": "broker_codes",
@@ -54,23 +54,30 @@
   {
    "key": "margin_index",
    "label": "融資增減 大盤漲跌幅",
-   "status": "ok",
-   "last_ok": "2027-01-01",
-   "detail": "2026-12-31 twseMarketChangePct -0.62% vs 加權指數 -0.62%(差 0.00 個百分點)"
+   "status": "pending",
+   "last_ok": null,
+   "detail": "待更新:daily.json 是 2027-01-01 的,22:30 推送後重跑"
   },
   {
    "key": "flowradar_dates",
    "label": "金流雷達 上市/上櫃日期",
-   "status": "ok",
-   "last_ok": "20261231",
-   "detail": null
+   "status": "pending",
+   "last_ok": null,
+   "detail": "待更新:daily.json 是 2027-01-01 的,22:30 推送後重跑"
   },
   {
    "key": "branchflow_empty",
    "label": "券商分點",
-   "status": "ok",
-   "last_ok": "2026-12-30",
-   "detail": null
+   "status": "pending",
+   "last_ok": null,
+   "detail": "待更新:daily.json 是 2027-01-01 的,22:30 推送後重跑"
+  },
+  {
+   "key": "mainforce_empty",
+   "label": "最大分點排行",
+   "status": "pending",
+   "last_ok": null,
+   "detail": "待更新:daily.json 是 2027-01-01 的,22:30 推送後重跑"
   },
   {
    "key": "trading_day",
@@ -80,6 +87,7 @@
    "detail": "週末或 16:00 前不檢查"
   }
  ],
+ "daily_json_date": "2027-01-01",
  "summary": {
   "warn": 1,
   "stale": 0,
@@ -88,12 +96,13 @@
     "key": "broker_parse",
     "label": "券商覆蓋 檔名解析",
     "status": "warn",
-    "detail": "解析失敗 4442/6878(65%)"
+    "detail": "解析失敗 4442/6878(65%);舊版統計,GAS 部署後改算有代號數字的檔名"
    }
   ]
  },
  "notes": [
   "只檢查與描述,不修改來源資料",
-  "warn = 來源有異常但仍有資料;stale = 資料已停在舊日期或是空的"
+  "warn = 來源有異常但仍有資料;stale = 資料已停在舊日期或是空的",
+  "pending = 待更新:daily.json 還不是今天的,22:30 推送後 source-health.yml 會重跑"
  ]
 }
